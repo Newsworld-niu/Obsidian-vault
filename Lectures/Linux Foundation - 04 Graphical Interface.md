@@ -1,0 +1,21 @@
+---
+categories:
+  - "[[Lectures]]"
+areas:
+  - "[[CS]]"
+course:
+  - "[[Linux Foundation]]"
+order: 4
+chapter: "Chapter 4"
+topics:
+  - "[[Linux]]"
+status: learning
+created: 2026-08-02
+updated: 2026-08-02
+---
+
+# How the Graphical Desktop Loads
+```
+sudo systemctl start gdm3/gdm    (don't use stop)
+```
+

@@ -1,0 +1,18 @@
+---
+categories:
+  - "[[Lectures]]"
+areas:
+  - "[[CS]]"
+course:
+  - "[[C++ Primer Plus]]"
+order: 4
+chapter: "Chapter 4"
+topics:
+  - "[[C++]]"
+status: learning
+created: 2026-02-03
+updated: 2026-02-03
+---
+
+![[Pasted image 20260203153753.png]]
+
