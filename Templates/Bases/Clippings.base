@@ -1,0 +1,39 @@
+filters:
+  and:
+    - categories.contains(link("Clippings"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Title
+  note.author:
+    displayName: Author
+  note.areas:
+    displayName: Area
+  note.created:
+    displayName: Clipped
+  note.url:
+    displayName: URL
+views:
+  - type: table
+    name: Clippings
+    order:
+      - file.name
+      - author
+      - areas
+      - created
+      - url
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - author
+      - created
+    sort:
+      - property: created
+        direction: DESC

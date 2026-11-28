@@ -1,0 +1,12 @@
+{
+  "spellcheck": false,
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "root",
+  "attachmentFolderPath": "Attachments",
+  "showLineNumber": true,
+  "readableLineLength": false,
+  "vimMode": true,
+  "promptDelete": true,
+  "showIndentGuide": false,
+  "useTab": true
+}

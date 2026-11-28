@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="图 2-1 理想气体压强斜柱体碰撞微元与范氏排斥体积模型">
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/></marker>
+<pattern id="hatch-wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+<pattern id="hatch-solid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.8"/></pattern>
+<pattern id="hatch-ice" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7dd3fc" stroke-width="1.6"/></pattern>
+<pattern id="porous-plug" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e8f0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#64748b"/><circle cx="7.5" cy="6.5" r="1.3" fill="#475569"/><circle cx="4.5" cy="8.2" r="0.9" fill="#94a3b8"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="418" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="14" y="12" width="772" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="26.0" y="36.0" font-size="16.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">图 2-1 理想气体压强斜柱体碰撞微元与范氏排斥体积模型</text>
+<text x="774.0" y="35.0" font-size="13" fill="#334155" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">Ch2 §2-2 &amp; §2-5 · 李椿《热学》第3版</text>
+<rect x="14" y="60" width="458" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="30.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">理想气体微观压强推导：斜柱体碰撞微元 (图 2-6)</text>
+<line x1="46" y1="146" x2="106" y2="146" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<line x1="46" y1="146" x2="46" y2="104" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<text x="112.0" y="150.0" font-size="13.5" fill="#0f172a" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">+x</text>
+<text x="46.0" y="98.0" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">y</text>
+<rect x="342" y="112" width="20" height="202" fill="url(#hatch-wall)" stroke="#334155" stroke-width="1.5"/>
+<text x="412.0" y="142.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">光滑器壁</text>
+<path d="M142.0,124.0 L342.0,178.0 A12.0,44.0 0 0,1 342.0,266.0 L142.0,212.0 A12.0,44.0 0 0,1 142.0,124.0 Z" fill="#dbeafe" fill-opacity="0.58" stroke="none"/>
+<ellipse cx="142.0" cy="168.0" rx="12.0" ry="44.0" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="342.0" cy="222.0" rx="12.0" ry="44.0" fill="#fee2e2" fill-opacity="0.7" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="142.0" y1="124.0" x2="342.0" y2="178.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="142.0" y1="212.0" x2="342.0" y2="266.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="142.0" y1="168.0" x2="336.0" y2="220.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<circle cx="200.0" cy="184.0" r="6" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+<text x="244.0" y="173.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">斜高 v<tspan dy="3.8" font-size="10">i</tspan><tspan dy="-3.8" font-size="13.5">Δt</tspan></text>
+<text x="192.0" y="210.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">v<tspan dy="3.8" font-size="10.7">i</tspan></text>
+<line x1="340.0" y1="224.0" x2="246" y2="276" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+<text x="258.0" y="294.0" font-size="13" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">反弹 v'<tspan dy="3.8" font-size="10">i</tspan><tspan dy="-3.8" font-size="13"> (v'</tspan><tspan dy="3.8" font-size="10">ix</tspan><tspan dy="-3.8" font-size="13"> = -v</tspan><tspan dy="3.8" font-size="10">ix</tspan><tspan dy="-3.8" font-size="13">)</tspan></text>
+<line x1="142.0" y1="218" x2="142.0" y2="320" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="342.0" y1="274" x2="342.0" y2="320" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="146.0" y1="312" x2="338.0" y2="312" stroke="#059669" stroke-width="1.8" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+<text x="242.0" y="333.0" font-size="13.5" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">法向高 v<tspan dy="3.8" font-size="10">ix</tspan><tspan dy="-3.8" font-size="13.5">Δt  (体积 ΔV = v</tspan><tspan dy="3.8" font-size="10">ix</tspan><tspan dy="-3.8" font-size="13.5">Δt·ΔS)</tspan></text>
+<text x="368.0" y="210.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">ΔS</text>
+<text x="368.0" y="230.0" font-size="13" fill="#334155" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">单次动量变</text>
+<text x="368.0" y="250.0" font-size="13" fill="#dc2626" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">Δp<tspan dy="3.8" font-size="10">x</tspan><tspan dy="-3.8" font-size="13"> = -2mv</tspan><tspan dy="3.8" font-size="10">ix</tspan></text>
+<rect x="28.0" y="355.0" width="430.0" height="38.0" rx="6.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="243.0" y="378.7" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">p = (1/3)nm⟨v<tspan dy="-4.5" font-size="10">2</tspan><tspan dy="4.5" font-size="13.5">⟩ = (2/3)nε̄</tspan><tspan dy="3.8" font-size="10">t</tspan><tspan dy="-3.8" font-size="13.5">   (施于壁冲量 +2mv</tspan><tspan dy="3.8" font-size="10">ix</tspan><tspan dy="-3.8" font-size="13.5">)</tspan></text>
+<rect x="484" y="60" width="302" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="500.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">范氏气体排斥球半径 d = 2r (图 2-9)</text>
+<text x="500.0" y="108.0" font-size="13.5" fill="#334155" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">(a) 两刚球分子中心最短距 d = 2r</text>
+<circle cx="594" cy="158" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="638" cy="158" r="22" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<circle cx="594" cy="158" r="2.5" fill="#0f172a"/>
+<circle cx="638" cy="158" r="2.5" fill="#0f172a"/>
+<text x="594.0" y="131.0" font-size="13" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">β (r)</text>
+<text x="638.0" y="131.0" font-size="13" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">α (r)</text>
+<line x1="594" y1="190" x2="638" y2="190" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+<text x="616.0" y="207.0" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">d = 2r</text>
+<text x="500.0" y="228.0" font-size="13.5" fill="#334155" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">(b) 等效为质点 α 与半径 d 排斥球</text>
+<circle cx="626" cy="276" r="42" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="626" cy="276" r="21" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="626" cy="276" r="2.8" fill="#0f172a"/>
+<line x1="626" y1="276" x2="663.0" y2="256.3" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<text x="670.0" y="256.0" font-size="13" fill="#dc2626" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">排斥半径</text>
+<text x="674.0" y="273.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">d = 2r</text>
+<circle cx="574" cy="290" r="3.5" fill="#059669"/>
+<text x="568.0" y="294.0" font-size="13" fill="#059669" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">质点 α</text>
+<rect x="496" y="334" width="278" height="62" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="635.0" y="357.0" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">V<tspan dy="3.8" font-size="10">排</tspan><tspan dy="-3.8" font-size="13"> = (4/3)πd</tspan><tspan dy="-4.5" font-size="10">3</tspan><tspan dy="4.5" font-size="13"> = 8V</tspan><tspan dy="3.8" font-size="10">分子</tspan><tspan dy="-3.8" font-size="13"> ⇒ 成对半计</tspan></text>
+<text x="635.0" y="383.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">b = N<tspan dy="3.8" font-size="10">A</tspan><tspan dy="-3.8" font-size="13.5">·(1/2)V</tspan><tspan dy="3.8" font-size="10">排</tspan><tspan dy="-3.8" font-size="13.5"> = 4 N</tspan><tspan dy="3.8" font-size="10">A</tspan><tspan dy="-3.8" font-size="13.5">V</tspan><tspan dy="3.8" font-size="10">分子</tspan></text>
+</svg>

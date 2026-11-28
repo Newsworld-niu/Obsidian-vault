@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "type": "group",
+      "ctime": 1795885200000,
+      "title": "Areas",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1795885200001,
+          "path": "Areas/Algorithm.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200002,
+          "path": "Areas/Math.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200003,
+          "path": "Areas/Scholar.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200004,
+          "path": "Areas/Physics.md"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1795885200010,
+      "title": "Categories",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1795885200011,
+          "path": "Categories/Courses.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200012,
+          "path": "Categories/Lectures.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200013,
+          "path": "Categories/Papers.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200014,
+          "path": "Categories/Problems.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200015,
+          "path": "Categories/Concepts.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200016,
+          "path": "Categories/Books.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200017,
+          "path": "Categories/References.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200018,
+          "path": "Categories/Clippings.md"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "ctime": 1795885200020,
+      "title": "System",
+      "items": [
+        {
+          "type": "file",
+          "ctime": 1795885200021,
+          "path": "Style Guide.md"
+        },
+        {
+          "type": "file",
+          "ctime": 1795885200022,
+          "path": "Templates/Bases/Everything.base"
+        }
+      ]
+    }
+  ]
+}

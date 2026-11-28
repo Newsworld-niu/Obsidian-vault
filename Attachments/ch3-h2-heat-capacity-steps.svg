@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="图 3-2 氢分子 (H_{2}) 定容摩尔热容量子冻结阶梯曲线">
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/></marker>
+<pattern id="hatch-wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+<pattern id="hatch-solid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.8"/></pattern>
+<pattern id="hatch-ice" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7dd3fc" stroke-width="1.6"/></pattern>
+<pattern id="porous-plug" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e8f0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#64748b"/><circle cx="7.5" cy="6.5" r="1.3" fill="#475569"/><circle cx="4.5" cy="8.2" r="0.9" fill="#94a3b8"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="418" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="14" y="12" width="772" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="26.0" y="36.0" font-size="16.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">图 3-2 氢分子 (H<tspan dy="3.8" font-size="12.2">2</tspan><tspan dy="-3.8" font-size="16.5">) 定容摩尔热容量子冻结阶梯曲线</tspan></text>
+<text x="774.0" y="35.0" font-size="13" fill="#334155" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">Ch3 §3-4 · 量子统计 (Θ<tspan dy="3.8" font-size="10">r</tspan><tspan dy="-3.8" font-size="13">=85.4 K, Θ</tspan><tspan dy="3.8" font-size="10">v</tspan><tspan dy="-3.8" font-size="13">=6100 K)</tspan></text>
+<rect x="14" y="60" width="772" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="92" y="102" width="153.1" height="240" fill="#eff6ff" fill-opacity="0.55"/>
+<rect x="398.2" y="102" width="83.3" height="240" fill="#ecfdf5" fill-opacity="0.55"/>
+<rect x="481.4" y="102" width="278.6" height="240" fill="#fffbeb" fill-opacity="0.45"/>
+<line x1="92" y1="299.9" x2="760" y2="299.9" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="82.0" y="304.4" font-size="14" fill="#2563eb" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">(3/2)R</text>
+<line x1="92" y1="215.7" x2="760" y2="215.7" stroke="#059669" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="82.0" y="220.2" font-size="14" fill="#059669" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">(5/2)R</text>
+<line x1="92" y1="131.5" x2="760" y2="131.5" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="82.0" y="136.0" font-size="14" fill="#dc2626" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">(7/2)R</text>
+<line x1="92.0" y1="102" x2="92.0" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="92.0" y1="342" x2="92.0" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="92.0" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">10</text>
+<line x1="179.2" y1="102" x2="179.2" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="179.2" y1="342" x2="179.2" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="179.2" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">25</text>
+<line x1="245.1" y1="102" x2="245.1" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="245.1" y1="342" x2="245.1" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="245.1" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">50</text>
+<line x1="311.0" y1="102" x2="311.0" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="311.0" y1="342" x2="311.0" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="311.0" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">100</text>
+<line x1="398.2" y1="102" x2="398.2" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="398.2" y1="342" x2="398.2" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="398.2" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">250</text>
+<line x1="464.1" y1="102" x2="464.1" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="464.1" y1="342" x2="464.1" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="464.1" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">500</text>
+<line x1="530.0" y1="102" x2="530.0" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="530.0" y1="342" x2="530.0" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="530.0" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">1000</text>
+<line x1="617.2" y1="102" x2="617.2" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="617.2" y1="342" x2="617.2" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="617.2" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">2500</text>
+<line x1="683.1" y1="102" x2="683.1" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="683.1" y1="342" x2="683.1" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="683.1" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">5000</text>
+<line x1="749.0" y1="102" x2="749.0" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="749.0" y1="342" x2="749.0" y2="347" stroke="#0f172a" stroke-width="1.4"/>
+<text x="749.0" y="363.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">10000</text>
+<line x1="92" y1="342" x2="770" y2="342" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<line x1="92" y1="342" x2="92" y2="92" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<text x="426.0" y="392.0" font-size="14" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">热力学温度 T / K （对数坐标 ln T）</text>
+<text x="30.0" y="222.0" font-size="15" fill="#0f172a" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic" transform="rotate(-90 30.0 222.0)">C<tspan dy="3.8" font-size="11.1">V,m</tspan></text>
+<path d="M100.76,299.89 L103.26,299.89 L105.77,299.89 L108.27,299.89 L110.77,299.89 L113.28,299.89 L115.78,299.89 L118.28,299.89 L120.79,299.89 L123.29,299.89 L125.79,299.89 L128.29,299.89 L130.80,299.89 L133.30,299.89 L135.80,299.89 L138.31,299.89 L140.81,299.89 L143.31,299.89 L145.82,299.89 L148.32,299.89 L150.82,299.89 L153.32,299.89 L155.83,299.89 L158.33,299.89 L160.83,299.89 L163.34,299.89 L165.84,299.89 L168.34,299.89 L170.85,299.89 L173.35,299.89 L175.85,299.89 L178.36,299.89 L180.86,299.89 L183.36,299.89 L185.86,299.89 L188.37,299.89 L190.87,299.89 L193.37,299.89 L195.88,299.89 L198.38,299.89 L200.88,299.89 L203.39,299.89 L205.89,299.89 L208.39,299.89 L210.89,299.89 L213.40,299.88 L215.90,299.88 L218.40,299.87 L220.91,299.86 L223.41,299.85 L225.91,299.84 L228.42,299.82 L230.92,299.79 L233.42,299.76 L235.93,299.73 L238.43,299.68 L240.93,299.62 L243.43,299.55 L245.94,299.47 L248.44,299.37 L250.94,299.25 L253.45,299.11 L255.95,298.95 L258.45,298.75 L260.96,298.53 L263.46,298.27 L265.96,297.97 L268.46,297.63 L270.97,297.24 L273.47,296.80 L275.97,296.31 L278.48,295.76 L280.98,295.16 L283.48,294.48 L285.99,293.74 L288.49,292.93 L290.99,292.05 L293.50,291.10 L296.00,290.06 L298.50,288.96 L301.00,287.77 L303.51,286.51 L306.01,285.17 L308.51,283.76 L311.02,282.28 L313.52,280.73 L316.02,279.12 L318.53,277.44 L321.03,275.72 L323.53,273.94 L326.03,272.12 L328.54,270.26 L331.04,268.37 L333.54,266.46 L336.05,264.53 L338.55,262.59 L341.05,260.65 L343.56,258.71 L346.06,256.77 L348.56,254.85 L351.07,252.94 L353.57,251.06 L356.07,249.20 L358.57,247.37 L361.08,245.57 L363.58,243.81 L366.08,242.08 L368.59,240.40 L371.09,238.76 L373.59,237.16 L376.10,235.62 L378.60,234.12 L381.10,232.68 L383.60,231.30 L386.11,229.97 L388.61,228.70 L391.11,227.49 L393.62,226.35 L396.12,225.27 L398.62,224.26 L401.13,223.31 L403.63,222.44 L406.13,221.63 L408.64,220.88 L411.14,220.20 L413.64,219.59 L416.14,219.03 L418.65,218.54 L421.15,218.10 L423.65,217.71 L426.16,217.37 L428.66,217.07 L431.16,216.82 L433.67,216.60 L436.17,216.41 L438.67,216.26 L441.17,216.13 L443.68,216.02 L446.18,215.93 L448.68,215.86 L451.19,215.80 L453.69,215.75 L456.19,215.71 L458.70,215.67 L461.20,215.64 L463.70,215.61 L466.21,215.58 L468.71,215.55 L471.21,215.52 L473.71,215.48 L476.22,215.44 L478.72,215.38 L481.22,215.32 L483.73,215.24 L486.23,215.15 L488.73,215.04 L491.24,214.91 L493.74,214.77 L496.24,214.59 L498.74,214.39 L501.25,214.17 L503.75,213.90 L506.25,213.61 L508.76,213.28 L511.26,212.90 L513.76,212.49 L516.27,212.03 L518.77,211.52 L521.27,210.96 L523.78,210.36 L526.28,209.70 L528.78,208.99 L531.28,208.22 L533.79,207.40 L536.29,206.53 L538.79,205.60 L541.30,204.61 L543.80,203.58 L546.30,202.50 L548.81,201.36 L551.31,200.18 L553.81,198.96 L556.31,197.69 L558.82,196.38 L561.32,195.04 L563.82,193.67 L566.33,192.27 L568.83,190.84 L571.33,189.40 L573.84,187.93 L576.34,186.45 L578.84,184.97 L581.35,183.47 L583.85,181.98 L586.35,180.48 L588.85,178.99 L591.36,177.50 L593.86,176.03 L596.36,174.57 L598.87,173.12 L601.37,171.70 L603.87,170.29 L606.38,168.91 L608.88,167.55 L611.38,166.22 L613.88,164.92 L616.39,163.64 L618.89,162.40 L621.39,161.18 L623.90,160.00 L626.40,158.85 L628.90,157.74 L631.41,156.65 L633.91,155.60 L636.41,154.59 L638.92,153.60 L641.42,152.65 L643.92,151.73 L646.42,150.85 L648.93,149.99 L651.43,149.17 L653.93,148.38 L656.44,147.62 L658.94,146.89 L661.44,146.19 L663.95,145.52 L666.45,144.87 L668.95,144.25 L671.45,143.67 L673.96,143.10 L676.46,142.57 L678.96,142.06 L681.47,141.58 L683.97,141.12 L686.47,140.69 L688.98,140.29 L691.48,139.91 L693.98,139.56 L696.49,139.25 L698.99,138.96 L701.49,138.70 L703.99,138.48 L706.50,138.29 L709.00,138.13 L711.50,138.01 L714.01,137.94 L716.51,137.90 L719.01,137.91 L721.52,137.97 L724.02,138.07 L726.52,138.22 L729.02,138.43 L731.53,138.69 L734.03,139.00 L736.53,139.38 L739.04,139.81 L741.54,140.31 L744.04,140.86 L746.55,141.48 L749.05,142.15" fill="none" stroke="#0f172a" stroke-width="3.0"/>
+<circle cx="296.0" cy="290.1" r="4.8" fill="#2563eb" stroke="#fff" stroke-width="1.6"/>
+<text x="286.0" y="276.1" font-size="13" fill="#2563eb" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">Θ<tspan dy="3.8" font-size="10">r</tspan><tspan dy="-3.8" font-size="13"> ≈ 85.4 K</tspan></text>
+<circle cx="415.5" cy="219.2" r="4.8" fill="#059669" stroke="#fff" stroke-width="1.6"/>
+<text x="423.5" y="243.2" font-size="13" fill="#059669" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">室温 300 K</text>
+<circle cx="702.0" cy="138.6" r="4.8" fill="#d97706" stroke="#fff" stroke-width="1.6"/>
+<text x="746.0" y="172.0" font-size="13" fill="#d97706" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">Θ<tspan dy="3.8" font-size="10">v</tspan><tspan dy="-3.8" font-size="13"> ≈ 6100 K</tspan></text>
+<text x="167.0" y="148.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">低温冻结区</text>
+<text x="167.0" y="166.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">仅平动 (i=3)</text>
+<text x="438.0" y="148.0" font-size="13.5" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">常温刚性平台</text>
+<text x="438.0" y="166.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">平+转 (i=5)</text>
+<text x="550.0" y="148.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">高温振动激发</text>
+<text x="550.0" y="166.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">平+转+振 (i→7)</text>
+<text x="343.0" y="123.5" font-size="13" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">经典能均分预言 (7/2)R 与温度无关</text>
+</svg>

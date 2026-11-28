@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <text x="32" y="40" class="title">随机变量收敛层级与典型反例全图</text>
+  <text x="32" y="64" class="subtitle">实线表示无条件蕴含，虚线表示附加条件下的逆推，红色叉号线给出经典反例（对照 proba.pdf Chap. 3）</text>
+
+  <!-- p.s. card -->
+  <rect x="40" y="96" width="328" height="114" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="204" y="123" text-anchor="middle" class="h3" fill="#065f46">几乎必然收敛（p.s.）</text>
+  <text x="204" y="147" text-anchor="middle" class="txt" font-weight="700">Xₙ → X  p.s.  ⇔  P({ω : Xₙ(ω) → X(ω)}) = 1</text>
+  <text x="204" y="169" text-anchor="middle" class="small">等价准则：∀ε &gt; 0, P(lim sup {|Xₙ - X| ≥ ε}) = 0</text>
+  <text x="204" y="191" text-anchor="middle" class="small" fill="#047857">代表定理：Borel-Cantelli 引理、强大数定律 (LSGN)</text>
+
+  <!-- L2 card -->
+  <rect x="592" y="96" width="328" height="114" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2.2"/>
+  <text x="756" y="123" text-anchor="middle" class="h3" fill="#3730a3">L² 均方收敛（En moyenne quadratique）</text>
+  <text x="756" y="147" text-anchor="middle" class="txt" font-weight="700">Xₙ → X (L²)  ⇔  E(|Xₙ - X|²) → 0</text>
+  <text x="756" y="169" text-anchor="middle" class="small">由 Cauchy-Schwarz 蕴含 L¹ 收敛：E|Xₙ - X| → 0</text>
+  <text x="756" y="191" text-anchor="middle" class="small" fill="#4338ca">常用证明：Var(X̄ₙ) = Var(X₁)/n → 0</text>
+
+  <!-- P card -->
+  <rect x="300" y="295" width="360" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="480" y="323" text-anchor="middle" class="h3" fill="#1e40af">依概率收敛（En probabilité, P）</text>
+  <text x="480" y="347" text-anchor="middle" class="txt" font-weight="700">Xₙ → X (P)  ⇔  ∀ε &gt; 0, P(|Xₙ - X| ≥ ε) → 0</text>
+  <text x="480" y="369" text-anchor="middle" class="small">仅依赖局部时间点的误差概率，不控制样本轨道整体振荡</text>
+  <text x="480" y="388" text-anchor="middle" class="small" fill="#1d4ed8">代表定理：弱大数定律 (LFGN, Tchebichev 不等式)</text>
+
+  <!-- L card -->
+  <rect x="300" y="456" width="360" height="100" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="480" y="483" text-anchor="middle" class="h3" fill="#92400e">依分布 / 依律收敛（En loi, L）</text>
+  <text x="480" y="506" text-anchor="middle" class="txt" font-weight="700">Xₙ → X (L)  ⇔  Fₙ(x) → F(x)（于 F 的连续点）</text>
+  <text x="480" y="527" text-anchor="middle" class="small">仅涉及边际分布，Xₙ 与 X 甚至无需定义在同一概率空间</text>
+  <text x="480" y="546" text-anchor="middle" class="small" fill="#b45309">代表定理：中心极限定理 (TCL)、Poisson 逼近二项分布</text>
+
+  <!-- Solid implication arrows -->
+  <path d="M 270 210 L 385 292" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <rect x="262" y="228" width="154" height="34" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="339" y="243" text-anchor="middle" class="small" fill="#065f46" font-weight="700">无条件蕴含（Ex. 3.8）</text>
+  <text x="339" y="257" text-anchor="middle" class="small" fill="#047857">LSGN ⇒ LFGN</text>
+
+  <path d="M 690 210 L 575 292" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <rect x="612" y="232" width="176" height="34" rx="6" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="700" y="247" text-anchor="middle" class="small" fill="#3730a3" font-weight="700">Markov / Tchebichev</text>
+  <text x="700" y="261" text-anchor="middle" class="small" fill="#4338ca">P(|Xₙ-X|≥ε) ≤ E|Xₙ-X|²/ε²</text>
+
+  <path d="M 455 401 L 455 453" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="442" y="431" text-anchor="end" class="small" fill="#1e40af" font-weight="700">无条件蕴含</text>
+
+  <!-- Dashed conditional converses -->
+  <!-- P -> p.s. routed cleanly via x=140 up into p.s. -->
+  <path d="M 296 356 L 140 356 L 140 215" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <rect x="26" y="274" width="228" height="52" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="140" y="291" text-anchor="middle" class="small" fill="#0369a1" font-weight="700">条件逆推（P ⇢ p.s.）：</text>
+  <text x="140" y="306" text-anchor="middle" class="small">1. 存在子列 (Xₙₖ) 几乎必然收敛</text>
+  <text x="140" y="320" text-anchor="middle" class="small">2. Borel-Cantelli：∑P(|Xₙ-X|≥ε) &lt; ∞</text>
+
+  <path d="M 505 456 L 505 405" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+  <text x="518" y="427" class="small" fill="#0369a1" font-weight="700">仅当极限为常数 c 时：</text>
+  <text x="518" y="441" class="small" fill="#0369a1">Xₙ → c (L) ⇔ Xₙ → c (P)</text>
+
+  <!-- Red counterexamples -->
+  <path d="M 374 130 L 584 130" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <text x="480" y="119" text-anchor="middle" class="small" fill="#dc2626" font-weight="700">p.s. 与 L² 互不蕴含（✗）</text>
+  <rect x="384" y="138" width="192" height="72" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="480" y="155" text-anchor="middle" class="small" fill="#9f1239" font-weight="700">经典反例对照：</text>
+  <text x="480" y="172" text-anchor="middle" class="small">• p.s. ⇏ L²: Xₙ = n·1<tspan dy="3" font-size="9">]0,1/n[</tspan><tspan dy="-3"></tspan></text>
+  <text x="480" y="187" text-anchor="middle" class="small">(Xₙ→0 p.s., 但 EXₙ² = n → ∞)</text>
+  <text x="480" y="202" text-anchor="middle" class="small">• L²/P ⇏ p.s.: [0,1] 滑块序列</text>
+
+  <!-- Typewriter card -->
+  <rect x="692" y="295" width="240" height="84" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="812" y="315" text-anchor="middle" class="small" fill="#9f1239" font-weight="700">✗ 打字机滑块序列 (Machine à écrire)</text>
+  <text x="812" y="333" text-anchor="middle" class="small">Iₙ 为 [0,1] 上宽 1/k 的滑块区间遍历</text>
+  <text x="812" y="350" text-anchor="middle" class="small">Xₙ = 1<tspan dy="3" font-size="9">Iₙ</tspan><tspan dy="-3"> 满足 E(Xₙ²) = 1/k → 0</tspan></text>
+  <text x="812" y="367" text-anchor="middle" class="small">但对每个 ω，Xₙ(ω) 无穷次取 0 和 1</text>
+
+  <!-- L !-> P card -->
+  <rect x="692" y="424" width="240" height="78" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="812" y="444" text-anchor="middle" class="small" fill="#9f1239" font-weight="700">✗ L ⇏ P（随机变量不必接近）</text>
+  <text x="812" y="462" text-anchor="middle" class="small">反例 1：X ~ B(1/2), Xₙ = X, Y = 1 - X</text>
+  <text x="812" y="478" text-anchor="middle" class="small">Xₙ → Y (L)，但 |Xₙ - Y| ≡ 1</text>
+  <text x="812" y="494" text-anchor="middle" class="small">反例 2：TCL 中 Yₙ → N(0,1) (L) 非 (P)</text>
+  <path d="M 664 500 L 692 478" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,3" marker-end="url(#arr-red)"/>
+</svg>

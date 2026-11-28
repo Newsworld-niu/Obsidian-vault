@@ -1,0 +1,7 @@
+.DS_Store
+.trash/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.claudian/sessions/
+*.tmp

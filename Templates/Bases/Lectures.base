@@ -1,0 +1,65 @@
+filters:
+  and:
+    - categories.contains(link("Lectures"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Lecture
+  note.course:
+    displayName: Course
+  note.order:
+    displayName: "#"
+  note.chapter:
+    displayName: Chapter
+  note.areas:
+    displayName: Area
+  note.status:
+    displayName: Status
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Lectures
+    order:
+      - file.name
+      - course
+      - order
+      - areas
+      - status
+      - updated
+    sort:
+      - property: course
+        direction: ASC
+      - property: order
+        direction: ASC
+  - type: table
+    name: By Course
+    filters:
+      and:
+        - list(course).contains(this)
+    order:
+      - order
+      - file.name
+      - chapter
+      - status
+      - updated
+    sort:
+      - property: order
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - course
+      - order
+      - file.name
+      - status
+    sort:
+      - property: course
+        direction: ASC
+      - property: order
+        direction: ASC

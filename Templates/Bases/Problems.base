@@ -1,0 +1,62 @@
+filters:
+  and:
+    - categories.contains(link("Problems"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Problem / Reflection
+  note.course:
+    displayName: Course
+  note.areas:
+    displayName: Area
+  note.source:
+    displayName: Source
+  note.topics:
+    displayName: Topics
+  note.status:
+    displayName: Status
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Problems
+    order:
+      - file.name
+      - course
+      - areas
+      - source
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Course
+    filters:
+      and:
+        - list(course).contains(this)
+    order:
+      - file.name
+      - source
+      - topics
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - course
+      - source
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

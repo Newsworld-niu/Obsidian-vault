@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="图 6-1 热力学第二定律开尔文表述与克劳修斯表述双向反证等价框图">
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/></marker>
+<pattern id="hatch-wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+<pattern id="hatch-solid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.8"/></pattern>
+<pattern id="hatch-ice" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7dd3fc" stroke-width="1.6"/></pattern>
+<pattern id="porous-plug" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e8f0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#64748b"/><circle cx="7.5" cy="6.5" r="1.3" fill="#475569"/><circle cx="4.5" cy="8.2" r="0.9" fill="#94a3b8"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="418" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="14" y="12" width="772" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="26.0" y="36.0" font-size="16.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">图 6-1 热力学第二定律开尔文表述与克劳修斯表述双向反证等价框图</text>
+<text x="774.0" y="35.0" font-size="13" fill="#334155" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">Ch6 §6-1 / §6-2 · 李椿《热学》第3版</text>
+<rect x="14" y="60" width="380" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="28.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">(a) 违反克劳修斯 (¬C) ⇒ 违反开尔文 (¬K)</text>
+<rect x="34" y="98" width="340" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="204.0" y="120.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">高温热源 T<tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5">  (净吸热 = Q - Q</tspan><tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5"> = 0)</tspan></text>
+<rect x="34" y="318" width="340" height="34" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="204.0" y="340.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">低温热源 T<tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5">  (净放出热量 Q - Q</tspan><tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5"> = A' &gt; 0)</tspan></text>
+<rect x="44" y="148" width="268" height="154" rx="10" fill="#f1f5f9" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="54.0" y="166.0" font-size="13" fill="#7c3aed" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">复合机</text>
+<circle cx="96" cy="225" r="27" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="96.0" y="222.0" font-size="14" fill="#dc2626" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">M<tspan dy="3.8" font-size="10.4">C</tspan></text>
+<text x="96.0" y="239.0" font-size="12" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">(假想)</text>
+<circle cx="222" cy="225" r="27" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+<text x="222.0" y="222.0" font-size="15" fill="#059669" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">E</text>
+<text x="222.0" y="239.0" font-size="12" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">(真实)</text>
+<line x1="96" y1="316" x2="96" y2="254" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="104.0" y="290.0" font-size="14" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q</text>
+<line x1="96" y1="196" x2="96" y2="134" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="104.0" y="172.0" font-size="14" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q</text>
+<line x1="222" y1="134" x2="222" y2="196" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<text x="230.0" y="172.0" font-size="13.5" fill="#059669" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q<tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5">=Q</tspan></text>
+<line x1="222" y1="254" x2="222" y2="316" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<text x="230.0" y="290.0" font-size="14" fill="#2563eb" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q<tspan dy="3.8" font-size="10.4">2</tspan></text>
+<line x1="251" y1="225" x2="366" y2="225" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+<text x="348.0" y="212.0" font-size="13" fill="#d97706" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">对外功</text>
+<text x="348.0" y="245.0" font-size="13" fill="#d97706" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">A'=Q-Q<tspan dy="3.8" font-size="10">2</tspan></text>
+<rect x="26.0" y="366.0" width="356.0" height="32.0" rx="6.0" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="204.0" y="386.6" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">矛盾：从单一热源 T<tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13"> 吸热全变功 A' (第二类永动机)</tspan></text>
+<rect x="406" y="60" width="380" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="420.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">(b) 违反开尔文 (¬K) ⇒ 违反克劳修斯 (¬C)</text>
+<rect x="426" y="98" width="340" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="596.0" y="120.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">高温热源 T<tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5">  (净收到热量 (Q</tspan><tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5">+Q</tspan><tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5">)-Q</tspan><tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5"> = Q</tspan><tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5">)</tspan></text>
+<rect x="426" y="318" width="340" height="34" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<text x="596.0" y="340.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">低温热源 T<tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5">  (净吸出热量 Q</tspan><tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13.5"> &gt; 0)</tspan></text>
+<rect x="444" y="148" width="304" height="154" rx="10" fill="#f1f5f9" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="454.0" y="166.0" font-size="13" fill="#7c3aed" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">复合机</text>
+<circle cx="512" cy="225" r="28" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="512.0" y="222.0" font-size="14" fill="#dc2626" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">M<tspan dy="3.8" font-size="10.4">K</tspan></text>
+<text x="512.0" y="239.0" font-size="12" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">(假想)</text>
+<circle cx="672" cy="225" r="28" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+<text x="672.0" y="222.0" font-size="15" fill="#2563eb" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">R</text>
+<text x="672.0" y="239.0" font-size="12" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">(制冷机)</text>
+<line x1="512" y1="134" x2="512" y2="195" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="520.0" y="172.0" font-size="14" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q<tspan dy="3.8" font-size="10.4">1</tspan></text>
+<line x1="542" y1="225" x2="642" y2="225" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+<text x="592.0" y="214.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">A' = Q<tspan dy="3.8" font-size="10">1</tspan></text>
+<text x="592.0" y="244.0" font-size="12.5" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">(净外功=0)</text>
+<line x1="672" y1="316" x2="672" y2="255" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<text x="680.0" y="290.0" font-size="14" fill="#2563eb" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q<tspan dy="3.8" font-size="10.4">2</tspan></text>
+<line x1="672" y1="195" x2="672" y2="134" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<text x="680.0" y="172.0" font-size="13.5" fill="#059669" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">Q<tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13.5">+Q</tspan><tspan dy="3.8" font-size="10">2</tspan></text>
+<rect x="418.0" y="366.0" width="356.0" height="32.0" rx="6.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="596.0" y="386.6" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">矛盾：热量 Q<tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13"> 自发由低温 T</tspan><tspan dy="3.8" font-size="10">2</tspan><tspan dy="-3.8" font-size="13"> 传向高温 T</tspan><tspan dy="3.8" font-size="10">1</tspan><tspan dy="-3.8" font-size="13"> (无其他变化)</tspan></text>
+</svg>

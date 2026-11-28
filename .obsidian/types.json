@@ -1,0 +1,24 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "categories": "multitext",
+    "areas": "multitext",
+    "course": "multitext",
+    "topics": "multitext",
+    "author": "multitext",
+    "status": "text",
+    "created": "date",
+    "updated": "date",
+    "published": "date",
+    "year": "number",
+    "order": "number",
+    "rating": "number",
+    "venue": "text",
+    "source": "text",
+    "pdf": "text",
+    "url": "text",
+    "chapter": "text"
+  }
+}

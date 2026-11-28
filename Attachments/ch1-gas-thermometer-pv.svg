@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="图 1-1 定容气体温度计外推极限与水三相点定标原理">
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/></marker>
+<pattern id="hatch-wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+<pattern id="hatch-solid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.8"/></pattern>
+<pattern id="hatch-ice" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7dd3fc" stroke-width="1.6"/></pattern>
+<pattern id="porous-plug" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e8f0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#64748b"/><circle cx="7.5" cy="6.5" r="1.3" fill="#475569"/><circle cx="4.5" cy="8.2" r="0.9" fill="#94a3b8"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="418" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="14" y="12" width="772" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="26.0" y="36.0" font-size="16.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">图 1-1 定容气体温度计外推极限与水三相点定标原理</text>
+<text x="774.0" y="35.0" font-size="13" fill="#334155" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">Ch1 §1-2 · 李椿《热学》第3版</text>
+<rect x="14" y="60" width="452" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="30.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">定容气体温度计测汽点外推 (p<tspan dy="3.8" font-size="10.7">tr</tspan><tspan dy="-3.8" font-size="14.5"> → 0 消除气体个性)</tspan></text>
+<line x1="92" y1="305.8" x2="437" y2="305.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="310.3" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">373.00</text>
+<line x1="92" y1="269.4" x2="437" y2="269.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="273.9" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">373.20</text>
+<line x1="92" y1="233.0" x2="437" y2="233.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="237.5" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">373.40</text>
+<line x1="92" y1="196.6" x2="437" y2="196.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="201.1" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">373.60</text>
+<line x1="92" y1="160.2" x2="437" y2="160.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="164.7" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">373.80</text>
+<line x1="92" y1="123.8" x2="437" y2="123.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84.0" y="128.3" font-size="13" fill="#334155" text-anchor="end" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">374.00</text>
+<line x1="92.0" y1="102" x2="92.0" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="92.0" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">0</text>
+<line x1="153.6" y1="102" x2="153.6" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="153.6" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">200</text>
+<line x1="215.2" y1="102" x2="215.2" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="215.2" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">400</text>
+<line x1="276.8" y1="102" x2="276.8" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="276.8" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">600</text>
+<line x1="338.4" y1="102" x2="338.4" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="338.4" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">800</text>
+<line x1="400.0" y1="102" x2="400.0" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+<text x="400.0" y="342.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif">1000</text>
+<line x1="92" y1="324" x2="445" y2="324" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<line x1="92" y1="324" x2="92" y2="94" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<text x="264.5" y="361.0" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">三相点基准压强 p<tspan dy="3.8" font-size="10">tr</tspan><tspan dy="-3.8" font-size="13.5"> / mmHg</tspan></text>
+<text x="32.0" y="213.0" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="600" transform="rotate(-90 32.0 213.0)">T(p<tspan dy="3.8" font-size="10">s</tspan><tspan dy="-3.8" font-size="13.5">) / K</tspan></text>
+<line x1="92" y1="278.5" x2="437" y2="278.5" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5,4"/>
+<line x1="92.0" y1="278.5" x2="153.6" y2="249.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="153.6" y1="249.0" x2="400.0" y2="131.1" stroke="#dc2626" stroke-width="2.4"/>
+<circle cx="153.6" cy="249.0" r="3.3" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="215.2" cy="219.6" r="3.3" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="276.8" cy="190.1" r="3.3" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="338.4" cy="160.6" r="3.3" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="400.0" cy="131.1" r="3.3" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<text x="407.0" y="125.1" font-size="13.5" fill="#dc2626" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">O<tspan dy="3.8" font-size="10">2</tspan></text>
+<line x1="92.0" y1="278.5" x2="153.6" y2="270.9" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="153.6" y1="270.9" x2="400.0" y2="240.3" stroke="#d97706" stroke-width="2.4"/>
+<circle cx="153.6" cy="270.9" r="3.3" fill="#d97706" stroke="#fff" stroke-width="1"/>
+<circle cx="215.2" cy="263.2" r="3.3" fill="#d97706" stroke="#fff" stroke-width="1"/>
+<circle cx="276.8" cy="255.6" r="3.3" fill="#d97706" stroke="#fff" stroke-width="1"/>
+<circle cx="338.4" cy="247.9" r="3.3" fill="#d97706" stroke="#fff" stroke-width="1"/>
+<circle cx="400.0" cy="240.3" r="3.3" fill="#d97706" stroke="#fff" stroke-width="1"/>
+<text x="407.0" y="234.3" font-size="13.5" fill="#d97706" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">空气</text>
+<line x1="92.0" y1="278.5" x2="153.6" y2="274.5" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="153.6" y1="274.5" x2="400.0" y2="258.5" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="153.6" cy="274.5" r="3.3" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<circle cx="215.2" cy="270.5" r="3.3" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<circle cx="276.8" cy="266.5" r="3.3" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<circle cx="338.4" cy="262.5" r="3.3" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<circle cx="400.0" cy="258.5" r="3.3" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+<text x="407.0" y="264.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">N<tspan dy="3.8" font-size="10">2</tspan></text>
+<line x1="92.0" y1="278.5" x2="153.6" y2="283.6" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="153.6" y1="283.6" x2="400.0" y2="304.0" stroke="#059669" stroke-width="2.4"/>
+<circle cx="153.6" cy="283.6" r="3.3" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="215.2" cy="288.7" r="3.3" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="276.8" cy="293.8" r="3.3" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="338.4" cy="298.9" r="3.3" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="400.0" cy="304.0" r="3.3" fill="#059669" stroke="#fff" stroke-width="1"/>
+<text x="407.0" y="312.0" font-size="13.5" fill="#059669" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">H<tspan dy="3.8" font-size="10">2</tspan></text>
+<circle cx="92.0" cy="278.5" r="5.5" fill="#7c3aed" stroke="#fff" stroke-width="1.8"/>
+<line x1="130.0" y1="236.5" x2="99.0" y2="272.5" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+<rect x="132.0" y="212.5" width="186" height="38" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="140.0" y="235.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">共同极限：373.15 K</text>
+<rect x="28.0" y="368.0" width="424.0" height="30.0" rx="6.0" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="240.0" y="387.7" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">理想气体温标：T = 273.16 K · lim<tspan dy="3.8" font-size="10">p_tr→0</tspan><tspan dy="-3.8" font-size="13.5"> (p / p</tspan><tspan dy="3.8" font-size="10">tr</tspan><tspan dy="-3.8" font-size="13.5">)</tspan><tspan dy="3.8" font-size="10">V</tspan></text>
+<rect x="478" y="60" width="308" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">定容气体温度计与水三相点定标</text>
+<rect x="498" y="130" width="96" height="162" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<rect x="504" y="140" width="84" height="146" rx="6" fill="url(#hatch-ice)" stroke="#0284c7" stroke-width="1"/>
+<rect x="519" y="116" width="54" height="154" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M521,150 Q546,154 571,150 L571,258 Q571,268 558,268 L534,268 Q521,268 521,258 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
+<rect x="530" y="158" width="32" height="98" rx="10" fill="#e0f2fe" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+<rect x="538" y="108" width="16" height="140" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<ellipse cx="546" cy="226" rx="10" ry="20" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="546.0" y="230.0" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">B</text>
+<path d="M546,206 L546,100 L650,100 L650,175" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+<path d="M546,206 L546,100 L650,100 L650,175" fill="none" stroke="#fef3c7" stroke-width="1"/>
+<rect x="644" y="175" width="12" height="106" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<path d="M650,281 C650,310 724,310 724,275" fill="none" stroke="#334155" stroke-width="9"/>
+<path d="M650,281 C650,310 724,310 724,275" fill="none" stroke="#cbd5e1" stroke-width="5.5"/>
+<rect x="716" y="144" width="16" height="132" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<rect x="645" y="232" width="10" height="49" fill="#94a3b8"/>
+<rect x="717" y="174" width="14" height="101" fill="#94a3b8"/>
+<line x1="634" y1="232" x2="660" y2="232" stroke="#dc2626" stroke-width="1.8"/>
+<text x="628.0" y="236.0" font-size="13.5" fill="#dc2626" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">O</text>
+<line x1="660" y1="232" x2="716" y2="232" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="660" y1="174" x2="716" y2="174" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="686" y1="230" x2="686" y2="176" stroke="#2563eb" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+<text x="694.0" y="208.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">h</text>
+<text x="596.0" y="128.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">毛细管</text>
+<text x="724.0" y="136.0" font-size="13" fill="#334155" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">p<tspan dy="3.8" font-size="10">0</tspan><tspan dy="-3.8" font-size="13"> (大气)</tspan></text>
+<text x="742.0" y="222.0" font-size="13.5" fill="#0f172a" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">M'</text>
+<text x="632.0" y="326.0" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">三相点管：纯冰 E / 纯水 F / 汽 A</text>
+<rect x="492" y="340" width="280" height="58" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="632.0" y="362.0" font-size="13" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">定容保持液面恒对 O 点：p = p<tspan dy="3.8" font-size="10">0</tspan><tspan dy="-3.8" font-size="13"> + ρgh</tspan></text>
+<text x="632.0" y="386.0" font-size="13" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">T<tspan dy="3.8" font-size="10">tr</tspan><tspan dy="-3.8" font-size="13"> ≡ 273.16 K (0.01 °C, 611.66 Pa)</tspan></text>
+</svg>

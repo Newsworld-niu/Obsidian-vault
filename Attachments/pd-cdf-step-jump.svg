@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <text x="32" y="40" class="title">离散分布函数右连续阶梯图：X ~ U({-1, 0, 1})</text>
+  <text x="32" y="64" class="subtitle">F(x) = P(X ≤ x) 呈右连续阶梯状：跳跃点处实心左端点为 F(x)，空心右端点为左极限 F(x-)</text>
+
+  <rect x="46" y="86" width="580" height="392" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <line x1="88.0" y1="324.2" x2="604.0" y2="324.2" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <line x1="88.0" y1="228.5" x2="604.0" y2="228.5" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <line x1="88.0" y1="132.7" x2="604.0" y2="132.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+  <line x1="88.0" y1="420.0" x2="616.0" y2="420.0" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="346.0" y1="435.0" x2="346.0" y2="98.3" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="614.0" y="438.0" class="math">x</text>
+  <text x="356.0" y="106.3" class="math">F(x)</text>
+
+  <text x="336.0" y="436.0" text-anchor="end" class="small">0</text>
+  <text x="80" y="328.2" text-anchor="end" class="small">1/3</text>
+  <text x="80" y="232.5" text-anchor="end" class="small">2/3</text>
+  <text x="80" y="136.7" text-anchor="end" class="small">1</text>
+
+  <line x1="111.5" y1="416.0" x2="111.5" y2="424.0" stroke="#334155"/>
+  <text x="111.5" y="438.0" text-anchor="middle" class="small">-2</text>
+  <line x1="228.7" y1="415.0" x2="228.7" y2="425.0" stroke="#334155" stroke-width="1.5"/>
+  <text x="228.7" y="438.0" text-anchor="middle" class="h3">-1</text>
+  <line x1="463.3" y1="415.0" x2="463.3" y2="425.0" stroke="#334155" stroke-width="1.5"/>
+  <text x="463.3" y="438.0" text-anchor="middle" class="h3">1</text>
+  <line x1="580.5" y1="416.0" x2="580.5" y2="424.0" stroke="#334155"/>
+  <text x="580.5" y="438.0" text-anchor="middle" class="small">2</text>
+
+  <line x1="88.0" y1="420.0" x2="223.7" y2="420.0" stroke="#2563eb" stroke-width="3.2"/>
+  <line x1="228.7" y1="324.2" x2="341.0" y2="324.2" stroke="#2563eb" stroke-width="3.2"/>
+  <line x1="346.0" y1="228.5" x2="458.3" y2="228.5" stroke="#2563eb" stroke-width="3.2"/>
+  <line x1="463.3" y1="132.7" x2="604.0" y2="132.7" stroke="#2563eb" stroke-width="3.2"/>
+
+  <line x1="228.7" y1="420.0" x2="228.7" y2="324.2" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <line x1="463.3" y1="420.0" x2="463.3" y2="132.7" stroke="#94a3b8" stroke-dasharray="3,3"/>
+
+  <!-- Jump at x=0 -->
+  <line x1="354.0" y1="320.2" x2="354.0" y2="232.5" stroke="#dc2626" stroke-width="2.2" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <rect x="362.0" y="256.4" width="174" height="40" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="370.0" y="273.4" class="h3" fill="#be123c">跳跃高度 = P(X = 0)</text>
+  <text x="370.0" y="289.4" class="small" fill="#9f1239">= F(0) - F(0-) = 1/3</text>
+
+  <!-- Interval probability P(X in ]a, b]) -->
+  <line x1="281.5" y1="420.0" x2="281.5" y2="324.2" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="516.0" y1="420.0" x2="516.0" y2="132.7" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <circle cx="281.5" cy="324.2" r="4" fill="#059669"/>
+  <circle cx="516.0" cy="132.7" r="4" fill="#059669"/>
+  <text x="281.5" y="438.0" text-anchor="middle" class="h3" fill="#065f46">a</text>
+  <text x="516.0" y="438.0" text-anchor="middle" class="h3" fill="#065f46">b</text>
+  <line x1="539.5" y1="328.2" x2="539.5" y2="128.7" stroke="#059669" stroke-width="2.2" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <line x1="281.5" y1="324.2" x2="551.2" y2="324.2" stroke="#059669" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="516.0" y1="132.7" x2="551.2" y2="132.7" stroke="#059669" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="470.3" y="178.7" width="128" height="36" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="478.3" y="193.7" class="small" fill="#065f46" font-weight="700">P(X ∈ ]a, b])</text>
+  <text x="478.3" y="207.7" class="small" fill="#047857">= F(b) - F(a) = 2/3</text>
+
+  <circle cx="228.7" cy="420.0" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="228.7" cy="324.2" r="5" fill="#2563eb"/>
+  <circle cx="346.0" cy="324.2" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="346.0" cy="228.5" r="5" fill="#2563eb"/>
+  <circle cx="463.3" cy="228.5" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="463.3" cy="132.7" r="5" fill="#2563eb"/>
+
+  <text x="64" y="463" class="small">端点约定：● 实心端点表示 F(x) = P(X ≤ x)（右连续）；○ 空心端点表示 F(x-) = P(X &lt; x)（左极限）。</text>
+
+  <!-- Right summary card -->
+  <rect x="640" y="86" width="252" height="392" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="640" y="86" width="252" height="36" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="766" y="109" text-anchor="middle" class="h3" fill="#1e40af">分布函数核心公式速览</text>
+
+  <text x="656" y="146" class="h3">1. 三大刻画性质 (Prop. 2.41)</text>
+  <text x="662" y="167" class="small">• 单调递增：x ≤ y ⇒ F(x) ≤ F(y)</text>
+  <text x="662" y="187" class="small">• 边界极限：F(-∞) = 0, F(+∞) = 1</text>
+  <text x="662" y="207" class="small">• 右连续性：F(x+) = F(x)</text>
+
+  <line x1="656" y1="224" x2="876" y2="224" stroke="#e2e8f0"/>
+  <text x="656" y="248" class="h3">2. 跳跃与左极限</text>
+  <text x="662" y="270" class="small">• F(x-) = lim<tspan dy="3" font-size="9">y↑x</tspan><tspan dy="-3"> F(y) = P(X &lt; x)</tspan></text>
+  <text x="662" y="292" class="small" fill="#be123c" font-weight="700">• P(X = x) = F(x) - F(x-)</text>
+  <text x="662" y="312" class="small">离散分布由跳跃点与跃度唯一确定</text>
+
+  <line x1="656" y1="328" x2="876" y2="328" stroke="#e2e8f0"/>
+  <text x="656" y="352" class="h3">3. 各类区间概率 (Ex. 2.40)</text>
+  <text x="662" y="374" class="small" fill="#065f46" font-weight="700">• P(X ∈ ]a, b]) = F(b) - F(a)</text>
+  <text x="662" y="394" class="small">• P(X ∈ ]a, b[) = F(b-) - F(a)</text>
+  <text x="662" y="414" class="small">• P(X ∈ [a, b]) = F(b) - F(a-)</text>
+  <text x="662" y="434" class="small">• P(X ∈ [a, b[) = F(b-) - F(a-)</text>
+  <text x="662" y="458" class="small">（注意法式开区间记号 ]a, b[）</text>
+
+  <text x="32" y="514" class="small">对应讲义：proba.pdf §2.10 Fonction de répartition（p.60–61）| 离散概率论笔记 PD-10</text>
+</svg>

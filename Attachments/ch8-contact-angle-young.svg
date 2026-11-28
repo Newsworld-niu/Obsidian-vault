@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="图 8-2 三相交界小液块平衡 (图 8-17) 与润湿/不润湿杨氏方程">
+<defs>
+<marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f172a"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/></marker>
+<pattern id="hatch-wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/></pattern>
+<pattern id="hatch-solid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="1.8"/></pattern>
+<pattern id="hatch-ice" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7dd3fc" stroke-width="1.6"/></pattern>
+<pattern id="porous-plug" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e2e8f0"/><circle cx="2.5" cy="2.5" r="1.2" fill="#64748b"/><circle cx="7.5" cy="6.5" r="1.3" fill="#475569"/><circle cx="4.5" cy="8.2" r="0.9" fill="#94a3b8"/></pattern>
+</defs>
+<rect x="1" y="1" width="798" height="418" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="14" y="12" width="772" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="26.0" y="36.0" font-size="16.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">图 8-2 三相交界小液块平衡 (图 8-17) 与润湿/不润湿杨氏方程</text>
+<text x="774.0" y="35.0" font-size="13" fill="#334155" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">§8-3 三 · 李椿《热学》第3版</text>
+<rect x="14" y="60" width="372" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="28.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">三相交界微三角形液块受力平衡 (图 8-17)</text>
+<rect x="64" y="102" width="54" height="236" fill="url(#hatch-solid)" stroke="#334155" stroke-width="1.6"/>
+<text x="91.0" y="206.0" font-size="14" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">固体</text>
+<polygon points="118,128 318,338 118,338" fill="#bae6fd" fill-opacity="0.6"/>
+<rect x="118" y="128" width="22" height="210" fill="#dbeafe" fill-opacity="0.55" stroke="none"/>
+<line x1="140" y1="151" x2="140" y2="338" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="118" y1="128" x2="318" y2="338" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="118" y1="150" x2="297" y2="338" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>
+<line x1="118" y1="268.0" x2="251.3" y2="268.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6,3"/>
+<text x="129.0" y="260.0" font-size="13.5" fill="#059669" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">I</text>
+<text x="184.0" y="260.0" font-size="13.5" fill="#334155" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">II</text>
+<text x="236.0" y="260.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700">III</text>
+<text x="129.0" y="200.0" font-size="13" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" transform="rotate(-90 129.0 200.0)">附着层</text>
+<text x="232.0" y="212.0" font-size="13" fill="#2563eb" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" transform="rotate(46 232.0 212.0)">表面层</text>
+<text x="286.0" y="152.0" font-size="14" fill="#64748b" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">真 空 / 气 相</text>
+<text x="196.0" y="326.0" font-size="14" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">液 体</text>
+<path d="M 118,164 A 36,36 0 0,0 142.8,154" fill="none" stroke="#7c3aed" stroke-width="2.0"/>
+<text x="132.0" y="180.0" font-size="14.5" fill="#7c3aed" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">θ</text>
+<line x1="118" y1="224" x2="62" y2="224" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+<text x="76.0" y="246.0" font-size="14.5" fill="#d97706" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">F<tspan dy="3.8" font-size="10.7">A</tspan></text>
+<line x1="129" y1="316" x2="129" y2="271" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="142.0" y="304.0" font-size="14.5" fill="#059669" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">F<tspan dy="3.8" font-size="10.7">C</tspan></text>
+<line x1="245.3" y1="262.0" x2="287.3" y2="306.0" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<text x="293.3" y="310.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">F<tspan dy="3.8" font-size="10.7">T</tspan></text>
+<rect x="26.0" y="355.0" width="348.0" height="40.0" rx="6.0" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="200.0" y="379.7" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">F<tspan dy="3.8" font-size="10">T</tspan><tspan dy="-3.8" font-size="13.5">cosθ = F</tspan><tspan dy="3.8" font-size="10">C</tspan><tspan dy="-3.8" font-size="13.5"> ,  F</tspan><tspan dy="3.8" font-size="10">T</tspan><tspan dy="-3.8" font-size="13.5">sinθ = F</tspan><tspan dy="3.8" font-size="10">A</tspan><tspan dy="-3.8" font-size="13.5">  ⇒  cosθ = F</tspan><tspan dy="3.8" font-size="10">C</tspan><tspan dy="-3.8" font-size="13.5">/F</tspan><tspan dy="3.8" font-size="10">T</tspan></text>
+<rect x="398" y="60" width="388" height="348" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="414.0" y="84.0" font-size="14.5" fill="#0f172a" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">润湿 (θ &lt; π/2) vs 不润湿 (θ &gt; π/2) 与杨氏方程</text>
+<text x="418.0" y="114.0" font-size="13" fill="#2563eb" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">① 润湿液体 (0 ≤ θ &lt; π/2，如水-玻璃，凹弯月面)</text>
+<rect x="424" y="196" width="336" height="14" fill="url(#hatch-solid)" stroke="#334155" stroke-width="1.3"/>
+<path d="M480,196 Q580,126 680,196 Z" fill="#bae6fd" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="680" y1="196" x2="746" y2="196" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<line x1="680" y1="196" x2="628" y2="196" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+<line x1="680" y1="196" x2="634" y2="163" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<path d="M 652,196 A 28,28 0 0,1 657.2,179.6" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="642.0" y="186.0" font-size="14" fill="#7c3aed" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">θ</text>
+<text x="732.0" y="186.0" font-size="13" fill="#059669" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">SG</tspan></text>
+<text x="618.0" y="188.0" font-size="13" fill="#d97706" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">SL</tspan></text>
+<text x="638.0" y="157.0" font-size="13" fill="#dc2626" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">LG</tspan><tspan dy="-3.8" font-size="13">=γ</tspan></text>
+<text x="418.0" y="232.0" font-size="13" fill="#dc2626" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">② 不润湿液体 (π/2 &lt; θ ≤ π，如水银-玻璃，凸弯月面)</text>
+<rect x="424" y="326" width="336" height="14" fill="url(#hatch-solid)" stroke="#334155" stroke-width="1.3"/>
+<path d="M526,326 C494,296 516,252 580,252 C644,252 666,296 634,326 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>
+<line x1="634" y1="326" x2="696" y2="326" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<line x1="634" y1="326" x2="568" y2="326" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+<line x1="634" y1="326" x2="674" y2="290" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<path d="M 608,326 A 26,26 0 1,1 653.2,308.6" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="628.0" y="296.0" font-size="14" fill="#7c3aed" text-anchor="start" font-family="'Times New Roman', 'STIXGeneral', 'Georgia', serif" font-weight="700" font-style="italic">θ</text>
+<text x="688.0" y="316.0" font-size="13" fill="#059669" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">SG</tspan></text>
+<text x="564.0" y="316.0" font-size="13" fill="#d97706" text-anchor="end" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">SL</tspan></text>
+<text x="678.0" y="284.0" font-size="13" fill="#dc2626" text-anchor="start" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="700">γ<tspan dy="3.8" font-size="10">LG</tspan><tspan dy="-3.8" font-size="13">=γ</tspan></text>
+<rect x="410.0" y="355.0" width="364.0" height="40.0" rx="6.0" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="592.0" y="379.7" font-size="13.5" fill="#0f172a" text-anchor="middle" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-weight="600">杨氏方程：γ<tspan dy="3.8" font-size="10">SG</tspan><tspan dy="-3.8" font-size="13.5"> - γ</tspan><tspan dy="3.8" font-size="10">SL</tspan><tspan dy="-3.8" font-size="13.5"> = γ cosθ  (附着力 vs 内聚力)</tspan></text>
+</svg>

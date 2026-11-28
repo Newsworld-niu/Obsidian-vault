@@ -1,0 +1,18 @@
+filters:
+  and:
+    - categories.contains(link("Areas"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Area
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Areas
+    order:
+      - file.name
+      - updated
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,86 @@
+filters:
+  and:
+    - categories.contains(link("Papers"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Paper
+  note.author:
+    displayName: Author
+  note.year:
+    displayName: Year
+  note.venue:
+    displayName: Venue
+  note.areas:
+    displayName: Area
+  note.topics:
+    displayName: Topics
+  note.status:
+    displayName: Status
+  note.rating:
+    displayName: Rating
+  note.pdf:
+    displayName: PDF
+views:
+  - type: table
+    name: Papers
+    order:
+      - file.name
+      - author
+      - year
+      - venue
+      - areas
+      - status
+      - rating
+      - pdf
+    sort:
+      - property: year
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Reading Queue
+    filters:
+      and:
+        - status != "done"
+    order:
+      - file.name
+      - author
+      - year
+      - areas
+      - status
+      - pdf
+    sort:
+      - property: status
+        direction: ASC
+      - property: year
+        direction: DESC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - author
+      - year
+      - status
+      - rating
+      - pdf
+    sort:
+      - property: year
+        direction: DESC
+  - type: table
+    name: By Author
+    filters:
+      and:
+        - list(author).contains(this)
+    order:
+      - file.name
+      - year
+      - venue
+      - status
+      - rating
+    sort:
+      - property: year
+        direction: DESC

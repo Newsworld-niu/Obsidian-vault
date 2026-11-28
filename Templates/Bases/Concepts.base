@@ -1,0 +1,56 @@
+filters:
+  and:
+    - categories.contains(link("Concepts"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Concept
+  note.areas:
+    displayName: Area
+  note.course:
+    displayName: Course
+  note.topics:
+    displayName: Topics
+  note.status:
+    displayName: Status
+  note.created:
+    displayName: Created
+views:
+  - type: table
+    name: Concepts
+    order:
+      - file.name
+      - areas
+      - course
+      - topics
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - course
+      - topics
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Course
+    filters:
+      and:
+        - list(course).contains(this)
+    order:
+      - file.name
+      - topics
+      - status
+      - created
+    sort:
+      - property: file.name
+        direction: ASC

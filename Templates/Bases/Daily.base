@@ -1,0 +1,34 @@
+filters:
+  or:
+    - file.name.contains(this.file.name)
+    - created.toString().contains(this.file.name)
+    - updated.toString().contains(this.file.name)
+    - file.links.contains(this.file)
+properties:
+  file.name:
+    displayName: Entry
+  note.categories:
+    displayName: Categories
+  note.areas:
+    displayName: Areas
+  note.created:
+    displayName: Created
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Daily notes
+    filters:
+      and:
+        - '!file.tags.contains("daily")'
+        - file.name != this.file.name
+    order:
+      - file.name
+      - categories
+      - areas
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC

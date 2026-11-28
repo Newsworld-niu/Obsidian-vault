@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.hasLink(this)
+properties:
+  file.name:
+    displayName: Title
+  note.categories:
+    displayName: Categories
+  note.areas:
+    displayName: Areas
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Backlinks
+    order:
+      - file.name
+      - categories
+      - areas
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

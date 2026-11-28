@@ -1,0 +1,63 @@
+filters:
+  and:
+    - categories.contains(link("Books"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Book
+  note.author:
+    displayName: Author
+  note.year:
+    displayName: Year
+  note.areas:
+    displayName: Area
+  note.course:
+    displayName: Course
+  note.status:
+    displayName: Status
+  note.rating:
+    displayName: Rating
+  note.pdf:
+    displayName: PDF
+views:
+  - type: table
+    name: Books
+    order:
+      - file.name
+      - author
+      - year
+      - areas
+      - course
+      - status
+      - rating
+      - pdf
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - author
+      - course
+      - status
+      - pdf
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Course
+    filters:
+      and:
+        - list(course).contains(this)
+    order:
+      - file.name
+      - author
+      - year
+      - pdf
+    sort:
+      - property: file.name
+        direction: ASC

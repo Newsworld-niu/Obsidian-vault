@@ -1,0 +1,42 @@
+filters:
+  and:
+    - categories.contains(link("Courses"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Course
+  note.areas:
+    displayName: Area
+  note.status:
+    displayName: Status
+  note.year:
+    displayName: Year
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Courses
+    order:
+      - file.name
+      - areas
+      - status
+      - year
+      - updated
+    sort:
+      - property: status
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - list(areas).contains(this)
+    order:
+      - file.name
+      - status
+      - year
+      - updated
+    sort:
+      - property: file.name
+        direction: ASC

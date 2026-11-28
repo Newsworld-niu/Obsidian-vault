@@ -1,0 +1,40 @@
+views:
+  - type: table
+    name: All notes
+    filters:
+      and:
+        - file.ext == "md"
+        - '!file.name.contains("Template")'
+    order:
+      - file.name
+      - categories
+      - areas
+      - course
+      - status
+      - updated
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: PDFs & Canvas
+    filters:
+      and:
+        - file.ext.containsAny("pdf", "canvas")
+    order:
+      - file.name
+      - file.ext
+      - file.path
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Diagrams & Images
+    filters:
+      and:
+        - file.ext.containsAny("svg", "png", "jpg", "jpeg", "webp")
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC
+    image: file.file
