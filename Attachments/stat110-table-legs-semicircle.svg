@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <text x="32" y="40" class="title">圆桌三条腿：什么时候站得稳？</text>
+  <text x="32" y="64" class="subtitle">以下四句等价：站得稳；重心（桌面圆心 O）在三条腿围成的三角形内；三段弧都 &lt; 半圈；三条腿不在同一个半圆里</text>
+
+  <!-- Left card: stands -->
+  <rect x="40" y="84" width="380" height="350" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="110" class="h3">站得稳：三段弧都 &lt; 半圈</text>
+  <circle cx="230" cy="255" r="120" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="271.04,142.24 111.82,275.84 290,358.92" fill="#bbf7d0" fill-opacity="0.7" stroke="#059669" stroke-width="2"/>
+  <circle cx="271.04" cy="142.24" r="6" fill="#0f172a"/>
+  <circle cx="111.82" cy="275.84" r="6" fill="#0f172a"/>
+  <circle cx="290" cy="358.92" r="6" fill="#0f172a"/>
+  <circle cx="230" cy="255" r="4" fill="#dc2626"/>
+  <text x="238" y="252" class="txt" style="fill:#dc2626">O</text>
+  <text x="90" y="140" class="small">&lt; 半圈</text>
+  <text x="126" y="398" class="small">&lt; 半圈</text>
+  <text x="362" y="214" class="small">&lt; 半圈</text>
+  <text x="60" y="420" class="txt">O 在三角形内（锐角三角形）→ 重心在每条边内侧，不会翻倒</text>
+
+  <!-- Right card: tips over -->
+  <rect x="460" y="84" width="380" height="350" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="480" y="110" class="h3">会翻倒：三条腿挤在一个半圆里</text>
+  <circle cx="650" cy="255" r="120" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 546.08 195 A 120 120 0 1 0 762.76 213.96" fill="none" stroke="#dc2626" stroke-width="4" stroke-opacity="0.55"/>
+  <polygon points="762.76,213.96 670.84,136.82 546.08,195" fill="#fecaca" fill-opacity="0.8" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="546.08" y1="195" x2="762.76" y2="213.96" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <circle cx="762.76" cy="213.96" r="6" fill="#0f172a"/>
+  <circle cx="670.84" cy="136.82" r="6" fill="#0f172a"/>
+  <circle cx="546.08" cy="195" r="6" fill="#0f172a"/>
+  <circle cx="650" cy="255" r="4" fill="#dc2626"/>
+  <text x="658" y="262" class="txt" style="fill:#dc2626">O</text>
+  <text x="598" y="232" class="small" style="fill:#b91c1c">翻倒边（O 在它外侧）</text>
+  <text x="604" y="396" class="small" style="fill:#b91c1c">这段空弧 &gt; 半圈</text>
+  <text x="480" y="420" class="txt">O 在三角形外（钝角三角形）→ 绕虚线边翻倒</text>
+
+  <text x="40" y="462" class="txt">把圆周在一条腿处剪开、拉直 = 折棍：另两条腿是棍上两个独立均匀点，三段弧都 &lt; 1/2 的概率 = 1/4</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="490" viewBox="0 0 880 490">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+      .ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #047857; }
+      .bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    </style>
+  </defs>
+
+  <text x="32" y="40" class="title">三角形上的均匀点：边缘 = 截面面积，条件 = 截面再归一化</text>
+  <text x="32" y="64" class="subtitle">把联合 PDF 想成一块底面是三角形、高度为 2 的平顶蛋糕：体积 = 2 × 1/2 = 1</text>
+
+  <!-- Left card: support + slices -->
+  <rect x="40" y="84" width="380" height="380" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="110" class="h3">支撑区域与两刀切片</text>
+
+  <polygon points="100,410 380,410 100,130" fill="#e0e7ff" stroke="#334155" stroke-width="1.5"/>
+  <line x1="198" y1="410" x2="198" y2="228" stroke="#2563eb" stroke-width="3"/>
+  <line x1="100" y1="256" x2="226" y2="256" stroke="#059669" stroke-width="3"/>
+  <circle cx="198" cy="228" r="3" fill="#2563eb"/>
+  <circle cx="226" cy="256" r="3" fill="#059669"/>
+
+  <text x="204" y="330" class="txt" style="fill:#1d4ed8">竖切长 = 1 − x</text>
+  <text x="104" y="274" class="txt" style="fill:#047857">横切长 = 1 − y</text>
+  <text x="240" y="398" class="txt">高度 f(x, y) = 2</text>
+  <text x="250" y="262" class="small">x + y = 1</text>
+
+  <text x="96" y="428" class="small">0</text>
+  <text x="195" y="428" class="math">x</text>
+  <text x="376" y="428" class="small">1</text>
+  <text x="86" y="260" class="math">y</text>
+  <text x="86" y="134" class="small">1</text>
+  <text x="388" y="414" class="math">X</text>
+  <text x="96" y="124" class="math">Y</text>
+
+  <text x="60" y="450" class="small">区域面积 1/2 ⇒ 均匀密度 = 1/(1/2) = 2，区域外为 0</text>
+
+  <!-- Right card: right vs wrong -->
+  <rect x="450" y="84" width="390" height="380" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="466" y="100" width="358" height="66" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="478" y="124" class="ok">✔ 边缘 = 竖切截面的面积 = 高 × 长</text>
+  <text x="478" y="148" class="txt">f<tspan dy="4" font-size="10">X</tspan><tspan dy="-4">(x) = 2 · (1 − x)，0 ≤ x ≤ 1</tspan></text>
+
+  <rect x="466" y="176" width="358" height="58" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="478" y="198" class="bad">✘ 误以为 f<tspan dy="4" font-size="10">X</tspan><tspan dy="-4">(x) = 1 − x（只取了长度）</tspan></text>
+  <text x="478" y="222" class="txt">漏乘高度 2：∫₀¹ (1 − x) dx = 1/2 ≠ 1</text>
+
+  <rect x="466" y="244" width="358" height="106" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="478" y="268" class="ok">✔ 条件 = 联合 ÷ 边缘（横切截面再归一化）</text>
+  <text x="478" y="290" class="txt">f<tspan dy="4" font-size="10">X|Y</tspan><tspan dy="-4">(x | y) = 2 / [2(1 − y)] = 1/(1 − y)</tspan></text>
+  <text x="478" y="310" class="txt">定义域：0 ≤ x ≤ 1 − y（0 ≤ y &lt; 1），其余为 0</text>
+  <text x="478" y="332" class="txt">即 X | Y = y ~ Unif(0, 1 − y)：切得越长，每点越“薄”</text>
+
+  <rect x="466" y="358" width="358" height="58" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="478" y="380" class="bad">✘ 误以为 f<tspan dy="4" font-size="10">X|Y</tspan><tspan dy="-4">(x | y) = 1 − y</tspan></text>
+  <text x="478" y="404" class="txt">长度应在分母；条件 PDF 是 x 的函数，y 只是参数</text>
+
+  <text x="470" y="436" class="small">量纲自检：一维密度的单位是“1/长度”，二维密度是“1/长度²”。</text>
+  <text x="470" y="452" class="small">常数 2 为 1/长度²，2(1 − x) 为 1/长度 ✔；1/(1 − y) ✔；1 − y 为长度 ✘</text>
+</svg>
