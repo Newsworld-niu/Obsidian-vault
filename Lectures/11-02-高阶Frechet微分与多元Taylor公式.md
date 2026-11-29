@@ -12,838 +12,1482 @@ topics:
   - "[[Differential Calculus]]"
 status: learning
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 11-02 高阶 Fréchet 微分与多元 Taylor 公式
 
 > [!info] 本篇定位
 > - **系列导航**：[[11-01-多元函数的微分与基本性质|← 第 1 篇：微分与基本性质]] ｜ **第 2 篇（本文）** ｜ [[11-03-多元函数极值与曲面切平面|第 3 篇：极值与切平面 →]] ｜ [[11-04-隐函数定理-二元与多元及证明|第 4 篇：隐函数定理]]
-> - **原稿范围**：Pages 9–14 上半部分，依次是 Déf-Notation 11.3.9（高阶偏导）、Th 11.3.10（Schwarz）、Déf 11.3.11（$C^{(k)}$ 类）、Déf 11.3.12（一般空间上的 Fréchet 导数）、Déf 11.3.13 / 11.3.13-bis（二阶与 $k$ 阶递归 Fréchet 导数）、例 $f(x,y)=x^2y$ 与 Hessian、Th 11.3.14（高阶导数的对称性）、Th 11.3.15（$C^k\iff D^kf$ 连续）、Th 11.3.16（多元 Taylor 公式）、Rq 11.3.17（Lagrange / Peano 余项），以及 Rq ①②（古典高阶微分 $d^kf(x;h)$ 与极化恒等式）。
-> - **不含**：P14 底部的 Déf 11.3.18（极值），它属于第 3 篇。
-> - **依据**：原图 `page-09.jpg`–`page-14.jpg`、逐页转写与审校核验。凡是原稿有误的地方，正文写正确版，并在 §5.2 勘误表中列出。
-> - **标注约定**：*（原稿此处跳步，已补齐）*、*（原稿留作习题，已补全证明）*、*（讲义补充）* 三种标记说明内容来源。
-
-**阅读路线建议**：第一次读时，先读模块 1、2，再读模块 3 的定义和定理陈述，证明可以先跳过；第二次读时补上证明和模块 4；最后做模块 5 的自测题。
-
----
-
-## 目录
-
-1. [[#模块 1 · 全局鸟瞰：为什么一阶微分不够用]]
-2. [[#模块 2 · 初学者直觉层]]
-3. [[#模块 3 · 严谨核心与完整推导]]
-4. [[#模块 4 · 深入掌握与边界压测]]
-5. [[#模块 5 · 记号对照、原稿勘误与梯级自测]]
+> - **课程页**：[[数学分析（多元微分学）]]
+> - **原稿范围**：手写原稿 P9–P14 上半。依次覆盖 Déf-Notation 11.3.9（高阶偏导记号）、Th 11.3.10（Schwarz）、Déf 11.3.11（$C^{(k)}$ 类）、Déf 11.3.12（一般空间上的 Fréchet 可微，含 P10 页首等价极限式）、Déf 11.3.13 与 Rq ①②（二阶 Fréchet 导数、与双线性映射的识别）、Exemple $x^2y$ 与 Rappel（P10）、P11 的 $dx,dy$ 计算与 Hessian 矩阵、Déf 11.3.13-bis 与 Rq（$k$ 阶递归导数）、Th 11.3.14 与 Rq（对称性，“强于 Schwarz”一说按勘误改写）、Th 11.3.15（$C^k\iff D^kf$ 连续，坐标求和公式）、Th 11.3.16（Taylor 公式，积分余项）、Rq 11.3.17（Lagrange 与 Peano 余项）、Rq ①（古典 $k$ 阶微分与极化恒等式，含 P14 Ex）、Rq ②（$\varphi^{(k)}(0)=d^kf(x;h)$ 与 $D^j$ 形式的 Taylor 展开）。P14 底部的 Déf 11.3.18（极值）属于第 3 篇。
+> - **依据**：手写原稿逐页转写与 T1 勘误审计；原图不入库，正文以“原稿 P10”这样的文字注明页码。
+> - **前置**：[[11-01-多元函数的微分与基本性质#1.9 Prop 11.1.6 可微 ⇒ 偏导存在，且微分 = 偏导行向量（P4）|第 1 篇 §1.9 微分 = 偏导行向量]]、[[11-01-多元函数的微分与基本性质#1.12 Rq 方向导数（P5 页尾）与可微性阶梯第 2–4 级|第 1 篇 §1.12 方向导数]]、[[11-01-多元函数的微分与基本性质#2.3 (TD-3) 链式法则|第 1 篇 §2.3 链式法则]]、[[11-01-多元函数的微分与基本性质#3.1 Th 11.3.1 标量中值定理 TAF（P6–P7）|第 1 篇 §3.1 标量中值定理]]、[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6 向量中值不等式与标量化]]、[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 §3.8 偏导连续 ⇒ 可微]]，以及[[11-01-多元函数的微分与基本性质#3.9 Déf 11.3.8 C¹ 类 + 页尾 Rq（P8）|第 1 篇 §3.9]] 的 $C^1$ 等价刻画。
+> - **标注约定**：〔补证〕〔编者补充〕〔E#〕三种标签与三段式结构，详见 §0 阅读约定。
 
 ---
 
-## 模块 1 · 全局鸟瞰：为什么一阶微分不够用
+## §0 开篇：这一篇要解决什么
 
-### 1.1 痛点场景：切平面看不出弯曲方向
+第 1 篇里，我们在点 $x$ 放了一块“玻璃板” $f(x)+Df(x)h$，误差是 $o(\|h\|)$。可是同一块玻璃板，盖在碗底上和盖在马鞍中心上，看起来一模一样：两处的 $Df$ 都是 $0$。站在 $f(x,y)=x^2+y^2$ 的原点与站在 $g(x,y)=x^2-y^2$ 的原点，一阶信息完全相同，前者是最低点，后者却朝 $y$ 方向往下掉。**一阶微分看不出弯曲。**
 
-第 1 篇里，$f$ 在 $a$ 处可微的意思是
+一元时我们知道怎么办：看 $f''$，再写 Taylor（泰勒）公式 $f(a+h)=f(a)+f'(a)h+\frac12f''(a)h^2+o(h^2)$。搬到高维，马上遇到三个问题：
 
-$$
-f(a+h)=f(a)+Df(a)[h]+o(\|h\|).
-$$
+1. “二阶导数”是什么对象？$Df$ 本身是“点 $\mapsto$ 线性映射”的映射，对它再求导，得到的是“线性映射的线性映射”。它怎么算、怎么存（一张矩阵？一张三维表？）（§1–§2，原稿 P9–P11）
+2. 求导顺序有没有关系？$\partial_x\partial_yf$ 与 $\partial_y\partial_xf$ 什么时候相等？（§1、§3，原稿 P9、P12）
+3. 有了高阶导数，多元 Taylor 公式长什么样，余项怎么控制？（§4，原稿 P13–P14）
 
-几何上，$Df(a)$ 给出切平面（切超平面）。下面三个函数在原点的一阶数据完全一样：
-
-$$
-f_1(x,y)=x^2+y^2,\qquad f_2(x,y)=x^2-y^2,\qquad f_3(x,y)=-(x^2+y^2).
-$$
-
-三者都满足 $f_i(0,0)=0$、$Df_i(0,0)=0$，切平面都是水平面 $z=0$。但在原点附近，$f_1$ 像碗（极小），$f_2$ 像马鞍（不是极值），$f_3$ 像倒扣的碗（极大）。**一阶信息分辨不出这三种情形**，原因在于 $o(\|h\|)$ 把所有二次项都吸收掉了。
-
-想区分它们，就要把被吞掉的二次项单独写出来：
-
-$$
-f(a+h)=f(a)+Df(a)[h]+\tfrac12\,D^2f(a)[h,h]+o(\|h\|^2).
-$$
-
-这里 $D^2f(a)$ 会遇到三个问题。
-
-1. **它是什么类型的对象？** 一阶微分 $Df(a)$ 吃一个方向 $h$，吐出一个数，是线性型。二阶微分要描述"坡度沿另一个方向怎么变"，所以吃**两个**方向，是**双线性型**。$k$ 阶微分吃 $k$ 个方向，是 **$k$ 线性映射**。
-2. **两个方向的顺序要不要紧？** 先沿 $u$ 再沿 $v$，和先沿 $v$ 再沿 $u$，结果相同吗？这就是 Schwarz 定理与 Th 11.3.14 要回答的问题。
-3. **一般的 $k$ 阶展开长什么样？** 答案是多元 Taylor 公式 Th 11.3.16。它带有积分、Lagrange、Peano 三种余项。
-
-### 1.2 本篇主线（一句话版）
-
-> **把"再求一次导"看成"对导数映射 $x\mapsto Df(x)$ 再做一次 Fréchet 微分"**，于是 $D^kf(a)$ 自然成为 $k$ 线性映射。在适当条件下它是对称的，所以只要知道对角线 $d^kf(x;h)=D^kf(x)[h,\dots,h]$，就能确定整个映射（极化恒等式）。沿直线 $t\mapsto x+th$ 求导，可以把多元 Taylor 公式化归为一元 Taylor 公式。
-
-### 1.3 知识依赖图
+一条思路贯穿全篇：**沿直线 $t\mapsto x+th$ 把多元问题压成一元问题**。Schwarz 定理、对称性定理、Taylor 公式的证明都靠它。
 
 ```mermaid
 flowchart LR
-  subgraph P1["第 1 篇 一阶微分 (P1-8)"]
-    A1["Fréchet 可微 Df(a)"] --> A2["偏导数 / Jacobian"]
-    A2 --> A3["Th 11.3.7: 偏导连续 => 可微"]
-    A1 --> A4["中值定理 TAF / 中值不等式"]
-  end
-  subgraph P2["第 2 篇 本篇 (P9-14)"]
-    B1["Déf 11.3.9 高阶偏导"] --> B2["Th 11.3.10 Schwarz"]
-    B1 --> B3["Déf 11.3.11 C^(k) 类"]
-    B4["Déf 11.3.12-13 递归 Fréchet 导数 D^k f"] --> B5["Th 11.3.14 D^k f 对称"]
-    B3 --> B6["Th 11.3.15 C^k <=> D^k f 连续"]
-    B4 --> B6
-    B5 --> B7["Rq 1: d^k f 与极化恒等式"]
-    B6 --> B8["Th 11.3.16 Taylor + Rq 11.3.17 余项"]
-    B8 -->|"对角线写法 Rq 2"| B7
-  end
-  subgraph P3["第 3 篇 (P14 底-P19)"]
-    C1["极值定义 Déf 11.3.18"] --> C2["Fermat 一阶条件"]
-    C2 --> C3["Hessian 二阶判别法"]
-    C4["切平面 / 法向量"]
-  end
-  A3 --> B6
-  A4 --> B2
-  A4 --> B5
-  A4 --> B8
-  B8 --> C3
-  B5 --> C3
-  A1 --> C4
+  A["第1篇 P1–8<br/>Df、链式法则<br/>中值定理、C¹"] --> B["§1 P9<br/>高阶偏导、Schwarz、Cᵏ"]
+  A --> C["§2 P9–11<br/>一般 Fréchet 微分<br/>D²f、Hessian、Dᵏf"]
+  B --> D["§3 P12<br/>Dᵏf 对称性<br/>Cᵏ 与 Dᵏf 连续"]
+  C --> D
+  D --> E["§4 P13–14<br/>Taylor 公式三种余项<br/>dᵏf 与极化"]
+  E --> F["第3篇 P14–19<br/>极值判定、Hessian 判别"]
 ```
 
-**怎么用这张图**：本篇的三个证明（Schwarz、对称性、Taylor）都靠第 1 篇的中值定理把多元问题压到一元。第 3 篇的二阶判别法就是"Peano 余项 Taylor 展开 + Hessian 对称"。
+**本篇路线**（严格按原稿顺序）：§1 高阶偏导数、Schwarz 定理与 $C^k$ 类（P9）→ §2 一般 Fréchet 微分与二阶、$k$ 阶导数（P9–P11）→ §3 对称性与 $C^k$ 刻画（P12）→ §4 多元 Taylor 公式（P13–P14）→ §5 综合例题 → §6 全景图、对照表、勘误与自测。
+
+> [!note] 📖 阅读约定
+> **每个知识点是一个小闭环**：💡 直白讲（为什么需要它）→ 📘 定义 / 📐 定理（全部前提写明，新术语就地翻译）→ 🧪 例 / ✗ 反例（至少两个，至少一个是反例或边界例）→ 证明（若有）→ 📝 运用例题（定理之后，演示怎么用、何时用）。
+> **三段式**：每个证明和每道 📝 例题都有 🧭 证前思考（**入手**：最自然的想法、为什么会这么想、为什么不选别的路；**避坑**：坑在哪、为什么容易踩、踩了会怎样、怎么避开）→ 证明 / 解（关键转折处标 ↳ *为什么*）→ 🔁 证后总结（**方法**、**可迁移**、**小结**）。概念配套的 🧪/✗ 小例用压缩三段式：**想法 → 演算 → 看点**。
+> **标签**：〔补证〕原稿跳步或留作 exo，这里补全；〔编者补充〕原稿的定义或定理陈述里没有、讲义新增的部分；〔E#〕已按文末 §6.4 勘误表第 E# 行改正原稿笔误（本篇从 E1 重新编号）。
+> **例子来源**：标明“原稿 Ex / Exemple / Rq”的例子来自手稿；其余 🧪/✗/📝 例子与例题都是讲义配套新增，不再逐个标〔编者补充〕。
+> **两条贯穿约定**：① 下标“右边先动手”：$\partial_{ji}f=\partial_j(\partial_if)$；② 槽位“第一个槽是最后一次求导的方向”：$D^2f(a)[u,v]=\big(D(Df)(a)[u]\big)[v]$。两条都来自原稿，§1.1 与 §2.2 详细说明。
 
 ---
 
-## 模块 2 · 初学者直觉层
+## §1 高阶偏导数、Schwarz 定理与 Cᵏ 类（P9）
 
-### 2.1 大白话直觉与类比
+> [!note] 📘 本节约定
+> 本节只用坐标语言：$G\subset\mathbb{R}^m$，$f:G\to\mathbb{R}$，$e_i$ 为第 $i$ 个标准基向量，$\partial_if$ 为第 $i$ 个偏导数（[[11-01-多元函数的微分与基本性质#1.8 Déf 11.1.5 偏导数 + Rq（P4）|第 1 篇 §1.8]]）。原稿 P9 用 *domaine*（区域：非空连通开集，[[11-01-多元函数的微分与基本性质#3.2 Cor 11.3.2 陈述 · 区域 domaine（P7）|第 1 篇 §3.2]]）；本节的局部结论只用到“开”。
 
-#### 类比 A："两个投币口的机器"——$D^2f(a)$
+### 1.1 Déf-Notation 11.3.9 高阶偏导数记号（P9）
 
-把 $D^2f(a)$ 想成一台有两个投币口的机器。
+> [!tip] 💡 直白讲：偏导函数本身也是函数，可以再求偏导
+> 若 $\partial_if$ 在 $G$ 的每一点都存在，它就是一个新的实值函数 $G\to\mathbb{R}$，自然可以再对某个 $x_j$ 求偏导。这样得到的“偏导的偏导”就是二阶偏导数。唯一需要约定的是**顺序怎么写**：先对 $x_i$ 求、再对 $x_j$ 求，记号里谁写在前面？原稿的约定和函数复合一致：$\partial_j(\partial_if)$ 写成 $\partial_{ji}f$，**最右边的下标先动手**。这个约定看似琐碎，但 §1.1 的反例会说明两种顺序可以真的给出不同的数，所以必须一次讲清。
 
-- **第 2 个投币口**投入方向 $v$：机器先测量"沿 $v$ 的坡度"，也就是 $Df(\cdot)[v]$，它是一个随位置变化的数。
-- **第 1 个投币口**投入方向 $u$：机器再测量"这个坡度沿 $u$ 移动时变化得多快"。
-- 输出就是 $D^2f(a)[u,v]=\left.\dfrac{d}{dt}\right|_{t=0}Df(a+tu)[v]$。
-
-本课采用**递归约定**：第 1 个槽 $u$ 对应**最后**一次求导（外层），第 2 个槽 $v$ 对应**先**做的那次求导（内层）。这个顺序在 §3.4 的 Hessian 矩阵里会变得很重要。
-
-Th 11.3.14 说，只要二阶 Fréchet 导数存在，两个投币口**可以互换**："沿 $v$ 的坡度沿 $u$ 的变化率"等于"沿 $u$ 的坡度沿 $v$ 的变化率"。
-
-> [!warning] 类比的局限
-> 真实机器的两个口通常不能互换。互换性是一个**定理**，前提是二阶 Fréchet 导数存在（或 Schwarz 条件成立）。§4.1 的 Peano 反例里，两个"投币顺序"给出 $-1$ 和 $+1$，因为那个函数的二阶 Fréchet 导数在原点不存在。
-
-#### 类比 B："对角线切片 vs 完整多维表格"——$d^kf$ 与 $D^kf$
-
-- $D^kf(x)[h_1,\dots,h_k]$ 是一张**完整的 $k$ 维表格**。在 $\mathbb R^m$ 中它有 $m^k$ 个格子，第 $(i_1,\dots,i_k)$ 格是 $\partial_{i_1\cdots i_k}f(x)$。
-- $d^kf(x;h)=D^kf(x)[h,\dots,h]$ 只把**同一个**方向 $h$ 投进全部 $k$ 个口，相当于只看这张表的"**对角线切片**"。它是 $h$ 的 $k$ 次齐次多项式。
-- **极化恒等式**是"**解码器**"：表格对称时，仅凭对角线就能还原整张表格。
-
-> [!warning] 类比的局限
-> 解码器只对**对称**表格有效。反对称双线性型 $B(u,v)=u_1v_2-u_2v_1$ 的对角线 $B(h,h)\equiv0$ 全是零，但 $B\ne0$。对一般表格，解码器只能还原它的**对称化**部分（见 §4.1(c)）。幸运的是，Th 11.3.14 保证 $D^kf(x)$ 总是对称的，所以解码器在微分学里总能用。
-
-#### 类比 C："沿直线行走的一元化"——Taylor 公式
-
-站在 $x$ 点，沿方向 $h$ 走一条直线 $t\mapsto x+th$，路上记录高度 $\varphi(t)=f(x+th)$。这样多元函数就变成了**一元函数**，可以直接套一元 Taylor 公式。唯一的新工作是计算 $\varphi^{(k)}(0)$，答案正好是 $d^kf(x;h)$（原稿 Rq ② 的说法：*le taux de croissance le long de la droite*）。
-
-> [!warning] 类比的局限
-> 必须**整条线段** $[x,x+h]$ 都在定义域里。路上如果有"坑"（定义域的洞或割缝），这种一元化就失效（§4.1(d)）。
-
-### 2.2 术语就地翻译
-
-| 术语（法 / 英） | 中文 | 一句话解释 |
-|---|---|---|
-| dérivée de Fréchet / Fréchet derivative | Fréchet 导数 | 在点 $a$ 处最佳的连续线性近似 $L=Df(a)$，误差为 $o(\Vert h\Vert)$ |
-| au sens récursif | 递归意义下 | $D^kf(a)$ 定义为 $D(D^{k-1}f)(a)$，即对"$(k-1)$ 阶导数映射"再求一次 Fréchet 导数 |
-| $\mathcal L(E,\mathcal L(E,F))\cong\mathcal L^2(E,F)$ | 自然等距同构 | "吃一个向量后吐出线性映射"的东西，等价于"一次吃两个向量的双线性映射"：$T\mapsto\big((u,v)\mapsto T[u][v]\big)$，算子范数 $\Vert L\Vert_{\mathrm{op}}:=\sup_{\Vert v\Vert\le1}\Vert L[v]\Vert$ 不变 |
-| forme $k$-linéaire / multilinear form | 多线性型 | 对每个变元分别线性的映射，$k$ 个槽 |
-| forme symétrique | 对称多线性型 | 任意重排输入，输出不变 |
-| produit tensoriel $dx\otimes dy$ | 有序张量积 | $(dx\otimes dy)[u,v]=dx(u)\,dy(v)=u_1v_2$。本课手稿把它简写为 $dx\,dy$，**有顺序**，不是乘法交换 |
-| opérateur $(\sum h_i\partial_i)^k$ | 方向导数算子的 $k$ 次幂 | 常系数微分算子 $A_h=\sum_ih_i\partial_i$ 迭代作用 $k$ 次 |
-| différentielle classique $d^kf(x;h)$ | 古典 $k$ 阶微分 | $D^kf(x)$ 在对角线上的取值，是 $h$ 的 $k$ 次齐次多项式 |
-| identité de polarisation | 极化恒等式 | 由对角线 $Q(h)=B[h,\dots,h]$ 还原对称多线性型 $B$ 的公式 |
-| espace vectoriel topologique séparé | Hausdorff 拓扑向量空间 | 有拓扑、加法和数乘连续、极限唯一的向量空间，不一定有范数 |
-| reste intégral / de Lagrange / de Peano | 积分 / Lagrange / Peano 余项 | Taylor 余项的三种写法：精确积分、中值点、小 $o$ 估计 |
-
-### 2.3 最小可手算 Toy Examples
-
-#### Toy 1：原稿的 $f(x,y)=x^2y$，两种算法对比
-
-**算法 ①（沿直线求导，原稿 P10）。** 先写一阶：
-
-$$
-Df(x,y)[v]=\partial_xf\,v_1+\partial_yf\,v_2=2xy\,v_1+x^2v_2.
-$$
-
-把基点沿 $u$ 移动，即 $(x,y)\to(x+tu_1,\,y+tu_2)$：
-
-$$
-Df(x+tu_1,y+tu_2)[v]=2(x+tu_1)(y+tu_2)v_1+(x+tu_1)^2v_2 .
-$$
-
-对 $t$ 求导（第一项用乘积法则，第二项用链式法则）得
-
-$$
-\frac{d}{dt}\,Df(x+tu_1,y+tu_2)[v]=2u_1(y+tu_2)v_1+2(x+tu_1)u_2v_1+2(x+tu_1)u_1v_2,
-$$
-
-令 $t=0$ 即得
-
-$$
-D^2f(x,y)[u,v]=2y\,u_1v_1+2x\,u_2v_1+2x\,u_1v_2 .
-$$
-
-**算法 ②（张量记号，原稿 P11）。** 写 $Df=f_x\,dx+f_y\,dy$，其中 $dx:(x,y)\mapsto e_1^T$（作用在向量 $h$ 上恒读出第一分量 $h_1$，即坐标投影的微分 $d\pi_1(x,y)(h)=h_1$，与基点 $(x,y)$ 无关），$dy:(x,y)\mapsto e_2^T$ 同理。因为 $dx,dy$ 是常值映射，所以 $D(dx)=D(dy)=0$，再由乘积法则 $D(f_x\,dx)=D(f_x)\,dx+f_x\,\underbrace{D(dx)}_0$ 得：
-
-$$
-D(Df)=\underbrace{(f_{xx}\,dx+f_{yx}\,dy)}_{D(f_x)}\otimes dx+\underbrace{(f_{xy}\,dx+f_{yy}\,dy)}_{D(f_y)}\otimes dy .
-$$
-
-注意这里沿用本课记号 $f_{yx}:=\partial_y(\partial_xf)$，**左边的下标最后作用**，与 $\partial_{ji}f=\partial_j(\partial_if)$ 一致。代入 $f_{xx}=2y$、$f_{yx}=f_{xy}=2x$、$f_{yy}=0$，并用
-
-$$
-dx\,dx[u,v]=u_1v_1,\quad dy\,dx[u,v]=u_2v_1,\quad dx\,dy[u,v]=u_1v_2,\quad dy\,dy[u,v]=u_2v_2,
-$$
-
-得到 $2y\,u_1v_1+2x\,u_2v_1+2x\,u_1v_2+0$，与算法 ① 一致。✅
-
-> [!tip] 两种算法各自的作用
-> 算法 ① 只需对一个参数 $t$ 求导，计算最机械。算法 ② 能直接看出"哪个系数配哪个槽位"，是理解 Hessian 矩阵排法的关键（§3.4）。
-
-#### Toy 2：$k=2$ 极化恒等式手算还原
-
-仍取 $f=x^2y$，在点 $p=(x,y)$。只知道对角线
-
-$$
-Q(h)=d^2f(p;h)=D^2f(p)[h,h]=2y\,h_1^2+4x\,h_1h_2 .
-$$
-
-用 $B(u,v)=\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big)$：
-
-$$
-\begin{aligned}
-Q(u+v)&=2y(u_1+v_1)^2+4x(u_1+v_1)(u_2+v_2),\\
-Q(u+v)-Q(u)-Q(v)&=2y\cdot2u_1v_1+4x(u_1v_2+v_1u_2),\\
-B(u,v)&=2y\,u_1v_1+2x(u_1v_2+u_2v_1).
-\end{aligned}
-$$
-
-结果与 Toy 1 一致。✅ 这就是"从对角线解码整张对称表格"。
-
-#### Toy 3：古典微分 $d^kf$ 就是沿直线的 $k$ 阶导
-
-仍取 $f=x^2y$，令 $\varphi(t)=f(p+th)=(x+th_1)^2(y+th_2)$。展开后
-
-$$
-\varphi(t)=x^2y+t\,(2xy\,h_1+x^2h_2)+t^2\,(y\,h_1^2+2x\,h_1h_2)+t^3\,h_1^2h_2 .
-$$
-
-于是 $\varphi''(0)=2(yh_1^2+2xh_1h_2)=Q(h)$，与 Toy 2 吻合；$\varphi'''(0)=6h_1^2h_2=d^3f(p;h)$。这正是 Rq ② 的内容：$\varphi^{(k)}(0)=d^kf(x;h)$。
-
----
-
-## 模块 3 · 严谨核心与完整推导
-
-**全篇约定**：$G\subset\mathbb R^m$ 为开集（原稿常用 *domaine*，即非空连通开集，但本篇的结论只用到"开"）。$e_1,\dots,e_m$ 为标准基，$\partial_i=\partial/\partial x_i$。在 $\mathbb R^m$ 上范数取哪一种都可以，因为有限维空间上的范数彼此等价。
-
-### 3.1 高阶偏导数（Déf-Notation 11.3.9）
-
-> [!definition] Déf-Notation 11.3.9
-> 设 $G\subset\mathbb R^m$ 为区域，$f:G\to\mathbb R$。若 $\partial_if$ 在 $G$ 的每一点存在，并且它关于 $x_j$ 的偏导在点 $x$ 存在，则称之为 $f$ 在 $x$ 处关于 $x_j,x_i$ 的**二阶偏导数**，记作
-> $$\frac{\partial}{\partial x_j}\Big(\frac{\partial f}{\partial x_i}\Big)(x)=\partial_{ji}f(x)=\frac{\partial^2f}{\partial x_j\,\partial x_i}(x).$$
-> 更一般地，递归定义任意阶偏导：
-> $$\partial_{i_{k+1}i_k\cdots i_1}f(x)=\partial_{i_{k+1}}\big(\partial_{i_k\cdots i_1}f\big)(x).$$
-
-> [!important] 读法口诀："右边先动手"
-> $\partial_{ji}f$ 中**最右边的下标 $i$ 先求导**，左边的 $j$ 后求导，与复合函数 $\partial_j\circ\partial_i$ 的书写顺序一致。原稿 P11 的 $f_{yx}$ 同样遵循这一约定：$f_{yx}=\partial_y(\partial_xf)$。
-> **很多英文教材（如 Stewart）用相反的约定** $f_{xy}=(f_x)_y=\partial_y\partial_xf$。读其他书时一定先核对下标顺序（详见 §4.3）。
-
-（原稿此处分子漏写阶数 $2$，正文已补，见勘误表 #1。）
-
-### 3.2 Schwarz 定理（Th 11.3.10）
-
-> [!theorem] Th 11.3.10（Schwarz）
-> 设 $G\subset\mathbb R^m$ 为开集，$f:G\to\mathbb R$，$a\in G$，$i,j\in\{1,\dots,m\}$。假设在 $a$ 的某个邻域 $V\subset G$ 内：
-> 1. $\partial_if$、$\partial_jf$ 存在；
-> 2. $\partial_j(\partial_if)$ 存在；
-> 3. $\partial_j(\partial_if)$ 在 $a$ 处连续。
+> [!note] 📘 Déf-Notation 11.3.9（高阶偏导数）
+> 设 $G\subset\mathbb{R}^m$ 为区域，$f:G\to\mathbb{R}$。若 $\frac{\partial f}{\partial x_i}$ 在 $G$ 的每一点存在，且它关于 $x_j$ 的偏导数在点 $x$ 存在，则称之为 $f$ 在 $x$ 处关于 $x_j,x_i$ 的**二阶偏导数**（*dérivée partielle d'ordre deux*），记作
 >
-> 则 $\partial_i(\partial_jf)(a)$ 存在，并且 $\partial_i(\partial_jf)(a)=\partial_j(\partial_if)(a)$。
+> $$
+> \frac{\partial}{\partial x_j}\Big(\frac{\partial f}{\partial x_i}\Big)(x),\qquad \partial_{ji}f(x),\qquad \frac{\partial^2f}{\partial x_j\,\partial x_i}(x).\quad\text{〔E1〕}
+> $$
+>
+> 更一般地，递归定义任意阶偏导数：
+>
+> $$
+> \partial_{i_{k+1}i_k\cdots i_1}f(x)=\partial_{i_{k+1}}\big(\partial_{i_k\cdots i_1}f\big)(x),
+> $$
+>
+> 前提是 $\partial_{i_k\cdots i_1}f$ 在 $G$ 上处处存在。**读法**：下标从右往左依次求导，$i_1$ 最先，$i_{k+1}$ 最后。$i=j$ 时记 $\partial_{ii}f=\frac{\partial^2f}{\partial x_i^2}$。二元时也写 $f_{xx},f_{yx},\dots$，原稿 P11 的 $f_{yx}$ 同样表示 $\partial_y(\partial_xf)$。
 
-这个版本是"**单侧**"的：它只假设**一个**有序混合偏导存在且在 $a$ 点连续，结论中**反序**偏导的存在性也是推出来的。
+> [!example] 🧪 例 1.1-1（贯穿例 $x^2y$ 的全部二阶偏导）
+> **想法**：先求一阶偏导函数，再对它们逐个求偏导；记号按“右边先动手”填写。容易错的是把 $\partial_{yx}$ 理解成“先 $y$ 后 $x$”。
+> **演算**：$f(x,y)=x^2y$，$\partial_xf=2xy$，$\partial_yf=x^2$，都在 $\mathbb{R}^2$ 上处处存在。
+>
+> $$
+> \partial_{xx}f=\partial_x(2xy)=2y,\quad \partial_{yx}f=\partial_y(2xy)=2x,\quad \partial_{xy}f=\partial_x(x^2)=2x,\quad \partial_{yy}f=\partial_y(x^2)=0.
+> $$
+>
+> 三阶：$\partial_{xxy}f=\partial_x(2x)=2$，$\partial_{yxx}f=\partial_y(2y)=2$，$\partial_{xyx}f=\partial_x(2x)=2$，其余三阶偏导（$\partial_{xxx},\partial_{yyy},\partial_{yxy},\partial_{xyy},\partial_{yyx}$）都是 $0$；四阶全为 $0$。
+> **看点**：这里两个混合偏导 $\partial_{yx}f=\partial_{xy}f=2x$ 恰好相等，与原稿 P11 的 $f_{xy}=f_{yx}=2x$ 一致。“恰好相等”不是偶然，§1.2 的 Schwarz 定理会说明原因。
 
-**证明** *（原稿留作习题，已补全证明）*
+> [!danger] ✗ 例 1.1-2（反例：求导顺序真的会改变结果，Peano 函数）
+> **想法**：要说明“顺序约定”不是形式问题，就要找一个两种顺序给出不同值的函数。经典的是 Peano（皮亚诺）构造：让 $\partial_xf$ 在 $y$ 轴上等于 $-y$，$\partial_yf$ 在 $x$ 轴上等于 $x$。
+> **演算**：$f(x,y)=xy\,\dfrac{x^2-y^2}{x^2+y^2}$（$(x,y)\ne0$），$f(0,0)=0$。对 $y\ne0$，$\partial_xf(0,y)=\lim_{x\to0}\frac{f(x,y)-f(0,y)}{x}=\lim_{x\to0}y\frac{x^2-y^2}{x^2+y^2}=-y$；又 $f(x,0)=0$ 给出 $\partial_xf(0,0)=0$。所以 $\partial_xf(0,y)=-y$ 对一切 $y$ 成立，$\partial_{yx}f(0,0)=\partial_y(\partial_xf)(0,0)=-1$。同理 $\partial_yf(x,0)=x$，$\partial_{xy}f(0,0)=+1$。（数值核对：$y=0.3$ 时，步长 $s$ 的中心差商为 $\frac{f(s,0.3)-f(-s,0.3)}{2s}=0.3\cdot\frac{s^2-0.09}{s^2+0.09}$，$s=10^{-3}$ 时约为 $-0.299993$，$s\to0$ 时的极限才是 $-0.3$。）
+> **看点**：“先 $x$ 后 $y$”得 $-1$，“先 $y$ 后 $x$”得 $+1$。所以 $\partial_{yx}f$ 与 $\partial_{xy}f$ 一般是两个不同的数，记号必须精确。部分英文教材写 $f_{xy}=(f_x)_y$（左边先动手），读到同一事实时下标恰好相反；**数值事实不变，下标写法取决于约定**。
 
-$i=j$ 时结论显然，下设 $i\ne j$，记 $L=\partial_j\partial_if(a)$。取 $r>0$，使闭正方形 $\{a+se_i+te_j:|s|,|t|\le r\}\subset V$。
+> [!danger] ✗ 例 1.1-3（边界例：二阶偏导在一点存在，要求一阶偏导在整个 $G$ 上存在）
+> **想法**：定义要求 $\partial_if$ 在 $G$ 的**每一点**存在。如果 $\partial_if$ 只在一条线上存在，“对它求偏导”在别处就没有意义；看看会出什么问题。
+> **演算**：$f(x,y)=y\lvert x\rvert$，$G=\mathbb{R}^2$。对 $y\ne0$，$\partial_xf(0,y)$ 的左右差商分别为 $-y$ 与 $y$，不存在；只在 $y=0$ 时 $\partial_xf(0,0)=0$。于是 $\partial_xf$ 不是 $G$ 上处处有定义的函数，Déf 11.3.9 的前提不满足。看两个以 $\partial_xf$ 为内层的二阶偏导：$\partial_{xx}f(0,0)$ 沿 $x$ 轴“看起来”可以算（$f(x,0)\equiv0$，故 $\partial_xf(x,0)=0$ 对一切 $x$ 成立，差商恒为 $0$），但因 $\partial_xf$ 在 $y$ 轴的非原点处不存在，按本课定义它**无定义**；$\partial_{yx}f(0,0)=\partial_y(\partial_xf)(0,0)$ 更糟，$\partial_xf(0,y)$ 对 $y\ne0$ 不存在，连沿 $y$ 轴的差商都写不出。另一顺序：$\partial_yf=\lvert x\rvert$ 处处存在，但 $\partial_x(\lvert x\rvert)$ 在 $x=0$ 不存在，$\partial_{xy}f(0,0)$ 也不存在。
+> **看点**：高阶偏导是“偏导函数的偏导”，先要有一个**处处有定义**的偏导函数。这正是定义里“en tout pt de $G$”的作用。
 
-**第 0 步：构造矩形二阶差分。** 对 $0<|s|,|t|\le r$，定义
+### 1.2 Th 11.3.10 Schwarz 定理（P9）
 
-$$
-Q(s,t)=\frac{f(a+se_i+te_j)-f(a+se_i)-f(a+te_j)+f(a)}{st}.
-$$
+> [!tip] 💡 直白讲：混合偏导什么时候与顺序无关
+> 例 1.1-2 说明顺序可以有关系。那么平时为什么总觉得 $\partial_{xy}f=\partial_{yx}f$？关键在**连续性**。两个混合偏导其实都在描述同一个量：小矩形四个顶点上的“交错和”
+>
+> $$
+> f(a+se_i+te_j)-f(a+se_i)-f(a+te_j)+f(a),
+> $$
+>
+> 除以面积 $st$。先按 $i$ 方向差分、再按 $j$ 方向差分，与反过来做，得到的是**同一个数**。差别只在“取极限的顺序”。如果混合偏导在 $a$ 点连续，两个先后顺序的极限就被迫相同。Schwarz（施瓦茨）定理把这个直觉精确化，而且是“单侧”的：在两个一阶偏导 $\partial_if,\partial_jf$ 均于 $a$ 的邻域存在的前提下，只要**一个**有序混合偏导在邻域存在、在 $a$ 连续，另一个就自动存在并相等。（这个前提不能省：$f(x,y)=\lvert y\rvert$ 有 $\partial_y(\partial_xf)\equiv0$ 处处存在且连续，但原点处 $\partial_yf$ 不存在，另一顺序 $\partial_x(\partial_yf)(0,0)$ 无从谈起。）
 
-> [!question] 为什么会想到这一步？
-> 混合偏导 $\partial_j\partial_if$ 是"沿 $i$ 的差商再沿 $j$ 求差商"的极限。把两个差商写在一起，就是矩形四个顶点上的**交错和** $f(\nearrow)-f(\rightarrow)-f(\uparrow)+f(\cdot)$。这个表达式关于 $s$ 与 $t$（也就是 $i$ 与 $j$）**天然对称**：先按 $i$ 方向组合，再按 $j$ 方向组合，得到的是同一个数。所以只要证明它的极限可以从两个方向读出来，就能交换求导顺序。Th 11.3.14 的 $\Delta_t$ 用的是同一个思路。
+> [!info] 📐 Th 11.3.10（Schwarz）
+> 设 $G\subset\mathbb{R}^m$ 为开集，$f:G\to\mathbb{R}$，$a\in G$，$i,j\in\{1,\dots,m\}$。假设在 $a$ 的某个邻域 $V\subset G$ 内：
+> a) $\partial_if$、$\partial_jf$ 存在；
+> b) $\partial_j(\partial_if)$ 存在；
+> c) $\partial_j(\partial_if)$ 在 $a$ 处连续。
+>
+> 则 $\partial_i(\partial_jf)(a)$ 存在，且 $\partial_i(\partial_jf)(a)=\partial_j(\partial_if)(a)$。（原稿：Dém. exo。）
 
-**第 1 步：两次一元中值定理。** 先选对组合方向。若先沿 $j$ 方向组合，得到的是 $\partial_jf$ 的差，再对它用中值定理就需要 $\partial_i\partial_jf$，而这恰恰是要证明其存在的东西。所以**先沿 $i$ 方向组合**，把问题交给已知存在的 $\partial_j\partial_if$。固定 $s,t$，令
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：把两个混合偏导都写成同一个矩形差商 $Q(s,t)=\dfrac{f(a+se_i+te_j)-f(a+se_i)-f(a+te_j)+f(a)}{st}$ 的“累次极限”，再用连续性说明联合极限存在，从而两个累次极限相等。
+> - *为什么会这么想*：$\partial_j\partial_if$ 是“先沿 $i$ 做差商、再沿 $j$ 做差商”的极限；把两次差商写在一起就是 $Q(s,t)$，而 $Q$ 的写法关于 $(i,s)\leftrightarrow(j,t)$ 对称。手里唯一的“导数存在且连续”的信息是 $\partial_j\partial_if$，所以要设法让 $Q(s,t)$ 等于 $\partial_j\partial_if$ 在某个靠近 $a$ 的点的值，这正是两次一元中值定理（[[11-01-多元函数的微分与基本性质#3.1 Th 11.3.1 标量中值定理 TAF（P6–P7）|第 1 篇 §3.1]] 的 TAF，*théorème des accroissements finis*）能做的事，与[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 §3.8]] 的“坐标阶梯 + 中值定理”同一手法。
+> - *为什么不选别的路*：直接计算 $\partial_i(\partial_jf)(a)$ 需要知道 $\partial_jf$ 在 $a$ 附近沿 $e_i$ 的变化，而假设里对 $\partial_i\partial_jf$ 什么都没说；只能借道 $Q(s,t)$ 绕回已知的 $\partial_j\partial_if$。也不能先证 $f\in C^2$ 再引用“$C^2$ 函数混合偏导相等”，那正是要证的结论的特例，循环论证。
+>
+> **避坑**
+> - *坑 1：中值定理的方向选反*。
+>   - *为什么容易踩*：$Q$ 是对称的，先沿哪个方向组合似乎无所谓。
+>   - *踩了会怎样*：若先把 $Q$ 写成 $\partial_jf$ 的差再用中值定理，下一步要对 $\partial_jf$ 沿 $e_i$ 求导，就需要 $\partial_i\partial_jf$ 在邻域存在，而这恰是要证明存在的东西，论证卡死。
+>   - *怎么避开*：先沿 $i$ 方向组合，得到 $\partial_if$ 的差；再沿 $j$ 方向对 $\partial_if$ 用中值定理，用上已知的 $\partial_j\partial_if$。
+> - *坑 2：把累次极限当联合极限，随手交换*。
+>   - *为什么容易踩*：“先令 $t\to0$ 再令 $s\to0$”与“同时趋零”在平时的连续函数上没有区别。
+>   - *踩了会怎样*：一般累次极限可以不相等，例 1.1-2 就是例子：Peano 函数的 $Q(s,t)$ 先令 $s\to0$、再令 $t\to0$ 得 $-1$，反过来得 $+1$。若不借助连续性给出**对 $s,t$ 一致**的估计，就会“证明”出错误的对称性。
+>   - *怎么避开*：先用连续性得到“$0<\lvert s\rvert,\lvert t\rvert<\delta\Rightarrow\lvert Q(s,t)-L\rvert<\varepsilon$”，它对所有小 $s,t$ 同时成立；再在这个不等式里令 $t\to0$，不等式（非严格）保留下来。
+> - *坑 3：中值点依赖 $s,t$ 却当成常数*。
+>   - *为什么容易踩*：写出 $\theta,\eta$ 后容易忘了它们随 $s,t$ 变化。
+>   - *踩了会怎样*：若把 $\partial_j\partial_if(a+\theta se_i+\eta te_j)$ 当成固定点的值，就无法说明它趋于 $L$。
+>   - *怎么避开*：只用 $0<\theta,\eta<1$ 这一个事实：中值点落在以 $a$ 为中心、边长 $2\delta$ 的小正方形里，连续性的估计对它一致成立。
 
-$$
-\chi(\sigma)=f(a+\sigma e_i+te_j)-f(a+\sigma e_i),\qquad \sigma\text{ 在 }0\text{ 与 }s\text{ 之间}.
-$$
+**证明.**〔补证〕$i=j$ 时结论就是条件 b)，下设 $i\ne j$，记 $L:=\partial_j\partial_if(a)$。取 $r>0$，使闭正方形 $\{a+se_i+te_j:\lvert s\rvert,\lvert t\rvert\le r\}\subset V$。对 $0<\lvert s\rvert,\lvert t\rvert\le r$ 定义矩形差商 $Q(s,t)$ 如上。
 
-由 (1)，$\chi$ 可导，$\chi'(\sigma)=\partial_if(a+\sigma e_i+te_j)-\partial_if(a+\sigma e_i)$。由一元中值定理，存在 $\theta\in\,]0,1[$ 使
-
+**第 1 步（两次中值定理）.** 固定 $s,t$，令 $\chi(\sigma)=f(a+\sigma e_i+te_j)-f(a+\sigma e_i)$，$\sigma$ 介于 $0$ 与 $s$ 之间。由 a)，$\chi$ 在该闭区间上可导，$\chi'(\sigma)=\partial_if(a+\sigma e_i+te_j)-\partial_if(a+\sigma e_i)$。由一元中值定理，存在 $\theta\in\,]0,1[$ 使
 $$
 Q(s,t)=\frac{\chi(s)-\chi(0)}{st}=\frac{\partial_if(a+\theta se_i+te_j)-\partial_if(a+\theta se_i)}{t}.
 $$
+↳ *为什么*：先沿 $i$ 方向组合（坑 1），右边变成“$\partial_if$ 沿 $e_j$ 方向的差商”，下一步能用上 b)。
 
-再对 $\tau\mapsto\partial_if(a+\theta se_i+\tau e_j)$ 用中值定理，由 (2) 它可导，于是存在 $\eta\in\,]0,1[$ 使
-
+再对 $\tau\mapsto\partial_if(a+\theta se_i+\tau e_j)$（$\tau$ 介于 $0$ 与 $t$ 之间）用中值定理，由 b) 它可导，存在 $\eta\in\,]0,1[$ 使
 $$
 Q(s,t)=\partial_j\partial_if(a+\theta se_i+\eta te_j).
 $$
 
-**第 2 步：联合极限。** 由 (3)，任给 $\varepsilon>0$，存在 $\delta\in\,]0,r]$，使当 $0<|s|,|t|<\delta$ 时（因 $0<\theta,\eta<1$，故 $|\theta s|<\delta$、$|\eta t|<\delta$，点 $a+\theta se_i+\eta te_j$ 必落在连续性给出的 $\delta$-正方形邻域内）$|Q(s,t)-L|<\varepsilon$。这个估计对 $\theta,\eta$ 的具体取值是一致的。
-
-**第 3 步：先令 $t\to0$。** 固定 $0<|s|<\delta$。由 (1)，$\partial_jf$ 在 $a+se_i$ 与 $a$ 处存在，因此
-
+**第 2 步（一致估计）.** 由 c)，任给 $\varepsilon>0$，存在 $\delta\in\,]0,r]$，使 $\lvert\sigma\rvert,\lvert\tau\rvert<\delta\Rightarrow\lvert\partial_j\partial_if(a+\sigma e_i+\tau e_j)-L\rvert<\varepsilon$。当 $0<\lvert s\rvert,\lvert t\rvert<\delta$ 时，$\lvert\theta s\rvert<\delta$、$\lvert\eta t\rvert<\delta$，所以
 $$
-\lim_{t\to0}Q(s,t)=\frac{\partial_jf(a+se_i)-\partial_jf(a)}{s}.
+\lvert Q(s,t)-L\rvert<\varepsilon\qquad(0<\lvert s\rvert,\lvert t\rvert<\delta).
 $$
+↳ *为什么*：这个不等式不依赖 $\theta,\eta$ 的具体值（坑 3），对所有小 $s,t$ 同时成立，这是能交换极限顺序的根本原因（坑 2）。
 
-在 $|Q(s,t)-L|<\varepsilon$ 中令 $t\to0$，得到
-
+**第 3 步（先令 $t\to0$，再令 $s\to0$）.** 固定 $0<\lvert s\rvert<\delta$。由 a)，$\partial_jf$ 在 $a+se_i$ 与 $a$ 处存在，故
 $$
-\left|\frac{\partial_jf(a+se_i)-\partial_jf(a)}{s}-L\right|\le\varepsilon\qquad(0<|s|<\delta).
+\lim_{t\to0}Q(s,t)=\frac{1}{s}\Big(\lim_{t\to0}\frac{f(a+se_i+te_j)-f(a+se_i)}{t}-\lim_{t\to0}\frac{f(a+te_j)-f(a)}{t}\Big)=\frac{\partial_jf(a+se_i)-\partial_jf(a)}{s}.
 $$
+在 $\lvert Q(s,t)-L\rvert<\varepsilon$ 中令 $t\to0$，得 $\Big\lvert\dfrac{\partial_jf(a+se_i)-\partial_jf(a)}{s}-L\Big\rvert\le\varepsilon$ 对一切 $0<\lvert s\rvert<\delta$ 成立。这正是 $\partial_i(\partial_jf)(a)$ 存在且等于 $L$ 的定义。$\blacksquare$
 
-**第 4 步：再令 $s\to0$。** 上式正好说明 $\partial_i(\partial_jf)(a)$ 存在且等于 $L$。$\blacksquare$
+> [!summary] 🔁 证后总结
+> **方法**：**矩形差商 + 两次一元中值定理 + 一致估计换极限顺序**。信号：要交换两个极限（或两次求导）的顺序时，先找一个“两个顺序共同的表达式”，再找一个对两个参数**一致**的估计。
+> **可迁移**：§3.1 的 Th 11.3.14 用的是同一个“平行四边形交错和” $\Delta_t$，只是把坐标方向换成任意方向 $u,v$，把“偏导连续”换成“$Df$ 可微”；[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 §3.8]] 的坐标阶梯是它的一阶版本。
+> **小结**：一个有序混合偏导 $\partial_j\partial_if$ 在 $a$ 的邻域存在并在 $a$ 连续（另加两个一阶偏导在邻域存在）⇒ 反序偏导在 $a$ 存在且相等。
 
-### 3.3 $C^{(k)}$ 类（Déf 11.3.11）
+> [!danger] ✗ 例 1.2-1（反例：去掉连续性条件 c)，Peano 函数）
+> **想法**：例 1.1-2 中两个混合偏导不等，Schwarz 定理的哪一条坏了？逐条检查。
+> **演算**：Peano 函数 $f$ 的一阶偏导在 $\mathbb{R}^2$ 上处处存在且连续（一阶偏导在原点外是有理函数，在原点处由 $\lvert\partial_xf\rvert,\lvert\partial_yf\rvert\le C\,r$ 连续），所以 a) 成立。原点外两个混合偏导都等于 $\dfrac{(x^2-y^2)(x^4+10x^2y^2+y^4)}{(x^2+y^2)^3}$（数值核对：在 $(0.3,0.7)$ 处差商与公式都约为 $-1.41293$），原点处 $\partial_{yx}f(0,0)=-1$，所以 b) 成立。但该式沿 $x$ 轴恒为 $1$，沿 $y$ 轴恒为 $-1$，在原点**不连续**，c) 不成立。
+> **看点**：Schwarz 定理的三个条件里，真正“咬人”的是 c)。它被破坏时结论可以失效。
 
-> [!definition] Déf 11.3.11
-> 设 $G\subset\mathbb R^m$ 为区域，$f:G\to\mathbb R$。若对所有 $i_1,\dots,i_k\in\{1,\dots,m\}$，偏导 $\partial_{i_1\cdots i_k}f$ 在 $G$ 上存在且连续，则称 $f$ 在 $G$ 上 **$k$ 次连续可微**，记作 $f\in C^{(k)}(G,\mathbb R)$，简记 $f\in C^{(k)}(G)$。本课中 $C^{(k)}$ 与 $C^k$ 同义。
+> [!example] 🧪 例 1.2-2（正例：用 Schwarz 省掉一次计算）
+> **想法**：初等函数的混合偏导往往一个好算、一个难算。定理允许只算好算的那个。
+> **演算**：$f(x,y)=x\,e^{xy}$。$\partial_yf=x^2e^{xy}$，$\partial_x(\partial_yf)=2xe^{xy}+x^2ye^{xy}$，在 $\mathbb{R}^2$ 上连续。另一顺序：$\partial_xf=e^{xy}+xye^{xy}$，$\partial_y(\partial_xf)=xe^{xy}+xe^{xy}+x^2ye^{xy}=2xe^{xy}+x^2ye^{xy}$，相同 ✓。
+> **看点**：这里取定理中的 $(i,j)=(y,x)$：$\partial_x(\partial_yf)$ 处处存在且连续，所以 $\partial_y(\partial_xf)$ 自动存在且等于它，第二次计算只是核对。
 
-> [!note] 低阶偏导也自动连续 *（讲义补充）*
-> 定义只要求 **$k$ 阶**偏导连续。设 $g=\partial_{i_2\cdots i_k}f$ 是任一 $k-1$ 阶偏导，它的所有一阶偏导 $\partial_{i_1}g$ 都是 $k$ 阶偏导，在 $G$ 上存在且连续。由第 1 篇 Th 11.3.7（偏导在邻域存在且在该点连续 $\Rightarrow$ 可微），$g$ 在 $G$ 上可微，从而连续。逐阶向下归纳，所有阶数 $\le k$ 的偏导都连续。
+> [!example] 📝 例题 1.2-A（运用：判断一个向量场是不是梯度）
+> 是否存在定义在 $(0,0)$ 某邻域 $V$ 上的函数 $f$，使 $\partial_xf=y$、$\partial_yf=-x$ 在 $V$ 内处处成立？
 
-> [!note] $C^2$ 时 Schwarz 的条件自动满足
-> 若 $f\in C^{(2)}(G)$，对每一对 $(i,j)$，Th 11.3.10 的三个条件都成立，所以 $\partial_{ij}f=\partial_{ji}f$ 在 $G$ 上处处成立。对 $C^{(k)}$，反复使用可知 $k$ 阶偏导与求导顺序无关。
-
-### 3.4 一般空间上的 Fréchet 导数（Déf 11.3.12）
-
-> [!definition] Déf 11.3.12
-> 设 $E$ 为赋范向量空间，$F$ 为 **Hausdorff 拓扑向量空间**（espace vectoriel topologique séparé），$f:E\to F$，$a\in E$。若存在连续线性映射 $L:E\to F$，使
-> $$f(a+h)=f(a)+L(h)+o(\|h\|),$$
-> 即等价地（原稿 P10 页首）
-> $$\lim_{\substack{h\to0\\h\ne0}}\frac{f(a+h)-f(a)-L(h)}{\|h\|}=0_F\qquad(\text{按 }F\text{ 的拓扑}),$$
-> 则称 $f$ 在 $a$ 处 **Fréchet 可微**。这样的 $L$ 唯一，记作 $Df(a)$。
-
-**为什么 $F$ 只需是 Hausdorff 拓扑向量空间也有意义？** 余项 $r(h)=f(a+h)-f(a)-L(h)$ 是 $F$ 中的向量，$\|h\|$ 是正实数，$r(h)/\|h\|$ 只用到"向量除以非零实数"（数乘）。"$\to0_F$"的意思是：对 $0_F$ 的每个邻域 $W$，当 $h$ 足够小时商落入 $W$。这里不需要 $F$ 上有范数。
-
-**唯一性** *（原稿此处跳步，已补齐）*：设 $L_1,L_2$ 都满足定义。固定 $v\ne0$，取 $h_n=\tfrac1n v$（$n\to\infty$）。两式相减，得到常数列 $(L_1-L_2)v/\|v\|$ 的极限为 $0_F$。在 Hausdorff 空间中极限唯一，常数列的极限就是它自己，所以 $(L_1-L_2)v=0$。
-
-> [!warning] 定义域与"导数映射"
-> 原稿紧接着写 $Df:E\to\mathcal L(E,F)$，$x\mapsto Df(x)$。准确地说，$Df$ 只定义在 $f$ 的可微点上。下一节要对 $Df$ 再求导，所以至少需要 **$Df$ 在 $a$ 的某个邻域内有定义**（勘误表 #2）。
-
-### 3.5 二阶与 $k$ 阶递归 Fréchet 导数（Déf 11.3.13 & 11.3.13-bis）
-
-> [!important] 空间假设升级 *（讲义补充）*
-> 从这里开始要用算子范数 $\|L\|_{\mathrm{op}}:=\sup_{\|v\|\le1}\|L[v]\|$ 衡量 $\mathcal L(E,F)$ 中的误差，因此**假设 $E,F$ 都是（实）赋范空间**。一般 Hausdorff 拓扑向量空间上没有现成的"目标范数"。不需要完备性。
-
-> [!definition] Déf 11.3.13（二阶 Fréchet 导数）
-> 设 $Df$ 在 $a$ 的邻域内有定义。若映射 $Df:x\mapsto Df(x)\in\mathcal L(E,F)$ 在 $a$ 处 Fréchet 可微，则称
-> $$D^2f(a):=D(Df)(a)\in\mathcal L\big(E,\mathcal L(E,F)\big)$$
-> 为 $f$ 在 $a$ 的**二阶 Fréchet 导数**。等价地，它是唯一满足下式的 $T\in\mathcal L(E,\mathcal L(E,F))$：
-> $$\big\|Df(a+h)-Df(a)-T[h]\big\|_{\mathrm{op}}=o(\|h\|).$$
-
-**Rq（原稿 P10 ①②）。** ① $Df:E\to\mathcal L(E,F)$，$a\mapsto Df(a)$。② 有自然等距同构（原稿注明 *voir Prop 9.21*，独立验证见下）：
-
-$$
-\mathcal L\big(E,\mathcal L(E,F)\big)\;\cong\;\mathcal L(E,E;F)=\mathcal L^2(E,F),\qquad T\mapsto\big((u,v)\mapsto T[u][v]\big).
-$$
-
-所以 $D^2f(a)$ 可以看作**连续双线性映射** $E\times E\to F$。本课统一写
-
-$$
-D^2f(a)[u,v]:=\big(D(Df)(a)[u]\big)[v].
-$$
-
-**第 1 槽 $u$ 是"对 $Df$ 求导的方向"（外层），第 2 槽 $v$ 是"$Df$ 本身吃的方向"（内层）。**
-
-> [!note] 等距同构的验证 *（讲义补充）*
-> 对 $T\in\mathcal L(E,\mathcal L(E,F))$，记 $\tilde T(u,v)=T[u][v]$。则
-> $$\|\tilde T\|:=\sup_{\|u\|,\|v\|\le1}\|T[u][v]\|=\sup_{\|u\|\le1}\Big(\sup_{\|v\|\le1}\|T[u][v]\|\Big)=\sup_{\|u\|\le1}\|T[u]\|_{\mathrm{op}}=\|T\|_{\mathrm{op}}.$$
-> 反过来，任一连续双线性 $B$ 都由 $T[u]:=B(u,\cdot)$ 给出。所以这是线性的等距双射。
-
-#### 例（原稿 P10–11）：$f(x,y)=x^2y$ 与 Hessian 矩阵的槽位
-
-原稿 P10 先给出 `Rappel`（沿直线求方向导数）：
-
-$$
-Df(a)[u]=\left.\frac{d}{dt}f(a_1+tu_1,\,a_2+tu_2)\right|_{t=0}=\left.\Big(\frac{\partial f}{\partial x}(a_1+tu_1,\,a_2+tu_2)\,u_1+\frac{\partial f}{\partial y}(a_1+tu_1,\,a_2+tu_2)\,u_2\Big)\right|_{t=0}=\frac{\partial f}{\partial x}(a)u_1+\frac{\partial f}{\partial y}(a)u_2 .
-$$
-
-（原稿中间行第二项误把 $a_1+tu_1$ 写成 $a_1+tu_2$，见勘误表 #3。）*（原稿此处跳步，已补齐）* 对固定的 $v\in E$，评价映射 $\mathrm{ev}_v:\mathcal L(E,F)\to F,\ L\mapsto L[v]$ 是连续线性映射；由链式法则，对 $t\mapsto Df(x+tu)[v]$ 在 $t=0$ 处求导即得 $\mathrm{ev}_v\big(D(Df)(x)[u]\big)=D^2f(x)[u,v]$。这正是 Toy 1 算法 ① 的理论依据，算得
-
-$$
-D^2f(x,y)[u,v]=2y\,u_1v_1+2x\,(u_1v_2+u_2v_1).
-$$
-
-原稿 Rq：$D(dx)=0$，且 $dx\,dy\ne dy\,dx$。前者是因为 $x\mapsto dx=e_1^T$ 是常值映射；后者是因为 $dx\,dy[e_1,e_2]=1$，而 $dy\,dx[e_1,e_2]=0$。
-
-**一般二元函数的槽位推导。** *（原稿此处跳步，已补齐）* 把 $D(f_x\cdot dx)$ 依递归约定先喂入第 1 槽 $u$、再喂入第 2 槽 $v$：
-
-$$
-\big(D(f_x\cdot dx)[u]\big)[v]=\big(D(f_x)[u]\big)\cdot dx(v)=\big(f_{xx}\,dx(u)+f_{yx}\,dy(u)\big)\,dx(v),
-$$
-
-可见外层导数 $D(f_x)$ 吃第 1 槽 $u$、常线性型 $dx$ 吃第 2 槽 $v$。同理展开 $D(f_y\cdot dy)$，合起来写成张量积：
-
-$$
-D(Df)=f_{xx}\,dx\,dx+f_{yx}\,dy\,dx+f_{xy}\,dx\,dy+f_{yy}\,dy\,dy,
-$$
-
-其中 $dy\,dx$ 表示 $dy\otimes dx$，第 1 槽由 $dy$ 读取，第 2 槽由 $dx$ 读取。因此
-
-$$
-D^2f[u,v]=f_{xx}\,u_1v_1+f_{yx}\,u_2v_1+f_{xy}\,u_1v_2+f_{yy}\,u_2v_2 .
-$$
-
-要写成 $u^{T}H_fv=\sum_{i,j}u_iH_{ij}v_j$，必须让 $H_{ij}$ 等于 $u_iv_j$ 的系数：
-
-$$
-\boxed{\;H_f=\begin{pmatrix}H_{11}&H_{12}\\H_{21}&H_{22}\end{pmatrix}=\begin{pmatrix}\partial_x\partial_xf&\partial_x\partial_yf\\\partial_y\partial_xf&\partial_y\partial_yf\end{pmatrix}=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix},\qquad D^2f[u,v]=u^{T}H_fv.\;}
-$$
-
-一般地，$H_{ij}=D^2f[e_i,e_j]=\partial_i(\partial_jf)=\partial_{ij}f$：**沿 $e_i$ 对"$e_j$ 方向的偏导"求导**。
-
-> [!caution] 与原稿 P11 矩阵的差异（勘误表 #4）
-> 原稿把 $H_{12}$ 写成 $\dfrac{\partial^2f}{\partial y\,\partial x}=\partial_y\partial_xf$，把 $H_{21}$ 写成 $\dfrac{\partial^2f}{\partial x\,\partial y}=\partial_x\partial_yf$，又写 $D^2f[u,v]=u^TH_fv$。按本课自己的两条约定（P9 的"右侧先作用"和 P11 的 $dx\,dy[u,v]=u_1v_2$），这相当于**多做了一次转置**。两种改法任选其一：
-> - 保留 $u^TH_fv$，矩阵改为上面方框中的形式；
-> - 保留原稿矩阵，公式改为 $u^TH_f^{T}v$（即 $v^TH_fu$）。
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：假设 $f$ 存在，算它的两个混合偏导，看是否矛盾。
+> - *为什么会这么想*：给出的是两个一阶偏导，混合偏导可以直接从它们读出；而 Schwarz 定理说，只要其中一个混合偏导连续，两者就必须相等。这是“一阶偏导组 $(P,Q)$ 能否来自同一个函数”的最简单检验。
+> - *为什么不选别的路*：试图直接积分 $\partial_xf=y$ 得 $f=xy+c(y)$，再代入 $\partial_yf=x+c'(y)=-x$ 也能得出矛盾（$c'(y)=-2x$ 不可能只依赖 $y$），但这需要“偏导为零则与该变量无关”之类的额外论证；Schwarz 定理一步到位，并且能推广到任意 $(P,Q)$。
 >
-> 在 $C^2$ 或 Th 11.3.14 的条件下 $H_f$ 对称，两者数值相同。这正是原稿例子 $x^2y$ 中 $f_{xy}=f_{yx}=2x$、结果没有出错的原因，但**逻辑上必须区分**：否则在 Peano 型反例中（§4.1(a)，那里 $\partial_x\partial_yf(0,0)=1\ne-1=\partial_y\partial_xf(0,0)$），会把两个不同的数放错位置。另外要注意，那种反例中二阶 Fréchet 导数并不存在，这时偏导数系数表也就不是任何 $D^2f$ 的矩阵（见 §3.6 推论）。
+> **避坑**
+> - *坑：以为必须先知道 $f\in C^2$ 才能用 Schwarz*。
+>   - *为什么容易踩*：教材常把定理写成“$C^2$ 函数的混合偏导相等”。
+>   - *踩了会怎样*：会觉得“$f$ 是否 $C^2$ 未知，定理用不上”而放弃，或者额外假设 $f\in C^2$，结论就只对 $C^2$ 函数成立，比实际弱。
+>   - *怎么避开*：逐条核对原稿的单侧版本：a) 两个一阶偏导在 $V$ 存在；b)、c) 只要求**一个**有序混合偏导存在且在该点连续。
 
-> [!definition] Déf 11.3.13-bis（$k$ 阶递归 Fréchet 导数）
-> 若 $D^{k-1}f$ 在 $a$ 附近有定义并在 $a$ 处可微，令
-> $$D^kf(a):=D\big(D^{k-1}f\big)(a).$$
-> **Rq**：$D^kf(a)\in\mathcal L\big(E,\mathcal L^{k-1}(E,F)\big)=\mathcal L^k(E,F)=\mathcal L(\underbrace{E,\dots,E}_{k\text{ 个}};F)$，槽位约定为
-> $$D^kf(a)[h_1,h_2,\dots,h_k]=\Big(D\big(D^{k-1}f\big)(a)[h_1]\Big)[h_2,\dots,h_k].$$
+**解.** 设这样的 $f$ 存在。取 $(i,j)=(x,y)$：a) $\partial_xf=y$、$\partial_yf=-x$ 在 $V$ 存在；b) $\partial_y(\partial_xf)=\partial_y(y)=1$ 在 $V$ 存在；c) 常数函数 $1$ 连续。由 Th 11.3.10，$\partial_x(\partial_yf)(0,0)$ 存在且等于 $1$。
+↳ *为什么*：单侧版本只需要 $\partial_y\partial_xf$ 的信息，正好可以从已知的 $\partial_xf=y$ 算出。
+但直接计算 $\partial_x(\partial_yf)=\partial_x(-x)=-1\ne1$，矛盾。所以这样的 $f$ 不存在。
 
-（原稿左端漏写 $(a)$，见勘误表 #5。）
+> [!summary] 🔁 解题后总结
+> **方法**：用 Schwarz 定理检验“一组一阶偏导能否来自同一个函数”：必要条件是 $\partial_yP=\partial_xQ$（$P,Q$ 连续可微时）。
+> **可迁移**：这就是物理里“保守力场的旋度为零”的二维版本；[[11-04-隐函数定理-二元与多元及证明|第 4 篇]]隐函数定理里求二阶导数时也会反复交换求导顺序，每次都应确认连续性。
+> **小结**：Schwarz 定理不仅能“省计算”，还能“判不可能”：混合偏导一旦不相等，就不存在满足条件的函数。
 
-### 3.6 高阶导数的对称性（Th 11.3.14）
+### 1.3 Déf 11.3.11 Cᵏ 类（P9）
 
-> [!theorem] Th 11.3.14（Symétrie des dérivées supérieures）
-> 设 $E,F$ 为实赋范空间。若 $f$ 在 $a$ 处有递归意义下的 $k$ 阶 Fréchet 导数，则对任意**置换** $\sigma\in S_k$（即 $\{1,\dots,k\}$ 的任意重排）和 $h_1,\dots,h_k\in E$，
-> $$D^kf(a)[h_{\sigma(1)},\dots,h_{\sigma(k)}]=D^kf(a)[h_1,\dots,h_k].$$
+> [!tip] 💡 直白讲：给“足够光滑”一个统一的名字
+> [[11-01-多元函数的微分与基本性质#3.9 Déf 11.3.8 C¹ 类 + 页尾 Rq（P8）|第 1 篇 §3.9]] 的 $C^1$ 要求一阶偏导连续。$k$ 阶时同理：所有 $k$ 阶偏导（每一种求导顺序）都存在且连续，就叫 $C^{(k)}$。好处有两个：① 低阶偏导自动连续（下面的命题），所以只需检查最高阶；② 有了 Schwarz 定理，$C^k$ 函数的 $k$ 阶偏导与求导顺序无关，需要计算的偏导个数大大减少。这正是后面 Taylor 公式所需要的光滑程度。
 
-原稿紧接着有一条 Rq：*L'hypothèse est plus forte que Schwarz*。**这句话不准确**（勘误表 #6），本讲义把它改写为下面的精确关系（证明与反例见 §4.1(b)）：
+> [!note] 📘 Déf 11.3.11（$C^{(k)}$ 类）
+> 设 $G\subset\mathbb{R}^m$ 为区域，$f:G\to\mathbb{R}$，$k\ge1$ 为正整数。若对所有 $i_1,\dots,i_k\in\{1,\dots,m\}$，偏导数 $\partial_{i_1\cdots i_k}f$ 在 $G$ 上存在且连续，则称 $f$ 在 $G$ 上 **$k$ 次连续可微**（*$k$ fois continûment différentiable*），记作 $f\in C^{(k)}(G,\mathbb{R})$，或简记 $f\in C^{(k)}(G)$。本课中 $C^{(k)}$ 与 $C^k$ 同义；〔编者补充〕约定 $C^{(0)}(G)$ 为连续函数，$C^\infty(G)=\bigcap_kC^{(k)}(G)$。
+> 按 Déf 11.3.9 的递归定义，“$k$ 阶偏导在 $G$ 上存在”已经蕴含所有更低阶偏导在 $G$ 上处处存在。
 
-> [!important] Th 11.3.14 与 Th 11.3.10 的假设**互不蕴含**
+> [!info] 📐 命题 1.3（低阶自动连续；$C^2$ 时混合偏导相等）〔编者补充〕
+> 设 $f\in C^{(k)}(G)$（$k\ge1$）。则：(1) 所有阶数 $\le k$ 的偏导数在 $G$ 上连续，特别地 $C^{(k)}(G)\subset C^{(k-1)}(G)$（$k\ge2$）；(2) 若 $k\ge2$，则对任意 $2\le p\le k$，$p$ 阶偏导 $\partial_{i_1\cdots i_p}f$ 的值与下标的排列顺序无关。
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：(1) 从顶层往下归纳：任一 $(k-1)$ 阶偏导 $g$ 的所有一阶偏导都是 $k$ 阶偏导，连续，所以 $g$ 可微，进而连续。(2) 先用 Schwarz 定理交换相邻两个下标，再用“相邻交换生成所有排列”。
+> - *为什么会这么想*：(1) [[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 §3.8]] 的 Th 11.3.7 正好把“偏导连续”转化为“可微”，而[[11-01-多元函数的微分与基本性质#1.11 Prop 11.1.8 可微 ⇒ 连续（P5）|第 1 篇 §1.11]] 又给出“可微 ⇒ 连续”。(2) Schwarz 只能交换**两个**下标，任意排列需要把它拆成一串相邻对换，就像冒泡排序。
+> - *为什么不选别的路*：(1) 想直接证明 $g$ 连续，手里没有关于 $g$ 本身的任何估计，只有它的偏导信息；Th 11.3.7 是唯一现成的桥梁。(2) 对 $p$ 阶偏导一次性写出矩形差商的高维版本也行，但比逐对交换繁琐得多。
 >
-> | | 假设的内容 | 推出 |
-> |---|---|---|
-> | Th 11.3.10（P9） | 对**一对固定坐标** $(i,j)$：某个有序混合偏导 $\partial_j\partial_if$ 在**邻域**存在，并在 $a$ **点**连续 | 反序偏导存在，且两者相等 |
-> | Th 11.3.14（P12） | **整张**一阶微分 $x\mapsto Df(x)$ 在 $a$ 点 Fréchet 可微 | $D^2f(a)$ 的所有槽位对称 |
+> **避坑**
+> - *坑 1：交换的不是相邻的“最内两层”时，Schwarz 用错对象*。
+>   - *为什么容易踩*：想交换 $\partial_{i_1i_2i_3}f$ 中的 $i_2,i_3$，会直接对 $f$ 用 Schwarz。
+>   - *踩了会怎样*：Schwarz 对 $f$ 只给出 $\partial_{i_2i_3}f=\partial_{i_3i_2}f$；要得到 $\partial_{i_1i_2i_3}f=\partial_{i_1i_3i_2}f$，还要说明“对两个相等的函数再求 $\partial_{i_1}$ 结果相等”，这一步很显然，但若交换的是 $i_1,i_2$（外层），就必须对**函数 $g=\partial_{i_3}f$** 而不是对 $f$ 用 Schwarz。混用会让条件核对落空。
+>   - *怎么避开*：交换第 $r,r+1$ 个位置的下标时，令 $g=\partial_{i_{r+2}\cdots i_p}f$（内层已求的部分），对 $g$ 用 Schwarz，再在外面套上剩余的偏导。
+> - *坑 2：以为 $C^{(k)}$ 的定义要求逐阶检查连续性*。
+>   - *为什么容易踩*：直觉上“$k$ 次连续可微”像是“每一阶都连续”。
+>   - *踩了会怎样*：会做大量多余的验证；更糟的是，可能误以为只检查 $k$ 阶不够而怀疑定义。
+>   - *怎么避开*：记住 (1)：只检查最高阶即可。
+
+**证明.**〔补证〕(1) 对 $p=k-1,k-2,\dots,0$ 依次证明 $p$ 阶偏导连续（$p=0$ 指 $f$ 本身）。设所有 $p+1$ 阶偏导在 $G$ 上存在且连续，$g$ 为任一 $p$ 阶偏导。$g$ 的一阶偏导 $\partial_ig$ 都是 $p+1$ 阶偏导，在 $G$ 上存在且连续。由[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]（偏导在邻域内存在且在该点连续 ⇒ 可微），$g$ 在 $G$ 的每一点可微，再由[[11-01-多元函数的微分与基本性质#1.11 Prop 11.1.8 可微 ⇒ 连续（P5）|第 1 篇 Prop 11.1.8]] 连续。
+↳ *为什么*：$G$ 开，每一点都有一个包含在 $G$ 内的邻域，Th 11.3.7 的“邻域内存在”自动满足。
+
+(2) 先看相邻对换。设 $2\le p\le k$，固定位置 $r\in\{1,\dots,p-1\}$，令 $g:=\partial_{i_{r+2}\cdots i_p}f$（$r=p-1$ 时 $g=f$），它是 $p-r-1$ 阶偏导。对 $g$ 和下标对 $(i_{r+1},i_r)$ 核对 Schwarz 条件：$\partial_{i_{r+1}}g$、$\partial_{i_r}g$ 是 $\le p-1$ 阶偏导，在 $G$ 上存在；$\partial_{i_r}(\partial_{i_{r+1}}g)$ 是 $\le p$ 阶偏导，存在且由 (1) 连续。于是 $\partial_{i_ri_{r+1}}g=\partial_{i_{r+1}i_r}g$ 在 $G$ 上处处成立，两边再依次作用 $\partial_{i_{r-1}},\dots,\partial_{i_1}$，得
+$$
+\partial_{i_1\cdots i_{r-1}\,i_r\,i_{r+1}\,i_{r+2}\cdots i_p}f=\partial_{i_1\cdots i_{r-1}\,i_{r+1}\,i_r\,i_{r+2}\cdots i_p}f.
+$$
+↳ *为什么*：两个在 $G$ 上处处相等的函数，它们的偏导当然也相等；关键是 Schwarz 必须作用在“内层已求好的函数” $g$ 上（坑 1）。
+任一排列都可以写成有限次相邻对换的复合（冒泡排序），所以 $p$ 阶偏导与下标顺序无关。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：**自顶向下归纳 + Th 11.3.7**（光滑性往低阶传递）；**相邻对换 + Schwarz**（顺序无关）。
+> **可迁移**：§3.3 证明 Th 11.3.15 时要用 (1)（低阶偏导连续）；§4 的 Taylor 公式要用 (2) 把 $\big(\sum_ih_i\partial_i\big)^j$ 合并同类项。“相邻对换生成全部排列”在 §3.1 的一般 $k$ 证明中还会出现。
+> **小结**：$f\in C^{(k)}$ 只需检查 $k$ 阶偏导；此时所有 $\le k$ 阶偏导连续，且 $\ge2$ 阶偏导与求导顺序无关。
+
+> [!example] 🧪 例 1.3-1（正例：多项式与初等函数）
+> **想法**：偏导函数是不是“好函数的组合”？
+> **演算**：$x^2y$ 的所有偏导都是多项式（例 1.1-1），所以 $x^2y\in C^\infty(\mathbb{R}^2)$。$e^x\sin y$：每求一次偏导，结果仍是 $\pm e^x\sin y$ 或 $\pm e^x\cos y$，都连续，所以 $e^x\sin y\in C^\infty(\mathbb{R}^2)$。$e^x\ln(1+y)$ 在 $G=\{y>-1\}$ 上：偏导是 $e^x\ln(1+y)$ 或 $\pm c\,e^x(1+y)^{-p}$（$c>0$，$p\ge1$），在 $G$ 上连续，属于 $C^\infty(G)$。
+> **看点**：判断 $C^k$ 的实用方法：写出偏导函数的通式，确认它们在开集上连续。注意要在**开集**上讨论（$\ln(1+y)$ 只在 $y>-1$ 上有定义）。
+
+> [!danger] ✗ 例 1.3-2（边界例：恰好 $C^1$ 而不是 $C^2$）
+> **想法**：找一个一阶偏导连续、但某个二阶偏导在某处不存在的函数。一元的 $x\lvert x\rvert$（导数 $2\lvert x\rvert$）正好在原点“差一阶”。
+> **演算**：$f(x,y)=x\lvert x\rvert+y^2$。$\partial_xf=2\lvert x\rvert$，$\partial_yf=2y$，都连续，$f\in C^{(1)}(\mathbb{R}^2)$。但 $\partial_{xx}f(0,y)$ 的左右差商为 $\mp2$，不存在，所以 $f\notin C^{(2)}(\mathbb{R}^2)$。另一个边界例是 Peano 函数（例 1.2-1）：所有二阶偏导都**存在**，但混合偏导在原点不连续，也不是 $C^2$。
+> **看点**：“二阶偏导不存在”和“二阶偏导存在但不连续”是两种不同的失败方式，都排除在 $C^{(2)}$ 之外。
+
+> [!example] 📝 例题 1.3-A（运用命题 1.3：数一数需要算多少个偏导）
+> 设 $f\in C^{(3)}(\mathbb{R}^2)$。(1) 三阶偏导共有多少个有序下标组？其中至多有多少个不同的值？(2) 对 $f(x,y)=x^2y$ 列出这些值。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：有序下标组 $(i_1,i_2,i_3)\in\{1,2\}^3$ 共 $2^3=8$ 个；由命题 1.3(2)，值只取决于每个下标出现的次数，即“$x$ 出现几次”。
+> - *为什么会这么想*：顺序无关就意味着只需记录“多重集”，二元三阶时 $x$ 可出现 $0,1,2,3$ 次。
+> - *为什么不选别的路*：逐个计算 8 个偏导也能做，但浪费，而且看不出结构。
 >
-> - **P9 ⇏ P12**：$f(x,y)=\lvert x\rvert^{3/2}$ 对 $(i,j)=(x,y)$ 满足 P9，但 $D^2f(0,0)$ 不存在。
-> - **P12 ⇏ P9**：$f(x,y)=g(x+y)$，$g(s)=s^4\sin(1/s)$，$g(0)=0$。此时 $D^2f(0,0)=0$ 存在，但 $\partial_y\partial_xf$ 在原点不连续。
-> - 若在 $a$ 的邻域内 $f\in C^2$，两组假设**同时**成立。正确的说法是：两个定理各有适用范围，$C^2$ 是两者的公共充分条件。
+> **避坑**
+> - *坑：没核对 $C^3$ 就合并*。
+>   - *为什么容易踩*：平时遇到的函数几乎都光滑，合并已成习惯。
+>   - *踩了会怎样*：对 Peano 函数这样只 $C^1$ 的函数，二阶就已经不能合并（例 1.2-1 中 $-1\ne1$），把它们合并会得出错误的二阶系数。
+>   - *怎么避开*：合并前先确认 $f\in C^{(p)}$（$p$ 为所讨论的阶数）。
 
-**证明** *（原稿只写了 $k=2$ 的思路；一般赋范目标空间的标量化和一般 $k$ 的归纳已补齐）*
+**解.** (1) 8 个有序下标组。按 $x$ 出现次数分为 $\{xxx\},\{xxy,xyx,yxx\},\{xyy,yxy,yyx\},\{yyy\}$ 四类，由命题 1.3(2) 同类取值相同，至多 4 个不同的值。一般地 $m$ 元 $k$ 阶至多 $\binom{m+k-1}{k}$ 个（重复组合数）。
+↳ *为什么*：$C^3$ 保证所有三阶偏导连续，相邻对换可以把任一下标串排成“$x$ 在前、$y$ 在后”。
+(2) 对 $x^2y$（属于 $C^\infty$）：$\partial_{xxx}f=0$，$\partial_{xxy}f=\partial_{xyx}f=\partial_{yxx}f=2$，$\partial_{xyy}f=\cdots=0$，$\partial_{yyy}f=0$。与例 1.1-1 的逐个计算一致 ✓。
 
-**第 1 步：$k=2$，$F=\mathbb R$。** 记 $B=D^2f(a)$。由定义，$Df$ 在 $a$ 的某个球 $B(a,\rho)$ 内有定义，且
+> [!summary] 🔁 解题后总结
+> **方法**：$C^k$ 下用“多重集”代替“有序下标组”计数。
+> **可迁移**：§4 的 Taylor 公式中 $\big(\sum h_i\partial_i\big)^j$ 的展开正是按这种方式合并同类项，系数是多项式系数 $\frac{j!}{\alpha_1!\cdots\alpha_m!}$。
+> **小结**：二元三阶偏导 8 个，$C^3$ 下至多 4 个不同值；$x^2y$ 只有“两个 $x$ 一个 $y$”这一类非零，值为 $2$。
 
+---
+
+## §2 一般 Fréchet 微分与二阶、k 阶导数（P9–P11）
+
+### 2.1 Déf 11.3.12 赋范空间上的 Fréchet 可微（P9–P10）
+
+> [!tip] 💡 直白讲：为什么要离开 ℝᵐ
+> 要对 $Df$ 再求导，就得面对一个事实：$Df$ 的取值不在 $\mathbb{R}^n$ 里，而在“线性映射的空间” $\mathcal{L}(\mathbb{R}^m,\mathbb{R}^n)$ 里。所以第 1 篇“从 $\mathbb{R}^m$ 到 $\mathbb{R}^n$”的定义不够用了，需要一个对**任意向量空间之间的映射**都适用的微分定义。原稿的办法是：定义域只要有范数（才能说“$\|h\|$ 很小”和“比 $\|h\|$ 小得多”），目标空间只要能谈“趋于 $0$”（有拓扑），而且极限唯一（Hausdorff（豪斯多夫）性质）。定义的骨架与第 1 篇完全相同：增量 = 连续线性部分 + 高阶小余项。
+
+> [!note] 📘 Déf 11.3.12（Fréchet 可微）
+> 设 $E$ 为**赋范向量空间**（*espace vectoriel normé*：带范数 $\|\cdot\|$ 的实向量空间），$F$ 为 **Hausdorff 拓扑向量空间**（*espace vectoriel topologique séparé*：带拓扑、使加法与数乘连续的实向量空间，且任意两个不同点有不相交的邻域，因而极限唯一），$f:E\to F$，$a\in E$。若存在**连续线性映射** $L:E\to F$，使对所有 $h\in E$
+>
+> $$
+> f(a+h)=f(a)+L(h)+o(\|h\|),
+> $$
+>
+> 则称 $f$ 在 $a$ 处**Fréchet（弗雷歇）可微**。原稿 P10 页首给出等价写法：
+>
+> $$
+> \lim_{h\to0}\frac{f(a+h)-f(a)-L(h)}{\|h\|}=0,
+> $$
+>
+> 〔编者补充〕精确含义：取 $h\ne0$，对 $0_F$ 的每个邻域 $W$，存在 $\delta>0$，使 $0<\|h\|<\delta\Rightarrow\frac{f(a+h)-f(a)-L(h)}{\|h\|}\in W$。这里只用到“$F$ 中向量除以正实数”，不需要 $F$ 有范数。
+> 这样的 $L$ 唯一，记作 $Df(a)$。原稿接着写 $Df:x\mapsto Df(x)$，$Df:E\to\mathcal{L}(E,F)$，其中 $\mathcal{L}(E,F)$ 为 $E\to F$ 的连续线性映射全体。〔E2〕准确地说，$Df$ 只定义在 $f$ 的可微点集上；“$Df:E\to\mathcal{L}(E,F)$”要求 $f$ 处处可微。
+
+> [!info] 📐 命题 2.1（Fréchet 导数唯一）
+> 在 Déf 11.3.12 的设定下，若 $L_1,L_2$ 都满足定义，则 $L_1=L_2$。（陈述来自原稿 P10：*L'application L est unique, et est notée Df(a)*；证明为讲义补证。）
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：照搬[[11-01-多元函数的微分与基本性质#1.6 Prop 11.1.3 唯一性（P2–P3）|第 1 篇 Prop 11.1.3]] 的**射线论证**：两式相减得 $(L_1-L_2)(h)/\|h\|\to0$；沿射线 $h=tv$（$t\downarrow0$），左边是与 $t$ 无关的常向量，它的极限只能是它自己，于是它等于 $0$。
+> - *为什么会这么想*：线性映射沿射线的比值不随 $t$ 变化（齐次性），这一点与空间维数无关；$E$ 是整个空间，射线 $tv$ 总是允许的增量（相当于每个点都是内点）。
+> - *为什么不选别的路*：第 1 篇写成矩阵逐列比较的做法依赖坐标，一般 $E$ 可能是无穷维的，没有有限基可用。
+>
+> **避坑**
+> - *坑 1：在 $F$ 上用范数*。
+>   - *为什么容易踩*：第 1 篇习惯写 $\|L(h)\|/\|h\|\to0$。
+>   - *踩了会怎样*：一般 Hausdorff 拓扑向量空间没有范数，这样写没有意义。
+>   - *怎么避开*：用“落入 $0_F$ 的任意邻域”表述极限；相减时用拓扑向量空间中“两个趋于 $0$ 的量之差趋于 $0$”（减法连续）。
+> - *坑 2：忘了 Hausdorff 的作用*。
+>   - *为什么容易踩*：“常数列的极限就是它自己”太显然。
+>   - *踩了会怎样*：在非 Hausdorff 空间里，一个常数列可以“收敛到”很多点。例 2.1-3 中目标空间取平凡拓扑（只有 $\varnothing$ 与全空间两个开集），任何 $L$ 都满足定义，唯一性彻底失效。
+>   - *怎么避开*：明确写出“$F$ Hausdorff ⇒ 极限唯一 ⇒ 常向量 $=0$”。
+
+**证明.**〔补证〕设 $L_1,L_2$ 都满足定义，记 $r_k(h)=f(a+h)-f(a)-L_k(h)$。对 $h\ne0$，
+$$
+\frac{(L_1-L_2)(h)}{\|h\|}=\frac{r_2(h)}{\|h\|}-\frac{r_1(h)}{\|h\|}\xrightarrow[h\to0]{}0_F,
+$$
+因为 $F$ 中减法连续，两个趋于 $0_F$ 的量之差仍趋于 $0_F$。固定 $v\ne0$，取 $h=tv$（$t>0$，$t\to0$）。由线性，左边等于 $\frac{t(L_1-L_2)(v)}{t\|v\|}=\frac{(L_1-L_2)(v)}{\|v\|}$，与 $t$ 无关。
+↳ *为什么*：一个常向量 $c$ 作为“$t\to0$ 时的极限”收敛到 $0_F$；常数列也收敛到 $c$。$F$ Hausdorff，极限唯一，故 $c=0_F$。
+所以 $(L_1-L_2)(v)=0$ 对一切 $v\ne0$ 成立；$v=0$ 时由线性自明。故 $L_1=L_2$。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：射线论证（[[11-01-多元函数的微分与基本性质#1.6 Prop 11.1.3 唯一性（P2–P3）|第 1 篇 Prop 11.1.3]]）+ Hausdorff 极限唯一。
+> **可迁移**：§2.2 起目标空间换成 $\mathcal{L}(E,F)$，那时用算子范数，射线论证照样成立。凡是“某个对象由极限条件唯一确定”的结论，都要检查极限唯一的来源。
+> **小结**：Fréchet 导数若存在则唯一，记号 $Df(a)$ 有意义；需要的是“$E$ 上有范数、$F$ Hausdorff”。
+
+> [!example] 🧪 例 2.1-1（正例：回到第 1 篇）
+> **想法**：取 $E=\mathbb{R}^m$、$F=\mathbb{R}^n$（都用欧氏范数，拓扑由范数给出，Hausdorff），检查定义是否退化为[[11-01-多元函数的微分与基本性质#1.1 Déf 11.1.1 微分（P1）|第 1 篇的 Déf 11.1.1]]。
+> **演算**：$\mathbb{R}^n$ 中“落入 $0$ 的每个邻域”就是“范数趋于 $0$”，所以条件就是 $\|f(a+h)-f(a)-Lh\|/\|h\|\to0$；有限维中线性映射自动连续（[[11-01-多元函数的微分与基本性质#1.2 Landau 记号与滤子基 · 分量判据 · 线性映射有界（P1）|第 1 篇 §1.2]] 的 Ex）。所以两者完全一致。例如 $f(x,y)=x^2y$，$Df(x,y)[h]=2xy\,h_1+x^2h_2$（原稿 P10 Exemple 第一行）。
+> **看点**：新定义是旧定义的推广，旧结论（链式法则、唯一性等）都可以照搬到新框架。
+
+> [!example] 🧪 例 2.1-2（正例：非交换的矩阵平方）
+> **想法**：$E=F=M_n(\mathbb{R})$（$n\times n$ 实矩阵，取算子范数 $\|X\|=\|X\|_{\mathrm{op}}$，满足 $\|XY\|\le\|X\|\,\|Y\|$），$f(X)=X^2$。没有“坐标公式”可套，只能按定义展开；要小心矩阵乘法不交换。
+> **演算**：$(X+H)^2-X^2=XH+HX+H^2$。线性部分 $H\mapsto XH+HX$，连续（$\|XH+HX\|\le2\|X\|\,\|H\|$）；余项 $\|H^2\|\le\|H\|^2=o(\|H\|)$。所以 $Df(X)[H]=XH+HX$。
+> **看点**：若写成 $2XH$ 就错了：$XH$ 与 $HX$ 一般不同。$n=1$ 时退化为 $2xh$。
+
+> [!danger] ✗ 例 2.1-3（边界例：目标空间不 Hausdorff，导数不唯一）
+> **想法**：Hausdorff 是唯一性证明里唯一用到的拓扑性质。去掉它看看。
+> **演算**：取 $F=\mathbb{R}$ 配**平凡拓扑**（只有 $\varnothing$ 与 $\mathbb{R}$ 两个开集；加法、数乘仍连续，但不 Hausdorff）。$0_F$ 的唯一邻域是 $\mathbb{R}$ 本身，于是**任何**量都“趋于 $0$”。对 $f(x)=x$（$E=\mathbb{R}$），任何线性映射 $L(h)=ch$ 都满足定义，导数不唯一。
+> **看点**：原稿要求 *séparé* 不是装饰，它保证 $Df(a)$ 这个记号有意义。
+
+> [!danger] ✗ 例 2.1-4（边界例：线性但不连续，不是 Fréchet 可微）
+> **想法**：定义要求 $L$ **连续**。在无穷维中，线性映射可以不连续（有限维中不会，[[11-01-多元函数的微分与基本性质#1.2 Landau 记号与滤子基 · 分量判据 · 线性映射有界（P1）|第 1 篇 §1.2]]）。这样的映射本身是不是自己的导数？
+> **演算**：$E=c_{00}$（只有有限个非零项的实数列），范数 $\|x\|_\infty=\max_k\lvert x_k\rvert$，$f(x)=\sum_kx_k$，$F=\mathbb{R}$。$f$ 线性，但 $x^{(N)}=(1,\dots,1,0,\dots)$（$N$ 个 $1$）满足 $\|x^{(N)}\|_\infty=1$、$f(x^{(N)})=N$，所以 $f$ 在单位球上无界；具体地，$h_N:=x^{(N)}/N$ 满足 $\|h_N\|_\infty=\frac1N\to0$，而 $f(h_N)=1\not\to0=f(0)$，所以 $f$ 在 $0$ 不连续。若 $f$ 在 $0$ 处 Fréchet 可微，导数为连续线性 $L$，则 $f-L$ 线性且是 $o(\|h\|)$，由命题 2.1 的射线论证 $f-L=0$，$f=L$ 连续，矛盾。所以 $f$ 处处不 Fréchet 可微。
+> **看点**：要求 $L$ 连续，才能保证“可微 ⇒ 连续”这类基本性质在无穷维中仍然成立。
+
+> [!example] 📝 例题 2.1-A（运用：无穷维中的 Fréchet 导数）
+> 设 $E=C([0,1])$（$[0,1]$ 上的连续实函数），范数 $\|g\|_\infty=\max_{[0,1]}\lvert g\rvert$；$\Phi:E\to\mathbb{R}$，$\Phi(g)=\int_0^1g(s)^2\,ds$。求 $D\Phi(g)$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：照例 2.1-2 的办法展开 $\Phi(g+h)-\Phi(g)$，分出对 $h$ 线性的部分，估计余项。
+> - *为什么会这么想*：唯一性（命题 2.1）保证“任何满足定义的线性映射就是那个导数”，所以展开法合法，不需要坐标或偏导。
+> - *为什么不选别的路*：$E$ 无穷维，没有偏导数可算，[[11-01-多元函数的微分与基本性质#1.9 Prop 11.1.6 可微 ⇒ 偏导存在，且微分 = 偏导行向量（P4）|第 1 篇 §1.9]] 的“偏导排成行向量”根本用不上。
+>
+> **避坑**
+> - *坑 1：忘记验证线性部分连续*。
+>   - *为什么容易踩*：有限维中这一步自动成立，已经不再检查。
+>   - *踩了会怎样*：例 2.1-4 说明不连续的线性映射不能当导数，漏掉这一步答案不完整。
+>   - *怎么避开*：给出 $\lvert L(h)\rvert\le C\|h\|$ 的估计。
+> - *坑 2：余项用错范数估计*。
+>   - *为什么容易踩*：$\int h^2$ 看起来像“$\|h\|^2$”，但它是另一种范数的平方：$L^2$ 范数 $\|h\|_{L^2}:=\big(\int_0^1h^2\,ds\big)^{1/2}$（也是 $C([0,1])$ 上的一个范数，但不是本题给定的 $\|\cdot\|_\infty$）。
+>   - *踩了会怎样*：如果拿 $L^2$ 范数和 $\|\cdot\|_\infty$ 混着比较而不说明关系，估计没有依据：无穷维中两者不等价（例如 $h_n(s)=\max(0,1-ns)$ 有 $\|h_n\|_\infty=1$，而 $\|h_n\|_{L^2}^2=\frac{1}{3n}\to0$）。
+>   - *怎么避开*：用 $\int_0^1h^2\le\|h\|_\infty^2$，统一回到 $E$ 的范数。
+
+**解.**
+$$
+\Phi(g+h)-\Phi(g)=\int_0^1\big(2g h+h^2\big)\,ds=\underbrace{2\int_0^1g\,h\,ds}_{L(h)}+\underbrace{\int_0^1h^2\,ds}_{r(h)}.
+$$
+$L$ 对 $h$ 线性，且 $\lvert L(h)\rvert\le2\|g\|_\infty\|h\|_\infty$，连续。余项 $0\le r(h)\le\|h\|_\infty^2=o(\|h\|_\infty)$。
+↳ *为什么*：两个估计都回到 $E$ 的范数 $\|\cdot\|_\infty$（坑 2）。
+由命题 2.1，$D\Phi(g)[h]=2\int_0^1g\,h\,ds$。例如 $g\equiv1$、$h(s)=s$：$D\Phi(1)[h]=2\cdot\frac12=1$；核对 $\Phi(1+0.01s)-\Phi(1)=0.02\cdot\frac12+10^{-4}\cdot\frac13\approx0.0100333$，线性主部 $0.01$ ✓。
+
+> [!summary] 🔁 解题后总结
+> **方法**：展开 + 线性部分有界 + 余项二阶小 + 唯一性定论（与[[11-01-多元函数的微分与基本性质#1.6 Prop 11.1.3 唯一性（P2–P3）|第 1 篇例题 1.6-A]] 同一套路）。
+> **可迁移**：变分法里的“泛函的变分”就是这种 Fréchet 导数；§2.2 对 $Df$ 再求导时，也用同样的展开法。
+> **小结**：Fréchet 导数的定义不依赖坐标，在无穷维空间里同样可以计算。
+
+### 2.2 Déf 11.3.13 二阶 Fréchet 导数 D²f 与 Rq ①②（P10）
+
+> [!tip] 💡 直白讲：对“导数机器”再求导
+> 若 $f$ 在 $a$ 附近处处可微，$Df$ 就是一台新机器：输入一个点 $x$，输出一个线性映射 $Df(x)\in\mathcal{L}(E,F)$。$\mathcal{L}(E,F)$ 也是一个向量空间，而且有算子范数，所以可以对 $Df$ 套用 §2.1 的定义：看 $Df(a+h)-Df(a)$ 能否被一个对 $h$ 线性的东西 $T[h]$ 逼近。这个 $T$ 就是二阶导数。它“吃”一个方向 $h$，吐出一个线性映射 $T[h]$；这个线性映射再“吃”一个方向，才吐出 $F$ 中的向量。两次“吃”加起来，等价于一台**同时吃两个方向的双线性机器**，这就是 Rq ② 的识别。
+
+> [!note] 📘 Déf 11.3.13（二阶 Fréchet 导数）
+> 〔E3〕从这里起**假设 $E,F$ 都是实赋范空间**（不要求**完备**（*complet*：每个 Cauchy 列都收敛）；本篇的论证用不到完备性），$\mathcal{L}(E,F)$ 配算子范数 $\|L\|_{\mathrm{op}}:=\sup_{\|v\|\le1}\|L(v)\|$。设 $f$ 在 $a$ 的某个邻域内处处 Fréchet 可微〔E2〕。若映射 $Df:x\mapsto Df(x)\in\mathcal{L}(E,F)$ 在 $a$ 处 Fréchet 可微，则称
+>
+> $$
+> D^2f(a):=D(Df)(a)\in\mathcal{L}\big(E,\mathcal{L}(E,F)\big)
+> $$
+>
+> 为 $f$ 在 $a$ 的**二阶 Fréchet 导数**（*dérivée seconde de Fréchet*）。等价地，它是唯一满足下式的 $T\in\mathcal{L}(E,\mathcal{L}(E,F))$：
+>
+> $$
+> \big\|Df(a+h)-Df(a)-T[h]\big\|_{\mathrm{op}}=o(\|h\|).
+> $$
+>
+> **Rq（原稿）** ① $Df:E\to\mathcal{L}(E,F)$，$a\mapsto Df(a)$。② $D(Df)(a)\in\mathcal{L}(E,\mathcal{L}(E,F))=\mathcal{L}(E,E;F)$，后者是 $E\times E\to F$ 的连续**双线性映射**（对每个变量分别线性）全体（原稿注 *voir Prop 9.21 双线性形式*，指前面章节的命题）。
+> **槽位约定**：$D^2f(a)[u,v]:=\big(D(Df)(a)[u]\big)[v]$。**第一个槽 $u$ 是“对 $Df$ 求导的方向”（外层、最后一次求导），第二个槽 $v$ 是“$Df$ 本身吃的方向”（内层）。**
+
+> [!info] 📐 命题 2.2（Rq ② 的识别是等距同构）〔编者补充〕
+> 映射 $\Psi:\mathcal{L}(E,\mathcal{L}(E,F))\to\mathcal{L}^2(E,F)$，$\Psi(T)(u,v):=T[u][v]$ 是线性双射，并且 $\|\Psi(T)\|=\|T\|_{\mathrm{op}}$。这正是**等距同构**（*isométrie*：保持范数的线性双射）的定义，所以两个空间可以视为同一个空间，其中双线性映射的范数定义为 $\|B\|:=\sup_{\|u\|,\|v\|\le1}\|B(u,v)\|$（$B$ 连续 $\iff\|B\|<\infty$）。
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：正向：$T[u][v]$ 对 $u$ 线性（$T$ 线性）、对 $v$ 线性（$T[u]$ 线性），再算范数。反向：给定双线性 $B$，令 $T[u]:=B(u,\cdot)$。
+> - *为什么会这么想*：“先吃 $u$ 得一台机器，再吃 $v$”与“同时吃 $(u,v)$”只是同一个对象的两种读法，就像二元函数 $g(u,v)$ 也可以看成“$u\mapsto g(u,\cdot)$”。
+> - *为什么不选别的路*：在 $\mathbb{R}^m$ 上可以用矩阵 $m\times m$ 直接对应，但一般赋范空间未必有有限基，无法用固定大小的有限矩阵处理任意 $E$；而且等距这一点（范数完全相同）用上确界交换一步就能看出，不需要坐标。
+>
+> **避坑**
+> - *坑：只证线性双射，忘了连续性/范数*。
+>   - *为什么容易踩*：代数上的对应一眼就能看出，容易就此停笔。
+>   - *踩了会怎样*：$\mathcal{L}$ 中的元素要求连续；若不证明 $\Psi(T)$ 的范数有限、反向的 $T$ 也连续，对应可能把连续对象送到不连续对象，后续的“$o(\|h\|)$”估计就没有依据。
+>   - *怎么避开*：直接证明两边范数相等，连续性随之而来。
+
+**证明.**〔补证〕$T[u][v]$ 对 $u$ 线性（因 $T$ 线性、而 $\mathcal{L}(E,F)$ 中的运算逐点进行），对 $v$ 线性（因 $T[u]\in\mathcal{L}(E,F)$）。范数：
+$$
+\|\Psi(T)\|=\sup_{\|u\|\le1}\Big(\sup_{\|v\|\le1}\|T[u][v]\|\Big)=\sup_{\|u\|\le1}\|T[u]\|_{\mathrm{op}}=\|T\|_{\mathrm{op}}.
+$$
+↳ *为什么*：两个上确界可以分步取，内层恰好是 $T[u]$ 的算子范数，外层恰好是 $T$ 的算子范数。
+反向：任给连续双线性 $B$，令 $T[u]:=B(u,\cdot)$。$\|T[u]\|_{\mathrm{op}}\le\|B\|\,\|u\|$，所以 $T[u]\in\mathcal{L}(E,F)$，$T$ 线性且 $\|T\|_{\mathrm{op}}\le\|B\|$，$\Psi(T)=B$。$\Psi$ 显然线性；等距 ⇒ 单射。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：**柯里化**（currying：把“吃两个变量”拆成“先吃一个、返回一台吃另一个的机器”）+ 上确界分步取。
+> **可迁移**：§2.5 的 $\mathcal{L}(E,\mathcal{L}^{k-1}(E,F))\cong\mathcal{L}^k(E,F)$ 是同一证明的归纳版；§3.1 证明对称性时，在 $D^2f(a)$ 的“双线性”与“$z\mapsto B[z,\cdot]$”两种读法之间来回切换。
+> **小结**：$D^2f(a)$ 既可以看成“线性映射的线性映射”，也可以看成连续双线性映射 $E\times E\to F$，范数相同。
+
+> [!example] 🧪 例 2.2-1（正例：二次型的二阶导数）
+> **想法**：$f(x)=x^TAx$（$A$ 为 $m\times m$ 实矩阵，不必对称）。先求 $Df(x)$，再按定义对 $x\mapsto Df(x)$ 求导。小心 $A$ 不对称时不能写成 $2Ax$。
+> **演算**：$(x+h)^TA(x+h)-x^TAx=x^T(A+A^T)h+h^TAh$，所以 $Df(x)[h]=x^T(A+A^T)h$（[[11-01-多元函数的微分与基本性质#1.6 Prop 11.1.3 唯一性（P2–P3）|第 1 篇例题 1.6-A]] 的推广）。$Df(x+u)-Df(x)=u^T(A+A^T)(\cdot)$，对 $u$ 线性，余项恒为 $0$。所以 $D^2f(x)[u,v]=u^T(A+A^T)v$，与 $x$ 无关。例如 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$（$f=x_1x_2$）：$D^2f[u,v]=u_1v_2+u_2v_1$。
+> **看点**：即使 $A$ 不对称，$D^2f(x)$ 也是**对称**的双线性型 $A+A^T$。这是 §3.1 对称性定理的第一个迹象。
+
+> [!example] 🧪 例 2.2-2（正例：矩阵平方的二阶导数）
+> **想法**：接例 2.1-2，$Df(X)[K]=XK+KX$。把它看作 $X\mapsto Df(X)\in\mathcal{L}(M_n,M_n)$，再求导。
+> **演算**：$Df(X+H)[K]-Df(X)[K]=HK+KH$，对 $H$ 线性，余项为 $0$。所以 $D^2f(X)[H,K]=HK+KH$。范数：$\|HK+KH\|\le2\|H\|\,\|K\|$，取 $H=K=I$ 得 $\|2I\|=2$，故 $\|D^2f(X)\|=2$（命题 2.2 的范数）。
+> **看点**：$HK+KH$ 关于 $H,K$ 对称，虽然 $HK\ne KH$。一元时它就是 $f''=2$。
+
+> [!danger] ✗ 例 2.2-3（边界例：$Df$ 处处存在，但在一点不可微）
+> **想法**：二阶导数要求 $Df$ 本身可微。找一个一阶导数“有尖角”的函数。
+> **演算**：$E=F=\mathbb{R}$，$f(x)=x\lvert x\rvert$。$Df(x)[h]=2\lvert x\rvert h$，即 $Df(x)$ 由数 $2\lvert x\rvert$ 表示；$x\mapsto2\lvert x\rvert$ 在 $0$ 处不可微（左右导数 $\mp2$），所以 $D^2f(0)$ 不存在，而 $D^2f(x)$（$x\ne0$）存在且为 $2\operatorname{sgn}(x)\,uv$。
+> **看点**：“一阶可微”不传递给二阶，二阶要单独检查。
+
+> [!danger] ✗ 例 2.2-4（边界例：$Df$ 只在一点有定义〔E2〕）
+> **想法**：Déf 11.3.13 要求 $Df$ 在 $a$ 的**邻域**内有定义。如果 $f$ 只在 $a$ 一点可微呢？
+> **演算**：$f(x)=x^2\cdot\mathbf{1}_{\mathbb{Q}}(x)$（$x$ 为有理数时 $x^2$，否则 $0$）。$\lvert f(h)\rvert\le h^2$，所以 $f$ 在 $0$ 可微，$Df(0)=0$。但在任何 $x\ne0$ 处 $f$ 不连续（有理点附近的无理点函数值为 $0$，反之亦然），因而不可微。于是 $Df$ 只在 $\{0\}$ 上有定义，“对 $Df$ 在 $0$ 求导”无从谈起。
+> **看点**：原稿 P10 由“在 $a$ 可微”直接写出 $Df:E\to\mathcal{L}(E,F)$，这正是 E2 要补的前提。
+
+> [!example] 📝 例题 2.2-A（运用命题 2.2：从二阶导数的范数得到二阶增量估计）
+> 设 $f(x)=x^TAx$，$A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$。(1) 写出 $D^2f(x)$ 作为双线性映射，并求它的范数（$\mathbb{R}^2$ 取欧氏范数）。(2) 证明对任意 $x,u$：$\|Df(x+u)-Df(x)\|_{\mathrm{op}}\le\|D^2f\|\,\|u\|_2$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：用例 2.2-1：$D^2f(x)[u,v]=u^TSv$，$S=A+A^T$。双线性型 $u^TSv$ 的范数是 $S$ 的算子范数，而**实对称**矩阵的算子范数是特征值绝对值的最大值（下面的“解”里补出理由）。
+> - *为什么会这么想*：命题 2.2 说双线性范数等于 $\mathcal{L}(E,\mathcal{L}(E,F))$ 中的算子范数；而 $\sup_{\|u\|,\|v\|\le1}\lvert u^TSv\rvert=\sup_{\|u\|\le1}\|Su\|_2$。
+> - *为什么不选别的路*：直接对 $u,v$ 两个变量做约束优化也行，但化成“矩阵的算子范数”后可以用特征值一步算出。
+>
+> **避坑**
+> - *坑：用 $A$ 而不是 $A+A^T$*。
+>   - *为什么容易踩*：$f$ 的表达式里只出现 $A$。
+>   - *踩了会怎样*：$\|A\|_{\mathrm{op}}\approx3.65$，与正确值 $\|S\|_{\mathrm{op}}$ 不同，估计会错；而且 $A$ 不对称，不能用“特征值绝对值最大”求范数：$A$ 是上三角阵，特征值是对角元 $1,3$，最大为 $3$，可 $\|A\|_{\mathrm{op}}\approx3.65\ne3$（$\|A\|_{\mathrm{op}}^2$ 是 $A^TA=\begin{pmatrix}1&2\\2&13\end{pmatrix}$ 的最大特征值 $7+\sqrt{40}\approx13.32$）。
+>   - *怎么避开*：先按定义求出 $D^2f$，再谈范数；用特征值求范数前先确认矩阵对称。
+
+**解.** (1) $S=A+A^T=\begin{pmatrix}2&2\\2&6\end{pmatrix}$，$D^2f(x)[u,v]=u^TSv=2u_1v_1+2u_1v_2+2u_2v_1+6u_2v_2$。$S$ 的特征方程 $\det(S-\lambda I)=(2-\lambda)(6-\lambda)-4=\lambda^2-8\lambda+8=0$，特征值 $\lambda_\pm=4\pm2\sqrt2$（都为正）。
+**为什么对称矩阵的算子范数等于 $\max\lvert\lambda_i\rvert$**：实对称矩阵可以正交对角化（**谱定理**，*théorème spectral*）：$S=Q\Lambda Q^T$，$\Lambda=\operatorname{diag}(\lambda_1,\lambda_2)$，$Q$ 为正交矩阵（$Q^TQ=I$，列是单位正交的特征向量）。正交矩阵保长度：$\|Qw\|_2^2=w^TQ^TQw=\|w\|_2^2$。于是 $\|Su\|_2=\|\Lambda Q^Tu\|_2\le\max_i\lvert\lambda_i\rvert\,\|Q^Tu\|_2=\max_i\lvert\lambda_i\rvert\,\|u\|_2$，取 $u$ 为对应最大 $\lvert\lambda_i\rvert$ 的单位特征向量时取等。所以
+$$
+\|D^2f(x)\|=\sup_{\|u\|_2,\|v\|_2\le1}\lvert u^TSv\rvert=\|S\|_{\mathrm{op}}=4+2\sqrt2\approx6.828.
+$$
+↳ *为什么*：对固定 $u$，$\sup_{\|v\|\le1}\lvert u^TSv\rvert=\sup_{\|v\|\le1}\lvert\langle Su,v\rangle\rvert=\|Su\|_2$（Cauchy–Schwarz，$v=Su/\|Su\|_2$ 时取等）；再对 $u$ 取上确界得 $\|S\|_{\mathrm{op}}$，这正是命题 2.2 的“上确界分步取”。
+(2) $Df(x+u)-Df(x)=u^TS(\cdot)=D^2f[u,\cdot]$（余项恒为 $0$），所以 $\|Df(x+u)-Df(x)\|_{\mathrm{op}}=\|D^2f[u,\cdot]\|_{\mathrm{op}}\le\|D^2f\|\,\|u\|_2=(4+2\sqrt2)\|u\|_2$。
+
+> [!summary] 🔁 解题后总结
+> **方法**：双线性型 $u^TSv$ 的范数 = $\|S\|_{\mathrm{op}}$；对称矩阵取特征值绝对值最大者。
+> **可迁移**：[[11-03-多元函数极值与曲面切平面|第 3 篇]]判定极值时要看 Hessian 的特征值；§4 的 Lagrange 余项估计要用 $\sup\|D^2f\|$ 控制二阶增量。
+> **小结**：命题 2.2 让“二阶导数有多大”有了明确的数值含义。
+
+### 2.3 Exemple 原稿例 x²y 的 Df 与 D²f 及 Rappel（P10）
+
+> [!tip] 💡 直白讲：怎么具体算 D²f[u,v]
+> 定义给出的是“存在一个 $T$ 使误差为 $o(\|h\|)$”，并没有说怎么找 $T$。原稿 P10 的做法是：**固定 $v$**，把 $Df(x)[v]$ 看成点 $x$ 的实值函数（就是沿 $v$ 的方向导数），再沿 $u$ 方向对它求一元导数。原稿 P10 先列出 Exemple $x^2y$ 的题面与方框结果，随后才写 Rappel（复习）解释算法：一阶的 $Df(a)[u]$ 本来就是 $t\mapsto f(a+tu)$ 在 $t=0$ 的导数，二阶只是把这件事再做一遍。讲义如实调整了顺序：先放 Rappel，再把算法写成命题 2.3，最后在例 2.3-1 完成原稿例子的计算（原稿题面与结果在例 2.3-1 中逐项注明）。
+
+> [!note] 📘 Rappel（P10，沿直线求导）
+> 若 $f:\mathbb{R}^2\to\mathbb{R}$ 在 $a$ 可微，则（[[11-01-多元函数的微分与基本性质#1.12 Rq 方向导数（P5 页尾）与可微性阶梯第 2–4 级|第 1 篇 §1.12]]）
+>
+> $$
+> Df(a)[u]=\frac{d}{dt}f(a_1+tu_1,\,a_2+tu_2)\Big|_{t=0}=\Big(\frac{\partial f}{\partial x}(a_1+tu_1,a_2+tu_2)\,u_1+\frac{\partial f}{\partial y}(a_1+tu_1,a_2+tu_2)\,u_2\Big)\Big|_{t=0}=\frac{\partial f}{\partial x}(a)u_1+\frac{\partial f}{\partial y}(a)u_2.
+> $$
+>
+> 〔E4〕原稿中间一行第二项的第一个实参误写作 $a_1+tu_2$，应为 $a_1+tu_1$：两项必须在同一点 $a+tu$ 求值。代入 $t=0$ 后笔误消失，最终结果正确。（中间一行用链式法则，需要 $f$ 在直线上各点可微，例如 $f\in C^1$；最左与最右两端相等只需 $f$ 在 $a$ 可微。）
+
+> [!info] 📐 命题 2.3（逐方向求二阶导数）〔编者补充〕
+> 设 $E,F$ 为赋范空间，$f$ 在 $a$ 的邻域内可微，且 $D^2f(a)$ 存在。则对任意 $u,v\in E$，
+>
+> $$
+> D^2f(a)[u,v]=\frac{d}{dt}\Big(Df(a+tu)[v]\Big)\Big|_{t=0}.
+> $$
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：把 $t\mapsto Df(a+tu)[v]$ 写成复合：先 $t\mapsto Df(a+tu)$（值在 $\mathcal{L}(E,F)$），再用“在 $v$ 处取值”的映射 $\mathrm{ev}_v:L\mapsto L[v]$ 送到 $F$。$\mathrm{ev}_v$ 是连续线性映射，求导时可以直接“穿过去”。
+> - *为什么会这么想*：要求的是 $D^2f(a)[u]$ 这个线性映射在 $v$ 处的值，“取值”本身就是一个线性操作；连续线性映射的导数是它自己，链式法则把问题化成 $D(Df)(a)[u]$。
+> - *为什么不选别的路*：也可以直接写差商并用定义的余项估计，这其实就是把链式法则的证明展开一次。用 $\mathrm{ev}_v$ 的写法更短，而且同一写法在 §2.5、§4.4 会原样用于 $k$ 阶。
+>
+> **避坑**
+> - *坑：把命题当成存在性判据*。
+>   - *为什么容易踩*：右边的一元导数往往很好算，算出来就以为 $D^2f(a)$ 存在。
+>   - *踩了会怎样*：命题的前提是 $D^2f(a)$ **已经存在**。右边对每对 $u,v$ 存在并不保证 $D^2f(a)$ 存在。例如 $f(x,y)=\frac{x^2y^2}{x^2+y^2}$（$f(0)=0$）：$Df(tu)[v]=t\,Df(u)[v]$（$\partial_xf,\partial_yf$ 是一次齐次函数），所以右边对任意 $u,v$ 都存在，等于 $Df(u)[v]$；可它对 $u$ 不是线性的（$Df(e_1+e_2)[e_1]=\frac12$，而 $Df(e_1)[e_1]+Df(e_2)[e_1]=0$），所以不可能来自任何双线性 $D^2f(0)$，$D^2f(0)$ 不存在。
+>   - *怎么避开*：先用别的方法确认 $D^2f(a)$ 存在（例如 $Df$ 的各系数函数偏导连续，用[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]），再用本命题计算。
+
+**证明.**〔补证〕令 $\gamma(t)=a+tu$，$\mathrm{ev}_v(L)=L[v]$。$\mathrm{ev}_v:\mathcal{L}(E,F)\to F$ 线性，且 $\|\mathrm{ev}_v(L)\|\le\|L\|_{\mathrm{op}}\|v\|$，连续。对 $t\ne0$，
+$$
+\frac{Df(a+tu)[v]-Df(a)[v]}{t}=\mathrm{ev}_v\Big(\frac{Df(a+tu)-Df(a)}{t}\Big)=\mathrm{ev}_v\Big(D^2f(a)[u]+\frac{R(tu)}{t}\Big),
+$$
+其中 $R(z):=Df(a+z)-Df(a)-D^2f(a)[z]$，$\|R(z)\|_{\mathrm{op}}=o(\|z\|)$。
+↳ *为什么*：$\|R(tu)/t\|_{\mathrm{op}}=o(\lvert t\rvert)/\lvert t\rvert\to0$（$u\ne0$；$u=0$ 时 $R(0)=0$），而 $\mathrm{ev}_v$ 连续，所以右边趋于 $\mathrm{ev}_v(D^2f(a)[u])=D^2f(a)[u,v]$。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：**固定一个槽，用“取值”这个连续线性映射把算子值问题降为向量值问题**。
+> **可迁移**：§2.4 用它证明 $H_{ij}=\partial_i\partial_jf$；§2.5 推广为 $D^kf(a)[u,h_2,\dots,h_k]=\frac{d}{dt}D^{k-1}f(a+tu)[h_2,\dots,h_k]\big|_{t=0}$；§4.4 用它算 $\varphi^{(k)}$。
+> **小结**：$D^2f(a)$ 存在时，$D^2f(a)[u,v]$ 就是“沿 $v$ 的方向导数”再沿 $u$ 求方向导数。
+
+> [!example] 🧪 例 2.3-1（原稿 Exemple：$x^2y$ 的 $Df$ 与 $D^2f$）
+> **想法**：先确认 $D^2f$ 存在，再用命题 2.3 计算。原稿直接计算，存在性这里补上。
+> **演算**：$Df(x,y)[h]=\frac{\partial f}{\partial x}h_1+\frac{\partial f}{\partial y}h_2=2xy\,h_1+x^2h_2$。**存在性**：$Df(x,y)$ 由行向量 $(2xy,\ x^2)$ 表示；在 $\mathcal{L}(\mathbb{R}^2,\mathbb{R})$ 上，算子范数等于行向量的欧氏范数（[[11-01-多元函数的微分与基本性质#2.4 (TD-4) 方向导数与梯度|第 1 篇 §2.4]]），所以 $Df$ 可以看成 $\mathbb{R}^2\to\mathbb{R}^2$ 的映射 $(x,y)\mapsto(2xy,x^2)$。两个分量的偏导都是多项式、连续，由[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] 与 Prop 11.1.4，$Df$ 处处可微，$D^2f$ 处处存在。**计算**（原稿 P10 末行）：
+>
+> $$
+> Df(x+tu_1,y+tu_2)[v]=2(x+tu_1)(y+tu_2)v_1+(x+tu_1)^2v_2\ \xrightarrow{\ \frac{d}{dt}\big|_{t=0}\ }\ 2u_1yv_1+2xu_2v_1+2xu_1v_2.
+> $$
+>
+> 所以 $D^2f(x,y)[u,v]=2y\,u_1v_1+2x(u_1v_2+u_2v_1)$（原稿 P10 方框结果，P11 首行写作 $(2yu_1+2xu_2)v_1+2xu_1v_2$）。数值核对：$(x,y)=(0.7,-1.3)$、$u=(0.3,-0.5)$、$v=(1.1,0.4)$ 时，中心差商与公式都给出 $-1.46$。
+> **看点**：结果关于 $u,v$ 对称；$D^2f$ 随点 $(x,y)$ 变化，因为 $f$ 是三次的。
+
+> [!danger] ✗ 例 2.3-2（边界例：$(1,1)$ 处的二阶导数与“沿一条线”的二阶导数）
+> **想法**：$D^2f(a)$ 是**双线性**对象，两个槽可以放不同方向；只沿一条直线 $a+tu$ 求两次导，只能得到 $u=v$ 的“对角”信息。
+> **演算**：$x^2y$ 在 $a=(1,1)$：$D^2f(a)[u,v]=2u_1v_1+2(u_1v_2+u_2v_1)$。沿直线 $\varphi(t)=f(a+tu)=(1+tu_1)^2(1+tu_2)$，$\varphi''(0)=2u_1^2+4u_1u_2=D^2f(a)[u,u]$。只知道 $u\mapsto\varphi''(0)$ 这一个二次式，还需要“双线性 + 对称”才能还原 $D^2f(a)[u,v]$（§4.3 的极化恒等式）。
+> **看点**：“沿每条直线的二阶导数”与“二阶 Fréchet 导数”不是一回事；前者是后者的对角线（§4.4 的 Rq ②），反过来需要额外条件（§5 例题 5-2 给出反例）。
+
+> [!example] 📝 例题 2.3-A（运用命题 2.3：计算一个非多项式函数的 D²f）
+> 设 $f(x,y)=e^x\sin y$。求 $D^2f(x,y)[u,v]$，并写出 $D^2f(0,\frac\pi2)$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：先求 $Df(x,y)[v]=e^x\sin y\,v_1+e^x\cos y\,v_2$，再沿 $u$ 方向对它求 $t$ 导数（命题 2.3）。
+> - *为什么会这么想*：命题 2.3 把双线性对象的计算化成一元求导，只要 $D^2f$ 存在。
+> - *为什么不选别的路*：直接按定义找 $T$ 使 $\|Df(a+h)-Df(a)-T[h]\|_{\mathrm{op}}=o(\|h\|)$ 需要估计余项，比求一元导数繁得多。
+>
+> **避坑**
+> - *坑：漏掉存在性*。
+>   - *为什么容易踩*：命题 2.3 的公式右边总能算出东西。
+>   - *踩了会怎样*：见命题 2.3 证前思考的反例 $\frac{x^2y^2}{x^2+y^2}$：右边处处存在，$D^2f(0)$ 却不存在。不先确认存在，答案没有依据。
+>   - *怎么避开*：$Df$ 的系数 $(e^x\sin y,\ e^x\cos y)$ 的偏导连续 ⇒ $Df$ 可微（[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] + Prop 11.1.4）。
+
+**解.** **存在性**：$Df(x,y)$ 由 $(e^x\sin y,\ e^x\cos y)$ 表示，两个分量的偏导 $e^x\sin y,\ e^x\cos y,\ -e^x\sin y$ 都连续，所以 $Df$ 处处可微。
+↳ *为什么*：与例 2.3-1 一样，把 $Df$ 看成取值于 $\mathbb{R}^2$ 的映射，分量可微即整体可微。
+**计算**：$\frac{d}{dt}\big(e^{x+tu_1}\sin(y+tu_2)v_1+e^{x+tu_1}\cos(y+tu_2)v_2\big)\big|_{t=0}$
+$$
+=e^x\sin y\,u_1v_1+e^x\cos y\,u_2v_1+e^x\cos y\,u_1v_2-e^x\sin y\,u_2v_2.
+$$
+所以 $D^2f(x,y)[u,v]=e^x\big(\sin y\,(u_1v_1-u_2v_2)+\cos y\,(u_1v_2+u_2v_1)\big)$；在 $(0,\frac\pi2)$ 处 $D^2f[u,v]=u_1v_1-u_2v_2$。
+
+> [!summary] 🔁 解题后总结
+> **方法**：“系数函数 $C^1$ ⇒ $D^2f$ 存在” + 命题 2.3 一元求导。
+> **可迁移**：§4.4 的 📝 例题会在同一点 $(0,\frac\pi2)$ 写 $e^x\sin y$ 的三阶 Taylor 展开，二阶部分就是这里的 $\frac12D^2f[h,h]=\frac12(h_1^2-h_2^2)$。
+> **小结**：先存在、后计算；计算就是两次方向导数。
+
+### 2.4 用 dx、dy 计算 D(Df) 与 Hessian 矩阵（P11）
+
+> [!tip] 💡 直白讲：把 D²f 写成“系数 × 基本双线性型”
+> 一阶时，[[11-01-多元函数的微分与基本性质#1.10 Rq 11.1.7 微分的三种写法（P4–P5）|第 1 篇 §1.10]] 把 $Df$ 写成 $f_x\,dx+f_y\,dy$：$dx,dy$ 是“读出第 1、第 2 个坐标”的常线性型，$f_x,f_y$ 是随点变化的系数。原稿 P11 对这个式子**再求一次导**，用乘积法则：系数求导，$dx,dy$ 是常量，导数为 $0$。结果是 $D^2f$ 写成四个“基本双线性型” $dx\,dx,\ dy\,dx,\ dx\,dy,\ dy\,dy$ 的组合，系数正是四个二阶偏导。把系数排成矩阵，就是 **Hessian（黑塞）矩阵**。唯一要小心的是：$dx\,dy$ 与 $dy\,dx$ **不是同一个东西**，谁读第一个槽要分清，否则矩阵会转置。
+
+> [!note] 📘 P11 的计算与记号
+> 记 $dx:(x,y)\mapsto e_1^T$、$dy:(x,y)\mapsto e_2^T$（常值映射），$dx(h)=d\pi_1(x,y)(h)=h_1$（$\pi_1$ 为第一坐标投影，[[11-01-多元函数的微分与基本性质#1.10 Rq 11.1.7 微分的三种写法（P4–P5）|第 1 篇 §1.10]]）。原稿计算：
+>
+> $$
+> D(Df)=D(f_x\,dx)+D(f_y\,dy)=D(f_x)\,dx+f_x\underbrace{D(dx)}_{0}+D(f_y)\,dy+f_y\underbrace{D(dy)}_{0}=f_{xx}\,dx\,dx+f_{yx}\,dy\,dx+f_{xy}\,dx\,dy+f_{yy}\,dy\,dy,
+> $$
+>
+> 其中 $f_{yx}=\partial_y(\partial_xf)$（Déf 11.3.9 的约定），$dx\,dy$ 表示**有序**乘积（张量积 $dx\otimes dy$）：
+>
+> $$
+> dx\,dy[u,v]=dx(u)\,dy(v)=u_1v_2,\quad dy\,dx[u,v]=u_2v_1,\quad dx\,dx[u,v]=u_1v_1,\quad dy\,dy[u,v]=u_2v_2.
+> $$
+>
+> **这里的“乘积法则”怎么来**：[[11-01-多元函数的微分与基本性质#2.2 (TD-2) 积与商（实值）|第 1 篇 (TD-2)]] 只证了两个实值函数之积，而 $f_x\,dx$ 是“实值函数 × 常线性型”，需要单独看一眼。设 $f_x$ 在点 $x$ 可微（例如 $f_x$ 的偏导连续）。$dx$ 是常量，所以 $(f_x\,dx)(x+u)-(f_x\,dx)(x)=\big(f_x(x+u)-f_x(x)\big)\,dx=\big(Df_x(x)[u]+o(\|u\|)\big)\,dx$，其中 $\|o(\|u\|)\,dx\|_{\mathrm{op}}=o(\|u\|)\cdot\|dx\|_{\mathrm{op}}=o(\|u\|)$。由 Déf 11.3.13，$D(f_x\,dx)(x)[u][v]=Df_x(x)[u]\cdot dx(v)$：第一个槽交给系数的导数 $Df_x$，第二个槽交给 $dx$。代入 $Df_x[u]=f_{xx}u_1+f_{yx}u_2$ 即得上式中的 $f_{xx}\,dx\,dx+f_{yx}\,dy\,dx$。
+>
+> **原稿 Rq**：$D(dx)=0$；$dx\,dy\ne dy\,dx$（在 $(e_1,e_2)$ 上的值分别为 $1$ 和 $0$）。对 $x^2y$：$f_{xx}=2y$，$f_{yy}=0$，$f_{xy}=f_{yx}=2x$，$D^2f[u,v]=2yu_1v_1+2xu_2v_1+2xu_1v_2+0$。
+> **Hessian 矩阵**（*matrice hessienne*）〔E5〕：为使 $D^2f(x,y)[u,v]=u^TH_f(x,y)\,v=\sum_{i,j}u_iH_{ij}v_j$，$H_{ij}$ 必须是 $u_iv_j$ 的系数：
+>
+> $$
+> H_f(x,y)=\begin{pmatrix}\partial_x\partial_xf&\partial_x\partial_yf\\ \partial_y\partial_xf&\partial_y\partial_yf\end{pmatrix}=\begin{pmatrix}f_{xx}&f_{xy}\\ f_{yx}&f_{yy}\end{pmatrix},\qquad H_{ij}=D^2f[e_i,e_j]=\partial_i(\partial_jf).
+> $$
+>
+> 原稿把 $H_{12}$ 写成 $\frac{\partial^2f}{\partial y\,\partial x}$、$H_{21}$ 写成 $\frac{\partial^2f}{\partial x\,\partial y}$，同时写 $u^TH_fv$，相当于多转置了一次；若保留原稿矩阵，公式应写 $u^TH_f^Tv$。对 $x^2y$ 两个混合偏导相等，数值不受影响。
+
+> [!info] 📐 命题 2.4（Hessian 的槽位）〔编者补充〕
+> 设 $f:G\subset\mathbb{R}^m\to\mathbb{R}$（$G$ 开）在 $a$ 的邻域内可微，且 $D^2f(a)$ 存在。则所有 $\partial_i(\partial_jf)(a)$ 存在，并且
+>
+> $$
+> D^2f(a)[e_i,e_j]=\partial_i(\partial_jf)(a),\qquad D^2f(a)[u,v]=\sum_{i,j=1}^mu_iv_j\,\partial_i(\partial_jf)(a)=u^TH_f(a)\,v.
+> $$
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：把 $u=e_i$、$v=e_j$ 代入命题 2.3：$D^2f(a)[e_i,e_j]=\frac{d}{dt}Df(a+te_i)[e_j]\big|_0=\frac{d}{dt}\partial_jf(a+te_i)\big|_0$，这正是 $\partial_jf$ 沿 $x_i$ 的偏导。
+> - *为什么会这么想*：$Df(x)[e_j]=\partial_jf(x)$（[[11-01-多元函数的微分与基本性质#1.9 Prop 11.1.6 可微 ⇒ 偏导存在，且微分 = 偏导行向量（P4）|第 1 篇 Prop 11.1.6]]），而“沿 $e_i$ 方向对 $t$ 求导”就是第 $i$ 个偏导。第一个槽放 $e_i$，所以 $i$ 是**最后**求导的下标。
+> - *为什么不选别的路*：用原稿 P11 的 $dx,dy$ 展开也能得到同样结论，但它依赖乘积法则与“$f_x,f_y$ 在 $a$ 可微”；偏导连续足以保证这些（[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]），而 $D^2f(a)$ 存在本身也保证了这一点（$Df$ 可看成系数向量 $(\partial_1f,\dots,\partial_mf)$，它在 $a$ 可微即各分量在 $a$ 可微，[[11-01-多元函数的微分与基本性质#1.7 Prop 11.1.4 分量可微（P3–P4）|第 1 篇 Prop 11.1.4]]）。所以 $D^2f(a)$ 存在已保证下面的坐标展开在该点成立，两条路都通；选命题 2.3 是因为它一行就给出“第一个槽 = 最后求导的下标”，不必再为 $\mathcal{L}(\mathbb{R}^m,\mathbb{R})$ 值的系数乘积单独验证乘积法则。
+>
+> **避坑**
+> - *坑：照抄原稿矩阵，槽位与下标错位*。
+>   - *为什么容易踩*：原稿矩阵的写法很“对称”，看起来顺眼，而且原稿的例子里混合偏导相等，看不出问题。
+>   - *踩了会怎样*：对一个非对称的系数表（例 2.4-2 的一般双线性型 $dx\,dy$；它不可能是任何递归 $D^2f(a)$，§3.1 将说明 $D^2f(a)$ 总是对称的），$u^THv$ 与 $u^TH^Tv$ 一般给出不同的数；把位置放反就会算错一般双线性型的 $B[e_1,e_2]$。
+>   - *怎么避开*：记住 $H_{ij}=D^2f[e_i,e_j]$：行号 = 第一个槽 = 最后一次求导的下标。
+
+**证明.**〔补证〕由命题 2.3 与[[11-01-多元函数的微分与基本性质#1.9 Prop 11.1.6 可微 ⇒ 偏导存在，且微分 = 偏导行向量（P4）|第 1 篇 Prop 11.1.6]]（$Df(x)[e_j]=\partial_jf(x)$，$x$ 在 $a$ 的邻域内），
+$$
+D^2f(a)[e_i,e_j]=\frac{d}{dt}\Big(Df(a+te_i)[e_j]\Big)\Big|_{t=0}=\frac{d}{dt}\partial_jf(a+te_i)\Big|_{t=0}=\partial_i(\partial_jf)(a),
+$$
+并且命题 2.3 保证中间的导数存在，所以 $\partial_i(\partial_jf)(a)$ 存在。
+↳ *为什么*：“对 $t$ 在 $0$ 处求导”且路径为 $a+te_i$，按定义就是对第 $i$ 个坐标的偏导。
+由双线性，$D^2f(a)[u,v]=D^2f(a)\big[\sum_iu_ie_i,\sum_jv_je_j\big]=\sum_{i,j}u_iv_jD^2f(a)[e_i,e_j]$。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：基向量代入 + 命题 2.3 + 双线性展开。
+> **可迁移**：§3.3 的 Th 11.3.15 坐标公式 $D^kf(x)[h_1,\dots,h_k]=\sum(h_1)_{i_1}\cdots(h_k)_{i_k}\partial_{i_1\cdots i_k}f(x)$ 是它的 $k$ 阶版，槽位与下标的对应完全相同。第 3 篇判定极值用的就是这个 $H_f$。
+> **小结**：$H_{ij}=\partial_i(\partial_jf)(a)$，$D^2f(a)[u,v]=u^TH_fv$；行号对应第一个槽、最后一次求导。
+
+> [!example] 🧪 例 2.4-1（原稿例：$x^2y$ 的 Hessian）
+> **想法**：按 $H_{ij}=\partial_i(\partial_jf)$ 填表，再与 P10 的结果核对。
+> **演算**：$H_f(x,y)=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}=\begin{pmatrix}2y&2x\\2x&0\end{pmatrix}$。$u^THv=2yu_1v_1+2xu_1v_2+2xu_2v_1$，与例 2.3-1 一致 ✓。在 $(1,1)$：$H=\begin{pmatrix}2&2\\2&0\end{pmatrix}$。
+> **看点**：这个矩阵对称，所以原稿矩阵是否转置在数值上无影响（E5 只是约定问题）。
+
+> [!danger] ✗ 例 2.4-2（边界例：系数表不对称时，转置真的有影响）
+> **想法**：用原稿的 $dx\,dy$ 本身做一个非对称双线性型，看 $u^THv$ 与 $u^TH^Tv$ 的差别。
+> **演算**：$B=dx\,dy$，$B[u,v]=u_1v_2$，系数表 $H=\begin{pmatrix}0&1\\0&0\end{pmatrix}$（$H_{12}=B[e_1,e_2]=1$，$H_{21}=B[e_2,e_1]=0$）。$u^THv=u_1v_2=B[u,v]$ ✓；$u^TH^Tv=u_2v_1=dy\,dx[u,v]$。按书写顺序取 $(u,v)=(e_1,e_2)$：$u^TH^Tv=0$，而 $B[u,v]=1$，转置给出错误的值。但并非对每对 $u,v$ 两者都不等：例如 $u=v$ 时两者都等于 $u_1u_2$。
+> **看点**：槽位约定只在系数表不对称、且两个槽放不同向量时“看得见”。$dx\,dy$ 是一般双线性型，不是任何函数的递归 $D^2f$：§3.1 将证明真正的二阶 Fréchet 导数总是对称的，所以 $D^2f$ 本身不会出现这种表；但约定必须先定对，才能说清“对称”是什么意思。
+
+> [!example] 📝 例题 2.4-A（运用命题 2.4：写 Hessian 并两种方式求值）
+> 设 $f(x,y)=x^3y+y^2e^x$。求 $H_f(0,1)$，并计算 $D^2f(0,1)[u,v]$（$u=(1,2)$，$v=(3,-1)$）。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：求四个二阶偏导，按 $H_{ij}=\partial_i(\partial_jf)$ 填表，再算 $u^THv$。
+> - *为什么会这么想*：命题 2.4 给出的正是这个公式；存在性用“$Df$ 的系数偏导连续”保证。
+> - *为什么不选别的路*：题目要求写出 $H_f(0,1)$，矩阵算出后换任意一对 $u,v$ 都只需一次矩阵乘法；若改用命题 2.3 沿 $u$ 对 $Df(\cdot)[v]$ 求导，每换一对 $u,v$ 就要重新求一次导，而且得不到矩阵本身。所以主算法用 Hessian，命题 2.3 只留作核对。
+>
+> **避坑**
+> - *坑：二阶偏导求错或错位*。
+>   - *为什么容易踩*：$y^2e^x$ 对 $x$、$y$ 求导时系数容易漏。
+>   - *踩了会怎样*：若把 $\partial_{yy}(y^2e^x)=2e^x$ 写成 $2ye^x$，在 $(0,1)$ 处数值碰巧仍为 $2$，看不出错；换个点就会错。
+>   - *怎么避开*：先写一阶偏导函数，再逐个求导，最后用另一种方法核对一个数值。
+
+**解.** $\partial_xf=3x^2y+y^2e^x$，$\partial_yf=x^3+2ye^x$。二阶：$f_{xx}=6xy+y^2e^x$，$f_{yx}=\partial_y(\partial_xf)=3x^2+2ye^x$，$f_{xy}=\partial_x(\partial_yf)=3x^2+2ye^x$，$f_{yy}=2e^x$。存在性：$Df$ 的系数 $(\partial_xf,\partial_yf)$ 的偏导都连续，故 $Df$ 可微，$D^2f$ 存在。在 $(0,1)$：
+$$
+H_f(0,1)=\begin{pmatrix}1&2\\2&2\end{pmatrix},\qquad D^2f(0,1)[u,v]=u^THv=(1,2)\begin{pmatrix}1\cdot3+2\cdot(-1)\\2\cdot3+2\cdot(-1)\end{pmatrix}=(1,2)\begin{pmatrix}1\\4\end{pmatrix}=9.
+$$
+↳ *为什么*：先算 $Hv$ 再与 $u$ 作内积，避免四项展开出错。
+**核对**（命题 2.3）：$Df(x,y)[v]=3(3x^2y+y^2e^x)-(x^3+2ye^x)$；沿 $(0,1)+t(1,2)$ 求导在 $t=0$：$3(6xyu_1+3x^2u_2+y^2e^xu_1+2ye^xu_2)-(3x^2u_1+2e^xu_2+2ye^xu_1)$ 在 $(0,1)$、$u=(1,2)$ 处 $=3(0+0+1+4)-(0+4+2)=15-6=9$ ✓。
+
+> [!summary] 🔁 解题后总结
+> **方法**：偏导表 → $H_{ij}=\partial_i\partial_jf$ → $u^THv$；用命题 2.3 交叉核对。
+> **可迁移**：第 3 篇判定临界点类型时，就是对 $H_f$ 做这样的计算。
+> **小结**：$H_f(0,1)=\begin{pmatrix}1&2\\2&2\end{pmatrix}$，$D^2f(0,1)[u,v]=9$。
+
+### 2.5 Déf 11.3.13-bis k 阶递归 Fréchet 导数与 Rq（P11）
+
+> [!tip] 💡 直白讲：一层一层往上求
+> 二阶是“对 $Df$ 求导”，三阶就是“对 $D^2f$ 求导”，依此类推。每多求一次导，机器就多一个输入槽：$D^kf(a)$ 吃 $k$ 个方向，吐出 $F$ 中的向量，对每个方向线性。“递归”的意思是：要谈 $D^kf(a)$，必须先有 $D^{k-1}f$ 在 $a$ 附近处处存在。
+
+> [!note] 📘 Déf 11.3.13-bis（$k$ 阶递归 Fréchet 导数）与 Rq
+> 设 $E,F$ 为实赋范空间，$k\ge2$。若 $D^{k-1}f$ 在 $a$ 的某个邻域内有定义，并且在 $a$ 处 Fréchet 可微，令
+>
+> $$
+> D^kf(a):=D\big(D^{k-1}f\big)(a).\quad\text{〔E6〕}
+> $$
+>
+> 约定 $D^1f=Df$，$D^0f=f$。**Rq（原稿）**：$D^kf(a)\in\mathcal{L}\big(E,\mathcal{L}^{k-1}(E,F)\big)=\mathcal{L}^k(E,F)$，其中 $\mathcal{L}^k(E,F)=\mathcal{L}(\underbrace{E,\dots,E}_{k\text{ fois}};F)$ 为连续 $k$ 线性映射（对每个变量分别线性）全体，范数 $\|B\|=\sup_{\|h_1\|,\dots,\|h_k\|\le1}\|B[h_1,\dots,h_k]\|$。槽位约定：
+>
+> $$
+> D^kf(a)[h_1,h_2,\dots,h_k]:=\Big(D\big(D^{k-1}f\big)(a)[h_1]\Big)[h_2,\dots,h_k],
+> $$
+>
+> 即**第一个槽是最后一次求导的方向**。〔编者补充〕识别 $\mathcal{L}(E,\mathcal{L}^{k-1}(E,F))\cong\mathcal{L}^k(E,F)$ 是等距同构（命题 2.2 的证明对 $\mathcal{L}^{k-1}(E,F)$ 照搬：上确界先对 $h_2,\dots,h_k$ 取、再对 $h_1$ 取）。
+
+> [!info] 📐 命题 2.5（逐方向求 k 阶导数）〔编者补充〕
+> 设 $D^{k-1}f$ 在 $a$ 的邻域内存在，且 $D^kf(a)$ 存在（$k\ge2$）。则对任意 $u,h_2,\dots,h_k\in E$，
+>
+> $$
+> D^kf(a)[u,h_2,\dots,h_k]=\frac{d}{dt}\Big(D^{k-1}f(a+tu)[h_2,\dots,h_k]\Big)\Big|_{t=0}.
+> $$
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：完全照搬命题 2.3，把 $\mathrm{ev}_v$ 换成“在 $(h_2,\dots,h_k)$ 处取值”的映射 $\mathrm{ev}:\mathcal{L}^{k-1}(E,F)\to F$。
+> - *为什么会这么想*：命题 2.3 的证明只用到“取值映射连续线性”与“$D(Dg)(a)$ 的定义”，与阶数无关。
+> - *为什么不选别的路*：对 $k$ 归纳、每次只剥一层也行，但没有必要：$D^kf(a)$ 本来就是**一次**求导 $D(D^{k-1}f)(a)$。
+>
+> **避坑**
+> - *坑：把“第一个槽”理解成“第一次求导的方向”*。
+>   - *为什么容易踩*：日常语言里“第一个”常指“最先发生”。
+>   - *踩了会怎样*：会把 $D^3f(a)[u,v,w]$ 算成“先沿 $u$ 再沿 $v$ 再沿 $w$”，在对称性尚未证明之前（§3.1 之前），这与定义不符；对 §3.1 中的论证会造成槽位混乱。
+>   - *怎么避开*：按定义读：$D^kf(a)[h_1,\dots]=\big(D(D^{k-1}f)(a)[h_1]\big)[\dots]$，$h_1$ 是对 $D^{k-1}f$ 求导的方向，即最后一次。
+
+**证明.**〔补证〕令 $\mathrm{ev}(B):=B[h_2,\dots,h_k]$，$\mathrm{ev}:\mathcal{L}^{k-1}(E,F)\to F$ 线性，$\|\mathrm{ev}(B)\|\le\|B\|\,\|h_2\|\cdots\|h_k\|$，连续。与命题 2.3 完全相同，
+$$
+\frac{D^{k-1}f(a+tu)[h_2,\dots,h_k]-D^{k-1}f(a)[h_2,\dots,h_k]}{t}=\mathrm{ev}\Big(D^kf(a)[u]+\frac{R(tu)}{t}\Big)\xrightarrow[t\to0]{}D^kf(a)[u][h_2,\dots,h_k],
+$$
+其中 $\|R(z)\|=o(\|z\|)$ 是 $D^{k-1}f$ 在 $a$ 处的一阶余项。
+↳ *为什么*：$D^kf(a)$ 就是 $D^{k-1}f$ 的**一阶**导数，所以只需一阶的定义。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：与命题 2.3 相同：固定后面的槽，用取值映射降为向量值求导。
+> **可迁移**：§3.1 证明一般 $k$ 的对称性时用它说明“末 $k-1$ 个槽对称”；§4.4 用它算 $\varphi^{(k)}(t)$。
+> **小结**：$D^kf(a)[u,\dots]$ = 沿 $u$ 对 $D^{k-1}f(\cdot)[\dots]$ 求方向导数。
+
+> [!example] 🧪 例 2.5-1（贯穿例：$x^2y$ 的三阶与四阶导数）
+> **想法**：$D^2f(x,y)[v,w]=2yv_1w_1+2x(v_1w_2+v_2w_1)$ 的系数 $2y,2x$ 是 $C^1$ 函数，所以 $D^2f$ 可微：把 $D^2f(x,y)$ 与它的 4 个系数 $\big(D^2f(x,y)[e_i,e_j]\big)_{i,j}$ 对应，这是 $\mathcal{L}^2(\mathbb{R}^2,\mathbb{R})$ 到 $\mathbb{R}^4$ 的线性双射；$2\times2$ 系数表的算子范数并不等于这 4 个数的欧氏范数，但有限维空间上所有范数等价（[[11-01-多元函数的微分与基本性质#§1 §11.1 多元函数的微分（P1–P5）|第 1 篇 §1 全局约定]]），所以“$D^2f$ 在算子范数下可微”与“系数向量作为 $\mathbb{R}^4$ 值映射可微”是一回事，后者由各系数 $C^1$ 与[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]、Prop 11.1.4 保证。再用命题 2.5。
+> **演算**：沿 $u$ 对 $2(y+tu_2)v_1w_1+2(x+tu_1)(v_1w_2+v_2w_1)$ 在 $t=0$ 求导：
+>
+> $$
+> D^3f(x,y)[u,v,w]=2\big(u_2v_1w_1+u_1v_1w_2+u_1v_2w_1\big),
+> $$
+>
+> 与点无关（常值），所以 $D^4f\equiv0$。数值核对：$(x,y)=(0.7,-1.3)$、$u=(0.3,-0.5)$、$v=(1.1,0.4)$、$w=(2,-1)$ 时，差商与公式都给出 $-2.38$。
+> **看点**：三项恰好是“两个 $x$ 槽、一个 $y$ 槽”的全部放法，对应例 1.1-1 中三个等于 $2$ 的三阶偏导。
+
+> [!example] 🧪 例 2.5-2（正例：一元函数）
+> **想法**：$E=F=\mathbb{R}$ 时 $k$ 线性映射 $\mathbb{R}^k\to\mathbb{R}$ 只能是 $c\,h_1\cdots h_k$。
+> **演算**：若 $f$ 在 $a$ 附近 $k-1$ 次可导且 $f^{(k-1)}$ 在 $a$ 可导，则 $D^kf(a)[h_1,\dots,h_k]=f^{(k)}(a)\,h_1h_2\cdots h_k$（对 $k$ 归纳，每次用命题 2.5）。
+> **看点**：一元的高阶导数是 $D^kf$ 的“唯一系数”；多元时系数变成一张 $m^k$ 格的表。
+
+> [!danger] ✗ 例 2.5-3（边界例：$\lvert x\rvert^3$ 恰好二阶可微、三阶不存在）
+> **想法**：找一个函数，$D^2f$ 处处存在但在某点不可微。
+> **演算**：$f(x)=\lvert x\rvert^3$（$E=F=\mathbb{R}$）：$f'(x)=3x\lvert x\rvert$，$f''(x)=6\lvert x\rvert$。$D^2f(x)[h,k]=6\lvert x\rvert hk$ 处处存在；但 $x\mapsto6\lvert x\rvert$ 在 $0$ 不可微，所以 $D^3f(0)$ 不存在，而 $D^3f(x)[h,k,l]=6\operatorname{sgn}(x)hkl$（$x\ne0$）。
+> **看点**：递归定义要求每一层都在邻域内存在，最后一层在该点可微；任何一层失败，更高阶都无从谈起。
+
+> [!example] 📝 例题 2.5-A（运用命题 2.5：从 D²f 直接求 D³f）
+> 设 $f(x,y)=e^x\sin y$，已知（例题 2.3-A）$D^2f(x,y)[v,w]=e^x\big(\sin y\,(v_1w_1-v_2w_2)+\cos y\,(v_1w_2+v_2w_1)\big)$。求 $D^3f(0,\frac\pi2)[u,u,u]$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：先确认 $D^3f$ 存在，再沿 $u$ 对 $D^2f(\cdot)[v,w]$ 求导（命题 2.5），最后令 $v=w=u$。
+> - *为什么会这么想*：命题 2.5 把三阶导数化为对二阶导数的一元求导。
+> - *为什么不选别的路*：从头写出 8 个三阶偏导再组合也行，但这里已有 $D^2f$ 的封闭式，直接求导更快。
+>
+> **避坑**
+> - *坑：沿 $u$ 求导时只对 $e^x$ 求导，把 $\sin y,\cos y$ 当常数*。
+>   - *为什么容易踩*：$D^2f$ 的表达式里 $e^x$ 是公共因子，最显眼；而点的变化 $a+tu$ 同时改变 $x$ 与 $y$，第二个分量 $u_2$ 的作用容易被忽略。
+>   - *踩了会怎样*：只得到 $u_1D^2f(x,y)[v,w]$；在 $(0,\frac\pi2)$ 取 $v=w=u$ 给出 $u_1(u_1^2-u_2^2)=u_1^3-u_1u_2^2$，漏掉 $\cos y$ 项的导数贡献的 $-2u_1u_2^2$，与正确答案 $u_1^3-3u_1u_2^2$ 不符（例如 $u=(1,1)$ 时得 $0$ 而不是 $-2$）。
+>   - *怎么避开*：命题 2.5 中是**点** $a+tu$ 随 $t$ 变化，两个坐标都动；对每个系数函数求完整的方向导数 $u_1\partial_x+u_2\partial_y$，槽里的 $v,w$ 保持不动。
+
+**解.** $D^2f$ 的系数 $e^x\sin y$、$e^x\cos y$ 的偏导连续，$D^2f$ 可微，$D^3f$ 存在。由命题 2.5，沿 $u$ 求导：
+$$
+D^3f(x,y)[u,v,w]=e^x\big[(u_1\sin y+u_2\cos y)(v_1w_1-v_2w_2)+(u_1\cos y-u_2\sin y)(v_1w_2+v_2w_1)\big].
+$$
+↳ *为什么*：$\frac{d}{dt}e^{x+tu_1}\sin(y+tu_2)\big|_0=e^x(u_1\sin y+u_2\cos y)$，$\cos$ 项同理。
+在 $(0,\frac\pi2)$（$\sin=1$，$\cos=0$）：$D^3f[u,v,w]=u_1(v_1w_1-v_2w_2)-u_2(v_1w_2+v_2w_1)$。令 $v=w=u$：$D^3f[u,u,u]=u_1(u_1^2-u_2^2)-2u_1u_2^2=u_1^3-3u_1u_2^2$。
+
+> [!summary] 🔁 解题后总结
+> **方法**：存在性（系数 $C^1$）+ 命题 2.5 + 最后再代入对角线。
+> **可迁移**：$D^kf(a)[h,\dots,h]$ 就是 §4.3 的古典 $k$ 阶微分 $d^kf(a;h)$；§4.4 的 📝 例题会用一元展开得到同一个 $u_1^3-3u_1u_2^2$ 作为核对。
+> **小结**：$e^x\sin y$ 在 $(0,\frac\pi2)$ 的三阶对角值为 $u_1^3-3u_1u_2^2$。
+
+---
+
+## §3 高阶导数的对称性与 Cᵏ 刻画（P12）
+
+### 3.1 Th 11.3.14 高阶导数的对称性（P12）
+
+> [!tip] 💡 直白讲：只要 Dᵏf 存在，槽的顺序就无关紧要
+> §2 里每次算出的 $D^2f$、$D^3f$ 都碰巧关于槽对称（例 2.2-1、2.3-1、2.5-1）。这不是巧合。Schwarz 定理是“坐标版”的对称性，需要混合偏导**连续**；Th 11.3.14 是“Fréchet 版”：只要 $Df$ 在 $a$ 点可微（$D^2f(a)$ 存在），$D^2f(a)$ 就自动对称，不需要任何连续性。直观上仍是同一张图：平行四边形 $a,\ a+tu,\ a+tv,\ a+tu+tv$ 四个顶点上的交错和 $\Delta_t$，它的写法关于 $u\leftrightarrow v$ 对称；如果能从中读出“$t^2D^2f(a)[v,u]$”，交换 $u,v$ 后又读出“$t^2D^2f(a)[u,v]$”，两者只能相等。
+
+> [!info] 📐 Th 11.3.14（Symétrie des dérivées supérieures）
+> 〔编者补充〕设 $E,F$ 为实赋范空间。若 $f$ 在 $a$ 处有递归意义下的 $k$ 阶 Fréchet 导数（$k\ge2$），则对 $\{1,\dots,k\}$ 的任意**置换** $\sigma\in S_k$（即任意重排）与任意 $h_1,\dots,h_k\in E$，
+>
+> $$
+> D^kf(a)[h_{\sigma(1)},\dots,h_{\sigma(k)}]=D^kf(a)[h_1,\dots,h_k].
+> $$
+>
+> （原稿：Dém，Idée pour $k=2$；一般 $F$ 的标量化与一般 $k$ 的归纳为讲义补证。）
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：照搬 Schwarz 的矩形差商，把坐标方向换成任意方向 $u,v$：$\Delta_t:=f(a+tu+tv)-f(a+tu)-f(a+tv)+f(a)$。对 $s\mapsto f(a+stu+tv)-f(a+stu)$ 用一次中值定理，把“差的差”化为“$Df$ 在两点之差作用在 $tu$ 上”，再用 $D^2f(a)$ 的定义展开。
+> - *为什么会这么想*：$\Delta_t$ 只用到 $f$ 的值，写法关于 $u,v$ 对称；而 $D^2f(a)$ 的定义描述的正是“$Df$ 在两点之差”，中值定理恰好把 $\Delta_t$ 变成这种差。这样从同一个 $\Delta_t$ 读出两个顺序的 $D^2f$，比较 $t^2$ 的系数即可。
+> - *为什么不选别的路*：不能用 Schwarz 定理：它需要混合偏导在**邻域**存在且**连续**，而这里只知道 $Df$ 在**一点**可微；下节 §3.2 将给出一个 $g(x+y)$ 型的例子，其混合偏导在该点不连续，Schwarz 用不上，但本定理仍成立（当前论证不依赖那个例子）。
+>
+> **避坑**
+> - *坑 1：对 $F$ 值函数直接套中值等式*。
+>   - *为什么容易踩*：原稿 P12 就是这样写的，$k=2$ 的“Idée”没有区分实值与向量值〔E7〕。
+>   - *踩了会怎样*：[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6]] 的反例 $t\mapsto(t^2,t^3)$ 说明向量值函数一般找不到中值等式成立的点，“$\Delta_t=\big(Df(\cdot)-Df(\cdot)\big)[tu]$”这一步对 $F=\mathbb{R}^2$ 就没有依据。
+>   - *怎么避开*：先对实值 $f$ 证明；一般 $F$ 用连续线性泛函 $\ell$ 把 $f$ 标量化成 $\ell\circ f$，每个 $\ell$ 各用各的中值点（[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6]] 的标量化技巧）。
+> - *坑 2：以为余项 $R$ 可加*。
+>   - *为什么容易踩*：原稿红字写 $B(tv,u)+o(\|tv\|)$，像是由 $R(z_1)-R(z_0)=R(z_1-z_0)=R(tv)$ 得来。
+>   - *踩了会怎样*：$R$ 只是“$Df(a+z)-Df(a)-B[z,\cdot]$”，不是线性的，$R(z_1)-R(z_0)\ne R(tv)$；用这个等式的证明是错的（结论碰巧对）。
+>   - *怎么避开*：分别估计 $\|R(z_1)\|$、$\|R(z_0)\|$：两点都满足 $\|z_i\|\le\lvert t\rvert(\|u\|+\|v\|)$，所以各自是 $o(\lvert t\rvert)$。
+> - *坑 3：中值点 $\theta_t$ 随 $t$ 变化*。
+>   - *为什么容易踩*：写成 $\theta$ 不带下标，容易当成常数。
+>   - *踩了会怎样*：若余项估计依赖 $\theta$ 的具体值，就不能令 $t\to0$。
+>   - *怎么避开*：只用 $0<\theta_t<1$ 给出 $\|z_i\|$ 的一致上界。
+
+**证明.**〔补证〕**第 1 步：$k=2$，$F=\mathbb{R}$。** 记 $B:=D^2f(a)$。由定义，$Df$ 在某个球 $B(a,\rho)$ 内有定义，且
 $$
 Df(a+z)-Df(a)=B[z,\cdot\,]+R(z),\qquad\|R(z)\|_{\mathrm{op}}=o(\|z\|)\quad(z\to0).
 $$
-
-固定 $u,v\in E$。当 $|t|$ 足够小时，下面用到的点都在 $B(a,\rho)$ 内。定义**矩形二阶差分**
-
+固定 $u,v\in E$。取 $t>0$ 足够小，使下面出现的点都在 $B(a,\rho)$ 内，令
 $$
-\Delta_t:=f(a+tu+tv)-f(a+tu)-f(a+tv)+f(a).
+\Delta_t:=f(a+tu+tv)-f(a+tu)-f(a+tv)+f(a),\qquad\psi(s):=f(a+stu+tv)-f(a+stu)\quad(s\in[0,1]).
 $$
-
-> [!question] 为什么会想到这一步？
-> 与 Schwarz 证明里的 $Q(s,t)$ 一样，$\Delta_t$ 是平行四边形 $a,\ a+tu,\ a+tv,\ a+tu+tv$ 四个顶点上的交错和，**写法本身关于 $u\leftrightarrow v$ 对称**。如果能证明 $\Delta_t=t^2B[v,u]+o(t^2)$，那么交换 $u,v$ 的角色后，同一个 $\Delta_t$ 也等于 $t^2B[u,v]+o(t^2)$，比较 $t^2$ 的系数就得到对称性。证明的全部工作是**从 $\Delta_t$ 中读出二阶项**，而一元中值定理正好能把"差的差"化为"导数的差"。
-
-令 $\psi(s)=f(a+stu+tv)-f(a+stu)$，$s\in[0,1]$。则 $\psi(1)-\psi(0)=\Delta_t$（原图红字标出的 $\theta=1,\theta=0$ 实指参数 $s=1,s=0$ 两端，将变量符号与后文中值点 $\theta$ 混用了），并且
-
-$$
-\psi'(s)=\big(Df(a+stu+tv)-Df(a+stu)\big)[tu].
-$$
-
-由一元中值定理，存在 $\theta=\theta_t\in\,]0,1[$ 使 $\Delta_t=\psi'(\theta_t)$。记 $z_1=\theta_ttu+tv$、$z_0=\theta_ttu$，则 $z_1-z_0=tv$，于是
-
+则 $\Delta_t=\psi(1)-\psi(0)$（原稿红字在两组差旁标“$\theta=1$”“$\theta=0$”，指参数 $s$ 的两个端点）。$\psi$ 的导数直接由 Déf 11.3.12 沿直线验证（本篇没有陈述一般赋范空间上的链式法则，也不需要它）：对 $p\in B(a,\rho)$、$w\in E$，$f(p+(s+\sigma)w)-f(p+sw)=Df(p+sw)[\sigma w]+o(\lvert\sigma\rvert)$（$\sigma\to0$），所以 $\frac{d}{ds}f(p+sw)=Df(p+sw)[w]$。取 $p=a+tv$、$w=tu$ 与 $p=a$、$w=tu$ 两次，得 $\psi'(s)=\big(Df(a+stu+tv)-Df(a+stu)\big)[tu]$ 对 $s\in[0,1]$ 处处存在，由一元中值定理存在 $\theta_t\in\,]0,1[$ 使 $\Delta_t=\psi'(\theta_t)$。记 $z_1=\theta_ttu+tv$、$z_0=\theta_ttu$，$z_1-z_0=tv$：
 $$
 \begin{aligned}
-\Delta_t&=\big(Df(a+z_1)-Df(a+z_0)\big)[tu]\\
-&=\big(B[z_1,\cdot\,]-B[z_0,\cdot\,]+R(z_1)-R(z_0)\big)[tu]\\
-&=B[tv,tu]+t\,\big(R(z_1)-R(z_0)\big)[u]\\
-&=t^2B[v,u]+t\,\big(R(z_1)-R(z_0)\big)[u].
+\Delta_t&=\big(Df(a+z_1)-Df(a+z_0)\big)[tu]=\big(B[z_1,\cdot\,]-B[z_0,\cdot\,]+R(z_1)-R(z_0)\big)[tu]\\
+&=B[tv,tu]+t\big(R(z_1)-R(z_0)\big)[u]=t^2B[v,u]+t\big(R(z_1)-R(z_0)\big)[u].
 \end{aligned}
 $$
+↳ *为什么*：$B$ 对第一个槽线性，所以 $B[z_1,\cdot]-B[z_0,\cdot]=B[z_1-z_0,\cdot]=B[tv,\cdot]$；可加的是 $B$，不是 $R$（坑 2）。
 
-**余项估计。** $\|z_i\|\le|t|(\|u\|+\|v\|)$。任给 $\varepsilon>0$，取 $\delta$ 使 $\|z\|<\delta\Rightarrow\|R(z)\|_{\mathrm{op}}\le\varepsilon\|z\|$。当 $|t|(\|u\|+\|v\|)<\delta$ 时，
-
+**余项估计.** $\|z_i\|\le t(\|u\|+\|v\|)$（$i=0,1$）。任给 $\varepsilon>0$，取 $\delta>0$ 使 $\|z\|<\delta\Rightarrow\|R(z)\|_{\mathrm{op}}\le\varepsilon\|z\|$。当 $t(\|u\|+\|v\|)<\delta$ 时，
 $$
-\big|t\,(R(z_1)-R(z_0))[u]\big|\le|t|\,\|u\|\cdot2\varepsilon|t|(\|u\|+\|v\|)=2\|u\|(\|u\|+\|v\|)\,\varepsilon\,t^2 .
+\big\lvert t\big(R(z_1)-R(z_0)\big)[u]\big\rvert\le t\,\|u\|\cdot2\varepsilon\,t(\|u\|+\|v\|)=2\|u\|(\|u\|+\|v\|)\,\varepsilon\,t^2.
 $$
+这对随 $t$ 变化的 $\theta_t$ 一致成立（坑 3），所以 $\Delta_t=t^2B[v,u]+o(t^2)$（$t\downarrow0$）。原稿红字的 $o(\|tv\|)$ 对固定的 $v\ne0$ 与 $o(t)$ 等价。
 
-因为 $\varepsilon>0$ 任意，且上式**对随 $t$ 变化的 $\theta_t$ 一致成立**，所以
+**交换 $u,v$.** $\Delta_t$ 的表达式关于 $u,v$ 对称（中间两项交换位置而已），对 $s\mapsto f(a+tu+stv)-f(a+stv)$ 做同样的推导（原稿右侧小字），得 $\Delta_t=t^2B[u,v]+o(t^2)$。两式相减、除以 $t^2$、令 $t\downarrow0$：$B[v,u]=B[u,v]$。
 
+**第 2 步：$k=2$，$F$ 为一般实赋范空间（标量化）.** 任取 $\ell\in F^*:=\mathcal{L}(F,\mathbb{R})$（连续线性泛函），令 $g=\ell\circ f$。直接由 Déf 11.3.12 一步验证 $Dg(x)=\ell\circ Df(x)$（$x$ 在 $a$ 的邻域内）：记 $f(x+h)-f(x)=Df(x)[h]+r(h)$，$\|r(h)\|=o(\|h\|)$；$\ell$ 连续线性，所以 $g(x+h)-g(x)=\ell(Df(x)[h])+\ell(r(h))$，且 $\lvert\ell(r(h))\rvert\le\|\ell\|\,\|r(h)\|=o(\|h\|)$，而 $h\mapsto\ell(Df(x)[h])$ 是连续线性的。再看 $Dg$ 在 $a$ 的展开：
 $$
-\Delta_t=t^2B[v,u]+o(t^2).
+\big\|Dg(a+z)-Dg(a)-\ell\circ B[z,\cdot\,]\big\|_{\mathrm{op}}=\|\ell\circ R(z)\|_{\mathrm{op}}\le\|\ell\|\,\|R(z)\|_{\mathrm{op}}=o(\|z\|),
 $$
+所以 $D^2g(a)[u,v]=\ell(B[u,v])$。由第 1 步，$\ell\big(B[v,u]-B[u,v]\big)=0$ 对一切 $\ell\in F^*$ 成立。
+↳ *为什么*：$F^*$ **分离点**：若 $w\ne0$，存在 $\ell\in F^*$ 使 $\ell(w)\ne0$（$F=\mathbb{R}^n$ 时取适当坐标投影即可；一般赋范空间由 Hahn–Banach（哈恩–巴拿赫）定理保证，[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6]] 已用过）。所以 $B[v,u]=B[u,v]$。每个 $\ell$ 各用各的中值点，不需要公共的中值点，这正是标量化绕开向量中值等式失效的原因。
 
-> [!note] 关于原稿红字 $o(\|tv\|)$
-> 原稿写 $B(tv,u)+o(\|tv\|)$。对固定的 $v\ne0$，$o(\|tv\|)$ 与 $o(|t|)$ 等价，结论不受影响。但它**不能**理解为由"$R(z_1)-R(z_0)=R(tv)$"得来，因为余项 $R$ 没有可加性。真正的理由是 $z_0,z_1$ 都是 $O(|t|)$。统一写成 $o(|t|)$ 还能顺带覆盖 $v=0$ 的情形（勘误表 #7）。
+**第 3 步：一般 $k\ge3$，对 $k$ 归纳.** 设结论对 $k-1$ 阶（任意实赋范目标空间）成立。
+- *末 $k-1$ 个槽对称*：$D^{k-1}f$ 在 $a$ 的邻域 $U$ 内存在；对 $x\in U$，$D^{k-1}f(x)$ 是递归意义下的 $k-1$ 阶导数，由归纳假设关于它的 $k-1$ 个槽对称。由命题 2.5，$D^kf(a)[h_1,h_2,\dots,h_k]=\frac{d}{dt}D^{k-1}f(a+th_1)[h_2,\dots,h_k]\big|_{t=0}$，右边对 $(h_2,\dots,h_k)$ 的任意重排不变。
+- *前两个槽可交换*：令 $g:=D^{k-2}f$，取值于赋范空间 $\mathcal{L}^{k-2}(E,F)$（$k=2$ 时就是 $f$ 本身；这里 $k\ge3$）。$Dg=D^{k-1}f$ 在 $a$ 的邻域内存在，且 $D(Dg)(a)=D^kf(a)$ 存在，即 $D^2g(a)$ 存在。对 $g$ 用第 2 步，$D^2g(a)[h_1,h_2]=D^2g(a)[h_2,h_1]$；两边在 $(h_3,\dots,h_k)$ 处取值，得 $D^kf(a)[h_1,h_2,h_3,\dots]=D^kf(a)[h_2,h_1,h_3,\dots]$。
+- *生成全部置换*：对换 $(1\ 2)$ 与 $\{2,\dots,k\}$ 上的全部置换一起，包含所有相邻对换 $(i\ i{+}1)$，而相邻对换生成 $S_k$（冒泡排序，与命题 1.3(2) 相同）。$\blacksquare$
 
-交换 $u,v$：$\Delta_t$ 的表达式不变，同样的推导给出 $\Delta_t=t^2B[u,v]+o(t^2)$。两式相减后除以 $t^2$，令 $t\to0$，得到 $B[v,u]=B[u,v]$。
+> [!summary] 🔁 证后总结
+> **方法**：**平行四边形交错和 $\Delta_t$ + 一次中值定理 + 余项一致估计 + 标量化 + 相邻对换归纳**。信号：要证“某个对象关于两个输入对称”时，找一个写法本身就对称的表达式，再从中读出该对象。
+> **可迁移**：§4.3 的极化恒等式依赖本定理（$D^kf(x)$ 对称，对角线才决定它）；§3.2 用本定理判断“二阶导数不存在”；[[11-03-多元函数极值与曲面切平面|第 3 篇]]谈 Hessian 的特征值时默认 $H_f$ 对称，依据就在这里。
+> **小结**：只要 $D^kf(a)$ 在递归意义下存在，它就是对称的 $k$ 线性映射；不需要任何连续性假设。
 
-**第 2 步：$k=2$，$F$ 为一般实赋范空间（标量化）。** 这时**不能**直接对 $F$ 值函数套中值**等式**。第 1 篇 P8 的反例 $t\mapsto(t^2,t^3)$ 说明，向量值函数一般找不到共同的中值点。补救办法是任取连续线性泛函 $\ell\in F^*:=\mathcal L(F,\mathbb R)$，令 $\varphi=\ell\circ f:E\to\mathbb R$。由链式法则，在 $a$ 的邻域内 $D\varphi=\ell\circ Df$，并且
+> [!example] 🧪 例 3.1-1（正例：回看已算过的对称结果）
+> **想法**：用本定理解释 §2 的“巧合”。
+> **演算**：例 2.2-1 的 $u^T(A+A^T)v$、例 2.2-2 的 $HK+KH$、例 2.3-1 的 $2yu_1v_1+2x(u_1v_2+u_2v_1)$、例 2.5-1 的 $2(u_2v_1w_1+u_1v_1w_2+u_1v_2w_1)$ 都关于槽对称。由命题 2.4，对称性等价于 $H_f$ 对称：$\partial_i\partial_jf(a)=\partial_j\partial_if(a)$。
+> **看点**：对称是二阶 Fréchet 可微的**必然结果**，可以拿来检验计算：算出一个不对称的 $D^2f$，一定有错。
 
+> [!danger] ✗ 例 3.1-2（边界例：对称性检测出“二阶导数不存在”）
+> **想法**：本定理的逆否：若某个“候选二阶导数”不对称，则 $D^2f(a)$ 不存在。
+> **演算**：Peano 函数（例 1.1-2）：$\partial_x\partial_yf(0,0)=1\ne-1=\partial_y\partial_xf(0,0)$。若 $D^2f(0,0)$ 存在，由命题 2.4，$D^2f(0,0)[e_1,e_2]=\partial_x\partial_yf(0,0)=1$，$D^2f(0,0)[e_2,e_1]=\partial_y\partial_xf(0,0)=-1$，违背本定理。所以 $D^2f(0,0)$ 不存在，尽管四个二阶偏导都存在。
+> **看点**：“所有二阶偏导存在”远不足以保证二阶 Fréchet 可微。
+
+> [!example] 📝 例题 3.1-A（运用：用对称性从三个对角值求出整个 D²f）
+> 设 $f:\mathbb{R}^2\to\mathbb{R}$ 在 $a$ 处二阶 Fréchet 可微，已知 $D^2f(a)[e_1,e_1]=2$，$D^2f(a)[e_2,e_2]=4$，$D^2f(a)[e_1+e_2,e_1+e_2]=10$。求 $D^2f(a)[e_1,e_2]$、$D^2f(a)[e_2,e_1]$ 与 $H_f(a)$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：用双线性展开 $D^2f(a)[e_1+e_2,e_1+e_2]$，得到 $B_{11}+B_{12}+B_{21}+B_{22}$。
+> - *为什么会这么想*：已知量都在“对角线”上（两个槽放同一向量），而未知量 $B_{12},B_{21}$ 出现在展开式中。
+> - *为什么不选别的路*：单靠双线性只能求出 $B_{12}+B_{21}$，求不出各自的值；需要对称性把两个未知量合成一个。
+>
+> **避坑**
+> - *坑：不加说明就令 $B_{12}=B_{21}$*。
+>   - *为什么容易踩*：常见函数的 Hessian 都对称，已成习惯。
+>   - *踩了会怎样*：对一般双线性型这是错的（例 2.4-2 的 $dx\,dy$ 有 $B_{12}=1\ne0=B_{21}$），答案就失去依据。
+>   - *怎么避开*：明确引用 Th 11.3.14：题设“二阶 Fréchet 可微”保证 $D^2f(a)$ 对称。
+
+**解.** 由双线性，$10=D^2f(a)[e_1+e_2,e_1+e_2]=B_{11}+B_{12}+B_{21}+B_{22}=2+B_{12}+B_{21}+4$，故 $B_{12}+B_{21}=4$。
+↳ *为什么*：双线性只给出和；Th 11.3.14 给出 $B_{12}=B_{21}$，两式联立才能定出各自的值。
+由 Th 11.3.14，$B_{12}=B_{21}=2$，$H_f(a)=\begin{pmatrix}2&2\\2&4\end{pmatrix}$。
+
+> [!summary] 🔁 解题后总结
+> **方法**：双线性展开 + 对称性。
+> **可迁移**：这正是 §4.3 极化恒等式 $B(u,v)=\frac12\big(Q(u+v)-Q(u)-Q(v)\big)$ 在 $u=e_1,v=e_2$ 的特例：$\frac12(10-2-4)=2$。
+> **小结**：对称双线性型由它在对角线上的值完全决定；没有对称性，对角线只能决定 $B_{12}+B_{21}$。
+
+### 3.2 Rq 与 Schwarz 的强弱关系（P12）
+
+> [!tip] 💡 直白讲：两个对称性定理，各管一片
+> 原稿在 Th 11.3.14 的陈述与证明之间（原稿 P12）插了一句 Rq：*L'hypothèse est plus forte que Schwarz*（假设比 Schwarz 强）；讲义把它后移到证明之后单列为本节，因为要讨论它，需要先有 Th 11.3.14 的结论与命题 2.4。这句话需要改写〔E7〕。两个定理看的东西不一样：Schwarz（P9）盯着**一对坐标**、要求**某个有序混合偏导在邻域存在并在该点连续**；Th 11.3.14（P12）要求**整张一阶微分 $Df$ 在该点可微**，对邻域里二阶偏导的行为一概不问。前者管不了“其他方向的二阶导数”，后者管不了“混合偏导的连续性”。所以谁也不比谁强，它们互不蕴含；$C^2$ 是两者共同的充分条件。
+
+> [!info] 📐 命题 3.2（两组假设互不蕴含）〔E7〕
+> 设 $m=2$，$(i,j)=(x,y)$，在原点讨论。
+> (1) **P9 ⇏ P12**：$f(x,y)=\lvert x\rvert^{3/2}$ 满足 Th 11.3.10 的全部假设，但 $D^2f(0,0)$ 不存在。
+> (2) **P12 ⇏ P9 的连续性**：取 $g(s)=s^4\sin\frac1s$（$s\ne0$），$g(0)=0$，$f(x,y)=g(x+y)$。则 $D^2f(0,0)$ 存在（等于 $0$），但 $\partial_y\partial_xf$ 在原点不连续。
+> (3) 若 $f$ 在 $a$ 的某个邻域内属于 $C^{(2)}$，则两组假设同时成立。
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：“互不蕴含”就是各举一个反例。(1) 找一个对 $(x,y)$ 这一对坐标很“乖”（$\partial_y\partial_xf\equiv0$），但沿 $x$ 方向本身不够光滑的函数；(2) 找一个 $Df$ 在原点可微、但二阶偏导在原点附近剧烈振荡的函数。
+> - *为什么会这么想*：(1) Schwarz 完全不看 $\partial_x\partial_xf$，所以让 $f$ 只依赖 $x$，并且 $\partial_xf$ 在 $0$ 处不可微；(2) Fréchet 版只看 $Df$ 在**一点**的一阶展开，$s^4\sin\frac1s$ 的导数是 $O(s^2)$，在原点“足够平”，但二阶导数含 $\sin\frac1s$ 振荡不止（类似[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇例题 3.8-B]] 的 $r^2\sin\frac1r$）。
+> - *为什么不选别的路*：Peano 函数两边都不满足（混合偏导不连续，$D^2f(0)$ 也不存在），区分不了两个定理。
+>
+> **避坑**
+> - *坑 1：(1) 中忘了核对 Schwarz 的条件 a)*。
+>   - *为什么容易踩*：注意力都在二阶偏导上。
+>   - *踩了会怎样*：a) 要求 $\partial_xf$、$\partial_yf$ 在邻域内**处处**存在；若选 $\lvert x\rvert$ 这样的函数，$\partial_xf(0,y)$ 不存在，例子根本不满足 P9，说明不了“P9 ⇏ P12”。
+>   - *怎么避开*：指数取 $\frac32>1$，保证 $\partial_xf$ 处处存在（在 $0$ 处为 $0$）。
+> - *坑 2：(2) 中用“偏导连续”来证明 $D^2f(0)$ 存在*。
+>   - *为什么容易踩*：前面计算 $D^2f$ 时一直用“系数偏导连续 ⇒ $Df$ 可微”。
+>   - *踩了会怎样*：这里二阶偏导**恰好不连续**，这条路走不通；若硬套，会得出“$D^2f(0)$ 不存在”或循环论证。
+>   - *怎么避开*：直接按 Déf 11.3.13 估计 $\|Df(h)-Df(0)-0\|_{\mathrm{op}}$。
+
+**证明.**〔补证〕(1) $\partial_xf(x,y)=\frac32\operatorname{sgn}(x)\lvert x\rvert^{1/2}$（$x=0$ 处差商 $\lvert t\rvert^{3/2}/t\to0$，与公式一致），$\partial_yf\equiv0$，两者处处存在，a) ✓；$\partial_y(\partial_xf)\equiv0$ 处处存在且连续，b)、c) ✓。若 $D^2f(0,0)$ 存在，由命题 2.4，$\partial_x(\partial_xf)(0,0)$ 存在；但 $\frac{\partial_xf(t,0)-\partial_xf(0,0)}{t}=\frac32\lvert t\rvert^{-1/2}\to+\infty$，矛盾。所以 $D^2f(0,0)$ 不存在。（数值核对：$\partial_xf(\pm0.04,0)=\pm0.3=\pm\frac32\sqrt{0.04}$。）
+↳ *为什么*：命题 2.4 把“$D^2f$ 存在”降为“各 $\partial_i\partial_jf$ 存在”的必要条件，否定后者就否定前者。
+
+(2) $s\ne0$ 时 $g'(s)=4s^3\sin\frac1s-s^2\cos\frac1s$，$g'(0)=\lim_{s\to0}s^3\sin\frac1s=0$；对 $\lvert s\rvert\le1$，$\lvert g'(s)\rvert\le4\lvert s\rvert^3+s^2\le5s^2$。由链式法则，$Df(x,y)=g'(x+y)\,(1,\ 1)$，所以
 $$
-\big\|D\varphi(a+z)-D\varphi(a)-\ell\circ B[z,\cdot\,]\big\|_{\mathrm{op}}\le\|\ell\|\,\|R(z)\|_{\mathrm{op}}=o(\|z\|),
+\|Df(h)-Df(0)-0\|_{\mathrm{op}}=\lvert g'(h_1+h_2)\rvert\,\sqrt2\le5\sqrt2\,(h_1+h_2)^2\le10\sqrt2\,\|h\|_2^2=o(\|h\|_2).
 $$
-
-所以 $D^2\varphi(a)=\ell\circ B$。由第 1 步，$\ell\big(B[v,u]-B[u,v]\big)=0$。这对所有 $\ell\in F^*$ 成立，故 $B[v,u]=B[u,v]$。（直观地，当 $F=\mathbb R^n$ 时只需取各坐标投影 $\ell_i(y)=y_i$ 逐分量用第 1 步，无需泛函分析工具；对一般赋范空间，Hahn–Banach 定理保证“若向量 $w$ 在所有连续线性泛函下取值均为 $0$，则 $w=0$”，即 $F^*$ 分离 $F$ 中的点。）
-
-> 注意：这里每个 $\ell$ 各自用各自的中值点 $\theta_t$，**不需要**对所有 $\ell$ 取同一个中值点。这正是标量化能绕开 P8 反例的原因。
-
-**第 3 步：一般 $k\ge3$，对 $k$ 归纳。** 设结论对 $k-1$ 阶成立（对任意赋范目标空间都成立）。
-
-- **末 $k-1$ 个槽对称。** 由定义，$D^{k-1}f$ 在 $a$ 的邻域 $U$ 内有定义。对每个 $x\in U$，$D^{k-1}f(x)$ 本身是递归意义下的 $k-1$ 阶导数，由归纳假设，它关于自己的 $k-1$ 个槽对称。于是
-
-  $$
-  D^kf(a)[h_1][h_2,\dots,h_k]=\lim_{t\to0}\frac{D^{k-1}f(a+th_1)[h_2,\dots,h_k]-D^{k-1}f(a)[h_2,\dots,h_k]}{t}.
-  $$
-
-  这里用到"在固定的 $(h_2,\dots,h_k)$ 处取值"是 $\mathcal L^{k-1}(E,F)\to F$ 的连续线性映射。右边对 $(h_2,\dots,h_k)$ 的任意重排不变，所以 $D^kf(a)$ 关于末 $k-1$ 个槽对称。
-
-- **前两个槽可以交换。** 令 $g:=D^{k-2}f$，它取值于赋范空间 $G_{k-2}:=\mathcal L^{k-2}(E,F)$。由定义，$Dg=D^{k-1}f$ 在 $a$ 的邻域内有定义，且 $D(Dg)(a)=D^kf(a)$ 存在。对 $g$ 应用第 2 步（目标空间是 $G_{k-2}$），得 $D^2g(a)[h_1,h_2]=D^2g(a)[h_2,h_1]\in G_{k-2}$。在上式两边取值于 $(h_3,\dots,h_k)$，即得
-
-  $$
-  D^kf(a)[h_1,h_2,h_3,\dots,h_k]=D^kf(a)[h_2,h_1,h_3,\dots,h_k].
-  $$
-
-- **生成整个对称群。** 能交换前两个槽（记作对换 $(1\,2)$），再加上后 $k-1$ 个槽能任意重排，就能像冒泡排序一样通过交换任意相邻两项得到 $\{1,\dots,k\}$ 的全部重排（对换 $(1\,2)$ 与 $\{2,\dots,k\}$ 上的置换一起包含全部相邻对换 $(i\ i{+}1)$，从而生成 $S_k$）。所以 $D^kf(a)$ 完全对称。$\blacksquare$
-
-> [!tip] 推论：二阶 Fréchet 导数存在 ⇒ 混合偏导相等
-> 在 $\mathbb R^m$ 上，若 $D^2f(a)$ 存在，则 $\partial_i\partial_jf(a)=D^2f(a)[e_i,e_j]=D^2f(a)[e_j,e_i]=\partial_j\partial_if(a)$（第一个等号见 §3.7 的证明）。所以 Hessian 矩阵对称，原稿矩阵的"转置"在数值上无害。反过来，若两个混合偏导不相等（Peano 反例），则 $D^2f(a)$ 必定**不存在**。
-
-### 3.7 $C^k$ 与 $D^kf$ 连续的等价性（Th 11.3.15）
-
-> [!theorem] Th 11.3.15
-> 设 $G\subset\mathbb R^m$ 为区域，$f:G\to\mathbb R$。则
-> $$f\in C^k(G,\mathbb R)\iff D^kf\text{ 在 }G\text{ 上递归存在，且 }x\mapsto D^kf(x)\in\mathcal L^k(\mathbb R^m,\mathbb R)\text{ 连续}.$$
-> 此时
-> $$D^kf(x)[h_1,\dots,h_k]=\sum_{i_1,\dots,i_k=1}^m(h_1)_{i_1}\cdots(h_k)_{i_k}\,\partial_{i_1\cdots i_k}f(x).\tag{*}$$
-
-**证明** *（原稿留作习题，已补全证明）*
-
-**引理（有限维多线性型的系数）。** 对 $T\in\mathcal L^k(\mathbb R^m,\mathbb R)$，记系数 $c_{i_1\cdots i_k}=T[e_{i_1},\dots,e_{i_k}]$。按基展开得
-
+所以 $Df$ 在原点可微，$D^2f(0,0)=0$（坑 2）。另一方面 $\partial_xf=g'(x+y)$，$\partial_y\partial_xf(x,y)=g''(x+y)$，其中 $g''(0)=\lim\frac{g'(s)}{s}=0$，而 $s\ne0$ 时
 $$
-T[h_1,\dots,h_k]=\sum c_{i_1\cdots i_k}(h_1)_{i_1}\cdots(h_k)_{i_k}.
+g''(s)=12s^2\sin\tfrac1s-6s\cos\tfrac1s-\sin\tfrac1s.
 $$
+取 $s_n=\frac{1}{2n\pi+\pi/2}\to0$：$g''(s_n)=12s_n^2-1\to-1\ne0$。所以 $\partial_y\partial_xf$ 在原点（沿 $x+y=s_n$ 的点列）不连续，c) 不成立。（数值核对：$s=0.0123$ 时 $g'$ 的差商与上式都约为 $0.30228$。）
+↳ *为什么*：前两项是 $O(s)$，真正破坏连续性的是 $-\sin\frac1s$，它在 $[-1,1]$ 中来回振荡。
 
-因此 $|c_{i_1\cdots i_k}|\le\|T\|_{\mathrm{op}}\prod\|e_{i_j}\|$，并且由有限维范数等价 $|(h_r)_{i_r}|\le C_1\|h_r\|$，有 $\|T\|_{\mathrm{op}}\le C\max|c_{i_1\cdots i_k}|$（$C$ 只依赖于 $m,k$ 和所选范数）。所以**在算子范数下连续 $\iff$ 全部 $m^k$ 个系数连续**。
+(3) $f\in C^{(2)}$ 时 Schwarz 的 a)–c) 显然成立；$Df$ 的系数 $\partial_1f,\dots,\partial_mf$ 的偏导连续，由[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] 与 Prop 11.1.4，$Df$ 在邻域内可微，$D^2f(a)$ 存在。$\blacksquare$
 
-**(⇒)** 设 $f\in C^k(G)$。由 §3.3 的注，所有阶数 $\le k$ 的偏导都连续。对 $j=1,\dots,k$ 归纳证明：$D^jf$ 在 $G$ 上存在，并且满足公式 $(\ast)$（把 $k$ 换成 $j$）。
+> [!summary] 🔁 证后总结
+> **方法**：**针对每个假设的“盲区”造反例**：Schwarz 不看 $\partial_{xx}$，Fréchet 版不看邻域内的连续性。
+> **可迁移**：第 1 篇的“可微性阶梯”也是这种结构：每个箭头都配一个反例。以后遇到“A 比 B 强”的断言，先问“A 推 B 吗？B 推 A 吗？”，各找证明或反例。
+> **小结**：Th 11.3.10 与 Th 11.3.14 的假设互不蕴含；在 $\mathbb{R}^m$ 上二者的结论都是“混合偏导在 $a$ 相等”，$C^2$ 是它们的公共充分条件。
 
-- $j=1$：这是第 1 篇的 Th 11.3.7，$Df(x)[h]=\sum_ih_i\partial_if(x)$。
-- $j-1\to j$：由归纳假设，
+> [!example] 🧪 例 3.2-1（正例：两条定理同时适用）
+> **想法**：多项式、$e^x\sin y$ 等 $C^\infty$ 函数满足命题 3.2(3)，两条定理都能用，结论一致。
+> **演算**：$x^2y$：$\partial_y\partial_xf=2x$ 连续，Schwarz 给出 $\partial_x\partial_yf=2x$；$D^2f$ 存在（例 2.3-1），Th 11.3.14 给出 $H_f$ 对称。两者都得到 $f_{xy}=f_{yx}=2x$。
+> **看点**：日常计算中两个定理不必区分；只有在边界情形才需要分清用的是哪一个。
 
-  $$
-  D^{j-1}f(x)=\sum_{i_2,\dots,i_j}\underbrace{\partial_{i_2\cdots i_j}f(x)}_{c(x)}\;dx_{i_2}\otimes\cdots\otimes dx_{i_j},
-  $$
+> [!danger] ✗ 例 3.2-2（边界例：只有 Th 11.3.14 能救）
+> **想法**：命题 3.2(2) 的 $f=g(x+y)$ 在原点，Schwarz 用不上，但仍想知道混合偏导是否相等。
+> **演算**：Schwarz 的 c) 不成立，不能用。但 $D^2f(0,0)$ 存在，由命题 2.4 与 Th 11.3.14，$\partial_x\partial_yf(0,0)=D^2f(0,0)[e_1,e_2]=D^2f(0,0)[e_2,e_1]=\partial_y\partial_xf(0,0)$，都等于 $0$。直接核对：$\partial_y\partial_xf(0,0)=g''(0)=0$ ✓。
+> **看点**：Fréchet 版对称性定理覆盖了 Schwarz 覆盖不到的点。
 
-  这是有限个"标量函数 $c(x)$ 乘以常值 $(j-1)$ 线性型"之和。每个 $c$ 的一阶偏导 $\partial_{i_1}c=\partial_{i_1i_2\cdots i_j}f$ 连续，由 Th 11.3.7 知 $c$ 可微，且 $Dc(x)[h_1]=\sum_{i_1}(h_1)_{i_1}\partial_{i_1i_2\cdots i_j}f(x)$。又因为 $D\big(c\,T\big)(x)[h_1]=Dc(x)[h_1]\,T$（$T$ 为常量），所以
+> [!example] 📝 例题 3.2-A（运用命题 3.2(3)：判断 C² 并读出 Hessian）
+> 设 $f(x,y)=xy\sqrt{x^2+y^2}$。(1) 证明 $f\in C^{(2)}(\mathbb{R}^2)$；(2) 说明两条对称性定理在原点都适用，并求 $H_f(0,0)$。
 
-  $$
-  D^jf(x)[h_1][h_2,\dots,h_j]=\sum_{i_1,\dots,i_j}(h_1)_{i_1}\,\partial_{i_1i_2\cdots i_j}f(x)\,(h_2)_{i_2}\cdots(h_j)_{i_j}.
-  $$
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：原点外 $f$ 是初等函数，偏导用公式求；原点处用差商。$f$ 是三次齐次函数（$f(tx)=t^3f(x)$，$t>0$），二阶偏导是一次齐次的，应当在原点趋于 $0$。
+> - *为什么会这么想*：齐次函数的“阶数计数”（[[11-01-多元函数的微分与基本性质#例题 4-1 含参分段函数的四项判定|第 1 篇例题 4-1]] 的极坐标技巧）能一致地控制原点附近的大小：一次齐次且在单位圆上有界的函数被 $C\,r$ 控制。
+> - *为什么不选别的路*：直接验证 $Df$ 在原点 Fréchet 可微也行，但要证 $C^2$ 还得逐个看二阶偏导的连续性，绕不开偏导计算。
+>
+> **避坑**
+> - *坑：原点处直接代公式*。
+>   - *为什么容易踩*：原点外算出的公式形式整齐，代 $x=y=0$ 看似也行。
+>   - *踩了会怎样*：公式含 $\frac{x^2y^2}{r^3}$ 之类在原点无定义的项，直接代入得到 $\frac00$；若把它当成 $0$ 而不论证，就跳过了“偏导在原点存在”这一步。
+>   - *怎么避开*：原点处用差商：一阶偏导在坐标轴上的取值决定原点处的二阶偏导。
 
-取 $j=k$，由引理，$D^kf$ 的系数 $\partial_{i_1\cdots i_k}f$ 连续，所以 $x\mapsto D^kf(x)$ 在算子范数下连续。
-
-**(⇐)** 设 $D^kf$ 在 $G$ 上递归存在且连续。则对 $j<k$，$D^jf$ 在 $G$ 上可微，从而连续。对 $j=1,\dots,k$ 归纳证明 $D^jf(x)[e_{i_1},\dots,e_{i_j}]=\partial_{i_1\cdots i_j}f(x)$：$j=1$ 时 $\partial_if(x)=Df(x)[e_i]$（第 1 篇）；由 $j-1$ 到 $j$ 时，
-
+**解.** (1) 令 $r=\sqrt{x^2+y^2}$。原点外：$\partial_xf=yr+\frac{x^2y}{r}$，$\partial_yf=xr+\frac{xy^2}{r}$；原点处 $f(t,0)=f(0,t)=0$，故 $\partial_xf(0,0)=\partial_yf(0,0)=0$。二阶（原点外）：
 $$
-\partial_{i_1}\Big(D^{j-1}f(\cdot)[e_{i_2},\dots,e_{i_j}]\Big)(x)=\Big(D\big(D^{j-1}f\big)(x)[e_{i_1}]\Big)[e_{i_2},\dots,e_{i_j}]=D^jf(x)[e_{i_1},\dots,e_{i_j}].
+\partial_x\partial_xf=\frac{3xy}{r}-\frac{x^3y}{r^3},\qquad\partial_y\partial_xf=\partial_x\partial_yf=2r-\frac{x^2y^2}{r^3},\qquad\partial_y\partial_yf=\frac{3xy}{r}-\frac{xy^3}{r^3}.
 $$
-
-第一个等号是链式法则：在固定的 $(e_{i_2},\dots)$ 处取值是连续线性映射。左边按定义正是 $\partial_{i_1}\big(\partial_{i_2\cdots i_j}f\big)=\partial_{i_1\cdots i_j}f$。于是所有 $k$ 阶偏导存在，并且它们是连续映射 $D^kf$ 的系数，由引理也连续，即 $f\in C^k(G)$。最后由引理的展开式得到 $(\ast)$。$\blacksquare$
-
-> [!note] 槽位与下标完全对应
-> $(\ast)$ 中第 1 个槽 $h_1$ 配最左边的下标 $i_1$（最后求导），与"右边先动手"约定一致。$k=2$ 时就是 $D^2f[u,v]=\sum_{i,j}u_iv_j\,\partial_i\partial_jf=u^TH_fv$，其中 $H_{ij}=\partial_i\partial_jf$，与 §3.5 方框中的矩阵一致。
-
-### 3.8 多元 Taylor 公式（Th 11.3.16）与三种余项（Rq 11.3.17）
-
-记常系数微分算子
-
+（数值核对：在 $(0.3,0.4)$ 处 $\partial_y\partial_xf$ 的差商与公式都为 $0.8848$，$\partial_x\partial_xf$ 都为 $0.6336$。）原点处：先求一阶偏导在坐标轴上的取值。$\partial_xf(x,0)=0$（原点外由公式，$y=0$ 两项都为 $0$；原点处已算），$\partial_xf(0,y)=y\lvert y\rvert$（公式代 $x=0$ 得 $y\cdot\lvert y\rvert$）；同理 $\partial_yf(0,y)=0$，$\partial_yf(x,0)=x\lvert x\rvert$。于是
 $$
-A_h:=\sum_{i=1}^mh_i\partial_i,\qquad A_h^jf(x)=\sum_{i_1,\dots,i_j=1}^mh_{i_1}\cdots h_{i_j}\,\partial_{i_1\cdots i_j}f(x).
+\partial_x\partial_xf(0,0)=\lim_{t\to0}\frac{\partial_xf(t,0)-0}{t}=0,\qquad\partial_y\partial_xf(0,0)=\lim_{t\to0}\frac{t\lvert t\rvert}{t}=\lim_{t\to0}\lvert t\rvert=0,
 $$
+同理 $\partial_y\partial_yf(0,0)=0$（用 $\partial_yf(0,y)=0$），$\partial_x\partial_yf(0,0)=\lim\frac{t\lvert t\rvert}{t}=0$。上述各式在原点附近的绝对值 $\le4r$（用 $\lvert x\rvert,\lvert y\rvert\le r$），趋于 $0$，故四个二阶偏导在原点连续，在原点外显然连续。所以 $f\in C^{(2)}(\mathbb{R}^2)$。
+↳ *为什么*：每一项都是“一次齐次”的，被 $C\,r$ 控制，这就是原点处连续的一致估计。
+(2) 由命题 3.2(3)，Schwarz（任一对 $(i,j)$）与 Th 11.3.14 在原点都适用，结论一致：$H_f(0,0)=\begin{pmatrix}0&0\\0&0\end{pmatrix}$。
 
-> [!theorem] Th 11.3.16（Formule de Taylor，积分余项）
-> 设 $G\subset\mathbb R^m$ 为区域，$n\ge1$，$f\in C^{(n)}(G,\mathbb R)$，$h\in\mathbb R^m$，且**线段** $[x,x+h]\subset G$。则
-> $$f(x+h)=f(x)+\sum_{j=1}^{n-1}\frac{1}{j!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^jf(x)+\underbrace{\frac{1}{(n-1)!}\int_0^1\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x+th)\,(1-t)^{n-1}\,dt}_{=:\,r_{n-1}(x;h)}.$$
+> [!summary] 🔁 解题后总结
+> **方法**：齐次阶数 + 原点差商 + 命题 3.2(3)。
+> **可迁移**：第 3 篇会遇到 $H_f(a)=0$ 的“退化临界点”，这时二阶信息不够判定极值，需要更高阶的 Taylor 项。
+> **小结**：$xy\,r\in C^{(2)}$，原点处两个对称性定理都适用，$H_f(0,0)=0$。
 
-（原稿积分内的求和指标与 $h_i\partial_i$ 不一致，已统一为 $i$，见勘误表 #8。）
+### 3.3 Th 11.3.15 Cᵏ 与 Dᵏf 连续（P12）
 
-**证明** *（原稿给了骨架，此处补齐细节）*
+> [!tip] 💡 直白讲：坐标定义与无坐标定义说的是同一件事
+> Déf 11.3.11 用偏导数定义 $C^k$（坐标语言）；§2 的 $D^kf$ 是不依赖坐标的对象。Th 11.3.15 说两者等价：$f\in C^k$ 当且仅当 $D^kf$ 处处存在并随点连续变化。这是[[11-01-多元函数的微分与基本性质#3.9 Déf 11.3.8 C¹ 类 + 页尾 Rq（P8）|第 1 篇 §3.9]]“$C^1\iff df$ 连续”的 $k$ 阶版。关键事实是：在 $\mathbb{R}^m$ 上，一个 $k$ 线性型由它在基向量组上的 $m^k$ 个值（系数）完全决定，而这些系数正是 $k$ 阶偏导；“算子连续”与“所有系数连续”是一回事。
 
-**第 1 步：一元化。** 由于 $G$ 开、线段紧，存在 $\delta>0$ 使 $x+th\in G$ 对所有 $t\in\,]-\delta,1+\delta[$ 成立。令
+> [!info] 📐 Th 11.3.15（$C^k$ 的 Fréchet 刻画）
+> 设 $G\subset\mathbb{R}^m$ 为区域，$f:G\to\mathbb{R}$，$k\ge1$。则
+>
+> $$
+> f\in C^k(G,\mathbb{R})\iff D^kf\text{ 在 }G\text{ 上递归存在，且 }x\mapsto D^kf(x)\in\mathcal{L}^k(\mathbb{R}^m,\mathbb{R})\text{ 连续}.
+> $$
+>
+> 此时（原稿 P12 页末）
+>
+> $$
+> D^kf(x)[h_1,\dots,h_k]=\sum_{i_1,\dots,i_k=1}^m(h_1)_{i_1}\cdots(h_k)_{i_k}\,\partial_{i_1\cdots i_k}f(x).\tag{*}
+> $$
+>
+> （原稿：Dém. exo。）
 
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：先证一个引理：$T\in\mathcal{L}^k(\mathbb{R}^m,\mathbb{R})$ 由系数 $c_{i_1\cdots i_k}=T[e_{i_1},\dots,e_{i_k}]$ 决定，且 $\|T\|$ 与 $\max\lvert c\rvert$ 互相控制。然后两个方向都对阶数 $j=1,\dots,k$ 归纳：“$\Rightarrow$”逐层构造 $D^jf$，“$\Leftarrow$”逐层读出偏导。
+> - *为什么会这么想*：$D^kf$ 是递归定义的，偏导也是递归定义的，两者一层一层对应：命题 2.4/2.5 把“$D^jf$ 在基向量上的值”与“$j$ 阶偏导”连起来。
+> - *为什么不选别的路*：直接对 $k$ 阶偏导用某个“$k$ 维中值定理”估计 $D^{k-1}f$ 的增量，写起来非常繁；而“$\Rightarrow$”的每一层恰好就是[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]（偏导连续 ⇒ 可微）作用在系数函数上，现成可用。
+>
+> **避坑**
+> - *坑 1：“$\Rightarrow$”只看最高阶*。
+>   - *为什么容易踩*：定义 $C^k$ 只要求 $k$ 阶偏导连续。
+>   - *踩了会怎样*：构造 $D^jf$（$j\le k$）时，要对 $D^{j-1}f$ 的系数（$j-1$ 阶偏导）用 Th 11.3.7，以“$j$ 阶偏导在邻域内存在、在该点连续”推出 $D^jf$ 存在；若不知道中间阶（$j<k$）偏导连续，Th 11.3.7 的条件核对不完整。
+>   - *怎么避开*：先引用命题 1.3(1)：所有 $\le k$ 阶偏导都连续。
+> - *坑 2：系数的下标顺序与槽位不对应*。
+>   - *为什么容易踩*：$(\ast)$ 中 $h_1$ 配 $i_1$，$i_1$ 是**最左**的下标，即**最后**求导；与“第一个槽”这个说法直觉相反。
+>   - *踩了会怎样*：在 Th 11.3.14 未用之前（或对非对称的表），把下标顺序写反会得到转置的系数表，与 E5 同一类错误。
+>   - *怎么避开*：用命题 2.4/2.5 逐层验证：第一个槽 = 最后一次求导 = 最左下标。
+
+**证明.**〔补证〕**引理（有限维多线性型的系数）.** 对 $T\in\mathcal{L}^k(\mathbb{R}^m,\mathbb{R})$，记 $c_{i_1\cdots i_k}=T[e_{i_1},\dots,e_{i_k}]$。把每个 $h_r=\sum_i(h_r)_ie_i$ 代入并用多线性展开，得 $T[h_1,\dots,h_k]=\sum c_{i_1\cdots i_k}(h_1)_{i_1}\cdots(h_k)_{i_k}$。于是（欧氏范数）$\lvert c_{i_1\cdots i_k}\rvert\le\|T\|$，并且由 $\lvert(h_r)_i\rvert\le\|h_r\|_2$，
 $$
-\varphi(t)=f(x+th)=f\circ T(t),\qquad T(t)=x+th,\quad T'(t)=h.
+\|T\|\le m^k\max\lvert c_{i_1\cdots i_k}\rvert.
 $$
+↳ *为什么*：$m^k$ 项，每项不超过 $\max\lvert c\rvert\cdot\|h_1\|\cdots\|h_k\|$。所以在算子范数下 $x\mapsto T(x)$ 连续 $\iff$ 全部 $m^k$ 个系数函数连续（其他范数只改变常数）。
 
-**第 2 步：计算 $\varphi^{(k)}$（$k\le n$）。** 断言 $\varphi^{(k)}(t)=A_h^kf(x+th)$。对 $k$ 归纳：若 $k<n$，则 $A_h^kf=\sum h_{i_1}\cdots h_{i_k}\partial_{i_1\cdots i_k}f$ 是 $C^1$ 函数的线性组合（因为其偏导是 $\le n$ 阶偏导，连续），由链式法则，
-
+**（$\Rightarrow$）** 设 $f\in C^k(G)$。由命题 1.3(1)，所有 $\le k$ 阶偏导连续。对 $j=1,\dots,k$ 归纳证明：$D^jf$ 在 $G$ 上存在，且满足 $(\ast)$（$k$ 换成 $j$）。$j=1$：[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] 与 Prop 11.1.6，$Df(x)[h]=\sum_ih_i\partial_if(x)$。$j-1\to j$（$j\le k$）：由归纳假设，$D^{j-1}f(x)$ 的系数是 $c_{i_2\cdots i_j}(x)=\partial_{i_2\cdots i_j}f(x)$。由引理，$D^{j-1}f$ 可以看成取值于 $\mathbb{R}^{m^{j-1}}$ 的系数向量（范数等价）。每个系数的一阶偏导 $\partial_{i_1}c_{i_2\cdots i_j}=\partial_{i_1i_2\cdots i_j}f$ 是 $j$ 阶偏导，连续，所以由[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] 与 Prop 11.1.4，$D^{j-1}f$ 在 $G$ 上处处可微，$D^jf$ 存在。由命题 2.5，
 $$
-\frac{d}{dt}\,g(x+th)=Dg(x+th)[h]=\sum_{i}h_i\,\partial_ig(x+th)=(A_hg)(x+th).
+D^jf(x)[e_{i_1},\dots,e_{i_j}]=\frac{d}{dt}\partial_{i_2\cdots i_j}f(x+te_{i_1})\Big|_{t=0}=\partial_{i_1i_2\cdots i_j}f(x),
 $$
+再按引理展开得 $(\ast)$。取 $j=k$：$D^kf$ 的系数是连续的 $k$ 阶偏导，由引理 $x\mapsto D^kf(x)$ 连续。
+↳ *为什么*：每一层的“可微”都由 Th 11.3.7 作用在**系数函数**上得到；系数的偏导就是高一阶的偏导（坑 1、坑 2）。
 
-取 $g=A_h^kf$，得 $\varphi^{(k+1)}(t)=A_h^{k+1}f(x+th)$。$k=n$ 时右端连续，所以 $\varphi\in C^n$。
+**（$\Leftarrow$）** 设 $D^kf$ 在 $G$ 上递归存在且连续。递归存在意味着对 $j<k$，$D^jf$ 在 $G$ 上处处可微，从而连续。对 $j=1,\dots,k$ 归纳证明：$j$ 阶偏导在 $G$ 上处处存在，且 $\partial_{i_1\cdots i_j}f(x)=D^jf(x)[e_{i_1},\dots,e_{i_j}]$。$j=1$ 是[[11-01-多元函数的微分与基本性质#1.9 Prop 11.1.6 可微 ⇒ 偏导存在，且微分 = 偏导行向量（P4）|第 1 篇 Prop 11.1.6]]。$j-1\to j$：由归纳假设 $\partial_{i_2\cdots i_j}f(x)=D^{j-1}f(x)[e_{i_2},\dots,e_{i_j}]$ 对一切 $x\in G$ 成立；对它沿 $e_{i_1}$ 求偏导，由命题 2.5，偏导存在且等于 $D^jf(x)[e_{i_1},\dots,e_{i_j}]$。取 $j=k$：$k$ 阶偏导都存在，并且是连续映射 $x\mapsto D^kf(x)$ 的系数，由引理连续。所以 $f\in C^k(G)$；$(\ast)$ 由引理的展开得到。$\blacksquare$
 
-> [!note] 这一步其实不需要对称性
-> 原稿在 $\varphi''$ 一行中将 $\partial_{ji}f$ 改写为 $\partial_{ij}f$ 时引用了 Th 11.3.14（并在右侧框出 $\partial_i\partial_j=\partial_i\circ\partial_j=\partial_{ij}$ 以说明算子乘积即复合）。实际上
-> $$\varphi''(t)=\sum_ih_i\sum_jh_j\,\partial_j\partial_if(x+th)$$
-> 已经等于 $A_h^2f$：对**全部**有序对 $(i,j)$ 加权 $h_ih_j$ 求和，交换哑指标名称不会改变和。对称性真正派上用场的地方，是把 $A_h^jf$ 合并成多重指标形式（见下面的 $(\ast\ast)$），以及做极化。
+> [!summary] 🔁 证后总结
+> **方法**：**有限维多线性型 = 系数表；算子连续 $\iff$ 系数连续；逐阶归纳，每层用 Th 11.3.7 或命题 2.5**。
+> **可迁移**：§4 的 Taylor 公式需要“$f\in C^n$ ⇒ $D^nf$ 存在且连续”（本定理“$\Rightarrow$”）来写 $D^j$ 形式；[[11-04-隐函数定理-二元与多元及证明|第 4 篇]]隐函数定理里“$C^k$ 映射的复合仍是 $C^k$”也常用这种无坐标说法证明。
+> **小结**：$C^k\iff D^kf$ 递归存在且连续；此时 $D^kf$ 的系数就是 $k$ 阶偏导，第一个槽配最左下标。
 
-**第 3 步：一元 Taylor 积分公式。** 对 $\psi\in C^n([0,1])$，
+> [!example] 🧪 例 3.3-1（正例：$x^2y$ 的系数公式核对）
+> **想法**：用 $(\ast)$ 重算例 2.5-1 的 $D^3f$。
+> **演算**：$x^2y\in C^\infty$。$k=3$ 时非零的三阶偏导只有 $\partial_{xxy}f=\partial_{xyx}f=\partial_{yxx}f=2$，所以 $D^3f[u,v,w]=2(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1)$，与例 2.5-1 一致 ✓。
+> **看点**：$(\ast)$ 是“查表”公式：每个有序下标组贡献一项，槽 $r$ 取第 $r$ 个下标对应的分量。
 
+> [!danger] ✗ 例 3.3-2（边界例：$D^2f$ 处处存在但不连续，所以不是 $C^2$）
+> **想法**：本定理要求 $D^kf$ **连续**，“处处存在”不够。找一个二阶导数处处存在、但在一点跳动的函数。
+> **演算**：一元函数 $\phi(x)=x^4\sin\frac1x$（$\phi(0)=0$），即命题 3.2(2) 的 $g$。$g''$ 处处存在（$g''(0)=0$），但在 $0$ 不连续。令 $f(x,y)=g(x)$，则 $D^2f(x,y)[u,v]=g''(x)u_1v_1$ 处处存在，$x\mapsto D^2f$ 在 $x=0$ 不连续，$\partial_{xx}f=g''(x)$ 不连续，$f\notin C^2(\mathbb{R}^2)$，两边一致。
+> **看点**：“递归存在”与“连续”是两件事，等价式两边都必须带上“连续”。
+
+> [!example] 📝 例题 3.3-A（运用 $(\ast)$：由偏导表写 D³f）
+> 设 $f(x,y)=x^2y+y^3$。用 Th 11.3.15 写出 $D^3f(p)[u,v,w]$（$p\in\mathbb{R}^2$ 任意），并在 $u=(1,2)$、$v=(0,1)$、$w=(1,-1)$ 处求值。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：$f$ 是多项式，$C^\infty$；三阶偏导都是常数，按 $(\ast)$ 查表求和。
+> - *为什么会这么想*：$(\ast)$ 把 $D^3f$ 的计算化为“偏导表 × 分量乘积”的求和，三阶偏导是常数时 $D^3f$ 与点无关。
+> - *为什么不选别的路*：用命题 2.5 逐层求导（例 2.5-1 的方法）要先求 $Df$、再求 $D^2f$、再求 $D^3f$，每层都要重新确认可微；而本题三阶偏导全是常数，按 $(\ast)$ 查表一次求和更直接。逐层求导只留作核对。
+>
+> **避坑**
+> - *坑：合并同类项时漏掉排列*。
+>   - *为什么容易踩*：知道 $\partial_{xxy}f=\partial_{xyx}f=\partial_{yxx}f=2$ 后，容易只写一项 $2u_1v_1w_2$。
+>   - *踩了会怎样*：得到的三线性型 $2u_1v_1w_2+6u_2v_2w_2$ 不对称，且在 $u=v=w=h$ 时整个对角值只有 $2h_1^2h_2+6h_2^3$，与 $\varphi'''(0)=6h_1^2h_2+6h_2^3$（对角线应有的值）不符：混合项 $2h_1^2h_2$ 比正确的 $6h_1^2h_2$ 少了两份。
+>   - *怎么避开*：$(\ast)$ 是对**所有有序**下标组求和，三个排列各贡献一项。
+
+**解.** 非零三阶偏导：$\partial_{xxy}f=\partial_{xyx}f=\partial_{yxx}f=2$，$\partial_{yyy}f=6$。由 $(\ast)$，
 $$
-\psi(1)=\sum_{j=0}^{n-1}\frac{\psi^{(j)}(0)}{j!}+\int_0^1\frac{(1-t)^{n-1}}{(n-1)!}\,\psi^{(n)}(t)\,dt.
+D^3f(p)[u,v,w]=2\big(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1\big)+6\,u_2v_2w_2.
 $$
+↳ *为什么*：下标组 $(x,x,y)$ 对应 $u_1v_1w_2$，$(x,y,x)$ 对应 $u_1v_2w_1$，$(y,x,x)$ 对应 $u_2v_1w_1$；槽 $r$ 取第 $r$ 个下标。
+代入：$2\big(1\cdot0\cdot(-1)+1\cdot1\cdot1+2\cdot0\cdot1\big)+6\cdot2\cdot1\cdot(-1)=2-12=-10$。
 
-*证明*：对 $n$ 归纳。$n=1$ 就是 Newton–Leibniz 公式。由 $n$ 到 $n+1$，分部积分：
+> [!summary] 🔁 解题后总结
+> **方法**：偏导表 + $(\ast)$ 查表求和。
+> **可迁移**：§4.3 的 📝 例题会只给出对角线 $Q(h)=D^3f(p)[h,h,h]=6h_1^2h_2+6h_2^3$，用极化恒等式还原出同一个 $D^3f$，并得到同一个数 $-10$。
+> **小结**：$D^3f(p)[u,v,w]=2(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1)+6u_2v_2w_2$，在给定向量处为 $-10$。
 
+> [!example] 📝 例题 3.3-B（运用“$\Leftarrow$”：不算偏导也能判定 C²）
+> 设 $f(x)=\|x\|_2^4$（$x\in\mathbb{R}^m$）。按定义求 $D^2f(x)$，并用 Th 11.3.15 说明 $f\in C^2(\mathbb{R}^m)$；再读出 $\partial_i\partial_jf(x)$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：先求 $Df(x)[h]=4\|x\|^2\langle x,h\rangle$，再按 Déf 11.3.13 展开 $Df(x+z)-Df(x)$，读出对 $z$ 线性的部分，最后看它是否随 $x$ 连续。
+> - *为什么会这么想*：Th 11.3.15 的“$\Leftarrow$”只要求 $D^2f$ 存在并连续，用内积写法可以避开 $m$ 个变量的偏导计算。
+> - *为什么不选别的路*：逐个求 $\partial_i\partial_jf$ 也行，但 $m$ 是任意的，下标运算较繁；无坐标写法一步得到全部。
+>
+> **避坑**
+> - *坑：余项估计用错范数*。
+>   - *为什么容易踩*：$Df(x+z)-Df(x)$ 是线性泛函，余项要在算子范数下估计。
+>   - *踩了会怎样*：若只在某个固定 $h$ 上估计余项，得到的是“方向导数”而不是 Fréchet 导数，论证不完整。
+>   - *怎么避开*：把余项写成 $(\text{对 }z\text{ 二阶小的系数})\cdot\langle\text{向量},\cdot\rangle$ 的形式，算子范数就是向量的长度乘系数。
+
+**解.** 展开 $\|x+h\|^4=(\|x\|^2+2\langle x,h\rangle+\|h\|^2)^2$，一次项为 $4\|x\|^2\langle x,h\rangle$，其余是 $O(\|h\|^2)$，故 $Df(x)[\cdot]=4\|x\|^2\langle x,\cdot\rangle$。再展开
+$$
+Df(x+z)-Df(x)=4\big(2\langle x,z\rangle+\|z\|^2\big)\langle x+z,\cdot\rangle+4\|x\|^2\langle z,\cdot\rangle=\underbrace{8\langle x,z\rangle\langle x,\cdot\rangle+4\|x\|^2\langle z,\cdot\rangle}_{T[z]}+R(z),
+$$
+其中 $R(z)=8\langle x,z\rangle\langle z,\cdot\rangle+4\|z\|^2\langle x+z,\cdot\rangle$，$\|R(z)\|_{\mathrm{op}}\le8\|x\|\|z\|^2+4\|z\|^2(\|x\|+\|z\|)=o(\|z\|)$。所以 $D^2f(x)[u,v]=8\langle x,u\rangle\langle x,v\rangle+4\|x\|^2\langle u,v\rangle$。
+↳ *为什么*：$R(z)$ 的每一项都至少含 $\|z\|^2$，在算子范数下是二阶小（坑）。
+系数 $D^2f(x)[e_i,e_j]=8x_ix_j+4\|x\|^2\delta_{ij}$（$\delta_{ij}$ 为 Kronecker（克罗内克）记号：$i=j$ 时为 $1$，否则为 $0$）是多项式，连续，所以 $x\mapsto D^2f(x)$ 连续，由 Th 11.3.15 $f\in C^2(\mathbb{R}^m)$，且 $\partial_i\partial_jf(x)=8x_ix_j+4\|x\|^2\delta_{ij}$。数值核对：$x=(0.3,-0.7,1.2)$、$u=(1,2,-1)$、$v=(0.5,0,2)$ 时，命题 2.3 的差商与公式都为 $-59.04$。
+
+> [!summary] 🔁 解题后总结
+> **方法**：无坐标展开求 $D^2f$ + 连续性 ⇒ $C^2$（Th 11.3.15“$\Leftarrow$”）。
+> **可迁移**：范数、内积、矩阵函数这类“天然无坐标”的函数，用这种方法比求偏导快得多；第 3 篇研究 $\|x\|^4$ 一类函数的极值时可直接用 $D^2f(0)=0$。
+> **小结**：$D^2f(x)[u,v]=8\langle x,u\rangle\langle x,v\rangle+4\|x\|^2\langle u,v\rangle$，随 $x$ 连续，故 $f\in C^2$。
+
+---
+
+## §4 多元 Taylor 公式（P13–P14）
+
+> [!note] 📘 本节记号
+> 对 $h\in\mathbb{R}^m$，记常系数微分算子 $A_h:=\sum_{i=1}^mh_i\partial_i$（原稿写作 $\big(\sum_{i=1}^mh_i\partial_i\big)$），其 $j$ 次幂按复合理解：
+>
+> $$
+> A_h^jf(x)=\Big(\sum_{i=1}^mh_i\partial_i\Big)^jf(x)=\sum_{i_1,\dots,i_j=1}^mh_{i_1}\cdots h_{i_j}\,\partial_{i_1\cdots i_j}f(x),\qquad A_h^0f=f.
+> $$
+>
+> 原稿 P13 右侧框注：$\partial_i\partial_j=\partial_i\circ\partial_j=\partial_{ij}$，即算子乘积就是复合。
+
+### 4.1 Th 11.3.16 多元 Taylor 公式（积分余项）（P13）
+
+> [!tip] 💡 直白讲：沿直线走，就回到一元
+> 要从 $x$ 走到 $x+h$，最简单的路是直线 $t\mapsto x+th$（$t\in[0,1]$）。沿这条线，$f$ 变成一元函数 $\varphi(t)=f(x+th)$，而一元 Taylor 公式我们早就会：$\varphi(1)=\sum_j\frac{\varphi^{(j)}(0)}{j!}+\text{余项}$。剩下的只是把 $\varphi^{(j)}$ 翻译回 $f$ 的偏导：每对 $t$ 求一次导，就相当于对 $f$ 作用一次“沿 $h$ 的方向导数” $A_h$。代价是：直线必须整段留在定义域里。
+
+> [!info] 📐 Th 11.3.16（Formule de Taylor，积分余项）
+> 设 $G\subset\mathbb{R}^m$ 为区域，$n\ge1$〔编者补充〕，$f\in C^{(n)}(G,\mathbb{R})$，$h\in\mathbb{R}^m$，且**线段** $[x,x+h]\subset G$。则
+>
+> $$
+> f(x+h)=f(x)+\sum_{j=1}^{n-1}\frac{1}{j!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^jf(x)+\underbrace{\frac{1}{(n-1)!}\int_0^1\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x+th)\,(1-t)^{n-1}\,dt}_{=:\,r_{n-1}(x;h)}.\quad\text{〔E8〕}
+> $$
+>
+> （$n=1$ 时中间的和为空。原稿给出证明骨架：$\varphi(t)=f(x+th)=f\circ T(t)$，$T(t)=x+th$，$\varphi^{(k)}(t)=A_h^kf(x+th)$，再用一元带积分余项的 Taylor 公式。）
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：令 $\varphi(t)=f(x+th)$，证明 $\varphi\in C^n$ 且 $\varphi^{(k)}(t)=A_h^kf(x+th)$（$k\le n$），再对 $\varphi$ 在 $[0,1]$ 上用一元积分余项 Taylor 公式。
+> - *为什么会这么想*：结论两边的每一项都是“沿 $h$ 方向”的量；一元化后，$\varphi^{(k)}$ 的计算只需反复用链式法则 $\frac{d}{dt}g(x+th)=\sum_ih_i\partial_ig(x+th)$。
+> - *为什么不选别的路*：直接做“多元分部积分”需要处理张量值的积分，十分繁琐；沿直线把所有张量都用 $h$“喂饱”成数，一元理论就能直接用。
+>
+> **避坑**
+> - *坑 1：以为求 $\varphi''$ 必须用对称性*。
+>   - *为什么容易踩*：原稿 P13 在 $\varphi''$ 一行中把 $\partial_{ji}f$ 改写成 $\partial_{ij}f$ 并标注 (Th 11.3.14)。
+>   - *踩了会怎样*：会误以为没有对称性就无法写出 $\varphi''=A_h^2f$，从而给定理加上不必要的条件。实际上 $\varphi''(t)=\sum_ih_i\sum_jh_j\,\partial_j\partial_if(x+th)$，对**全部**有序对 $(i,j)$ 加权 $h_ih_j$ 求和，交换哑指标名称不改变和，已经等于 $A_h^2f$。
+>   - *怎么避开*：记住：对称性只在“合并同类项”时才需要（命题 1.3(2)），求和本身不需要。原稿引用 Th 11.3.14 并不错（$f\in C^2$ 时它成立），只是这一步可以不用。
+> - *坑 2：只假设端点在 $G$ 内*。
+>   - *为什么容易踩*：一元时区间总在定义域里，不会想到这个问题。
+>   - *踩了会怎样*：积分要沿整条线段取 $f$ 的偏导值；线段若穿出 $G$，被积函数在某些 $t$ 上无定义（例 4.1-2）。
+>   - *怎么避开*：核对 $[x,x+h]\subset G$；$G$ 凸时自动成立。
+> - *坑 3：链式法则需要 $C^1$，最后一阶却只知道连续*。
+>   - *为什么容易踩*：归纳“$\varphi^{(k)}\to\varphi^{(k+1)}$”时对所有 $k$ 统一处理。
+>   - *踩了会怎样*：本证明是由 $k+1$ 阶偏导连续推出 $A_h^kf$ 可微（[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]），再求 $\varphi^{(k+1)}$；对 $k=n$，现有假设（只到 $n$ 阶偏导连续）不保证 $A_h^nf$ 可微，不能再求导。
+>   - *怎么避开*：只对 $k\le n-1$ 求导，得到 $\varphi^{(n)}=A_h^nf(x+th)$，它连续即可。
+
+**证明.**〔补证〕**第 1 步（一元化）.** 存在 $\delta>0$ 使 $x+th\in G$ 对 $t\in\,]-\delta,1+\delta[$ 成立。理由：否则对每个正整数 $N$ 都有 $t_N\in\,]-\frac1N,1+\frac1N[$ 使 $x+t_Nh\notin G$。数列 $(t_N)$ 有界，由 Bolzano–Weierstrass（波尔查诺–魏尔斯特拉斯）定理（有界实数列必有收敛子列）取子列 $t_{N_p}\to t^*$，且 $t^*\in[0,1]$。于是 $x+t_{N_p}h\to x+t^*h\in[x,x+h]\subset G$；$G$ 开，存在球 $B(x+t^*h,r)\subset G$，$p$ 充分大时 $x+t_{N_p}h$ 落入此球，与 $x+t_{N_p}h\notin G$ 矛盾。令 $\varphi(t)=f(x+th)$。
+
+**第 2 步（$\varphi^{(k)}=A_h^kf(x+th)$，$0\le k\le n$）.** 对 $k$ 归纳。$k=0$ 显然。设对某个 $k\le n-1$ 成立。$g:=A_h^kf=\sum h_{i_1}\cdots h_{i_k}\partial_{i_1\cdots i_k}f$ 的一阶偏导是 $k+1\le n$ 阶偏导的线性组合，由命题 1.3(1) 连续，所以 $g$ 可微（[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]]），由链式法则（[[11-01-多元函数的微分与基本性质#2.3 (TD-3) 链式法则|第 1 篇 §2.3]]）
+$$
+\frac{d}{dt}g(x+th)=Dg(x+th)[h]=\sum_{i=1}^mh_i\,\partial_ig(x+th)=(A_hg)(x+th)=A_h^{k+1}f(x+th).
+$$
+↳ *为什么*：“对 $t$ 求一次导 = 作用一次 $A_h$”，这正是 $\varphi^{(k)}$ 与 $A_h^k$ 的对应；最后一阶 $k+1=n$ 时右边连续，所以 $\varphi\in C^n(]-\delta,1+\delta[)$（坑 3）。
+
+**第 3 步（一元积分余项 Taylor 公式）.** 对 $\psi\in C^n([0,1])$：
+$$
+\psi(1)=\sum_{j=0}^{n-1}\frac{\psi^{(j)}(0)}{j!}+\int_0^1\frac{(1-t)^{n-1}}{(n-1)!}\psi^{(n)}(t)\,dt.
+$$
+对 $n$ 归纳：$n=1$ 是 Newton–Leibniz（牛顿–莱布尼茨）公式 $\psi(1)-\psi(0)=\int_0^1\psi'$。由 $n$ 到 $n+1$（$\psi\in C^{n+1}$），分部积分：
 $$
 \int_0^1\frac{(1-t)^{n-1}}{(n-1)!}\psi^{(n)}(t)\,dt=\Big[-\frac{(1-t)^n}{n!}\psi^{(n)}(t)\Big]_0^1+\int_0^1\frac{(1-t)^n}{n!}\psi^{(n+1)}(t)\,dt=\frac{\psi^{(n)}(0)}{n!}+\int_0^1\frac{(1-t)^n}{n!}\psi^{(n+1)}(t)\,dt.
 $$
+把 $\psi=\varphi\vert_{[0,1]}$ 与第 2 步代入（原稿写作 $f(x+h)-f(x)=\varphi(1)-\varphi(0)=\sum_{j=1}^{n-1}\frac{\varphi^{(j)}(0)}{j!}(1-0)^j+\int_0^1\frac{\varphi^{(n)}(t)(1-t)^{n-1}}{(n-1)!}dt$），即得定理。$\blacksquare$
 
-把 $\psi=\varphi$ 和第 2 步代入，即得定理。$\blacksquare$
+> [!summary] 🔁 证后总结
+> **方法**：**沿直线一元化 + “求一次 $t$ 导 = 作用一次 $A_h$” + 一元 Taylor**。信号：凡是“从 $x$ 到 $x+h$ 的增量”问题，先试 $\varphi(t)=f(x+th)$。
+> **可迁移**：积分公式取 $n=1$ 就是沿线段的微积分基本定理 $f(x+h)-f(x)=\int_0^1Df(x+th)[h]\,dt$；§4.2 的 Lagrange 形式在 $n=1$ 时给出 $C^1$ 情形的标量中值等式（[[11-01-多元函数的微分与基本性质#3.1 Th 11.3.1 标量中值定理 TAF（P6–P7）|第 1 篇 Th 11.3.1]] 在更弱的“可微”假设下给出同一等式）；§4.2 的 Lagrange、Peano 余项、§4.4 的 Rq ② 都建立在同一个 $\varphi$ 上；[[11-03-多元函数极值与曲面切平面|第 3 篇]]用 $n=2$ 的 Taylor 公式判定极值。
+> **小结**：$f\in C^n$、线段在 $G$ 内 ⇒ $f(x+h)=\sum_{j<n}\frac{A_h^jf(x)}{j!}+\frac{1}{(n-1)!}\int_0^1(1-t)^{n-1}A_h^nf(x+th)\,dt$。
 
-> [!question] 为什么会想到这一步？
-> 多元函数的"$n$ 阶导数"是个张量，直接做多元分部积分很麻烦。**直线 $t\mapsto x+th$ 把方向固定住了**，沿线只剩一个变量，所有张量都被 $h$ "喂饱"成数，一元理论就可以直接用。这个技巧在 Schwarz、Th 11.3.14、Taylor 三个证明里反复出现：**多元问题沿直线（或矩形边）压成一元问题**。
-
-> [!theorem] Rq 11.3.17（Lagrange 余项与 Peano 余项）
-> 在 Th 11.3.16 的条件下：
-> 1. **Lagrange 余项**：存在 $\theta\in\,]0,1[$，使
-> $$r_{n-1}(x;h)=\frac{1}{n!}\varphi^{(n)}(\theta)=\frac{1}{n!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x+\theta h).$$
-> 2. **Peano 余项**：固定 $x\in G$，当 $h\to0$ 时
-> $$r_{n-1}(x;h)=\frac{1}{n!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x)+o(\|h\|^n).$$
-
-**证明** *（原稿给出思路，此处补齐）*
-
-*Lagrange。* 记 $c=n\int_0^1(1-t)^{n-1}\varphi^{(n)}(t)\,dt$，权重 $w(t)=n(1-t)^{n-1}\ge0$，$\int_0^1w=1$。设 $\varphi^{(n)}$ 在 $[0,1]$ 上的最小值、最大值为 $m_0,M_0$，则 $m_0\le c\le M_0$。若 $m_0<c<M_0$，设最小值点、最大值点分别为 $t_m,t_M\in[0,1]$。由介值定理，在 $t_m$ 与 $t_M$ 之间存在 $\theta$ 使 $\varphi^{(n)}(\theta)=c$；又因为 $c\ne m_0,M_0$，$\theta$ 严格位于 $t_m,t_M$ 之间，所以 $\theta\in\,]0,1[$。若 $c=m_0$（$c=M_0$ 同理），则 $\int_0^1w\,(\varphi^{(n)}-m_0)=0$，而被积函数连续、非负，且 $w>0$ 于 $[0,1[$，所以 $\varphi^{(n)}\equiv m_0$ 在 $[0,1[$ 上成立，任何内点都可以。于是 $r_{n-1}=\dfrac{c}{n!}=\dfrac{\varphi^{(n)}(\theta)}{n!}$。（也可以直接对 $\varphi$ 使用一元 Taylor–Lagrange 公式。）注意 $\theta$ 依赖于 $h$。
-
-*Peano。* $G$ 是开集，所以 $\|h\|$ 足够小时 $[x,x+h]\subset B(x,r)\subset G$，**Peano 形式是纯局部的，不需要事先假设线段条件**。由积分余项，
-
-$$
-r_{n-1}(x;h)-\frac{A_h^nf(x)}{n!}=\frac{1}{(n-1)!}\int_0^1(1-t)^{n-1}\Big(A_h^nf(x+th)-A_h^nf(x)\Big)dt .
-$$
-
-而
-
-$$
-\big|A_h^nf(x+th)-A_h^nf(x)\big|\le\sum_{i_1,\dots,i_n}|h_{i_1}|\cdots|h_{i_n}|\,\big|\partial_{i_1\cdots i_n}f(x+th)-\partial_{i_1\cdots i_n}f(x)\big|\le\Big(\sum_i|h_i|\Big)^n\,\omega(\|h\|),
-$$
-
-其中 $\omega(\rho)=\max_{i_1,\dots,i_n}\sup_{\|y-x\|\le\rho}|\partial_{i_1\cdots i_n}f(y)-\partial_{i_1\cdots i_n}f(x)|\to0$（$\rho\to0$），这正是原稿"$\partial_{i_1\cdots i_n}f(x+\theta h)=\partial_{i_1\cdots i_n}f(x)+o(1)$"的含义。再由 $\big(\sum_i|h_i|\big)^n=O(\|h\|^n)$ 和 $\int_0^1\frac{(1-t)^{n-1}}{(n-1)!}dt=\frac{1}{n!}$，得到
-
-$$
-\Big|r_{n-1}(x;h)-\frac{A_h^nf(x)}{n!}\Big|\le\frac{1}{n!}\,O(\|h\|^n)\,\omega(\|h\|)=o(\|h\|^n).\qquad\blacksquare
-$$
-
-**多重指标形式** *（讲义补充，便于对接教材）*。当 $f\in C^n$ 时偏导与求导顺序无关，于是由多项式定理，
-
-$$
-A_h^jf(x)=\sum_{|\alpha|=j}\frac{j!}{\alpha!}\,\partial^\alpha f(x)\,h^\alpha,\qquad f(x+h)=\sum_{|\alpha|\le n}\frac{\partial^\alpha f(x)}{\alpha!}h^\alpha+o(\|h\|^n),\tag{**}
-$$
-
-其中 $\alpha=(\alpha_1,\dots,\alpha_m)\in\mathbb N^m$，$|\alpha|=\sum\alpha_i$，$\alpha!=\prod\alpha_i!$，$h^\alpha=\prod h_i^{\alpha_i}$。例如 $m=2,\ j=2$ 时，$A_h^2f=f_{xx}h_1^2+2f_{xy}h_1h_2+f_{yy}h_2^2$，系数 $2$ 来自 $f_{xy}=f_{yx}$ 的合并。
-
-### 3.9 古典高阶微分与极化恒等式（Rq ①、Ex、Rq ②）
-
-> [!definition] Rq ①：古典 $k$ 阶微分
-> $f$ 在 $x$ 的**古典 $k$ 阶微分**是 $h$ 的 $k$ 次齐次多项式
-> $$d^kf(x;h):=D^kf(x)[\underbrace{h,\dots,h}_{k}]\qquad(\text{"}h_1=\cdots=h_k=h\text{"}).$$
-> 由 Th 11.3.14，$D^kf(x)$ 对称，因此它在对角线上的限制**完全决定**这个 $k$ 线性型（极化）。
-
-> [!theorem] 极化恒等式（原稿 P14 Ex 与一般式）
-> 设 $B$ 是实向量空间上的**对称** $k$ 线性型，$Q(h):=B[h,\dots,h]$。
-> - $k=2$：$B(u,v)=\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big)$。
-> - 一般 $k$：
-> $$B[h_1,\dots,h_k]=\frac{1}{k!}\sum_{S\subseteq\{1,\dots,k\}}(-1)^{k-|S|}\,Q\Big(\sum_{j\in S}h_j\Big).$$
+> [!example] 🧪 例 4.1-1（贯穿例：$x^2y$ 在 $(1,1)$ 的展开是有限的）
+> **想法**：多项式的高阶偏导最终为 $0$，Taylor 公式应当精确终止。
+> **演算**：$x=(1,1)$。$A_hf=2h_1+h_2$；$A_h^2f=\sum h_ih_j\partial_{ij}f=2h_1^2+2\cdot2h_1h_2+0=2h_1^2+4h_1h_2$；$A_h^3f=3\cdot2\,h_1^2h_2=6h_1^2h_2$（三个排列各贡献 $2$），$A_h^4f=0$。取 $n=4$，余项为 $0$：
 >
-> 求和包括 $S=\varnothing$（对应 $Q(0)=0$）和 $S=\{1,\dots,k\}$。用于 $B=D^kf(x)$、$Q=d^kf(x;\cdot)$，就得到原稿 P14 的公式。
+> $$
+> (1+h_1)^2(1+h_2)=1+(2h_1+h_2)+(h_1^2+2h_1h_2)+h_1^2h_2.
+> $$
+>
+> 直接展开核对 ✓。$h=(0.1,0.2)$：$0.452=0.4+0.05+0.002$，与[[11-01-多元函数的微分与基本性质#1.3 Rq 记号：增量与微分的名字（P1）|第 1 篇例 1.3-1]] 的“真实变化量 $0.452$、线性主部 $0.4$、误差 $0.052$”一致，现在误差被拆成二阶项 $0.05$ 与三阶项 $0.002$。
+> **看点**：第 1 篇里笼统的 $o(h)$ 余项，在这里被逐阶拆开。
 
-**$k=2$ 的推导（原稿 P14）**：$Q(u+v)=B(u+v,u+v)=B(u,u)+B(u,v)+B(v,u)+B(v,v)=Q(u)+2B(u,v)+Q(v)$。这里用到对称性 $B(v,u)=B(u,v)$，所以 $B(u,v)=\tfrac12(Q(u+v)-Q(u)-Q(v))$。
+> [!danger] ✗ 例 4.1-2（反例：线段不在 $G$ 内，公式失效）
+> **想法**：取一个非凸区域，让两个端点都在 $G$ 内而线段穿出 $G$。
+> **演算**：$G=\mathbb{R}^2\setminus\{0\}$，$f(x,y)=\frac{1}{x^2+y^2}\in C^\infty(G)$，$x_0=(-1,0)$，$h=(2,0)$。线段经过原点。$\varphi(t)=\frac{1}{(1-2t)^2}$ 在 $t=\frac12$ 处无界。$n=1$ 的公式 $f(x_0+h)-f(x_0)=\int_0^1\varphi'(t)\,dt$ 左边为 $1-1=0$，右边的被积函数 $\varphi'(t)=\frac{4}{(1-2t)^3}$ 在 $t=\frac12$ 附近不可积（广义积分发散），公式无意义。
+> **看点**：Th 11.3.16 需要的是**这一条线段**在 $G$ 内，与 $G$ 是否连通无关；$G$ 凸时任意两点的线段都在 $G$ 内。
 
-**一般 $k$ 的证明** *（原稿只给公式，已补全证明）*
+> [!example] 📝 例题 4.1-A（运用：验证积分余项的具体值）
+> 对 $f(x,y)=x^2y$、$x=(1,1)$、$h=(0.1,0.2)$，用 Th 11.3.16（$n=3$）直接计算积分余项 $r_2(x;h)$，并核对 $f(x+h)-f(x)-A_hf(x)-\frac12A_h^2f(x)$。
 
-由多线性展开，
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：$A_h^3f$ 是常数 $6h_1^2h_2$，积分 $\frac{1}{2!}\int_0^1(1-t)^2\,dt=\frac16$ 直接算。
+> - *为什么会这么想*：三阶偏导是常数，被积函数不依赖 $t$ 中的点，积分只剩权重 $(1-t)^2$。
+> - *为什么不选别的路*：可以直接展开多项式，但本题的目的是看积分余项公式本身如何运作。
+>
+> **避坑**
+> - *坑：漏掉 $\frac{1}{(n-1)!}$ 或权重积分*。
+>   - *为什么容易踩*：积分余项有两个“分母”：前面的 $(n-1)!$ 与 $\int(1-t)^{n-1}=\frac1n$。
+>   - *踩了会怎样*：只漏 $\frac{1}{2!}$ 得 $\frac13\times0.012=0.004$，只漏权重积分 $\frac13$ 得 $\frac12\times0.012=0.006$，两者全漏得 $0.012$，都与真实余项 $0.002$ 不符。
+>   - *怎么避开*：记住两者合起来是 $\frac{1}{n!}$（$n=3$ 时为 $\frac16$）。
 
+**解.** $A_h^3f\equiv6h_1^2h_2=6\times0.01\times0.2=0.012$，所以
 $$
-Q\Big(\sum_{j\in S}h_j\Big)=\sum_{(j_1,\dots,j_k)\in S^k}B[h_{j_1},\dots,h_{j_k}].
+r_2(x;h)=\frac{1}{2!}\int_0^1(1-t)^2\cdot0.012\,dt=\frac12\cdot\frac13\cdot0.012=0.002.
 $$
+↳ *为什么*：$\frac{1}{(n-1)!}\int_0^1(1-t)^{n-1}dt=\frac{1}{(n-1)!}\cdot\frac1n=\frac{1}{n!}$，被积函数为常数时余项就是 $\frac{A_h^nf}{n!}$。
+核对：$f(x+h)-f(x)=0.452$，$A_hf=0.4$，$\frac12A_h^2f=\frac12(2\cdot0.01+4\cdot0.02)=0.05$，$0.452-0.4-0.05=0.002$ ✓（Python 用分数精确复算：$h_1^2h_2=\frac{1}{500}$）。
 
-代入后交换求和次序，对每个有序指标组 $\mathbf j=(j_1,\dots,j_k)\in\{1,\dots,k\}^k$，记它**出现过的指标集合**为 $T(\mathbf j)=\{j_1,\dots,j_k\}$。$\mathbf j\in S^k$ 当且仅当 $S\supseteq T(\mathbf j)$，所以
+> [!summary] 🔁 解题后总结
+> **方法**：常数最高阶偏导 ⇒ 积分余项 $=\frac{A_h^nf}{n!}$。
+> **可迁移**：一般情形下 $A_h^nf(x+th)$ 随 $t$ 变化，余项介于 $\frac{1}{n!}\min A_h^nf$ 与 $\frac{1}{n!}\max A_h^nf$ 之间，这正是 §4.2 Lagrange 余项的来源。
+> **小结**：积分余项在本例精确等于三阶项 $h_1^2h_2=0.002$。
 
+> [!example] 📝 例题 4.1-B（运用：用积分余项给线性近似定误差界）
+> 设 $f(x,y)=e^x\cos y$。在正方形 $S=[-0.1,0.1]^2$ 上用 $1+x$ 近似 $f(x,y)$，给出误差的上界。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：取 $n=2$：$f(h)=f(0)+A_hf(0)+\int_0^1(1-t)A_h^2f(th)\,dt$，其中 $f(0)+A_hf(0)=1+h_1$；估计 $\lvert A_h^2f\rvert$ 在 $S$ 上的最大值。
+> - *为什么会这么想*：积分余项把误差写成二阶偏导沿线段的加权平均，只要二阶偏导在 $S$ 上有界，就能得到明确的数值界。
+> - *为什么不选别的路*：第 1 篇的一阶可微（或下节 §4.2 的 Peano 余项）只说误差是 $o(\|h\|)$，不给任何具体数值，不能回答“误差最多多大”。
+>
+> **避坑**
+> - *坑：忘了确认线段在 $S$ 内*。
+>   - *为什么容易踩*：$f$ 在整个平面上有定义，似乎不用管。
+>   - *踩了会怎样*：这里 $G=\mathbb{R}^2$ 没问题；但估计 $\sup\lvert\partial_{ij}f\rvert$ 时只取了 $S$ 上的上界，如果线段穿出 $S$，这个上界就不适用。
+>   - *怎么避开*：$S$ 是凸的，$0$ 与 $h$ 都在 $S$ 内，线段 $[0,h]\subset S$。
+
+**解.** $f(0)=1$，$\partial_xf=e^x\cos y$，$\partial_yf=-e^x\sin y$，在 $0$ 处为 $1,0$，故 $f(0)+A_hf(0)=1+h_1$。二阶偏导 $e^x\cos y,\ -e^x\sin y,\ -e^x\cos y$ 在 $S$ 上绝对值都 $\le e^{0.1}$。对 $h\in S$，$S$ 凸，$th\in S$，
 $$
-\sum_S(-1)^{k-|S|}Q\Big(\sum_{j\in S}h_j\Big)=\sum_{\mathbf j}B[h_{j_1},\dots,h_{j_k}]\cdot\underbrace{\sum_{S\supseteq T(\mathbf j)}(-1)^{k-|S|}}_{=:c(\mathbf j)}.
+\lvert A_h^2f(th)\rvert\le\sum_{i,j}\lvert h_i\rvert\lvert h_j\rvert\,e^{0.1}=(\lvert h_1\rvert+\lvert h_2\rvert)^2e^{0.1}\le0.04\,e^{0.1},
 $$
+所以 $\lvert f(h)-(1+h_1)\rvert\le\int_0^1(1-t)\,dt\cdot0.04e^{0.1}=0.02e^{0.1}\approx0.022103$，即误差 $\le0.0222$（用作上界的小数一律向上取整）。
+↳ *为什么*：积分余项的权重 $\int_0^1(1-t)\,dt=\frac12$，再乘以被积函数的一致上界。
+数值核对（Python 在 $S$ 上 $401\times401$ 网格）：实际最大误差约 $0.00517$，确实不超过界 $0.0222$。
 
-记 $T^c$ 为补集，$S=T\cup R$，$R\subseteq T^c$，则 $k-|S|=|T^c|-|R|$，于是
+> [!summary] 🔁 解题后总结
+> **方法**：积分余项 + 二阶偏导在凸集上的一致上界 ⇒ 明确的误差界。
+> **可迁移**：§4.2 的 Lagrange 余项给出同样的界（$\frac{1}{2}\sup\lvert A_h^2f\rvert$）；§5 综合例题 5-1 用三阶版本给二阶近似定误差界。
+> **小结**：在 $[-0.1,0.1]^2$ 上 $\lvert e^x\cos y-(1+x)\rvert\le0.02e^{0.1}\le0.0222$；这个界偏保守，但可以严格保证。
 
+### 4.2 Rq 11.3.17 Lagrange 与 Peano 余项（P13）
+
+> [!tip] 💡 直白讲：余项的两种实用写法
+> 积分余项精确但不好用。原稿给出两种替代写法。**Lagrange（拉格朗日）余项**：把积分换成线段上**某一点**的值，$r_{n-1}=\frac{1}{n!}A_h^nf(x+\theta h)$，便于给误差定界。**Peano（皮亚诺）余项**：把第 $n$ 阶项显式取出，剩下的只说是 $o(\|h\|^n)$，便于做极限、判定极值。前者是“定量”的，后者是“定性”的。
+
+> [!info] 📐 Rq 11.3.17（Lagrange 余项与 Peano 余项）
+> 在 Th 11.3.16 的条件下：
+> **(1) Lagrange 余项**（*reste de Lagrange*）：存在 $\theta\in\,]0,1[$（依赖于 $x,h$），使
+>
+> $$
+> r_{n-1}(x;h)=\frac{1}{n!}\varphi^{(n)}(\theta)=\frac{1}{n!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x+\theta h).
+> $$
+>
+> **(2) Peano 余项**（*reste de Peano*）：固定 $x\in G$，当 $h\to0$ 时
+>
+> $$
+> r_{n-1}(x;h)=\frac{1}{n!}\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x)+o(\|h\|^n).
+> $$
+>
+> 原稿说明 Peano 形式利用了 $\partial_{i_1\cdots i_n}f(x+\theta h)=\partial_{i_1\cdots i_n}f(x)+o(1)$（$h\to0$，由 $\partial_{i_1\cdots i_n}f$ 的连续性）以及 $\sum_{i_1}\cdots\sum_{i_n}\lvert h_{i_1}\rvert\cdots\lvert h_{i_n}\rvert=\big(\sum_i\lvert h_i\rvert\big)^n=O(\|h\|^n)$。
+> 〔编者补充〕Peano 形式是局部陈述：$\|h\|$ 足够小时线段自动在 $G$ 内（$G$ 开），不必另设线段条件。
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：(1) 积分余项是 $\varphi^{(n)}$ 关于权重 $n(1-t)^{n-1}$ 的加权平均，乘以 $\frac{1}{n!}$；连续函数的加权平均等于它在某点的值（积分中值定理）。(2) 在 Lagrange 形式里把 $\partial_{i_1\cdots i_n}f(x+\theta h)$ 换成 $\partial_{i_1\cdots i_n}f(x)+o(1)$。
+> - *为什么会这么想*：(1) 一元 Taylor–Lagrange 公式就是这样从积分余项得到的；(2) 第 $n$ 阶偏导连续，线段缩到 $x$ 时它们的值趋于在 $x$ 处的值，误差乘上 $\lvert h_{i_1}\rvert\cdots\lvert h_{i_n}\rvert$ 就是 $o(\|h\|^n)$。
+> - *为什么不选别的路*：(1) 也可以直接对 $\varphi$ 引用一元 Lagrange 余项（需 $\varphi\in C^n$ 即可），结论相同；这里从积分余项推，顺便看清 $\theta$ 为什么能取在开区间里。(2) Peano 形式不能从比 $C^{(n)}$ 更弱的条件得到吗？可以（事实上只需 $D^nf(x)$ 存在），但本课只陈述 $C^{(n)}$ 版本，这里用 $n$ 阶偏导的连续性最直接。
+>
+> **避坑**
+> - *坑 1：$\theta$ 取在闭区间*。
+>   - *为什么容易踩*：积分中值定理一般给出 $[0,1]$ 中的点。
+>   - *踩了会怎样*：原稿写 $\theta\in\,]0,1[$；若只证到闭区间，与陈述不符。
+>   - *怎么避开*：分“平均值严格介于最小值与最大值之间”与“等于最值”两种情形讨论（见证明）。
+> - *坑 2：Peano 估计中 $\theta$ 随 $h$ 变化*。
+>   - *为什么容易踩*：写 $\partial f(x+\theta h)=\partial f(x)+o(1)$ 时，把 $\theta$ 当成固定数。
+>   - *踩了会怎样*：如果需要 $\theta$ 固定才能用连续性，论证就不成立。
+>   - *怎么避开*：只用 $\|\theta h\|\le\|h\|\to0$；更稳妥的是直接从积分余项估计（证明中的写法），对整段 $t\in[0,1]$ 一致。
+> - *坑 3：把 Lagrange 余项推广到向量值函数*。
+>   - *为什么容易踩*：形式上与实值完全一样。
+>   - *踩了会怎样*：$n=1$ 时就是向量值中值**等式**，[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6]] 的 $(t^2,t^3)$ 说明它一般不成立（例 4.2-2）。
+>   - *怎么避开*：Lagrange 形式只对实值 $f$；向量值时用积分余项或逐分量（各分量的 $\theta$ 不同）。
+
+**证明.**〔补证〕(1) 令 $c:=\int_0^1w(t)\varphi^{(n)}(t)\,dt$，$w(t):=n(1-t)^{n-1}\ge0$，$\int_0^1w=1$，则 $r_{n-1}=\frac{c}{n!}$。设 $\varphi^{(n)}$ 在 $[0,1]$ 上的最小值、最大值为 $m_0,M_0$，分别在 $t_m,t_M$ 取到，则 $m_0\le c\le M_0$。若 $m_0<c<M_0$：由介值定理，$t_m,t_M$ 之间有 $\theta$ 使 $\varphi^{(n)}(\theta)=c$，且 $\theta\ne t_m,t_M$，故 $\theta\in\,]0,1[$。若 $c=m_0$：$\int_0^1w\,(\varphi^{(n)}-m_0)=0$，被积函数连续、非负，且 $w>0$ 于 $[0,1[$，所以 $\varphi^{(n)}\equiv m_0$ 于 $[0,1[$，任取 $\theta\in\,]0,1[$ 即可；$c=M_0$ 同理。于是 $r_{n-1}=\frac{\varphi^{(n)}(\theta)}{n!}=\frac{A_h^nf(x+\theta h)}{n!}$。
+↳ *为什么*：分两种情形，正是为了把 $\theta$ 放进**开**区间（坑 1）。
+
+(2) 取 $\rho>0$ 使闭球 $\bar B(x,\rho)\subset G$；$\|h\|<\rho$ 时线段 $[x,x+h]\subset G$，可用积分余项。由 $\frac{1}{(n-1)!}\int_0^1(1-t)^{n-1}dt=\frac{1}{n!}$，
 $$
-c(\mathbf j)=\sum_{R\subseteq T^c}(-1)^{|T^c|-|R|}=(1-1)^{|T^c|}=\begin{cases}1,&T^c=\varnothing,\\0,&T^c\ne\varnothing.\end{cases}
+r_{n-1}(x;h)-\frac{A_h^nf(x)}{n!}=\frac{1}{(n-1)!}\int_0^1(1-t)^{n-1}\big(A_h^nf(x+th)-A_h^nf(x)\big)\,dt.
 $$
-
-所以**只有每个指标 $1,\dots,k$ 都恰好出现一次的指标组**（即排列 $\sigma\in S_k$）能保留下来：
-
+令 $\omega(s):=\max_{i_1,\dots,i_n}\sup_{\|y-x\|\le s}\lvert\partial_{i_1\cdots i_n}f(y)-\partial_{i_1\cdots i_n}f(x)\rvert$，由 $n$ 阶偏导在 $x$ 连续，$\omega(s)\to0$（$s\to0$）。对 $t\in[0,1]$，
 $$
-\sum_S(-1)^{k-|S|}Q\Big(\sum_{j\in S}h_j\Big)=\sum_{\sigma\in S_k}B[h_{\sigma(1)},\dots,h_{\sigma(k)}]=k!\,B[h_1,\dots,h_k],
+\lvert A_h^nf(x+th)-A_h^nf(x)\rvert\le\sum_{i_1,\dots,i_n}\lvert h_{i_1}\rvert\cdots\lvert h_{i_n}\rvert\,\omega(\|h\|)=\Big(\sum_i\lvert h_i\rvert\Big)^n\omega(\|h\|)\le m^{n/2}\|h\|_2^n\,\omega(\|h\|).
 $$
+↳ *为什么*：估计对整段 $t\in[0,1]$ 一致（坑 2）；$\sum_i\lvert h_i\rvert\le\sqrt m\,\|h\|_2$（Cauchy–Schwarz）即原稿的 $O(\|h\|^n)$。
+所以 $\big\lvert r_{n-1}-\frac{A_h^nf(x)}{n!}\big\rvert\le\frac{m^{n/2}}{n!}\|h\|_2^n\,\omega(\|h\|)=o(\|h\|^n)$。$\blacksquare$
 
-最后一步用了 $B$ 的对称性。$\blacksquare$
+> [!summary] 🔁 证后总结
+> **方法**：(1) **加权积分中值**（分“严格介于”与“取到最值”两种情形）；(2) **连续性模 $\omega$ + $\ell^1$ 与 $\ell^2$ 范数比较**。
+> **可迁移**：(1) 给出实用误差界 $\lvert r_{n-1}\rvert\le\frac{1}{n!}\sup_{[x,x+h]}\lvert A_h^nf\rvert$；(2) 是第 3 篇极值判定的核心：$n=2$ 时 $f(x+h)=f(x)+Df(x)h+\frac12A_h^2f(x)+o(\|h\|^2)$，临界点处的符号由二阶项决定。
+> **小结**：Lagrange 余项把积分换成线段上一点的值（实值函数才行）；Peano 余项把第 $n$ 阶项取出，剩下 $o(\|h\|^n)$：在 $x$ 的某邻域内 $f\in C^{(n)}$ 时成立（证明用的是邻域内的积分余项与 $n$ 阶偏导在 $x$ 的连续性），且不需要线段条件。
 
-> [!question] 为什么容斥能消掉所有"缺指标项"？
-> 把 $Q(h_1+\dots+h_k)$ 展开，会得到 $k^k$ 项，其中大量项缺了某些 $h_j$（例如 $B[h_1,h_1,\dots]$ 里没有 $h_2$）。我们只要"每个 $h_j$ 恰好出现一次"的那些项。这是经典的容斥计数：**先全加，再减去缺 $1$ 个指标的，加回缺 $2$ 个指标的……** 对一个缺了指标 $j_0$ 的项，把子集 $S$ 按"含不含 $j_0$"两两配对，两者符号相反，恰好抵消（就是上面的 $(1-1)^{|T^c|}=0$）。不缺任何指标的项不受影响。这与"满射计数公式"$\sum_r(-1)^{k-r}\binom kr r^k=k!$ 是同一个恒等式：令所有 $h_j$ 相等即可看出。
+> [!danger] ✗ 例 4.2-1（边界例：只有 C¹ 时没有二阶 Peano 展开）
+> **想法**：本课的 Peano 形式假设 $f\in C^{(n)}$。取一个 $C^1$ 而非 $C^2$ 的函数，看是否还能写出 $f(h)=f(0)+Df(0)h+Q(h)+o(\|h\|^2)$（$Q$ 为二次型）。
+> **演算**：$f(x,y)=x\lvert x\rvert$（例 1.3-2 的主部），$f(0)=0$，$Df(0)=0$。若 $f(h)=Q(h)+o(\|h\|^2)$，$Q(h)=ah_1^2+bh_1h_2+ch_2^2$，则 $Q(-h)=Q(h)$ 而 $f(-h)=-f(h)$，相加得 $2Q(h)=o(\|h\|^2)$，由齐次性 $Q\equiv0$；于是 $h_1\lvert h_1\rvert=o(\|h\|^2)$，但沿 $h=(t,0)$ 比值恒为 $\operatorname{sgn}(t)$，矛盾。
+> **看点**：二阶 Peano 展开不仅“系数算不出来”，而是**根本不存在**；Rq 11.3.17 的 $C^n$ 假设并非多余。
 
-> [!note] 去掉对称性会怎样？
-> 证明的最后一步之前都没有用到对称性。所以对**任意** $k$ 线性型 $B$，右边总是给出它的**对称化**
-> $$\operatorname{Sym}B[h_1,\dots,h_k]=\frac{1}{k!}\sum_{\sigma\in S_k}B[h_{\sigma(1)},\dots,h_{\sigma(k)}].$$
-> 对角线只能看到对称部分，反对称部分对对角线完全不可见（§4.1(c)）。
+> [!danger] ✗ 例 4.2-2（边界例：向量值函数没有 Lagrange 余项）
+> **想法**：$n=1$ 的 Lagrange 形式就是中值等式。用[[11-01-多元函数的微分与基本性质#3.6 Th 11.3.5 向量值中值不等式（P8）|第 1 篇 §3.6]] 的反例检验。
+> **演算**：$F(t)=(t^2,t^3)$，在 $[-1,1]$ 上：$F(1)-F(-1)=(0,2)$；若存在 $\theta$ 使 $(0,2)=F'(\xi)\cdot2=(4\xi,6\xi^2)$，第一个分量迫使 $\xi=0$，第二个分量又要 $6\xi^2=2$，矛盾。
+> **看点**：Lagrange 形式只对实值函数；向量值时各分量的中值点不同，只能逐分量使用或改用积分余项。
 
-**Rq ②：$d^kf$ 是沿直线的 $k$ 阶变化率。** 令 $\varphi(t)=f(x+th)$。由 §3.8 第 2 步和 $(\ast)$，
+> [!example] 📝 例题 4.2-A（运用 Peano 余项：判断二元极限）
+> 判断下列极限是否存在：(1) $\displaystyle\lim_{(x,y)\to0}\frac{e^x\sin y-y}{x^2+y^2}$；(2) $\displaystyle\lim_{(x,y)\to0}\frac{e^x\sin y-y-xy}{x^2+y^2}$。
 
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：把 $e^x\sin y$ 在原点展开到二阶（Peano 形式），分子就变成“二次型 + $o(r^2)$”，与分母 $r^2$ 比较。
+> - *为什么会这么想*：分母是二阶的，只有分子的二阶部分决定极限；Peano 余项恰好说“二阶以后的部分是 $o(r^2)$”。
+> - *为什么不选别的路*：沿几条直线试探只能证明“不存在”，不能证明“存在”；直接用一元极限也无法处理两个变量的耦合。
+>
+> **避坑**
+> - *坑：二阶项求错系数*。
+>   - *为什么容易踩*：$\frac12A_h^2f=\frac12(f_{xx}h_1^2+2f_{xy}h_1h_2+f_{yy}h_2^2)$，混合项的 $2$ 与外面的 $\frac12$ 容易漏掉其一。
+>   - *踩了会怎样*：若把二阶项写成 $\frac12xy$，(2) 的分子剩 $\frac12xy+o(r^2)$，会误判 (2) 的极限不存在。
+>   - *怎么避开*：$A_h^2f$ 是对**所有有序对**求和，$(x,y)$ 与 $(y,x)$ 各一项。
+
+**解.** $f=e^x\sin y\in C^\infty$。$f(0)=0$；$f_x=e^x\sin y\to0$，$f_y=e^x\cos y\to1$；$f_{xx}=e^x\sin y\to0$，$f_{xy}=f_{yx}=e^x\cos y\to1$，$f_{yy}=-e^x\sin y\to0$。由 Rq 11.3.17（Peano，$n=2$；$n=1$ 项来自 Th 11.3.16 的和）：
 $$
-\varphi'(0)=Df(x)[h],\quad\varphi''(0)=D^2f(x)[h,h]=d^2f(x;h),\quad\dots,\quad\varphi^{(k)}(0)=D^kf(x)[h,\dots,h]=d^kf(x;h)=A_h^kf(x).
+e^x\sin y=y+\tfrac12(2xy)+o(x^2+y^2)=y+xy+o(r^2).
 $$
+↳ *为什么*：$\frac12A_h^2f(0)=\frac12(0\cdot x^2+2\cdot1\cdot xy+0\cdot y^2)=xy$。
+(1) $\frac{e^x\sin y-y}{r^2}=\frac{xy}{r^2}+o(1)$。沿 $y=x$ 趋于 $\frac12$，沿 $y=0$ 恒为 $0$，**不存在**。
+(2) $\frac{e^x\sin y-y-xy}{r^2}=o(1)\to0$，**存在且为 $0$**。数值核对：$x=y=10^{-3}$ 时 (1) 的比值约 $0.50017$，(2) 的比值约 $1.7\times10^{-4}$。
 
-原稿的说法是：*la $k$-ième différentielle classique est le taux de croissance le long de la droite $t\mapsto x+th$*。于是 Taylor 公式（Peano 形式，$f\in C^{(n)}$）有三种等价写法：
+> [!summary] 🔁 解题后总结
+> **方法**：Peano 展开到分母的阶数，比较二次型。
+> **可迁移**：第 3 篇判定极值时，就是看 $f(x+h)-f(x)$ 的二阶 Peano 部分 $\frac12A_h^2f(x)$ 的符号。
+> **小结**：(1) 不存在（剩下 $\frac{xy}{r^2}$）；(2) 存在，为 $0$。
 
+> [!example] 📝 例题 4.2-B（运用 Lagrange 余项：与积分余项的界比较）
+> 用 Lagrange 余项重做例题 4.1-B（$e^x\cos y$ 在 $[-0.1,0.1]^2$ 上用 $1+x$ 近似），并利用 $\lvert A_h^2f\rvert$ 的更精细估计改进误差界。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：$r_1=\frac12A_h^2f(\theta h)$，只需估计 $\lvert A_h^2f\rvert$ 在线段上的最大值，然后乘以 $\frac12$。
+> - *为什么会这么想*：Lagrange 形式把积分换成一点的值，误差界就是 $\frac12\sup\lvert A_h^2f\rvert$，与积分余项给出的界相同；改进只能来自对 $A_h^2f$ 本身更好的估计。
+> - *为什么不选别的路*：逐项取绝对值（例题 4.1-B 的做法）丢掉了项之间的抵消；把 $A_h^2f$ 作为一个整体估计可以更紧。
+>
+> **避坑**
+> - *坑：以为 $\theta$ 已知*。
+>   - *为什么容易踩*：公式里明写了 $\theta$。
+>   - *踩了会怎样*：会试图“求出 $\theta$”，这一般做不到，也没有必要。
+>   - *怎么避开*：只用 $\theta h\in[0,h]\subset S$，对整段取上界。
+
+**解.** $A_h^2f(p)=e^{p_1}\big(\cos p_2\,(h_1^2-h_2^2)-2\sin p_2\,h_1h_2\big)$。把它看成 $(\cos p_2,\ -\sin p_2)$ 与 $(h_1^2-h_2^2,\ 2h_1h_2)$ 的内积，由 Cauchy–Schwarz 与 $(h_1^2-h_2^2)^2+(2h_1h_2)^2=(h_1^2+h_2^2)^2$，
 $$
-\begin{aligned}
-f(x+h)&=\sum_{j=0}^n\frac{1}{j!}\,D^jf(x)[\underbrace{h,\dots,h}_{j\text{ fois}}]+o(\|h\|^n)\\
-&=\sum_{j=0}^n\frac{1}{j!}\,d^jf(x;h)+o(\|h\|^n)\\
-&=\sum_{j=0}^n\frac{1}{j!}\Big(\sum_{i_1,\dots,i_j=1}^mh_{i_1}\cdots h_{i_j}\,\partial_{i_1\cdots i_j}f(x)\Big)+o(\|h\|^n),
-\end{aligned}
+\lvert A_h^2f(p)\rvert\le e^{p_1}\,\|h\|_2^2\le e^{0.1}\cdot0.02\qquad(p\in S,\ h\in S).
 $$
+↳ *为什么*：整体估计利用了 $\cos^2+\sin^2=1$ 带来的抵消，比逐项取绝对值的 $(\lvert h_1\rvert+\lvert h_2\rvert)^2$ 小：由 $(\lvert h_1\rvert+\lvert h_2\rvert)^2\le2\|h\|_2^2$，整体估计的界 $\|h\|_2^2\le0.02$ 是逐项界 $(\lvert h_1\rvert+\lvert h_2\rvert)^2\le0.04$ 的一半。
+由 Rq 11.3.17(1)，$\lvert r_1\rvert=\frac12\lvert A_h^2f(\theta h)\rvert\le0.01e^{0.1}\approx0.0110517$，即 $\le0.0111$。网格上的实际最大误差 $0.00517$ 满足此界。
 
-约定 $D^0f(x)=d^0f(x;h)=f(x)$、$0!=1$。
+> [!summary] 🔁 解题后总结
+> **方法**：Lagrange 余项 + 对 $A_h^nf$ 的整体估计。
+> **可迁移**：一般地 $\lvert A_h^nf(p)\rvert=\lvert D^nf(p)[h,\dots,h]\rvert\le\|D^nf(p)\|\,\|h\|^n$（§4.4 将说明 $A_h^nf=D^nf[h,\dots,h]$），用算子范数估计往往比逐项取绝对值更紧。
+> **小结**：误差界从 $0.02e^{0.1}\le0.0222$ 改进到 $0.01e^{0.1}\le0.0111$。
 
-> [!success] 原稿核对
-> 放大原图 P14 可以看到，**第一项 $D^jf(x)$ 左边确有 $\frac{1}{j!}$**（上方短竖、分数线、下方 $j!$），三式都写对了。转写初稿中"漏写分数线"的批注是误判，已撤销（勘误表 #9）。
+### 4.3 Rq ① 古典 k 阶微分与极化恒等式（P13–P14）
 
-### 3.10 两道完整标准例题（Worked Examples）
+> [!tip] 💡 直白讲：只看对角线，能不能还原整张表
+> Taylor 公式里出现的只有 $A_h^kf(x)$：把同一个 $h$ 放进 $D^kf(x)$ 的所有 $k$ 个槽（§4.4 证明二者相等）。这个“对角线上的值” $d^kf(x;h)$ 是 $h$ 的 $k$ 次齐次多项式，叫**古典 $k$ 阶微分**，就是一元时 $f^{(k)}(x)h^k$ 的推广。自然的问题：只知道对角线，能不能还原整个 $k$ 线性型？一般不能（反对称部分在对角线上看不见），但 $D^kf(x)$ 是**对称**的（Th 11.3.14），对称的多线性型由对角线完全决定。还原公式叫**极化恒等式**（*identité de polarisation*），二阶时就是熟悉的 $B(u,v)=\frac12\big(Q(u+v)-Q(u)-Q(v)\big)$。
 
-#### Worked Example ①：$f(x,y)=e^x\sin y$ 在 $a=(0,\tfrac\pi2)$ 的 3 阶 Taylor 展开
+> [!note] 📘 Rq ①（古典 $k$ 阶微分）
+> $f$ 在 $x$ 的**古典 $k$ 阶微分**（*$k$-ième différentielle classique*）是 $h$ 的 $k$ 次**齐次多项式**（*polynôme homogène*：每一项的总次数都是 $k$，满足 $d^kf(x;\lambda h)=\lambda^kd^kf(x;h)$）
+>
+> $$
+> d^kf(x;h):=D^kf(x)[\underbrace{h,\dots,h}_{k}]\qquad(\text{“}h_1=\cdots=h_k=h\text{”}).
+> $$
+>
+> 原稿：$D^kf(x)$ 对称，它在对角线上的限制通过极化完全决定这个 $k$ 线性型。
 
-**任务**：用两种方法求展开，写出 $D^2f(a)$、$d^2f(a;h)$、Hessian 与 Peano 余项，并做数值验算。
+> [!info] 📐 命题 4.3（极化恒等式，原稿 P14 Ex 与一般式）〔编者补充〕
+> 设 $B$ 是实向量空间 $E$ 上的**对称** $k$ 线性型（取值于实向量空间 $F$），$Q(h):=B[h,\dots,h]$。（原稿 P14 只对 $B=D^kf(x)$ 写出公式；推广到一般向量空间上的任意对称 $k$ 线性型是讲义补充。）则
+> **$k=2$**：$B(u,v)=\frac12\big(Q(u+v)-Q(u)-Q(v)\big)$。
+> **一般 $k\ge1$**：
+>
+> $$
+> B[h_1,\dots,h_k]=\frac{1}{k!}\sum_{S\subseteq\{1,\dots,k\}}(-1)^{k-\lvert S\rvert}\,Q\Big(\sum_{j\in S}h_j\Big),
+> $$
+>
+> 求和包括 $S=\varnothing$（对应 $Q(0)=0$）与 $S=\{1,\dots,k\}$。用于 $B=D^kf(x)$（由 Th 11.3.14 对称）、$Q=d^kf(x;\cdot)$，就是原稿 P14 的公式。
 
-**方法 A（一元化：沿直线展开 $\varphi$）。** 令 $\varphi(t)=f(a+th)=e^{th_1}\sin\big(\tfrac\pi2+th_2\big)=e^{th_1}\cos(th_2)$。把两个一元级数相乘：
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：$k=2$：展开 $Q(u+v)=B(u+v,u+v)$。一般 $k$：把右边每个 $Q\big(\sum_{j\in S}h_j\big)$ 用多线性展开成 $B[h_{j_1},\dots,h_{j_k}]$ 之和，再交换求和次序，看每个有序指标组 $(j_1,\dots,j_k)$ 前面的系数。
+> - *为什么会这么想*：右边是“对子集交错求和”，这是容斥原理的标准形状；容斥的作用是“只留下每个指标都出现的项”，而每个指标恰好出现一次的项正好是 $k!$ 个排列。
+> - *为什么不选别的路*：对 $k$ 归纳也可以，但需要处理“对称多线性型的部分对角化”，比直接容斥更绕。
+>
+> **避坑**
+> - *坑 1：$k=2$ 展开时默认 $B(u,v)=B(v,u)$ 而不说明*。
+>   - *为什么容易踩*：原稿 P14 直接写 $Q(u+v)=B(u,u)+2B(u,v)+B(v,v)$。
+>   - *踩了会怎样*：对非对称的 $B$ 这一步是错的（例 4.3-2），公式只能还原对称部分。
+>   - *怎么避开*：写成 $B(u,u)+B(u,v)+B(v,u)+B(v,v)$，再引用对称性合并。
+> - *坑 2：容斥系数算错*。
+>   - *为什么容易踩*：子集 $S$ 与有序指标组两层求和，符号容易乱。
+>   - *踩了会怎样*：两种操作后果不同，要分开看。① 删掉空集项**没有影响**：$k\ge1$ 时 $Q(0)=B[0,\dots,0]=0$，空集项本来就是 $0$（写上它只是让容斥的形式整齐）。② 把指数 $k-\lvert S\rvert$ 写成 $\lvert S\rvert$，每一项都多乘了 $(-1)^{k}$（因为 $(-1)^{\lvert S\rvert}=(-1)^k(-1)^{k-\lvert S\rvert}$），整体差一个因子 $(-1)^k$：$k$ 为奇数时得到 $-B$（例如 $k=3$ 时例题 4.3-B 会算出 $+10$ 而不是 $-10$），$k$ 为偶数时碰巧不受影响，因而更难察觉。
+>   - *怎么避开*：先验证全集 $S$ 的符号为 $+$（$(-1)^{k-k}=1$），再用 $(1-1)^p=0$（$p\ge1$）检验抵消。
 
+**证明.**〔补证〕**$k=2$（原稿 P14）.** $Q(u+v)=B(u+v,u+v)=B(u,u)+B(u,v)+B(v,u)+B(v,v)=Q(u)+2B(u,v)+Q(v)$，最后一步用 $B(v,u)=B(u,v)$。
+
+**一般 $k$.** 由多线性，$Q\big(\sum_{j\in S}h_j\big)=\sum_{(j_1,\dots,j_k)\in S^k}B[h_{j_1},\dots,h_{j_k}]$。对每个有序指标组 $\mathbf{j}=(j_1,\dots,j_k)\in\{1,\dots,k\}^k$，记它**出现过的指标集合** $T(\mathbf{j})$；$\mathbf{j}\in S^k\iff S\supseteq T(\mathbf{j})$。交换求和次序：
 $$
-\varphi(t)=\Big(1+th_1+\tfrac{t^2h_1^2}{2}+\tfrac{t^3h_1^3}{6}+\cdots\Big)\Big(1-\tfrac{t^2h_2^2}{2}+\cdots\Big)=1+t\,h_1+\frac{t^2}{2}\big(h_1^2-h_2^2\big)+\frac{t^3}{6}\big(h_1^3-3h_1h_2^2\big)+O(t^4).
+\sum_S(-1)^{k-\lvert S\rvert}Q\Big(\sum_{j\in S}h_j\Big)=\sum_{\mathbf{j}}B[h_{j_1},\dots,h_{j_k}]\cdot c(\mathbf{j}),\qquad c(\mathbf{j}):=\sum_{S\supseteq T(\mathbf{j})}(-1)^{k-\lvert S\rvert}.
 $$
-
-对照 $\varphi(t)=\sum_j\frac{t^j}{j!}d^jf(a;h)$，读出
-
+记 $T^c$ 为 $T(\mathbf{j})$ 在 $\{1,\dots,k\}$ 中的补集，写 $S=T(\mathbf{j})\cup R$，$R\subseteq T^c$，则 $k-\lvert S\rvert=\lvert T^c\rvert-\lvert R\rvert$，
 $$
-d^1f(a;h)=h_1,\qquad d^2f(a;h)=h_1^2-h_2^2,\qquad d^3f(a;h)=h_1^3-3h_1h_2^2 .
+c(\mathbf{j})=\sum_{R\subseteq T^c}(-1)^{\lvert T^c\rvert-\lvert R\rvert}=(1-1)^{\lvert T^c\rvert}=\begin{cases}1,&T^c=\varnothing,\\0,&T^c\ne\varnothing.\end{cases}
 $$
-
-由 $k=2$ 极化恒等式，
-
+↳ *为什么*：缺了某个指标的项，按“$S$ 含不含该指标”两两配对，符号相反，恰好抵消；只有每个指标都出现的项幸存。
+$\mathbf{j}$ 有 $k$ 个位置而要出现全部 $k$ 个指标，所以每个指标恰好出现一次，$\mathbf{j}$ 是一个排列 $\sigma\in S_k$：
 $$
-D^2f(a)[u,v]=\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big)=u_1v_1-u_2v_2,\qquad Q(h)=h_1^2-h_2^2 .
+\sum_S(-1)^{k-\lvert S\rvert}Q\Big(\sum_{j\in S}h_j\Big)=\sum_{\sigma\in S_k}B[h_{\sigma(1)},\dots,h_{\sigma(k)}]=k!\,B[h_1,\dots,h_k],
 $$
+最后一步用对称性。$\blacksquare$（Python 用随机对称张量对 $k=2,3,4$ 数值核对，两边相等；令所有 $h_j$ 相等即得计数恒等式 $\sum_r(-1)^{k-r}\binom kr r^k=k!$，对 $k\le6$ 逐一核对 ✓。）
 
-**方法 B（偏导数表 + Th 11.3.15）。** 因为 $\partial_xf=f$，所以 $\partial_x$ 作用不改变函数；$\partial_y$ 把 $\sin$ 变成 $\cos$，再变成 $-\sin$。在 $a=(0,\tfrac\pi2)$ 处（$e^0=1$，$\sin\tfrac\pi2=1$，$\cos\tfrac\pi2=0$）：
+> [!summary] 🔁 证后总结
+> **方法**：**多线性展开 + 容斥原理 + 对称性**。
+> **可迁移**：证明的最后一步之前没用到对称性，所以对**任意** $k$ 线性型，右边给出的是它的**对称化** $\frac{1}{k!}\sum_\sigma B[h_{\sigma(1)},\dots]$；对角线只“看得见”对称部分。第 3 篇判定极值只用二次型 $d^2f(x;h)$，正是因为 $D^2f(x)$ 对称、两者等价。
+> **小结**：对称 $k$ 线性型由对角线 $Q$ 完全决定，还原公式为 $\frac{1}{k!}\sum_S(-1)^{k-\lvert S\rvert}Q(\sum_{j\in S}h_j)$。
 
-| 阶 | 偏导与取值 |
-|---|---|
-| 0 | $f=1$ |
-| 1 | $f_x=e^x\sin y=1$，$f_y=e^x\cos y=0$ |
-| 2 | $f_{xx}=1$，$f_{xy}=f_{yx}=e^x\cos y=0$，$f_{yy}=-e^x\sin y=-1$ |
-| 3 | $f_{xxx}=1$，$f_{xxy}=0$，$f_{xyy}=-1$，$f_{yyy}=-e^x\cos y=0$（混合偏导与顺序无关，因为 $f\in C^\infty$） |
+> [!example] 🧪 例 4.3-1（正例：$x^2y$ 的古典二阶、三阶微分）
+> **想法**：把同一个 $h$ 代入例 2.3-1、2.5-1 的结果。
+> **演算**：$d^2f(x,y;h)=2yh_1^2+4xh_1h_2$；在 $(1,1)$ 为 $2h_1^2+4h_1h_2$，与例 4.1-1 的 $A_h^2f$ 相同。$d^3f(x,y;h)=6h_1^2h_2$（与点无关）。齐次性：$d^2f(x;2h)=4\,d^2f(x;h)$ ✓。
+> **看点**：$d^kf$ 只有“$k$ 次齐次多项式”的信息，比 $D^kf$ 少了“不同槽放不同向量”的自由，但对称时不丢信息。
 
-于是
+> [!danger] ✗ 例 4.3-2（反例：非对称双线性型，极化失效）
+> **想法**：去掉对称性，看对角线能否还原 $B$。
+> **演算**：$B(u,v)=u_1v_2-u_2v_1$（行列式 $\det(u,v)$，反对称）。$Q(h)=B(h,h)=h_1h_2-h_2h_1=0$ 对一切 $h$ 成立，于是 $\frac12\big(Q(u+v)-Q(u)-Q(v)\big)=0\ne1=B(e_1,e_2)$。再看 P11 的 $dx\,dy$：$Q(h)=h_1h_2$，极化给出 $\frac12(u_1v_2+u_2v_1)$，即 $dx\,dy$ 的对称化，而不是 $dx\,dy$ 本身。
+> **看点**：极化恒等式**必须**有对称性；Th 11.3.14 保证 $D^kf(x)$ 满足这一点，所以 $d^kf$ 与 $D^kf$ 可以互相还原。
 
+> [!example] 📝 例题 4.3-A（运用 k=2 极化：从 d²f 还原 D²f）
+> 已知 $f(x,y)=x^2y$ 的古典二阶微分 $d^2f(x,y;h)=2yh_1^2+4xh_1h_2$。用极化恒等式求 $D^2f(x,y)[u,v]$，并与原稿 P10 的结果比较。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：代入 $B(u,v)=\frac12\big(Q(u+v)-Q(u)-Q(v)\big)$，按单项式逐个处理。
+> - *为什么会这么想*：极化是线性的，可以对 $Q$ 的每个单项式分别极化：$h_1^2\mapsto u_1v_1$，$h_1h_2\mapsto\frac12(u_1v_2+u_2v_1)$。
+> - *为什么不选别的路*：直接用定义求 $D^2f$（例 2.3-1）当然可以；本题的目的是演示“只知道对角线”时如何还原。
+>
+> **避坑**
+> - *坑：交叉项的 $\frac12$ 漏掉*。
+>   - *为什么容易踩*：$h_1h_2$ 看起来已经“分好了”，直接写成 $u_1v_2$。
+>   - *踩了会怎样*：会得到 $2yu_1v_1+4xu_1v_2$，不对称，而且与 P10 的结果不同（例如 $u=e_2,v=e_1$ 时给出 $0$ 而不是 $2x$）。
+>   - *怎么避开*：按公式算：$(u_1+v_1)(u_2+v_2)-u_1u_2-v_1v_2=u_1v_2+u_2v_1$，再乘 $\frac12$。
+
+**解.** 对 $Q_1(h)=h_1^2$：$\frac12\big((u_1+v_1)^2-u_1^2-v_1^2\big)=u_1v_1$。对 $Q_2(h)=h_1h_2$：$\frac12\big((u_1+v_1)(u_2+v_2)-u_1u_2-v_1v_2\big)=\frac12(u_1v_2+u_2v_1)$。由线性，
 $$
-H_f(a)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad D^2f(a)[u,v]=u^TH_f(a)\,v=u_1v_1-u_2v_2 .
+D^2f(x,y)[u,v]=2y\,u_1v_1+4x\cdot\tfrac12(u_1v_2+u_2v_1)=2yu_1v_1+2x(u_1v_2+u_2v_1),
 $$
+与原稿 P10 的方框结果一致 ✓。
+↳ *为什么*：极化对 $Q$ 是线性的，单项式逐个处理再相加。
+数值核对：$(x,y)=(0.7,-1.3)$、$u=(0.3,-0.5)$、$v=(1.1,0.4)$ 时，极化公式与直接公式都给出 $-1.46$。
 
-由 $(\ast)$ 或多重指标形式 $(\ast\ast)$：
+> [!summary] 🔁 解题后总结
+> **方法**：单项式逐个极化：$h_ih_j\mapsto\frac12(u_iv_j+u_jv_i)$。
+> **可迁移**：第 3 篇只用二次型 $Q(h)=d^2f(x;h)$ 讨论正定性，极化保证这与讨论 $H_f$ 本身等价。
+> **小结**：$d^2f$ 的系数 $4x$ 在 $D^2f$ 中被平分到两个混合槽，各为 $2x$。
 
-$$
-d^3f(a;h)=f_{xxx}h_1^3+3f_{xxy}h_1^2h_2+3f_{xyy}h_1h_2^2+f_{yyy}h_2^3=h_1^3-3h_1h_2^2 .
-$$
+> [!example] 📝 例题 4.3-B（运用 k=3 极化：由 d³f 还原 D³f 并数值核对）
+> 设 $f(x,y)=x^2y+y^3$，已知 $Q(h)=d^3f(p;h)=6h_1^2h_2+6h_2^3$。用 $k=3$ 极化恒等式求 $D^3f(p)[u,v,w]$（$u=(1,2)$、$v=(0,1)$、$w=(1,-1)$），并与例题 3.3-A 比较。
 
-两种方法结果一致。✅
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：列出 $2^3=8$ 个子集，算出每个 $Q(\sum_{j\in S}h_j)$，按符号 $(-1)^{3-\lvert S\rvert}$ 求和后除以 $3!$。
+> - *为什么会这么想*：给的是具体向量，直接数值计算最可靠。
+> - *为什么不选别的路*：先求 $D^3f$ 的一般公式再代值也行（例题 3.3-A），这里用来交叉核对。
+>
+> **避坑**
+> - *坑：符号表写错*。
+>   - *为什么容易踩*：$k=3$ 时 $\lvert S\rvert=3$ 为正、$\lvert S\rvert=2$ 为负、$\lvert S\rvert=1$ 为正、空集为负，与直觉中的“单个为负”相反。
+>   - *踩了会怎样*：全部符号取反会得到 $+10$，与例题 3.3-A 的 $-10$ 相差一个负号。
+>   - *怎么避开*：先确认全集项的符号 $(-1)^0=+$。
 
-**结论（Peano 形式，$n=3$）**：
+**解.** 记 $u=(1,2)$、$v=(0,1)$、$w=(1,-1)$。
 
-$$
-e^{h_1}\cos h_2=f(a+h)=1+h_1+\frac{h_1^2-h_2^2}{2}+\frac{h_1^3-3h_1h_2^2}{6}+o(\|h\|^3).
-$$
-
-由于 $f\in C^\infty$，误差实际上是 $O(\|h\|^4)$。下一项是 $\frac{1}{24}d^4f(a;h)=\frac{h_1^4}{24}-\frac{h_1^2h_2^2}{4}+\frac{h_2^4}{24}$。
-
-**数值验算**（Python 计算，保留有效数字）：
-
-| $h$ | 真值 $e^{h_1}\cos h_2$ | 2 阶近似 | 2 阶误差 | 3 阶近似 | 3 阶误差 |
-|---|---|---|---|---|---|
-| $(0.1,\ 0.1)$ | $1.0996496668$ | $1.1000000000$ | $-3.50\times10^{-4}$ | $1.0996666667$ | $-1.70\times10^{-5}$ |
-| $(0.05,\ 0.05)$ | $1.0499572813$ | $1.0500000000$ | $-4.27\times10^{-5}$ | $1.0499583333$ | $-1.05\times10^{-6}$ |
-| $(0.2,\ -0.1)$ | $1.2153008319$ | $1.2150000000$ | $+3.01\times10^{-4}$ | $1.2153333333$ | $-3.25\times10^{-5}$ |
-
-**阶数检验**：$h$ 减半时，2 阶误差缩小约 $3.50/0.427\approx8.2\approx2^3$ 倍，3 阶误差缩小约 $17.0/1.05\approx16.2\approx2^4$ 倍，符合 $O(\|h\|^3)$ 与 $O(\|h\|^4)$。在 $h=(0.1,0.1)$ 处，四阶项 $\frac{10^{-4}}{24}-\frac{10^{-4}}{4}+\frac{10^{-4}}{24}\approx-1.67\times10^{-5}$，与 3 阶误差 $-1.70\times10^{-5}$ 几乎相等。✅
-
-**几何解读（预告第 3 篇）**：$Df(a)=(1,0)\ne0$，所以 $a$ 不是临界点（即导数为零的候选极值点）。但 $H_f(a)=\operatorname{diag}(1,-1)$ 不定（特征值一正一负），说明 $a$ 附近的弯曲"一个方向向上、一个方向向下"。另外 $\operatorname{tr}H_f=f_{xx}+f_{yy}=0$，这与 $e^x\sin y$ 是调和函数（满足 Laplace 方程 $\Delta f=0$）相符。
-
-#### Worked Example ②：由 $Q(h)=d^3f(p;h)$ 还原 $D^3f(p)[u,v,w]$
-
-**任务**：$f(x,y)=x^2y+y^3$（在原稿例子 $x^2y$ 上加一项）。只给出对角线 $Q(h)=d^3f(p;h)$，用 $k=3$ 极化恒等式还原 $D^3f(p)$，并检验。
-
-**第 1 步：求 $Q$。** 三阶偏导是常数，所以 $D^3f(p)$ 与 $p$ 无关：$\partial_{xxy}f=\partial_{xyx}f=\partial_{yxx}f=2$，$\partial_{yyy}f=6$，其余为 $0$。由 $(\ast)$，
-
-$$
-Q(h)=d^3f(p;h)=3\cdot2\,h_1^2h_2+6\,h_2^3=6h_1^2h_2+6h_2^3 .
-$$
-
-（验证：$\varphi(t)=f(p+th)$ 中 $t^3$ 的系数是 $h_1^2h_2+h_2^3$，乘以 $3!$ 即得 $Q$。）
-
-**第 2 步：$k=3$ 极化。** 公式共 $2^3=8$ 项：
-
-$$
-D^3f[u,v,w]=\frac16\Big(Q(u+v+w)-Q(u+v)-Q(u+w)-Q(v+w)+Q(u)+Q(v)+Q(w)-Q(0)\Big).
-$$
-
-按单项分开处理（极化是线性的）：
-
-- **对 $h_2^3$**：令 $q(h)=h_2^3$，记 $a=u_2,b=v_2,c=w_2$。则
-$(a+b+c)^3-(a+b)^3-(a+c)^3-(b+c)^3+a^3+b^3+c^3=6abc$。
-（展开验证：$(a+b+c)^3$ 中 $a^2b$ 型项系数为 $3$，在 $(a+b)^3$ 中被减去 $3$，抵消；$a^3$ 型项 $1-1-1+1=0$；只有 $6abc$ 保留。）所以 $h_2^3\mapsto u_2v_2w_2$。
-- **对 $h_1^2h_2$**：由 §3.9 的证明，容斥和只保留"$u,v,w$ 各恰好出现一次"的项。把 $q(u+v+w)=(u_1+v_1+w_1)^2(u_2+v_2+w_2)$ 展开，这类项的来源是：从平方因子中取两个**不同**向量的第一分量（交叉项带系数 $2$），再从第二个因子中取剩下那个向量的第二分量。所以容斥和为
-$2u_1v_1\cdot w_2+2u_1w_1\cdot v_2+2v_1w_1\cdot u_2$，除以 $3!=6$ 得 $h_1^2h_2\mapsto\tfrac13(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1)$。（自检：代入 $u=v=w=h$ 得 $\tfrac13\cdot3h_1^2h_2=h_1^2h_2$ ✓。）
-
-合起来：
-
-$$
-D^3f(p)[u,v,w]=\frac{6}{3}\big(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1\big)+6\,u_2v_2w_2=2\big(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1\big)+6\,u_2v_2w_2 .
-$$
-
-**第 3 步：三重检验。**
-
-1. **与偏导数直接比对**：$D^3f[e_1,e_1,e_2]=2=\partial_{xxy}f$，$D^3f[e_2,e_2,e_2]=6=\partial_{yyy}f$，$D^3f[e_1,e_1,e_1]=0=\partial_{xxx}f$。✅
-2. **对称性**：表达式在 $u,v,w$ 的任意置换下不变。✅
-3. **数值代入**：取 $u=(1,2)$、$v=(0,1)$、$w=(1,-1)$。
-
-| 子集 $S$ | $\sum_{S}h_j$ | $Q$ | 符号 $(-1)^{3-\lvert S\rvert}$ |
+| 子集 $S$ | $\sum_{j\in S}h_j$ | $Q$ | 符号 $(-1)^{3-\lvert S\rvert}$ |
 |---|---|---|---|
 | $\varnothing$ | $(0,0)$ | $0$ | $-$ |
 | $\{u\}$ | $(1,2)$ | $60$ | $+$ |
@@ -854,282 +1498,369 @@ $$
 | $\{v,w\}$ | $(1,0)$ | $0$ | $-$ |
 | $\{u,v,w\}$ | $(2,2)$ | $96$ | $+$ |
 
-容斥和 $=96-(180+30+0)+(60+6-12)-0=-60$，除以 $3!=6$ 得 $-10$。
+容斥和 $=96-(180+30+0)+(60+6-12)-0=-60$，除以 $3!=6$ 得 $D^3f(p)[u,v,w]=-10$，与例题 3.3-A 一致 ✓（Python 复算相同）。
+↳ *为什么*：$f\in C^\infty$，$D^3f(p)$ 对称（Th 11.3.14），极化恒等式适用。
 
-直接代公式：$2\,(1\cdot0\cdot(-1)+1\cdot1\cdot1+2\cdot0\cdot1)+6\cdot2\cdot1\cdot(-1)=2-12=-10$。✅ 两者一致（已用 Python 符号与数值双重验算）。
+> [!summary] 🔁 解题后总结
+> **方法**：子集表 + 符号 + 除以 $k!$。
+> **可迁移**：一般 $k$ 时 $2^k$ 项，数值计算可以直接编程；理论上它说明“$k$ 次齐次多项式 ↔ 对称 $k$ 线性型”是一一对应。
+> **小结**：从对角线 $Q$ 还原出的 $D^3f(p)[u,v,w]=-10$，与查表公式 $(\ast)$ 吻合。
+
+### 4.4 Rq ② φ⁽ᵏ⁾(0) = dᵏf(x;h) 与 Dʲ 形式的 Taylor 展开（P14）
+
+> [!tip] 💡 直白讲：古典微分就是沿直线的变化率
+> §4.1 里 $\varphi(t)=f(x+th)$ 的导数写成了偏导形式 $A_h^kf$；§4.3 里古典微分写成了 Fréchet 形式 $D^kf(x)[h,\dots,h]$。原稿 Rq ② 把两边接起来：$\varphi^{(k)}(0)=D^kf(x)[h,\dots,h]=d^kf(x;h)$。用原稿的话说，$k$ 阶古典微分就是沿直线 $t\mapsto x+th$ 的 $k$ 阶变化率（*taux de croissance le long de la droite*）。于是 Taylor 公式可以用三种等价的语言写出来。
+
+> [!info] 📐 Rq ②（沿直线的高阶导数；$D^j$ 形式的 Taylor 展开）
+> 设 $G\subset\mathbb{R}^m$ 开，$f\in C^{(n)}(G,\mathbb{R})$，$x\in G$，$h\in\mathbb{R}^m$，$\varphi(t)=f(x+th)$（$t$ 在 $0$ 附近）。则对 $0\le k\le n$：
+>
+> $$
+> \varphi^{(k)}(0)=D^kf(x)[h,\dots,h]=d^kf(x;h)=\Big(\sum_{i=1}^mh_i\partial_i\Big)^kf(x).
+> $$
+>
+> 于是（Peano 形式，$h\to0$；约定 $D^0f(x)=d^0f(x;h)=f(x)$，第三式 $j=0$ 项的空求和同样约定为 $f(x)$，$0!=1$）
+>
+> $$
+> \begin{aligned}
+> f(x+h)&=\sum_{j=0}^n\frac{1}{j!}D^jf(x)[\underbrace{h,\dots,h}_{j\text{ fois}}]+o(\|h\|^n)=\sum_{j=0}^n\frac{1}{j!}d^jf(x;h)+o(\|h\|^n)\\
+> &=\sum_{j=0}^n\frac{1}{j!}\Big(\sum_{i_1,\dots,i_j=1}^mh_{i_1}\cdots h_{i_j}\,\partial_{i_1\cdots i_j}f(x)\Big)+o(\|h\|^n).
+> \end{aligned}
+> $$
+>
+> （原图第一式 $D^jf(x)$ 左侧有 $\frac{1}{j!}$，三式都正确。）
+
+> [!question] 🧭 证前思考
+> **入手**
+> - *最自然的想法*：两条路得到同一个量：(a) §4.1 第 2 步已证 $\varphi^{(k)}(t)=A_h^kf(x+th)$；(b) 用命题 2.5 与链式法则，证明 $\varphi^{(k)}(t)=D^kf(x+th)[h,\dots,h]$。再用 Th 11.3.15 的 $(\ast)$ 核对 $D^kf(x)[h,\dots,h]=A_h^kf(x)$。Taylor 部分直接把 Th 11.3.16 与 Rq 11.3.17 (Peano) 中的 $A_h^jf$ 换成 $D^jf[h,\dots,h]$。
+> - *为什么会这么想*：$(\ast)$ 取 $h_1=\cdots=h_k=h$ 正是 $A_h^kf$ 的展开式，所以等式几乎是“定义的同义反复”；但 (b) 给出不依赖坐标的解释，可以推广到一般赋范空间。
+> - *为什么不选别的路*：只用 (a) 也足够证明等式，但看不出“$D^kf$ 沿对角线”的几何含义；只用 (b) 又需要 $D^kf$ 在整条线段上存在，所以先引用 Th 11.3.15。
+>
+> **避坑**
+> - *坑 1：用 $D^kf$ 前没确认它存在*。
+>   - *为什么容易踩*：$f\in C^n$ 是坐标条件，$D^kf$ 是 Fréchet 对象，容易默认两者等价而不引用。
+>   - *踩了会怎样*：“偏导全存在”不能代替“$D^kf$ 存在”：例 3.1-2 的 Peano 函数在原点四个二阶偏导都存在，$D^2f(0)$ 却不存在（命题 2.3 证前思考中的 $\frac{x^2y^2}{x^2+y^2}$ 也是如此）；不引用 Th 11.3.15，论证有缺口。
+>   - *怎么避开*：明确写“由 Th 11.3.15，$f\in C^n\Rightarrow D^kf$ 在 $G$ 上存在（$k\le n$）”。
+> - *坑 2：零阶项的约定*。
+>   - *为什么容易踩*：求和从 $j=0$ 开始，$D^0f$、$d^0f$ 是什么容易含糊。
+>   - *踩了会怎样*：漏掉常数项 $f(x)$ 或多算一项。
+>   - *怎么避开*：约定 $D^0f(x)[\ ]=d^0f(x;h)=f(x)$，$0!=1$。
+
+**证明.**〔补证〕由 Th 11.3.15，$D^kf$ 在 $G$ 上存在（$k\le n$），且由 $(\ast)$ 取 $h_1=\cdots=h_k=h$：$D^kf(y)[h,\dots,h]=\sum h_{i_1}\cdots h_{i_k}\partial_{i_1\cdots i_k}f(y)=A_h^kf(y)$。由 §4.1 第 2 步，$\varphi^{(k)}(t)=A_h^kf(x+th)$，取 $t=0$ 即得 $\varphi^{(k)}(0)=A_h^kf(x)=D^kf(x)[h,\dots,h]=d^kf(x;h)$。
+↳ *为什么*：$(\ast)$ 是“全槽版”，$A_h^k$ 是“对角版”，二者在对角线上逐项相同。
+**无坐标的解释**：从 $D^0$ 到 $D^1$ 用普通链式法则（[[11-01-多元函数的微分与基本性质#2.3 (TD-3) 链式法则|第 1 篇 §2.3]]）：$\varphi'(t)=Df(x+th)[h]$。对 $1\le k<n$，由命题 2.5（$D^kf$ 在 $G$ 上存在、$D^{k+1}f(x+th)$ 存在，取 $u=h$、其余槽为 $h$），$\frac{d}{dt}D^kf(x+th)[h,\dots,h]=D^{k+1}f(x+th)[h,h,\dots,h]$。逐次求导，同样得到 $\varphi^{(k)}(t)=D^kf(x+th)[h,\dots,h]$（$1\le k\le n$）。
+Taylor 部分：由 Th 11.3.16 与 Rq 11.3.17（Peano），$f(x+h)=\sum_{j=0}^{n-1}\frac{A_h^jf(x)}{j!}+\frac{A_h^nf(x)}{n!}+o(\|h\|^n)=\sum_{j=0}^n\frac{A_h^jf(x)}{j!}+o(\|h\|^n)$，再把 $A_h^jf(x)$ 换成 $D^jf(x)[h,\dots,h]=d^jf(x;h)$。$\blacksquare$
+
+> [!summary] 🔁 证后总结
+> **方法**：**三种语言互译**：沿直线的一元导数 $\varphi^{(k)}(0)$ ↔ Fréchet 对角值 $D^kf(x)[h,\dots,h]$ ↔ 偏导展开 $A_h^kf(x)$。
+> **可迁移**：实际计算 Taylor 展开时，最快的往往是**一元化**：把 $f(x+th)$ 按 $t$ 展开，$t^j$ 的系数乘 $j!$ 就是 $d^jf(x;h)$（下面的例题）；需要完整的 $D^jf$ 时再用极化。第 3 篇的二阶判别法写成 $f(x+h)=f(x)+Df(x)h+\frac12d^2f(x;h)+o(\|h\|^2)$。
+> **小结**：$\varphi^{(k)}(0)=d^kf(x;h)$；Taylor 公式的第 $j$ 项是 $\frac{1}{j!}d^jf(x;h)$，三种写法等价。
+
+> [!example] 🧪 例 4.4-1（正例：沿直线求 $x^2y$ 的古典微分）
+> **想法**：$\varphi(t)=f(x+th)$ 是 $t$ 的多项式，直接读系数。
+> **演算**：$x=(1,1)$：$\varphi(t)=(1+th_1)^2(1+th_2)=1+t(2h_1+h_2)+t^2(h_1^2+2h_1h_2)+t^3h_1^2h_2$。所以 $\varphi'(0)=2h_1+h_2$，$\varphi''(0)=2(h_1^2+2h_1h_2)=2h_1^2+4h_1h_2$，$\varphi'''(0)=6h_1^2h_2$，与例 4.3-1 的 $d^kf$ 一致 ✓。
+> **看点**：$t^j$ 的系数 $=\frac{1}{j!}d^jf(x;h)$；一元展开是求古典微分最省力的办法。
+
+> [!danger] ✗ 例 4.4-2（边界例：沿每条直线都有二阶导数，却没有 D²f）
+> **想法**：$\varphi''(0)$ 对每个 $h$ 都存在，并不保证 $h\mapsto\varphi''(0)$ 是某个 $D^2f(x)$ 的对角线。
+> **演算**：Peano 函数 $P$（例 1.1-2）在原点：$P$ 是二次齐次的，$\varphi(t)=P(th)=t^2P(h)$，所以 $\varphi''(0)=2P(h)$ 对每个 $h$ 存在。但 $D^2P(0)$ 不存在（例 3.1-2），Rq ② 的前提 $f\in C^2$ 不满足。§5 例题 5-2 会进一步说明：$h\mapsto2P(h)$ 甚至不是二次型。
+> **看点**：Rq ② 的等式需要 $D^kf(x)$ 存在；只有“各方向的二阶导数”不够。
+
+> [!example] 📝 例题 4.4-A（运用 Rq ②：用一元展开求三阶 Taylor 公式）
+> 设 $f(x,y)=e^x\sin y$，$a=(0,\frac\pi2)$。(1) 用 $\varphi(t)=f(a+th)$ 的一元展开求 $d^1f,d^2f,d^3f$；(2) 与例题 2.3-A、2.5-A 核对；(3) 写出 $n=3$ 的 Peano 展开，并做数值检验。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：$\varphi(t)=e^{th_1}\sin(\frac\pi2+th_2)=e^{th_1}\cos(th_2)$，把两个一元级数相乘，读出 $t,t^2,t^3$ 的系数。
+> - *为什么会这么想*：Rq ② 说 $t^j$ 的系数乘 $j!$ 就是 $d^jf(a;h)$，一元级数乘法远比求 8 个三阶偏导快。
+> - *为什么不选别的路*：方法 B（偏导表 + $(\ast)$）也可行，作为第 (2) 问的核对。
+>
+> **避坑**
+> - *坑：级数截断太早*。
+>   - *为什么容易踩*：只要三阶，容易只写到各自的一阶或二阶。
+>   - *踩了会怎样*：$t^3$ 的系数来自 $\frac{(th_1)^3}{6}\cdot1$ 与 $th_1\cdot\big(-\frac{(th_2)^2}{2}\big)$ 两部分；漏掉后者得 $d^3f=h_1^3$，错。
+>   - *怎么避开*：两个因子都写到 $t^3$（$\cos$ 的 $t^3$ 项为 $0$），再系统地收集。
+
+**解.** (1)
+$$
+\varphi(t)=\Big(1+th_1+\tfrac{t^2h_1^2}{2}+\tfrac{t^3h_1^3}{6}+\cdots\Big)\Big(1-\tfrac{t^2h_2^2}{2}+\cdots\Big)=1+th_1+\frac{t^2}{2}(h_1^2-h_2^2)+\frac{t^3}{6}(h_1^3-3h_1h_2^2)+O(t^4).
+$$
+↳ *为什么*：$t^3$ 项 $=\frac{h_1^3}{6}-\frac{h_1h_2^2}{2}=\frac16(h_1^3-3h_1h_2^2)$（坑）。
+由 Rq ②，$d^1f(a;h)=h_1$，$d^2f(a;h)=h_1^2-h_2^2$，$d^3f(a;h)=h_1^3-3h_1h_2^2$。
+(2) 例题 2.3-A：$D^2f(a)[h,h]=h_1^2-h_2^2$ ✓；例题 2.5-A：$D^3f(a)[h,h,h]=h_1^3-3h_1h_2^2$ ✓。
+(3) $f\in C^\infty$，由 Rq ②（$n=3$）：
+$$
+e^{h_1}\cos h_2=1+h_1+\frac{h_1^2-h_2^2}{2}+\frac{h_1^3-3h_1h_2^2}{6}+o(\|h\|^3).
+$$
+数值检验（Python）：
+
+| $h$ | 真值 $e^{h_1}\cos h_2$ | 2 阶近似 | 2 阶误差 | 3 阶近似 | 3 阶误差 |
+|---|---|---|---|---|---|
+| $(0.1,\ 0.1)$ | $1.0996496668$ | $1.1000000000$ | $-3.50\times10^{-4}$ | $1.0996666667$ | $-1.70\times10^{-5}$ |
+| $(0.05,\ 0.05)$ | $1.0499572813$ | $1.0500000000$ | $-4.27\times10^{-5}$ | $1.0499583333$ | $-1.05\times10^{-6}$ |
+| $(0.2,\ -0.1)$ | $1.2153008319$ | $1.2150000000$ | $+3.01\times10^{-4}$ | $1.2153333333$ | $-3.25\times10^{-5}$ |
+
+$h$ 减半时，2 阶误差缩小约 $8.2\approx2^3$ 倍，3 阶误差缩小约 $16.2\approx2^4$ 倍，与余项阶数一致。
+
+> [!summary] 🔁 解题后总结
+> **方法**：一元化 $\varphi(t)=f(a+th)$ + 一元级数相乘 + 读系数（Rq ②）。
+> **可迁移**：第 3 篇在临界点处判定极值，只需 $d^2f(a;h)$ 这个二次型，用一元化求最快。注意本例 $Df(a)=(1,0)\ne0$，$a$ 不是临界点。
+> **小结**：$e^x\sin y$ 在 $(0,\frac\pi2)$ 的三阶展开为 $1+h_1+\frac{h_1^2-h_2^2}{2}+\frac{h_1^3-3h_1h_2^2}{6}+o(\|h\|^3)$，两种方法吻合。
 
 ---
 
-## 模块 4 · 深入掌握与边界压测
+## §5 综合例题
 
-### 4.1 破坏条件的反例 / 变式
+两道题都把本篇多个知识点串起来用，三段式写全。
 
-#### (a) 破坏 Schwarz 的连续性条件：Peano 经典反例
+### 例题 5-1 从 Cᵏ 判定到带误差界的二阶近似
 
+> 设 $f(x,y)=e^x\ln(1+y)$，$G=\{(x,y):y>-1\}$。(1) 说明 $f\in C^\infty(G)$，从而 $D^3f$ 在 $G$ 上存在且连续；(2) 用一元化求 $d^2f(0;h)$、$d^3f(0;h)$，再用极化恒等式写出 $D^2f(0)[u,v]$ 与 $H_f(0)$，并用偏导核对；(3) 在 $S=[-0.1,0.1]^2$ 上用二阶 Taylor 多项式近似 $f$，用 Lagrange 余项给出误差上界；(4) 数值检验。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：(1) 写出偏导通式（例 1.3-1），引用 Th 11.3.15；(2) $\varphi(t)=f(th)=e^{th_1}\ln(1+th_2)$ 作一元级数乘法，读系数（Rq ②），再极化（命题 4.3）；(3) Lagrange 余项 $r_2=\frac16d^3f(\theta h;h)$，对三阶偏导在 $S$ 上取上界。
+> - *为什么会这么想*：每一问对应本篇一个工具：$C^k$ 判定 → Fréchet 导数存在；一元化 → 古典微分；极化 → 完整的双线性型；Lagrange → 数值误差界。
+> - *为什么不选别的路*：(3) 用 Peano 余项只能说误差是 $o(\|h\|^2)$，给不出数值；用积分余项也可以，界相同，Lagrange 写起来更短。
+>
+> **避坑**
+> - *坑 1：把 Lagrange 余项的上界取在原点*。
+>   - *为什么容易踩*：展开点是原点，三阶偏导在原点的值最容易算。
+>   - *踩了会怎样*：$\theta h$ 可以是线段上任意点，三阶偏导在 $S$ 内比在原点大（例如 $f_{yyy}=\frac{2e^x}{(1+y)^3}$ 在 $(0.1,-0.1)$ 处约 $3.03$，而在原点为 $2$）；用原点的值会低估误差，所给“上界”可能被实际误差突破。
+>   - *怎么避开*：对整个 $S$（凸，含所有线段 $[0,h]$）取上确界。
+> - *坑 2：$d^3f$ 合并系数时漏掉排列数*。
+>   - *为什么容易踩*：$d^3f=\sum h_{i_1}h_{i_2}h_{i_3}\partial_{i_1i_2i_3}f$ 中 $h_1^2h_2$ 型项有 3 个有序下标组。
+>   - *踩了会怎样*：误写成 $f_{xxy}h_1^2h_2$（少乘 $3$）时，只有 $M_1$ 那一项漏乘 $3$（下文记号），总系数从 $M_0+3M_1+3M_2+M_3\approx10.925589$ 降为 $M_0+M_1+3M_2+M_3\approx8.469654$，约小 $22.5\%$；“误差界”变成 $\frac{10^{-3}}{6}\times8.469654\approx0.00141161$，反而小于角点 $(0.1,-0.1)$ 处的实际误差 $0.00144138$，这个“上界”被突破，不再可靠。
+>   - *怎么避开*：$f\in C^3$ 时 $d^3f=f_{xxx}h_1^3+3f_{xxy}h_1^2h_2+3f_{xyy}h_1h_2^2+f_{yyy}h_2^3$，与一元化结果交叉核对。
+
+**解.** **(1)** 偏导通式为 $e^x\ln(1+y)$ 或 $\pm c\,e^x(1+y)^{-p}$（$c>0$，$p\ge1$ 为整数），在 $G$ 上连续（例 1.3-1），故 $f\in C^\infty(G)$。由 Th 11.3.15，对每个 $k$，$D^kf$ 在 $G$ 上递归存在且连续。
+
+**(2)** $\varphi(t)=\big(1+th_1+\tfrac{t^2h_1^2}{2}+\cdots\big)\big(th_2-\tfrac{t^2h_2^2}{2}+\tfrac{t^3h_2^3}{3}-\cdots\big)$，收集系数：
 $$
-f(x,y)=\begin{cases}xy\,\dfrac{x^2-y^2}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}
+\varphi(t)=t\,h_2+t^2\Big(h_1h_2-\frac{h_2^2}{2}\Big)+t^3\Big(\frac{h_1^2h_2}{2}-\frac{h_1h_2^2}{2}+\frac{h_2^3}{3}\Big)+O(t^4).
 $$
-
-**计算一阶偏导。**
-
-- 沿 $y$ 轴求 $\partial_xf$：对 $y\ne0$，$\partial_xf(0,y)=\lim_{x\to0}\dfrac{f(x,y)-0}{x}=\lim_{x\to0}y\,\dfrac{x^2-y^2}{x^2+y^2}=-y$；又 $\partial_xf(0,0)=0$。所以 $\partial_xf(0,y)=-y$ 对一切 $y$ 成立。
-- 沿 $x$ 轴求 $\partial_yf$：对 $x\ne0$，$\partial_yf(x,0)=\lim_{y\to0}\dfrac{f(x,y)}{y}=\lim_{y\to0}x\,\dfrac{x^2-y^2}{x^2+y^2}=x$；所以 $\partial_yf(x,0)=x$。
-
-**计算两个混合偏导。**
-
+由 Rq ②，$d^1f(0;h)=h_2$，$d^2f(0;h)=2h_1h_2-h_2^2$，$d^3f(0;h)=3h_1^2h_2-3h_1h_2^2+2h_2^3$。极化（单项式 $h_1h_2\mapsto\frac12(u_1v_2+u_2v_1)$，$h_2^2\mapsto u_2v_2$）：
 $$
-\partial_y(\partial_xf)(0,0)=\frac{d}{dy}(-y)\Big|_{0}=-1,\qquad\partial_x(\partial_yf)(0,0)=\frac{d}{dx}(x)\Big|_0=+1 .
+D^2f(0)[u,v]=u_1v_2+u_2v_1-u_2v_2,\qquad H_f(0)=\begin{pmatrix}0&1\\1&-1\end{pmatrix}.
 $$
+↳ *为什么*：$D^2f(0)$ 对称（Th 11.3.14），极化恒等式适用；一元化给出的只是对角线。
+**核对**：$f_{xx}=e^x\ln(1+y)$，$f_{xy}=f_{yx}=\frac{e^x}{1+y}$，$f_{yy}=-\frac{e^x}{(1+y)^2}$，在原点为 $0,1,1,-1$ ✓（命题 2.4）。三阶：$f_{xxx}=e^x\ln(1+y)$，$f_{xxy}=\frac{e^x}{1+y}$，$f_{xyy}=-\frac{e^x}{(1+y)^2}$，$f_{yyy}=\frac{2e^x}{(1+y)^3}$，原点处为 $0,1,-1,2$，$d^3f(0;h)=3h_1^2h_2-3h_1h_2^2+2h_2^3$ ✓。
 
-在本课记号下：$\partial_{yx}f(0,0)=f_{yx}(0,0)=-1$，$\partial_{xy}f(0,0)=f_{xy}(0,0)=+1$。
-
-> [!warning] 记号提醒
-> 若采用 Stewart 式约定 $f_{xy}=(f_x)_y$，同样两个数要写成"$f_{xy}(0,0)=-1$、$f_{yx}(0,0)=1$"。**数值事实是"先 $x$ 后 $y$ 得 $-1$，先 $y$ 后 $x$ 得 $+1$"**，下标怎么写取决于约定。
-
-**哪个条件被破坏了？** $f\in C^1(\mathbb R^2)$，混合偏导在整个平面上都存在，但在原点**不连续**（在 $(x,y)\ne0$ 处，两个混合偏导都等于 $\dfrac{(x^2-y^2)(x^4+10x^2y^2+y^4)}{(x^2+y^2)^3}$，沿 $x$ 轴趋于 $1$，沿 $y$ 轴趋于 $-1$）。Schwarz 的条件 (3) 不成立。由 §3.6 推论，$D^2f(0,0)$ 也**不存在**。
-
-#### (b) Schwarz 与 Th 11.3.14 互不蕴含：两个精确反例
-
-**反例 1：$f(x,y)=|x|^{3/2}$ 满足 Schwarz（对 $(i,j)=(x,y)$），但 $D^2f(0,0)$ 不存在。**
-
-- $\partial_xf(x,y)=\tfrac32\operatorname{sgn}(x)\,|x|^{1/2}$（在 $x=0$ 处由差商 $|x|^{3/2}/x\to0$ 得 $0$，与公式一致），$\partial_yf\equiv0$。条件 (1) ✓。
-- $\partial_y(\partial_xf)\equiv0$ 处处存在 ✓（条件 2），连续 ✓（条件 3）。Schwarz 的结论 $\partial_x\partial_yf(0,0)=0=\partial_y\partial_xf(0,0)$ 也确实成立。
-- 但 $Df(x,y)=\big(\tfrac32\operatorname{sgn}(x)|x|^{1/2},\,0\big)$ 在原点**不可微**：它的第一分量沿 $x$ 方向的差商为 $\tfrac32|x|^{-1/2}\to\infty$，所以 $\partial_x\partial_xf(0,0)$ 不存在，更谈不上 $D^2f(0,0)$。
-
-**教训**：P9 是"**一对坐标、一个有序混合偏导**"的局部条件，完全不管 $\partial_x\partial_xf$ 这类其他二阶导数。P12 要求**整张** $Df$ 可微。
-
-**反例 2：$f(x,y)=g(x+y)$，$g(s)=s^4\sin\frac1s$（$g(0)=0$），满足 Th 11.3.14 的假设，但不满足 Schwarz 的条件 (3)。**
-
-- $g'(s)=4s^3\sin\frac1s-s^2\cos\frac1s$（$s\ne0$），$g'(0)=\lim\frac{g(s)}{s}=0$。因此 $|g'(s)|\le5s^2$ 对一切 $s$ 成立（利用 $|\sin u|\le|u|$ 得 $|4s^3\sin\frac1s|\le4s^2$；在原点附近也可直接限制 $|s|\le1$）。
-- $Df(x,y)=g'(x+y)\,(1,1)$。于是
-
-  $$
-  \|Df(h)-Df(0)-0\|_{\mathrm{op}}=|g'(h_1+h_2)|\,\|(1,1)\|\le C\,|h_1+h_2|^2=O(\|h\|^2)=o(\|h\|),
-  $$
-
-  所以 $Df$ 在原点 Fréchet 可微，$D^2f(0,0)=0$（对称，符合 Th 11.3.14）。
-- $g''(0)=\lim\frac{g'(s)}{s}=0$；对 $s\ne0$，
-
-  $$
-  g''(s)=12s^2\sin\tfrac1s-6s\cos\tfrac1s-\sin\tfrac1s .
-  $$
-
-  所以 $\partial_y\partial_xf(x,y)=g''(x+y)$ 处处存在（条件 1、2 ✓），但 $-\sin\frac{1}{x+y}$ 一项使它在原点**不连续**（条件 3 ✗）。
-
-**教训**：P12 只需要 $Df$ 在**一点**可微，对二阶偏导在邻域里的行为不做任何要求。P9 要求混合偏导在该点**连续**。两者都是"对称性"的充分条件，侧重点不同。
-
-#### (c) 破坏极化恒等式的"对称性"条件
-
-取 $\mathbb R^2$ 上的反对称双线性型 $B(u,v)=u_1v_2-u_2v_1$（就是行列式 $\det(u,v)$）。
-
-- 对角线：$Q(h)=B(h,h)=h_1h_2-h_2h_1=0$ 对一切 $h$ 成立。
-- 极化"还原"：$\tfrac12\big(Q(u+v)-Q(u)-Q(v)\big)=0\ne B(u,v)$（例如 $B(e_1,e_2)=1$）。
-
-**原因**：$\mathcal L^2$ 中的每个 $B$ 都可以唯一分解为 $B=B_{\mathrm{sym}}+B_{\mathrm{anti}}$，对角线只看得到 $B_{\mathrm{sym}}$。所以**极化只能从对角线还原对称部分**。这也说明：如果一个"二阶导数候选"不对称，用 $d^2f$ 就无法把它唯一确定；Th 11.3.14 正是保证 $D^2f$ 不会出现这种情况的定理。
-
-#### (d) 破坏 Taylor 积分 / Lagrange 余项中"线段 $[x,x+h]\subset G$"的条件
-
-**例 1（割缝平面，非凸区域）**：$G=\mathbb R^2\setminus\{(s,0):s\le0\}$，$f(x,y)=\theta(x,y)\in\,]-\pi,\pi[$ 为极角。$f\in C^\infty(G)$，并且
-
+**(3)** 二阶 Taylor 多项式 $T_2(h)=h_2+h_1h_2-\frac{h_2^2}{2}$。$S$ 凸且 $S\subset G$，对 $h\in S$ 线段 $[0,h]\subset S$，由 Rq 11.3.17（Lagrange，$n=3$）存在 $\theta\in\,]0,1[$：
 $$
-Df(x,y)=\Big(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\Big),\qquad\|Df\|\le\frac{1}{r}.
+f(h)-T_2(h)=\frac{1}{3!}d^3f(\theta h;h)=\frac16\big(f_{xxx}h_1^3+3f_{xxy}h_1^2h_2+3f_{xyy}h_1h_2^2+f_{yyy}h_2^3\big)(\theta h).
 $$
+在 $S$ 上 $e^x\le e^{0.1}$，$\lvert\ln(1+y)\rvert\le-\ln0.9\approx0.10536$，$\frac{1}{1+y}\le\frac{1}{0.9}$，所以
+$$
+M_0=\sup_S\lvert f_{xxx}\rvert\le-e^{0.1}\ln0.9\approx0.116441\le0.11645,\quad M_1\le\tfrac{e^{0.1}}{0.9}\approx1.227968,\quad M_2\le\tfrac{e^{0.1}}{0.81}\approx1.364409,\quad M_3\le\tfrac{2e^{0.1}}{0.729}\approx3.032019.
+$$
+由 $\lvert h_i\rvert\le0.1$：
+$$
+\lvert f(h)-T_2(h)\rvert\le\frac{(0.1)^3}{6}\big(M_0+3M_1+3M_2+M_3\big)=\frac{10^{-3}}{6}\Big(-e^{0.1}\ln0.9+\frac{3e^{0.1}}{0.9}+\frac{3e^{0.1}}{0.81}+\frac{2e^{0.1}}{0.729}\Big)\approx\frac{10^{-3}}{6}\times10.925589\approx0.00182093\le1.821\times10^{-3}.
+$$
+↳ *为什么*：上确界取在整个 $S$ 上（坑 1），系数 $3$ 来自有序下标组的排列数（坑 2）。
 
-取 $x_0=(-1,\varepsilon)$、$h=(0,-2\varepsilon)$，则 $x_0+h=(-1,-\varepsilon)$。两个端点都在 $G$ 中，但线段穿过割缝，不在 $G$ 内。
+**(4) 数值检验**（Python）：
 
-- 真值：$f(x_0+h)-f(x_0)\approx(-\pi)-\pi=-2\pi$。
-- 若硬套 Lagrange（$n=1$）：在竖直线段 $x=-1$ 上恒有 $|\xi|\ge1$，故 $|f(x_0+h)-f(x_0)|=|Df(\xi)[h]|\le\frac{1}{|\xi|}\cdot2\varepsilon\le2\varepsilon$，与 $\approx2\pi$ 矛盾。积分余项需要沿线段积分，而线段上的某个点根本不在定义域内。
-
-**例 2（挖孔域）**：$G=\mathbb R^2\setminus\{0\}$，$f=\dfrac{1}{x^2+y^2}\in C^\infty(G)$，$x_0=(-1,0)$，$h=(2,0)$。线段经过原点。此时 $\varphi(t)=\dfrac{1}{(1-2t)^2}$ 在 $t=\tfrac12$ 处爆破。$n=1$ 的积分公式 $f(x_0+h)-f(x_0)=\int_0^1\varphi'(t)\,dt$ 的左边为 $0$，右边的积分发散，公式**无意义**。
-
-**教训**：
-1. 真正需要的是**这一条线段**在 $G$ 内，而不是 $G$ 凸。在凸集上这个条件对任意 $x,x+h$ 都自动满足。
-2. **Peano 形式不受影响**：它是 $h\to0$ 的局部陈述，$h$ 足够小时线段自动落在 $x$ 的某个小球里。
-
-### 4.2 维度 / 阶数 / 对称性检验
-
-| 对象 | 所属空间 | 在 $\mathbb R^m\to\mathbb R$ 中的"格子数" | 独立分量数（对称时） |
+| $h$ | 真值 $f(h)$ | $T_2(h)$ | 误差 |
 |---|---|---|---|
-| $Df(x)$ | $\mathcal L(\mathbb R^m,\mathbb R)$ | $m$ | $m$ |
-| $D^2f(x)$ | $\mathcal L^2(\mathbb R^m,\mathbb R)$ | $m^2$ | $\binom{m+1}{2}$ |
-| $D^kf(x)$ | $\mathcal L^k(\mathbb R^m,\mathbb R)$ | $m^k$ | $\binom{m+k-1}{k}$（重复组合 / 隔板法） |
+| $(0.1,\ 0.1)$ | $0.10533404$ | $0.10500000$ | $3.34\times10^{-4}$ |
+| $(0.05,\ 0.05)$ | $0.05129169$ | $0.05125000$ | $4.17\times10^{-5}$ |
+| $(-0.1,\ 0.1)$ | $0.08624022$ | $0.08500000$ | $1.24\times10^{-3}$ |
+
+$401\times401$ 网格上的最大误差约 $1.4414\times10^{-3}$（在角点 $(0.1,-0.1)$ 处），不超过上界 $1.821\times10^{-3}$ ✓。$h$ 从 $(0.1,0.1)$ 减半到 $(0.05,0.05)$，误差缩小约 $8.0=2^3$ 倍，符合三阶余项。
+
+> [!summary] 🔁 解题后总结
+> **方法**：**$C^k$ 判定 → 一元化求古典微分 → 极化得完整 $D^2f$ → Lagrange 余项定界 → 数值检验**，一条龙。
+> **可迁移**：[[11-03-多元函数极值与曲面切平面|第 3 篇]]判定临界点类型时，前三步完全相同，最后看 $H_f$ 的正定性；需要严格误差估计（数值分析、物理近似）时，第四步的“在凸集上对 $n$ 阶偏导取上确界”是标准做法。
+> **小结**：$e^x\ln(1+y)=y+xy-\frac{y^2}{2}+r_2$，在 $[-0.1,0.1]^2$ 上 $\lvert r_2\rvert\le1.821\times10^{-3}$；$H_f(0)=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$。
+
+### 例题 5-2 Peano 函数：偏导、对称性、Cᵏ 与 Taylor 的全面体检
+
+> 设 $P(x,y)=xy\dfrac{x^2-y^2}{x^2+y^2}$（$(x,y)\ne0$），$P(0,0)=0$。(1) 证明 $P\in C^1(\mathbb{R}^2)$；(2) 求原点处的两个混合偏导；(3) 证明 $D^2P(0,0)$ 不存在，$P\notin C^2$；(4) 写出原点处一阶 Taylor（Peano）展开；(5) 证明：对每个 $h$，$\varphi_h(t)=P(th)$ 在 $t=0$ 有二阶导数，但不存在二次型 $Q$ 使 $P(h)=Q(h)+o(\|h\|^2)$。
+
+> [!question] 🧭 解题前思考
+> **入手**
+> - *最自然的想法*：$P$ 是二次齐次函数（$P(th)=t^2P(h)$），一阶偏导一次齐次、二阶偏导零次齐次。(1)(2) 用齐次性与差商；(3) 用 Th 11.3.14 的逆否；(4) 用 $C^1$ 的 Peano 展开；(5) 用齐次性把“$o(\|h\|^2)$”转化为恒等式。
+> - *为什么会这么想*：齐次函数沿射线的行为完全由单位圆上的值决定，“阶数”一目了然；而 (5) 的关键是：若 $P=Q+o(r^2)$，两边都是二次齐次，余项只能恒为零。
+> - *为什么不选别的路*：(3) 也可以用 Schwarz 定理的逆否吗？不行：Schwarz 的结论失败只能说明它的**条件**不满足（混合偏导在原点不连续），推不出 $D^2P(0)$ 不存在；要得到后者必须用 Th 11.3.14。
+>
+> **避坑**
+> - *坑 1：由“二阶偏导都存在”断定二阶可微*。
+>   - *为什么容易踩*：四个二阶偏导在原点都算得出来。
+>   - *踩了会怎样*：会写出“$H_P(0)=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 是二阶导数的矩阵”，但它不对称，违背 Th 11.3.14，所以根本不是任何 $D^2P(0)$ 的矩阵。
+>   - *怎么避开*：先问 $D^2P(0)$ 是否存在，再谈 Hessian。
+> - *坑 2：把“沿每条直线有二阶导数”当作二阶 Taylor 展开*。
+>   - *为什么容易踩*：Rq ② 说 $\varphi''(0)=d^2f(x;h)$，似乎有了 $\varphi''(0)$ 就能写 $\frac12\varphi''(0)$ 作为二阶项。
+>   - *踩了会怎样*：会写出“$P(h)=\frac12\cdot2P(h)+o(\|h\|^2)$”这种空洞的“展开”：右边的“二阶项” $P(h)$ 不是二次型，Rq ② 的前提（$C^2$）不满足。
+>   - *怎么避开*：Taylor 展开要求第 $j$ 项是 $h$ 的 $j$ 次**齐次多项式**（来自对称 $j$ 线性型）；先检查这一点。
+
+**解.** **(1)** 原点外 $P$ 是有理函数，$C^\infty$；$\partial_xP=\dfrac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2}$（数值核对：在 $(0.37,-0.81)$ 处差商与公式都约为 $0.067553$），$\partial_yP$ 类似（由 $P(y,x)=-P(x,y)$ 得到）。原点处 $P(t,0)=P(0,t)=0$，$\partial_xP(0,0)=\partial_yP(0,0)=0$。由 $\lvert x^4+4x^2y^2-y^4\rvert\le x^4+4x^2y^2+y^4\le\frac32r^4$，$\lvert\partial_xP\rvert\le\frac32\lvert y\rvert\le\frac32r\to0$，$\partial_yP$ 同理，所以偏导在原点连续，$P\in C^1(\mathbb{R}^2)$（Déf 11.3.11，$k=1$）。
+
+**(2)** 例 1.1-2：$\partial_xP(0,y)=-y$，$\partial_yP(x,0)=x$，故 $\partial_y\partial_xP(0,0)=-1$，$\partial_x\partial_yP(0,0)=+1$。
+
+**(3)** 若 $D^2P(0,0)$ 存在，由命题 2.4，$D^2P(0,0)[e_1,e_2]=\partial_x\partial_yP(0,0)=1$，$D^2P(0,0)[e_2,e_1]=\partial_y\partial_xP(0,0)=-1$，与 Th 11.3.14 的对称性矛盾。所以 $D^2P(0,0)$ 不存在；由 Th 11.3.15（$k=2$，“$\Rightarrow$”），$P\notin C^2(\mathbb{R}^2)$。
+↳ *为什么*：用 Th 11.3.14 的逆否才能推出“不存在”；Schwarz 只能说明它的条件 c) 不满足（入手第三条）。
+
+**(4)** $P\in C^1$，由 Rq 11.3.17（Peano，$n=1$）：$P(h)=P(0)+DP(0)h+o(\|h\|)=o(\|h\|)$。直接核对：$\lvert P(h)\rvert\le\lvert h_1h_2\rvert\le\frac12\|h\|^2$。
+
+**(5)** $\varphi_h(t)=P(th)=t^2P(h)$，所以 $\varphi_h''(0)=2P(h)$ 对每个 $h$ 存在。设存在二次型 $Q$ 使 $P(h)=Q(h)+o(\|h\|^2)$。固定 $h\ne0$，以 $th$ 代入：$t^2P(h)=t^2Q(h)+o(t^2)$，除以 $t^2$ 令 $t\to0$ 得 $P(h)=Q(h)$ 对一切 $h$ 成立。
+↳ *为什么*：两边都是二次齐次，余项 $o(t^2)$ 除以 $t^2$ 后消失，“近似”变成“恒等”。
+写 $Q(h)=ah_1^2+bh_1h_2+ch_2^2$：$P(1,0)=0\Rightarrow a=0$，$P(0,1)=0\Rightarrow c=0$，$P(1,1)=0\Rightarrow b=0$，于是 $Q\equiv0$；但 $P(2,1)=2\cdot\frac{3}{5}=\frac65\ne0$，矛盾。所以不存在二阶 Taylor 展开（坑 2）。（同样，若允许常数项与一次项，$P(0)=0$ 与 $P(th)=t^2P(h)$ 迫使它们为零，结论不变。）
+
+> [!summary] 🔁 解题后总结
+> **方法**：**齐次性 + 对称性定理的逆否 + 齐次余项恒等化**。
+> **可迁移**：(3) 的论证模板“候选系数表不对称 ⇒ 二阶导数不存在”在第 3 篇遇到病态函数时可直接使用；(5) 说明 Rq ② 的“沿直线”信息不能代替二阶 Fréchet 可微，与第 1 篇“方向导数全存在 ⇏ 可微”同一个道理，只是升了一阶。
+> **小结**：Peano 函数是 $C^1$ 的，一阶 Taylor 成立；两个混合偏导 $-1\ne1$，$D^2P(0)$ 不存在，$P\notin C^2$；沿每条直线有二阶导数 $2P(h)$，但它不是二次型，二阶 Taylor 展开不存在。
+
+---
+
+## §6 收尾模块
+
+### 6.1 全篇概念蕴含与反例全景图
+
+```mermaid
+flowchart TD
+  subgraph S1["二阶层级（在点 a，f 定义在 ℝᵐ 的开集上）"]
+    C2["f 在 a 的邻域内 C²"] -->|"命题 3.2(3)"| FR["D²f(a) 存在"]
+    C2 -->|"命题 3.2(3)，任一对 i,j"| SW["对指定的 i,j：Schwarz 条件 a)–c)"]
+    SW -->|"Th 11.3.10"| SYMIJ["指定的 ∂ᵢⱼf(a) = ∂ⱼᵢf(a)"]
+    FR -->|"命题 2.4 + Th 11.3.14"| SYM["所有二阶偏导在 a 存在，且 H 对称"]
+    SYM -->|"取其中一对"| SYMIJ
+    SW -.->|"✗ abs(x)^(3/2) 命题3.2(1)"| FR
+    FR -.->|"✗ g(x+y) 命题3.2(2)"| SW
+    PD["所有二阶偏导在 a 都存在"] -.->|"✗ Peano 函数 例1.2-1"| SYMIJ
+    LINE["沿每条直线 φ''(0) 存在"] -.->|"✗ Peano 函数 例题5-2"| FR
+  end
+  subgraph S2["Cᵏ 与 Taylor"]
+    CK["f ∈ Cᵏ(G)"] <-->|"Th 11.3.15"| DK["Dᵏf 递归存在且连续"]
+    CK -->|"Th 11.3.16 + 线段在 G 内"| TI["积分 / Lagrange 余项"]
+    NSEG["f ∈ Cᵏ(G)（无线段条件）"] -.->|"✗ 线段穿出 G 例4.1-2"| TI
+    CK -->|"Rq 11.3.17，局部"| TP["Peano 余项 o(‖h‖ᵏ)"]
+    C1["只有 C¹（k ≥ 2 时）"] -.->|"✗ x·abs(x) 例4.2-1"| TP
+    DK -->|"Th 11.3.14"| POL["Dᵏf 对称，极化：dᵏf 决定 Dᵏf"]
+    GEN["一般 k 线性型（无对称性）"] -.->|"✗ 反对称 det(u,v) 例4.3-2"| POL
+  end
+```
+
+图例：实线箭头“前者 ⇒ 后者”；虚线箭头“前者 ⇏ 后者”，标签给出反例。Schwarz 条件只针对指定的一对 $(i,j)$，结论也只管这一对（$\lvert x\rvert^{3/2}$ 对 $(x,y)$ 满足全部条件，却没有 $\partial_{xx}f(0)$）；“全部 $m^2$ 个二阶偏导存在且 $H$ 对称”要从“$D^2f(a)$ 存在”得到。
+
+**一句话辨析**：
+- **$\partial_{ji}f$**：右边下标先求导；两种顺序可以不同（Peano 函数）。
+- **Schwarz（P9）**：一对指定坐标 $(i,j)$；在 $\partial_if,\partial_jf$ 均于邻域存在的前提下，一个有序混合偏导在邻域存在且在该点连续 ⇒ 反序存在且相等（只管这一对）。
+- **Th 11.3.14（P12）**：$Df$ 在该点 Fréchet 可微 ⇒ $D^2f$ 对称；与 Schwarz 互不蕴含。
+- **$C^k$**：$k$ 阶偏导连续 $\iff$ $D^kf$ 存在且连续；低阶自动连续，偏导与顺序无关。
+- **$D^kf$ 与 $d^kf$**：完整的对称 $k$ 线性型 ↔ 对角线上的 $k$ 次齐次多项式，靠极化互相还原。
+- **三种余项**：积分（精确）、Lagrange（一点取值，实值函数）、Peano（$o(\|h\|^n)$，局部、定性）。
+
+### 6.2 维度与槽位速查
+
+| 对象 | 所属空间 | $\mathbb{R}^m\to\mathbb{R}$ 时的“格子数” | 对称时的独立分量数 |
+|---|---|---|---|
+| $Df(x)$ | $\mathcal{L}(\mathbb{R}^m,\mathbb{R})$ | $m$ | $m$ |
+| $D^2f(x)$、$H_f(x)$ | $\mathcal{L}^2(\mathbb{R}^m,\mathbb{R})$ | $m^2$ | $\binom{m+1}{2}$ |
+| $D^kf(x)$ | $\mathcal{L}^k(\mathbb{R}^m,\mathbb{R})$ | $m^k$ | $\binom{m+k-1}{k}$ |
 | $d^kf(x;\cdot)$ | $k$ 次齐次多项式 | — | $\binom{m+k-1}{k}$（单项式个数） |
 
-**自检**：
-- 最后两行的独立分量数相等，这正是"对称 $k$ 线性型 $\leftrightarrow$ $k$ 次齐次多项式"一一对应（极化）的维数证据。例如 $m=2,k=3$：$\binom43=4$，对应单项式 $h_1^3,\ h_1^2h_2,\ h_1h_2^2,\ h_2^3$。
-- **齐次性**：$d^kf(x;\lambda h)=\lambda^kd^kf(x;h)$。用它可以快速检查 Taylor 各项：第 $j$ 项必须是 $h$ 的 $j$ 次齐次式。
-- **量纲**：若 $x$ 的单位是"米"、$f$ 的单位是"焦"，那么 $D^kf$ 的单位是"焦/米$^k$"，喂入 $k$ 个"米"后回到"焦"。Taylor 每项量纲一致。
-- **对称性检验**：算完 $D^2f[u,v]$ 后交换 $u,v$，若结果不同，要么计算出错，要么函数不是二阶 Fréchet 可微的。
+**槽位口诀**：$D^kf(a)[h_1,\dots,h_k]$ 的第一个槽 $h_1$ = 最后一次求导的方向 = $\partial_{i_1\cdots i_k}$ 的最左下标 $i_1$；$H_{ij}=D^2f[e_i,e_j]=\partial_i(\partial_jf)$。
+**齐次性自检**：Taylor 第 $j$ 项必须满足 $d^jf(x;\lambda h)=\lambda^jd^jf(x;h)$。
+**量纲自检**：$x$ 以米计、$f$ 以焦计时，$D^kf$ 的单位是焦/米$^k$，喂入 $k$ 个“米”后回到焦，Taylor 各项量纲一致。
 
-### 4.3 常见易混淆点辨析
+### 6.3 本课记号 ↔ 教材通用记号对照表
 
-**① $D^kf(x)$ vs $d^kf(x;h)$**
-
-| | $D^kf(x)[h_1,\dots,h_k]$ | $d^kf(x;h)$ |
+| 本课记号 | 教材常用写法 | 含义与说明 |
 |---|---|---|
-| 本质 | $k$ 线性映射（完整表格） | $k$ 次齐次多项式（对角线） |
-| 输入 | $k$ 个可以**不同**的向量 | 一个向量 $h$ |
-| 求法 | 递归 Fréchet 导数，或偏导系数 $(\ast)$ | $\varphi^{(k)}(0)$，$\varphi(t)=f(x+th)$ |
-| 互推 | → 取 $h_1=\dots=h_k=h$ | → 极化恒等式（需要对称性，由 Th 11.3.14 保证） |
+| $\partial_{ji}f$、$\frac{\partial^2f}{\partial x_j\partial x_i}$ | $\partial_j\partial_if$、$D_jD_if$ | 右边下标先求导：$\partial_j(\partial_if)$ |
+| $f_{yx}$、$f_{xy}$（P11） | $\partial_y\partial_xf$、$\partial_x\partial_yf$ | 与 $\partial_{ji}$ 同一约定；部分英文教材 $f_{xy}=(f_x)_y$，顺序相反 |
+| $C^{(k)}(G,\mathbb{R})$、$C^{(k)}(G)$ | $C^k(G)$ | 所有 $k$ 阶偏导存在且连续（低阶自动连续） |
+| $Df(a)$ | $df_a$、$f'(a)$ | Fréchet 导数，连续线性映射 |
+| $D^2f(a)=D(Df)(a)$ | $f''(a)$、$d^2f_a$ | $\in\mathcal{L}(E,\mathcal{L}(E,F))\cong\mathcal{L}^2(E,F)$ |
+| $D^kf(a)[h_1,\dots,h_k]$ | $f^{(k)}(a)(h_1,\dots,h_k)$ | 完整的 $k$ 线性型；第一个槽为最后一次求导 |
+| $d^kf(x;h)$ | $d^kf_x(h)$、$f^{(k)}(x)h^k$ | 对角线上的 $k$ 次齐次多项式（古典 $k$ 阶微分） |
+| $\mathcal{L}(E,E;F)$、$\mathcal{L}^k(E,F)$ | $L^k(E;F)$、$\operatorname{Bil}(E\times E,F)$ | 连续多线性映射空间 |
+| $dx\,dy$（P11） | $dx\otimes dy$ | **有序**张量积，$dx\,dy[u,v]=u_1v_2$；不是面积元 $dx\wedge dy$ |
+| $H_f(x,y)$ | $\nabla^2f$、$\operatorname{Hess}f$ | 讲义统一 $H_{ij}=\partial_i\partial_jf$，$D^2f[u,v]=u^TH_fv$（E5） |
+| $\big(\sum_ih_i\partial_i\big)^jf(x)$、$A_h^jf(x)$ | $(h\cdot\nabla)^jf(x)$、$\sum_{\lvert\alpha\rvert=j}\frac{j!}{\alpha!}\partial^\alpha f(x)h^\alpha$ | 方向导数算子的 $j$ 次幂；多重指标形式要合并同类项，需相应排列的偏导相等，$C^j$ 保证这一点 |
+| $r_{n-1}(x;h)$ | $R_{n-1}(h)$、$R_n$ | 截到 $n-1$ 次后的余项 |
+| *espace vectoriel topologique séparé* | Hausdorff 拓扑向量空间 | 极限唯一的拓扑向量空间 |
+| TAF、Dém exo、Rq、Ex | 中值定理、证明留作习题、注、例 | 法语缩写；*fois* = “次” |
 
-**② $\partial_{ji}f$ 的下标求导顺序**
+### 6.4 原稿勘误表
 
-- 本课：$\partial_{ji}f=\partial_j(\partial_if)=\dfrac{\partial^2f}{\partial x_j\,\partial x_i}$，$f_{yx}=\partial_y(\partial_xf)$。**右边先求导**，与算子复合的书写顺序一致。
-- 部分英文教材：$f_{xy}=(f_x)_y$，即**左边先求导**。
-- 在 $C^2$ 下两者数值相同，所以平时感觉不到差别。只有在反例（§4.1(a)）、Hessian 槽位（§3.5）这类场合才必须精确。
+本表收录数学笔误与漏前提；P14 转写初稿中“第一项漏写分数线”的批注经 T1 核对原图后撤销，不列为笔误（见 §6.5）。P14 底部 Déf 11.3.18 的问题归[[11-03-多元函数极值与曲面切平面|第 3 篇]]。
 
-**③ $dx\,dy$：张量积 vs 楔积**
-
-| | 本课 $dx\,dy=dx\otimes dy$ | 微分形式 $dx\wedge dy$ |
-|---|---|---|
-| 定义 | $(dx\otimes dy)[u,v]=u_1v_2$ | $(dx\wedge dy)[u,v]=u_1v_2-u_2v_1=\det(u,v)$ |
-| 对称性 | 无（$dx\,dy\ne dy\,dx$） | 反对称（$dx\wedge dy=-dy\wedge dx$） |
-| 对角线 | $(dx\otimes dy)[h,h]=h_1h_2$ | $(dx\wedge dy)[h,h]=0$ |
-| 关系 | $dx\wedge dy=dx\otimes dy-dy\otimes dx$ | 二阶导数 $D^2f$ 的反对称部分为零 |
-| 出现场合 | Hessian / 二阶微分 | 面积元 / 曲面积分 / 外微分 |
-
-**常见误区**：把本课的 $dx\,dy$ 当作积分里的"面积元"，或以为 $dx\,dy=-dy\,dx$。在二阶微分里，$D^2f=\sum_{i,j}\partial_i\partial_jf\,dx_i\otimes dx_j$，**对称**的组合 $dx\otimes dy+dy\otimes dx$ 才是常见形态。古典记号 $d^2f=f_{xx}dx^2+2f_{xy}\,dx\,dy+f_{yy}dy^2$ 里的 $dx\,dy$ 指的就是 $h_1h_2$ 这个对角线取值。
-
-**④ "二阶偏导都存在"≠"二阶可微"**
-
-依次加强的链条（在 $\mathbb R^m$ 上）：
-
-$$
-f\in C^2\ \Longrightarrow\ D^2f(a)\text{ 存在}\ \Longrightarrow\ \text{所有 }\partial_i\partial_jf(a)\text{ 存在且 }H_f(a)\text{ 对称}.
-$$
-
-每个箭头都**不可逆**：
-
-- **第一个箭头**：$g(x+y)$（§4.1(b) 反例 2）的 $D^2f(0)$ 存在，但 $f$ 在原点邻域不是 $C^2$。
-- **第二个箭头**：取 $f(x,y)=\dfrac{x^2y^2}{x^2+y^2}$，$f(0,0)=0$。则 $f\in C^1$，$\partial_xf=\dfrac{2xy^4}{(x^2+y^2)^2}$，$\partial_yf=\dfrac{2x^4y}{(x^2+y^2)^2}$，二者在两条坐标轴上恒为 $0$，所以四个二阶偏导在原点都存在且都为 $0$，"Hessian"对称。但 $\partial_xf(t,t)=t/2$ 不是 $o(\lvert t\rvert)$，所以 $\partial_xf$ 在原点不可微，$D^2f(0,0)$ **不存在**。
-- **更弱的情形**：Peano 反例说明，仅有二阶偏导存在，连对称都无法保证。
-
-**⑤ Peano 余项中的 $o(\|h\|^n)$ 是"$h\to0$ 时"的陈述**
-
-它不提供任何具体 $h$ 上的误差界。要定量估计误差，用 Lagrange 或积分余项：$|r_{n-1}|\le\frac{1}{n!}\sup_{[x,x+h]}\|D^nf\|_{\mathrm{op}}\,\|h\|^n$。
-
----
-
-## 模块 5 · 记号对照、原稿勘误与梯级自测
-
-### 5.1 本课记号 ↔ 教材通用记号对照表
-
-| 本课记号 | 教材通用写法 | 含义与注意 |
-|---|---|---|
-| $\partial_{ji}f$、$\dfrac{\partial^2f}{\partial x_j\partial x_i}$ | $\partial_j\partial_if$、$D_jD_if$ | **右边下标先求导** |
-| $f_{yx}$、$f_{xy}$（P11） | $\partial_y\partial_xf$、$\partial_x\partial_yf$ | 与 $\partial_{ji}$ 同一约定；注意与 Stewart 式 $f_{xy}=(f_x)_y$ 相反 |
-| $C^{(k)}(G)$、$C^{(k)}(G,\mathbb R)$ | $C^k(G)$ | 所有 $k$ 阶偏导存在且连续（低阶自动连续） |
-| $Df(a)$、$f'(a)$ | $df_a$、$Df_a$ | Fréchet 导数（连续线性映射） |
-| $D^2f(a)=D(Df)(a)$ | $f''(a)$、$d^2f_a$ | 递归二阶导数，$\in\mathcal L(E,\mathcal L(E,F))\cong\mathcal L^2(E,F)$ |
-| $D^kf(a)[h_1,\dots,h_k]$ | $f^{(k)}(a)(h_1,\dots,h_k)$ | 完整的 $k$ 线性型；第 1 槽为最后一次求导 |
-| $d^kf(x;h)$ | $d^kf_x(h)$、$f^{(k)}(x)h^k$、$D^kf(x)h^{(k)}$ | 对角线上的 $k$ 次齐次多项式 |
-| $\mathcal L(E,E;F)$、$\mathcal L^k(E,F)$ | $L^k(E;F)$、$\operatorname{Bil}(E\times E,F)$ | 连续多线性映射空间 |
-| $dx\,dy$ | $dx\otimes dy$ | **有序张量积**，$\ne dx\wedge dy$ |
-| $H_f(x,y)$ | $\nabla^2f$、$\operatorname{Hess}f$ | 本讲义统一为 $H_{ij}=\partial_i\partial_jf$，$D^2f[u,v]=u^TH_fv$ |
-| $\Big(\sum_ih_i\partial_i\Big)^jf(x)$ | $(h\cdot\nabla)^jf(x)$、$\sum_{\lvert\alpha\rvert=j}\frac{j!}{\alpha!}\partial^\alpha f(x)h^\alpha$ | 方向导数算子的幂；多重指标形式需 $C^j$ |
-| $r_{n-1}(x;h)$ | $R_{n-1}(h)$、$R_n$ | 截到 $n-1$ 次后的余项；Peano 形式再提出 $n$ 次项 |
-| TAF | MVT（中值定理） | *théorème des accroissements finis* |
-| $]0,1[$ | $(0,1)$ | 法式开区间写法 |
-
-### 5.2 原稿勘误表
-
-| 编号与原图位置 | 原稿写法 | 修正后 | 数学依据或核验结果 |
+| 原图位置 | 原稿写法 | 修正后 | 依据 |
 |---|---|---|---|
-| #1 P9，Déf-Notation 11.3.9 | $\dfrac{\partial f}{\partial x_j\partial x_i}(x)$ | $\dfrac{\partial^2f}{\partial x_j\partial x_i}(x)=\partial_j(\partial_if)(x)$ | 分子漏写阶数 $2$；本页递归约定清楚，右侧指标先作用 |
-| #2 P10，Déf 11.3.12 续 → 11.3.13 | 从"在 $a$ 可微"直接写 $Df:E\to\mathcal L(E,F)$；沿用 Hausdorff 拓扑向量空间 $F$，却直接使用 $\Vert\cdot\Vert_{\mathrm{op}}$ | 写明 $Df$ 定义于可微点，递归求导要求 $Df$ 在 $a$ 的**邻域**内有定义；从 Déf 11.3.13 起**假设 $F$ 为赋范空间** | 在一点可微只给出 $Df(a)$；一般 Hausdorff 拓扑向量空间没有指定的目标范数；赋范即可，不要求完备 |
-| #3 P10，Rappel 中间一行 | $\dfrac{\partial f}{\partial y}(a_1+tu_2,\ a_2+tu_2)\,u_2$ | $\dfrac{\partial f}{\partial y}(a_1+tu_1,\ a_2+tu_2)\,u_2$ | 两项必须在同一直线 $a+tu$ 上求值；代入 $t=0$ 后笔误消失，最终答案正确 |
-| #4 P11，Hessian 矩阵 | $H_{12}=\dfrac{\partial^2f}{\partial y\partial x}$，$H_{21}=\dfrac{\partial^2f}{\partial x\partial y}$，又写 $D^2f[u,v]=u^TH_fv$ | 保留 $u^TH_fv$ 时取 $H_{12}=\partial_x\partial_yf=f_{xy}$、$H_{21}=\partial_y\partial_xf=f_{yx}$；若保留原矩阵，则写 $u^TH_f^{T}v$ | $H_{12}=D^2f[e_1,e_2]$ 是沿 $x$ 对 $Df[e_2]=\partial_yf$ 求导，与 P9 约定及 $dx\,dy[u,v]=u_1v_2$ 一致；差一次转置，对称时数值相同，例 $x^2y$ 不受影响 |
-| #5 P11，Déf 11.3.13-bis | $D^kf=D(D^{k-1}f)(a)$ | $D^kf(a)=D(D^{k-1}f)(a)$ | 左端须为点 $a$ 处的 $k$ 线性映射 |
-| #6 P12，Th 11.3.14 后的 Rq | *L'hypothèse est plus forte que Schwarz* | 删去不加限定的强弱比较，改为"两组假设互不蕴含，$C^2$ 是公共充分条件" | 对 P9 的单侧坐标版 Schwarz：$\lvert x\rvert^{3/2}$ 满足 P9 但 $D^2f(0,0)$ 不存在；$g(x+y)$，$g(s)=s^4\sin\frac1s$，满足 $D^2f(0,0)=0$ 但 $\partial_y\partial_xf$ 在原点不连续（§3.6、§4.1(b)） |
-| #7 P12，Th 11.3.14 证明 | 直接对 $F$ 值差函数套中值**等式**；红字 $B(tv,u)+o(\Vert tv\Vert)$ | 先对实值函数证明，一般实赋范 $F$ 用 $\ell\in F^*$ 标量化；红字统一为 $o(\lvert t\rvert)$；补一般 $k$ 的相邻换位归纳 | P8 的反例 $(t^2,t^3)$ 排除向量值中值等式；$F^*$ 分离点（Hahn–Banach）；$o(\lvert t\rvert)$ 的理由是 $\Vert z_0\Vert,\Vert z_1\Vert=O(\lvert t\rvert)$，而不是余项可加 |
-| #8 P13，Th 11.3.16 积分内（及 $\varphi''(t)$ 末行） | 求和指标与 $h_i\partial_i$ 字形不一致，初稿读作 $j=1$（同页 $\varphi''(t)$ 末行亦有同类 $i/j$ 笔迹混淆） | $\Big(\sum_{i=1}^mh_i\partial_i\Big)^nf(x+th)$ | 坐标指标 $i$ 须被绑定；$j$ 在前一项已用作 Taylor 阶数 |
-| #9 **P14，Taylor 首式（转写批注）** | 转写初稿批注为"第一项漏写分数线 $1/$" | **撤销该批注**，保留 $\sum_{j=0}^n\frac1{j!}D^jf(x)[h,\dots,h]$ | 放大原图，第一处 $D^jf(x)$ 左侧可见上方短竖、分数线及下方 $j!$；同行第二式也有 $\frac1{j!}$；**原稿三式均正确** |
+| E1 · P9，Déf-Notation 11.3.9 记号 | $\frac{\partial f}{\partial x_j\partial x_i}(x)$ | $\frac{\partial^2f}{\partial x_j\partial x_i}(x)=\partial_j(\partial_if)(x)$ | 分子漏写阶数 $2$；本页递归约定清楚，右侧下标先作用 |
+| E2 · P10，Déf 11.3.12 续至 Déf 11.3.13 | 由“在 $a$ 可微”直接写 $Df:E\to\mathcal{L}(E,F)$ | $Df$ 只定义在可微点上；递归求导要求 $Df$ 在 $a$ 的邻域内有定义 | 在一点可微只给出 $Df(a)$（例 2.2-4） |
+| E3 · P10，Déf 11.3.13 | 沿用 P9 的 Hausdorff 拓扑向量空间 $F$，却直接用 $\lVert\cdot\rVert_{\mathrm{op}}$ | 从 Déf 11.3.13 起假设 $E,F$ 为实赋范空间（不要求完备） | 一般拓扑向量空间没有现成的目标范数 |
+| E4 · P10，Rappel 中间一行 | $\frac{\partial f}{\partial y}(a_1+tu_2,\ a_2+tu_2)\,u_2$ | $\frac{\partial f}{\partial y}(a_1+tu_1,\ a_2+tu_2)\,u_2$ | 两项须在同一点 $a+tu$ 求值；代 $t=0$ 后笔误消失，最终结果正确 |
+| E5 · P11，Hessian 矩阵 | $H_{12}=\frac{\partial^2f}{\partial y\partial x}$，$H_{21}=\frac{\partial^2f}{\partial x\partial y}$，又写 $D^2f[u,v]=u^TH_fv$ | 保留 $u^TH_fv$ 时取 $H_{12}=\partial_x\partial_yf$、$H_{21}=\partial_y\partial_xf$；或保留原矩阵改写 $u^TH_f^Tv$ | $H_{ij}=D^2f[e_i,e_j]=\partial_i(\partial_jf)$（命题 2.4），与 P9 约定及 $dx\,dy[u,v]=u_1v_2$ 一致；$x^2y$ 中混合偏导相等，数值不受影响 |
+| E6 · P11，Déf 11.3.13-bis | $D^kf=D(D^{k-1}f)(a)$ | $D^kf(a)=D(D^{k-1}f)(a)$ | 左端须为点 $a$ 处的 $k$ 线性映射 |
+| E7 · P12，Th 11.3.14 后的 Rq 与证明 | *L'hypothèse est plus forte que Schwarz*；对 $F$ 值差函数直接套中值等式 | 改为“两组假设互不蕴含，$C^2$ 是公共充分条件”；证明先对实值 $f$，一般实赋范 $F$ 用 $\ell\in F^*$ 标量化，并补一般 $k$ 的相邻对换归纳 | $\lvert x\rvert^{3/2}$ 满足 P9 而 $D^2f(0)$ 不存在；$g(x+y)$（$g=s^4\sin\frac1s$）有 $D^2f(0)=0$ 而 $\partial_y\partial_xf$ 在原点不连续（命题 3.2）；$(t^2,t^3)$ 排除向量值中值等式 |
+| E8 · P13，Th 11.3.16 积分内 | 求和下标与项中 $h_i\partial_i$ 字形不一致（初稿读作 $j=1$） | $\big(\sum_{i=1}^mh_i\partial_i\big)^nf(x+th)$ | 坐标指标须与 $h_i\partial_i$ 绑定；$j$ 在前一项已用作 Taylor 阶数 |
 
-> [!note] 不属于本篇的勘误
-> P14 底部 Déf 11.3.18（极值）的严格情形比较符号与裁切问题，归第 3 篇处理。
+### 6.5 待确认与上下文补全清单
 
-### 5.3 `[待确认]` 与上下文补全清单
+本篇没有需要标 `[待确认]` 的位置：P9–P14 上半的字迹均可辨认，T1 已对所有疑点作出裁定。以下逐条说明裁定与补全：
 
-- **[已确认] P9 的空间设定**：*espace vectoriel topologique séparé (Hausdorff)* 在原图中清晰可读，P10 页首确实给出了向量余项除以 $\Vert h\Vert$ 的极限。本讲义保留这一一般性（§3.4），并从 Déf 11.3.13 起**补充**赋范假设。
-- **[上下文补全] P10 Rq ② 引用的"Prop 9.21 双线性形式"**：指前面章节（第 9 章）关于双线性映射与 $\mathcal L(E,\mathcal L(E,F))$ 同构的命题。原稿未附内容，本讲义在 §3.5 给出了等距同构的独立验证。
-- **[上下文补全] P11 Hessian 的槽位**：仅靠 $x^2y$ 例子无法判断槽位顺序，因为混合偏导恰好相等。本讲义以 P9 的递归约定和 P11 对 $dx\,dy[u,v]$ 的明确定义为准。
-- **[已补证] P12**：原稿黑字只写了 $k=2$ 的思路；一般赋范目标的标量化、一般 $k$ 的相邻换位归纳是讲义补证（§3.6）。
-- **[已补证] P9 Schwarz、P12 Th 11.3.15**：原稿均为 *Dém. exo*，本讲义 §3.2、§3.7 给出完整证明。
-- **[待确认] P13 手写 $i/j$**：两者的区别很细微，能确定的只是积分内的求和指标必须与 $h_i\partial_i$ 对齐（勘误 #8）。如果整项都用 $j$ 作哑指标，数学上也正确。
-- **[讲义补充] Lagrange 余项的 $\theta$**：$\theta$ 随 $h$ 变化，这不影响 Peano 估计。$\theta\in\,]0,1[$（开区间）的论证见 §3.8。
-- **[讲义补充] 多重指标形式 $(\ast\ast)$、$dx\otimes dy$ 与 $dx\wedge dy$ 的对照**：原稿未出现，用于对接其他教材。
-- **[范围边界]** P14 下半页 Déf 11.3.18（极值）及其后内容 → 第 3 篇。
+| 位置 | 处理与依据 |
+|---|---|
+| P9 Déf 11.3.12 | *espace vectoriel topologique séparé (Hausdorff)* 清晰可读，保留一般性；补极限的精确含义与唯一性证明（命题 2.1）、Hausdorff 与连续性的反例（例 2.1-3、2.1-4） |
+| P9 Th 11.3.10 | 原稿 Dém. exo；补单侧版本的完整证明（§1.2） |
+| P10 Rq ② | 原稿注“voir Prop 9.21 双线性形式”，指前面章节的命题，原稿未附内容；讲义给出等距同构的独立证明（命题 2.2） |
+| P10 Exemple | 原稿先列题面与结果、后写 Rappel；讲义调为 Rappel → 命题 2.3 → 例 2.3-1，补“$D^2f$ 存在”的依据与逐方向求导的命题 2.3 |
+| P11 Hessian | 仅靠 $x^2y$ 无法判定槽位（混合偏导相等）；以 P9 的递归约定和 P11 的 $dx\,dy[u,v]=u_1v_2$ 为准，见 E5 与命题 2.4 |
+| P12 红字 | “$\theta=1$”“$\theta=0$” 指参数 $s$ 的两端；$o(\lVert tv\rVert)$ 对固定 $v\ne0$ 与 $o(t)$ 等价，理由是 $\lVert z_0\rVert,\lVert z_1\rVert=O(t)$ 而非余项可加 |
+| P12 Th 11.3.14 证明 | 原稿只给 $k=2$ 思路；一般赋范 $F$ 的标量化、一般 $k$ 的归纳为补证（§3.1） |
+| P12 Rq “plus forte que Schwarz” | 原稿写在 Th 11.3.14 的陈述与证明之间；讲义后移到证明之后单列为 §3.2（讨论它要用到 Th 11.3.14 的结论与命题 2.4），并按 E7 改写 |
+| P12 Th 11.3.15 | 原稿 Dém. exo；补系数引理与双向归纳（§3.3） |
+| P13 Th 11.3.16 积分内 $i/j$ | 手写 $i,j$ 区别细微，T1 裁定：积分内求和指标必须与 $h_i\partial_i$ 对齐（E8）；若整项统一用 $j$ 作哑指标，数学上也正确 |
+| P13 $\varphi''$ 一行 | 原稿把 $\partial_{ji}f$ 改写为 $\partial_{ij}f$ 并标 (Th 11.3.14)，结论正确；讲义说明这一步其实不需要对称性（§4.1 坑 1） |
+| P13 Rq 11.3.17 | 补 Lagrange 的 $\theta\in\,]0,1[$ 论证与 Peano 的一致估计；补“Peano 形式不需线段条件” |
+| P14 Taylor 首式 | 转写初稿批注“第一项漏写分数线 $1/$”；T1 放大原图确认 $D^jf(x)$ 左侧有 $\frac{1}{j!}$，**撤销该批注**，原稿三式均正确 |
+| P14 极化 | 原稿只给 $k=2$ 推导与一般公式；补一般 $k$ 的容斥证明（命题 4.3）与 Python 验算 |
+| 编者补充（全篇） | 理论陈述层面：$n\ge1$、$C^{(0)}$ 与 $C^\infty$ 约定、命题 1.3（低阶自动连续与顺序无关）、命题 2.2–2.5、命题 3.2、命题 4.3 的一般空间推广、Th 11.3.14 的空间假设、Peano 的局部性（命题 2.1 的陈述来自原稿 P10，仅证明为补证）。例子层面：除标明“原稿”的例子外，全部 🧪/✗/📝 例子与 §5 综合题均为讲义新增 |
 
-### 5.4 梯级自测闭环
+### 6.6 梯级自测题（题目）
 
-> [!question] 题目（先独立作答，再看后面的提示与答案）
->
-> **① 费曼复述题**
-> 不写任何公式（或至多写三个），用自己的话向一位只学过一元微积分的同学解释：
-> (a) 为什么二阶导数在多元情形是一个"吃两个方向的机器"，而不是一个数？
-> (b) $D^2f(a)[u,v]$ 中 $u,v$ 各自扮演什么角色？什么定理保证它们可以互换？
-> (c) 为什么知道 $d^2f(a;h)$（对所有 $h$）就等于知道了 $D^2f(a)$？什么情况下这种"解码"会失败？
->
-> **② 独立应用题**
-> 设 $f(x,y)=\ln(1+x+2y)$，在原点附近。
-> (a) 写出 $D^2f(0)[u,v]$ 和 Hessian $H_f(0)$，并验证对称。
-> (b) 写出带 Peano 余项的 2 阶 Taylor 展开，并在 $h=(0.1,\,0.05)$ 处数值验算误差。
-> (c) 已知 $d^3f(0;h)=2(h_1+2h_2)^3$。用极化恒等式（或直接观察）求 $D^3f(0)[u,v,w]$，并用 $\partial_x\partial_x\partial_yf(0)$ 检验。
->
-> **③ 边界排雷题**（判断对错，错的给出反例或纠正）
-> (a) 若 $\partial_x\partial_yf(0,0)$ 和 $\partial_y\partial_xf(0,0)$ 都存在，则它们相等。
-> (b) 若 $D^2f(a)$ 存在，则 $\partial_y\partial_xf$ 在 $a$ 处连续。
-> (c) 若对 $(i,j)=(1,2)$ 满足 Schwarz 定理的三个条件，则 $D^2f(a)$ 存在。
-> (d) 若双线性型 $B$ 满足 $B(h,h)=0$ 对一切 $h$ 成立，则 $B=0$。
-> (e) 在 $G=\mathbb R^2\setminus\{0\}$ 上，$f\in C^\infty(G)$，则 Taylor 积分余项公式对 $x=(-1,0)$、$h=(2,0)$ 成立。
-> (f) 本课中 $dx\,dy=-dy\,dx$。
-> (g) 按本课槽位约定 $D^2f[u,v]=(D(Df)[u])[v]$（在动用对称性之前），张量展开中 $u_1v_2$ 项的来源系数是 $\partial_y(\partial_xf)$。
-> (h) 若 $f\in C^2(G,\mathbb R)$（$G\subset\mathbb R^m$ 为开集），则对任意 $x\in G$，$D^2f(x)$ 存在且对称，且带 Peano 余项的二阶 Taylor 展开在 $x$ 处局部成立。
+**① 费曼复述题**：用不超过 8 句话，向只学过第 1 篇的同学解释：(i) 为什么 $D^2f(a)$ 是一个“吃两个方向”的双线性映射，两个槽分别是什么意思；(ii) 为什么 $\partial_x\partial_yf$ 与 $\partial_y\partial_xf$ 可以不同，而 $D^2f(a)$ 却一定对称；(iii) 多元 Taylor 公式是怎么从一元 Taylor 公式得到的。至少用到一个具体例子。
 
----
+**② 独立应用题**：设 $f(x,y)=x\,e^{y}+y^2$，$a=(1,0)$。(a) 说明 $D^2f$ 存在，求 $H_f(a)$ 与 $D^2f(a)[u,v]$；(b) 用一元化 $\varphi(t)=f(a+th)$ 写出 $n=2$ 的 Peano 展开；(c) 用极化恒等式从 $d^2f(a;h)$ 还原 $D^2f(a)$，与 (a) 核对；(d) 在 $\lvert h_1\rvert,\lvert h_2\rvert\le0.1$ 时用 Lagrange 余项给出二阶近似的误差上界。
 
-> [!tip]- ① 的提示与参考答案（点击展开）
-> **提示**：抓住"坡度本身也是随位置变化的量"。
->
-> **参考答案**：
-> - (a) 一元时，"坡度"只有一个方向，二阶导数是"坡度的变化率"，一个数就够了。多元时，坡度和方向有关：同一点上，沿不同方向坡度不同，所以一阶导数本身就是"吃一个方向、吐出坡度"的线性机器。二阶导数要描述"某个方向的坡度，沿另一个方向移动时变化多快"，自然要吃两个方向。
-> - (b) 第 2 槽 $v$ 选定"测哪个方向的坡度"，第 1 槽 $u$ 选定"沿哪个方向移动去观察坡度的变化"。Th 11.3.14（只要二阶 Fréchet 导数存在）保证两槽可以互换；在偏导数层面，Schwarz 定理（混合偏导连续）也能保证。
-> - (c) $d^2f(a;h)=D^2f(a)[h,h]$ 是两个口投入同一个方向的结果。由于 $D^2f(a)$ 对称，用 $B(u,v)=\frac12(Q(u+v)-Q(u)-Q(v))$ 就能把"不同方向"的结果解出来。如果机器不对称（比如 $B(u,v)=u_1v_2-u_2v_1$），对角线看不到反对称部分，解码会失败；但真正的二阶 Fréchet 导数总是对称的。
+**③ 边界排雷题**（判断对错；对的给依据，错的给反例）：
+(i) 若 $\partial_x\partial_yf(a)$ 与 $\partial_y\partial_xf(a)$ 都存在，则二者相等。
+(ii) 若 $f:\mathbb{R}^2\to\mathbb{R}$ 在 $a$ 处二阶 Fréchet 可微，则 $\partial_x\partial_yf(a)=\partial_y\partial_xf(a)$。
+(iii) 若 $f$ 对 $(i,j)=(x,y)$ 满足 Schwarz 定理的全部条件，则 $D^2f(a)$ 存在。
+(iv) 若 $D^2f(a)$ 存在，则 $\partial_y\partial_xf$ 在 $a$ 连续。
+(v) 对任意双线性型 $B$，有 $B(u,v)=\frac12\big(Q(u+v)-Q(u)-Q(v)\big)$，$Q(h)=B(h,h)$。
+(vi) 若 $f\in C^{(2)}(G)$，$x,x+h\in G$，则一定存在 $\theta\in\,]0,1[$ 使 $f(x+h)=f(x)+Df(x)h+\frac12d^2f(x+\theta h;h)$。
+(vii) 若 $f\in C^{(n)}(G)$，$x\in G$，则 $f(x+h)=\sum_{j=0}^n\frac{1}{j!}d^jf(x;h)+o(\|h\|^n)$，不需要额外假设线段条件。
+(viii) 若 $f\in C^1$ 且四个二阶偏导在 $a$ 都存在并且 $\partial_x\partial_yf(a)=\partial_y\partial_xf(a)$，则 $D^2f(a)$ 存在。
 
-> [!tip]- ② 的提示与参考答案（点击展开）
-> **提示**：记 $\sigma(h)=h_1+2h_2$，沿直线有 $\varphi(t)=\ln(1+t\sigma)$。
->
-> **参考答案**：
-> - (a) 一元化：$\varphi(t)=\ln(1+t\sigma)=t\sigma-\frac{t^2\sigma^2}{2}+\frac{t^3\sigma^3}{3}-\cdots$，所以 $d^1f(0;h)=\sigma$，$d^2f(0;h)=-\sigma^2=-(h_1+2h_2)^2$，$d^3f(0;h)=2\sigma^3$。
->   极化：$D^2f(0)[u,v]=\frac12\big(-(\sigma(u)+\sigma(v))^2+\sigma(u)^2+\sigma(v)^2\big)=-(u_1+2u_2)(v_1+2v_2)$。
->   偏导验证：$f_{xx}=-\frac{1}{(1+x+2y)^2}$，$f_{xy}=f_{yx}=-\frac{2}{(1+x+2y)^2}$，$f_{yy}=-\frac{4}{(1+x+2y)^2}$，在 $0$ 处
->   $$
->   H_f(0)=-\begin{pmatrix}1&2\\2&4\end{pmatrix},
->   $$
->   对称；$u^TH_f(0)v=-(u_1v_1+2u_1v_2+2u_2v_1+4u_2v_2)=-(u_1+2u_2)(v_1+2v_2)$ ✓。（$\det H_f(0)=0$：$f$ 只依赖于 $x+2y$，沿 $(2,-1)$ 方向不弯曲。）
-> - (b) $f(h)=(h_1+2h_2)-\frac12(h_1+2h_2)^2+o(\|h\|^2)$。在 $h=(0.1,0.05)$ 处 $\sigma=0.2$：真值 $\ln1.2=0.1823216$，近似 $0.2-0.02=0.18$，误差 $\approx2.32\times10^{-3}$，与下一项 $\sigma^3/3\approx2.67\times10^{-3}$ 同量级 ✓。
-> - (c) $Q(h)=2\sigma(h)^3$ 是线性型 $\sigma$ 的立方，极化得 $D^3f(0)[u,v,w]=2\,\sigma(u)\sigma(v)\sigma(w)=2(u_1+2u_2)(v_1+2v_2)(w_1+2w_2)$（可用 Worked Example ② 的 8 项公式验证）。检验：$D^3f(0)[e_1,e_1,e_2]=2\cdot1\cdot1\cdot2=4$；按本课“右边先动手”约定直接计算：先得 $\partial_yf=\frac{2}{1+x+2y}$，再对 $x$ 连续求两次偏导得 $\partial_x\partial_y f=-\frac{2}{(1+x+2y)^2}$，$\partial_x\partial_x\partial_y f=\frac{4}{(1+x+2y)^3}$，在 $0$ 处为 $4$ ✓。（也可由 $f\in C^\infty$ 交换求导次序，从 $\partial_y(f_{xx})$ 得到同一结果。）
+### 6.7 提示与完整答案
 
-> [!tip]- ③ 的提示与参考答案（点击展开）
-> **提示**：对照 §4.1 的四类反例（Peano、$|x|^{3/2}$ 与 $g(x+y)$、反对称型、割缝 / 挖孔域）以及 §4.3 的记号辨析。
->
-> **参考答案**：
-> - (a) **错**。Peano 反例 $xy\frac{x^2-y^2}{x^2+y^2}$：$\partial_y\partial_xf(0,0)=-1$，$\partial_x\partial_yf(0,0)=1$（§4.1(a)）。
-> - (b) **错**。$f=g(x+y)$，$g(s)=s^4\sin\frac1s$：$D^2f(0)=0$ 存在，但 $\partial_y\partial_xf=g''(x+y)$ 在原点不连续（§4.1(b) 反例 2）。
-> - (c) **错**。$f=|x|^{3/2}$：$\partial_y\partial_xf\equiv0$ 满足 Schwarz 的全部条件，但 $\partial_x\partial_xf(0,0)$ 不存在，$D^2f(0,0)$ 不存在（§4.1(b) 反例 1）。
-> - (d) **错**。$B(u,v)=u_1v_2-u_2v_1$ 满足 $B(h,h)\equiv0$，但 $B\ne0$。正确说法：**若 $B$ 对称**且 $B(h,h)\equiv0$，则 $B=0$（极化恒等式）。
-> - (e) **错**。例如 $f=\frac{1}{x^2+y^2}$：线段经过原点，$\varphi(t)=(1-2t)^{-2}$ 在 $t=\frac12$ 爆破，积分余项发散。Taylor 积分 / Lagrange 余项需要**这条线段** $\subset G$（§4.1(d)）。不过 Peano 形式（$h\to0$）仍然成立。
-> - (f) **错**。本课 $dx\,dy=dx\otimes dy$ 是有序张量积：$dx\,dy[e_1,e_2]=1$，$dy\,dx[e_1,e_2]=0$，$-dy\,dx[e_1,e_2]=0\ne1$。反交换律 $dx\wedge dy=-dy\wedge dx$ 属于**楔积**（§4.3 ③）。
-> - (g) **错**。$u_1v_2$ 的来源系数对应 $D^2f[e_1,e_2]=(D(Df)[e_1])[e_2]=\partial_x(\partial_yf)=f_{xy}$（本课记号，右边先求导）。原稿 P11 矩阵在 $H_{12}$ 位置写成了 $\partial_y\partial_xf$，在形式推导上差一次转置（注：一旦已知 $D^2f$ 存在，Th 11.3.14 立即保证 $\partial_x\partial_yf=\partial_y\partial_xf$，二者数值才相等；§3.5、勘误 #4）。
-> - (h) **对**。由 Th 11.3.15，$f\in C^2(G,\mathbb R)$ 推出 $D^2f$ 在 $G$ 上存在且连续；由 Th 11.3.14，$D^2f(x)$ 对称；又因 $G$ 为开集，充分小的 $h$ 自动满足 $[x,x+h]\subset G$，由 Rq 11.3.17 得局部 Peano 二阶展开成立。
+**① 费曼复述题**（*提示*：抓住“导数机器再求导”“平行四边形交错和”“沿直线一元化”三个关键词。）
+参考答案：$Df(x)$ 是一台线性机器，它随点 $x$ 变化；对这台机器再求导，就是问“点沿方向 $u$ 挪一点，机器变了多少”，答案 $D^2f(a)[u]$ 本身又是一台机器，再喂一个方向 $v$ 才得到数，所以 $D^2f(a)[u,v]$ 对两个方向都线性，第一个槽 $u$ 是“对机器求导的方向”，第二个槽 $v$ 是“机器本身吃的方向”。例如 $x^2y$ 有 $D^2f[u,v]=2yu_1v_1+2x(u_1v_2+u_2v_1)$。偏导是“沿坐标轴的累次极限”，Peano 函数 $xy\frac{x^2-y^2}{x^2+y^2}$ 先 $x$ 后 $y$ 得 $-1$，先 $y$ 后 $x$ 得 $+1$，因为混合偏导在原点不连续，两个极限顺序不能交换；而若 $D^2f(a)$ 存在，平行四边形四个顶点的交错和 $\Delta_t$ 既等于 $t^2D^2f[v,u]+o(t^2)$ 又等于 $t^2D^2f[u,v]+o(t^2)$，所以一定对称，Peano 函数在原点也就没有二阶导数。Taylor 公式：沿直线 $\varphi(t)=f(x+th)$ 用一元 Taylor 公式，每对 $t$ 求一次导等于作用一次 $\sum_ih_i\partial_i$，代价是线段要在定义域内。
+
+**② 独立应用题**（*提示*：(a) 系数偏导连续 ⇒ $Df$ 可微；(b) $e^{h_2}$ 展开到二阶；(c) $h_1h_2\mapsto\frac12(u_1v_2+u_2v_1)$；(d) 三阶偏导在 $[0.9,1.1]\times[-0.1,0.1]$ 上取上界。）
+- **(a)** $\partial_xf=e^y$，$\partial_yf=xe^y+2y$；$f_{xx}=0$，$f_{xy}=f_{yx}=e^y$，$f_{yy}=xe^y+2$，都连续，所以 $Df$ 可微，$D^2f$ 存在（[[11-01-多元函数的微分与基本性质#3.8 Th 11.3.7 偏导连续 ⇒ 可微（P8）|第 1 篇 Th 11.3.7]] 用于 $Df$ 的系数，或 Th 11.3.15）。$H_f(1,0)=\begin{pmatrix}0&1\\1&3\end{pmatrix}$，$D^2f(1,0)[u,v]=u_1v_2+u_2v_1+3u_2v_2$。
+- **(b)** $\varphi(t)=(1+th_1)e^{th_2}+t^2h_2^2=1+t(h_1+h_2)+t^2\big(h_1h_2+\tfrac{h_2^2}{2}+h_2^2\big)+O(t^3)$，故 $d^1f=h_1+h_2$，$d^2f=2h_1h_2+3h_2^2$，$f(a+h)=1+h_1+h_2+h_1h_2+\frac32h_2^2+o(\|h\|^2)$。数值：$h=(0.1,0.1)$ 时真值 $1.2256880$，近似 $1.225$，误差 $6.88\times10^{-4}$。
+- **(c)** $Q(h)=2h_1h_2+3h_2^2$，极化得 $B(u,v)=2\cdot\frac12(u_1v_2+u_2v_1)+3u_2v_2=u_1v_2+u_2v_1+3u_2v_2$ ✓。
+- **(d)** 三阶偏导：$f_{xxx}=f_{xxy}=0$，$f_{xyy}=e^y$，$f_{yyy}=xe^y$。在凸集 $K=[0.9,1.1]\times[-0.1,0.1]$ 上 $\lvert f_{xyy}\rvert\le e^{0.1}$，$\lvert f_{yyy}\rvert\le1.1e^{0.1}$。由 Lagrange 余项，$\lvert r_2\rvert\le\frac16\big(3e^{0.1}\lvert h_1\rvert h_2^2+1.1e^{0.1}\lvert h_2\rvert^3\big)\le\frac{(3+1.1)e^{0.1}}{6}\times10^{-3}\approx7.5520\times10^{-4}\le7.56\times10^{-4}$。网格上实际最大误差约 $6.88\times10^{-4}$，满足此界 ✓。
+
+**③ 边界排雷题**（*提示*：对照 §6.1 全景图与各节的 ✗ 反例。）
+
+| 题号 | 判断 | 依据或反例 |
+|---|---|---|
+| (i) | **错** | Peano 函数：$\partial_y\partial_xP(0)=-1$，$\partial_x\partial_yP(0)=1$（例 1.1-2） |
+| (ii) | **对** | 命题 2.4 + Th 11.3.14：$\partial_x\partial_yf(a)=D^2f(a)[e_1,e_2]=D^2f(a)[e_2,e_1]=\partial_y\partial_xf(a)$ |
+| (iii) | **错** | $\lvert x\rvert^{3/2}$ 满足 Schwarz 条件，但 $D^2f(0)$ 不存在（命题 3.2(1)） |
+| (iv) | **错** | $g(x+y)$，$g(s)=s^4\sin\frac1s$：$D^2f(0)=0$，但 $\partial_y\partial_xf$ 在原点不连续（命题 3.2(2)） |
+| (v) | **错** | 反对称的 $\det(u,v)$：$Q\equiv0$ 而 $B(e_1,e_2)=1$；公式只还原对称部分（例 4.3-2） |
+| (vi) | **错** | 缺线段条件：$G=\mathbb{R}^2\setminus\{0\}$、$f=\frac{1}{x^2+y^2}$、$x=(-1,0)$、$h=(2,0)$，线段过原点（例 4.1-2）。只说“$f$ 在原点无定义”还没排除所有 $\theta$：$\theta=\frac12$ 以外的点 $x+\theta h$ 都在 $G$ 内。沿线 $\varphi(t)=f(x+th)=(1-2t)^{-2}$，左边 $f(x+h)-f(x)-Df(x)h=\varphi(1)-\varphi(0)-\varphi'(0)=1-1-4=-4$；右边 $\frac12d^2f(x+\theta h;h)=\frac12\varphi''(\theta)=\frac{12}{(1-2\theta)^4}>0$ 对每个可取的 $\theta\ne\frac12$ 成立。左负右正，故这样的 $\theta$ 不存在。加上 $[x,x+h]\subset G$ 后成立（Rq 11.3.17） |
+| (vii) | **对** | Peano 形式是局部的，$\lVert h\rVert$ 小时线段自动在 $G$ 内（Rq 11.3.17 与 Rq ②） |
+| (viii) | **错** | $f=\frac{x^2y^2}{x^2+y^2}$（$f(0)=0$）：$f\in C^1$，四个二阶偏导在原点都为 $0$，但 $\partial_xf(t,t)=\frac t2$ 不是 $o(\lvert t\rvert)$，$\partial_xf$ 在原点不可微，$D^2f(0)$ 不存在（命题 2.3 证前思考） |
 
 ---
 
-> [!summary] 一页纸总结
-> 1. **高阶偏导**按"右边先动手"记号 $\partial_{ji}f=\partial_j\partial_if$；**Schwarz**（单侧版）要求一个混合偏导在邻域存在、在该点连续。
-> 2. **递归 Fréchet 导数** $D^kf(a)=D(D^{k-1}f)(a)\in\mathcal L^k(E,F)$；从二阶起需要 $F$ 赋范；槽位约定为 $D^2f[u,v]=(D(Df)[u])[v]$，第 1 槽是外层求导方向。
-> 3. **Hessian**：$H_{ij}=\partial_i\partial_jf$ 时 $D^2f[u,v]=u^TH_fv$（原稿矩阵差一次转置）。
-> 4. **对称性 Th 11.3.14**：$D^kf(a)$ 存在 ⇒ 完全对称。证明用矩形二阶差分 $\Delta_t$、中值定理、$\ell\in F^*$ 标量化和相邻换位归纳。它与 Schwarz 的假设**互不蕴含**。
-> 5. **Th 11.3.15**：在 $\mathbb R^m$ 上，$C^k\iff D^kf$ 连续，并有系数公式 $(\ast)$。
-> 6. **Taylor**：沿直线一元化，$\varphi^{(k)}(0)=d^kf(x;h)=A_h^kf(x)$；积分 / Lagrange 余项需要线段 $\subset G$，Peano 余项是局部的。
-> 7. **极化**：对称 $k$ 线性型可由对角线还原，$B=\frac{1}{k!}\sum_S(-1)^{k-|S|}Q(\sum_Sh_j)$；非对称型只能还原对称部分。
+> **下一篇预告（第 3 篇，P14–19）**：用本篇的二阶 Taylor 公式研究极值。从 Déf 11.3.18（全局 / 局部、严格极值）出发，临界点处 $f(x+h)-f(x)=\frac12d^2f(x;h)+o(\|h\|^2)$，极值类型由二次型 $d^2f(x;\cdot)$（即 Hessian $H_f$）的正定、负定、不定决定，再到曲面的切平面。本篇有三件工具会在第 3 篇反复出场：§4.2 的 Peano 余项、§4.3 的“二次型 ↔ 对称矩阵”（极化），以及 §3.1 保证 $H_f$ 对称的 Th 11.3.14。详见 [[11-03-多元函数极值与曲面切平面|第 3 篇：极值与切平面]]。
