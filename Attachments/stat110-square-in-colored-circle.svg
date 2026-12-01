@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+  </defs>
+  <text x="32" y="40" class="title">随机转动内接正方形：每个角都是圆周上的均匀点</text>
+  <text x="32" y="64" class="subtitle">红角数 R = I₁ + I₂ + I₃ + I₄，E(R) = 4 × 2/3 = 8/3 &gt; 2；R 只取整数，不可能处处 ≤ 2 → 某个角度下 R ≥ 3</text>
+  <rect x="40" y="84" width="380" height="380" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="110" class="h3">红占 2/3（任意涂法，图中蓝色是一整段）</text>
+  <rect x="460" y="84" width="380" height="380" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="480" y="110" class="h3">破坏条件：红恰好占 1/2（交替四分之一圆弧）</text>
+  <path d="M 321.93 327.13 A 120 120 0 1 0 117.24 291.04" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="butt"/>
+  <path d="M 117.24 291.04 A 120 120 0 0 0 321.93 327.13" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="butt"/>
+  <polygon points="271.04,137.24 117.24,208.96 188.96,362.76 342.76,291.04" fill="#fef3c7" fill-opacity="0.55" stroke="#0f172a" stroke-width="2"/>
+  <line x1="230" y1="250" x2="368" y2="250" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="230" y1="250" x2="271.04" y2="137.24" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="256" y="240" class="math">θ</text>
+  <circle cx="271.04" cy="137.24" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="117.24" cy="208.96" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="188.96" cy="362.76" r="7.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="342.76" cy="291.04" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="230" cy="250" r="3" fill="#0f172a"/>
+  <text x="190" y="396" class="small" style="fill:#2563eb">蓝：1/3 圆周</text>
+  <text x="60" y="428" class="txt">图中 θ = 70°：三个角落在红色上，R = 3</text>
+  <text x="60" y="448" class="txt">θ 均匀随机 → 每个角单独看都在圆周上均匀 → P(红) = 2/3</text>
+  <path d="M 770.0 250.0 A 120 120 0 0 0 650.0 130.0" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="butt"/>
+  <path d="M 530.0 250.0 A 120 120 0 0 0 650.0 370.0" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="butt"/>
+  <path d="M 650.0 130.0 A 120 120 0 0 0 530.0 250.0" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="butt"/>
+  <path d="M 650.0 370.0 A 120 120 0 0 0 770.0 250.0" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="butt"/>
+  <polygon points="753.92,190.0 590.0,146.08 546.08,310.0 710.0,353.92" fill="#e2e8f0" fill-opacity="0.6" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="753.92" cy="190.0" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="590.0" cy="146.08" r="7.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="546.08" cy="310.0" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="710.0" cy="353.92" r="7.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="650" cy="250" r="3" fill="#0f172a"/>
+  <text x="480" y="428" class="txt">θ 与 θ+180° 同色，θ+90° 与 θ+270° 同色</text>
+  <text x="480" y="448" class="txt">→ 无论怎么转，都恰好 2 红 2 蓝；E(R) = 2，不再 &gt; 2</text>
+</svg>

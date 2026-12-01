@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+  </defs>
+  <text x="32" y="40" class="title">一个三角形有多少个“共边邻居”？</text>
+  <text x="32" y="64" class="subtitle">相关的指示变量对 = 恰好共用一条边（两个顶点）的三角形对；共用 0 或 1 个顶点的三角形不共用边，相互独立</text>
+  <rect x="40" y="84" width="380" height="390" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="110" class="h3">错的画面：平面三角剖分</text>
+  <rect x="460" y="84" width="380" height="390" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="480" y="110" class="h3">对的画面：完全图上任意三点都是候选三角形</text>
+  <polygon points="165.0,252.5 230.0,365.0 295.0,252.5" fill="#fecaca" fill-opacity="0.8" stroke="#b91c1c" stroke-width="1.8"/>
+  <polygon points="230,140 165.0,252.5 295.0,252.5" fill="#e2e8f0" fill-opacity="0.8" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="165.0,252.5 100,365 230.0,365.0" fill="#e2e8f0" fill-opacity="0.8" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="295.0,252.5 230.0,365.0 360,365" fill="#e2e8f0" fill-opacity="0.8" stroke="#334155" stroke-width="1.8"/>
+  <text x="230" y="295" class="txt" text-anchor="middle" style="fill:#b91c1c;font-weight:700">T</text>
+  <text x="60" y="400" class="txt">T 的每条边都是内边，对面只有 1 个三角形 → 3 个邻居</text>
+  <text x="60" y="418" class="txt">于是数成 3·C(n,3)/2 = (3/2)·C(n,3) 对</text>
+  <text x="60" y="442" class="small" style="fill:#b91c1c">漏掉了：完全图里每条边可配 n − 2 个第三点，</text>
+  <text x="60" y="458" class="small" style="fill:#b91c1c">除去 T 自己，每条边还有 n − 3 个共边邻居</text>
+  <line x1="650.0" y1="145.0" x2="554.74" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="145.0" x2="554.74" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="145.0" x2="650.0" y2="365.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="145.0" x2="745.26" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="145.0" x2="745.26" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="200.0" x2="554.74" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="200.0" x2="650.0" y2="365.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="200.0" x2="745.26" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="200.0" x2="745.26" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="310.0" x2="650.0" y2="365.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="310.0" x2="745.26" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="554.74" y1="310.0" x2="745.26" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="365.0" x2="745.26" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="650.0" y1="365.0" x2="745.26" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="745.26" y1="310.0" x2="745.26" y2="200.0" stroke="#e2e8f0" stroke-width="1"/>
+  <polygon points="650.0,145.0 554.74,200.0 554.74,310.0" fill="#fecaca" fill-opacity="0.75" stroke="#b91c1c" stroke-width="1.8"/>
+  <line x1="650.0" y1="145.0" x2="650.0" y2="365.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="554.74" y1="200.0" x2="650.0" y2="365.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="650.0" y1="145.0" x2="745.26" y2="310.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="554.74" y1="200.0" x2="745.26" y2="310.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="650.0" y1="145.0" x2="745.26" y2="200.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="554.74" y1="200.0" x2="745.26" y2="200.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="650.0" y1="145.0" x2="554.74" y2="200.0" stroke="#0f172a" stroke-width="4"/>
+  <circle cx="650.0" cy="145.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="646.4" y="149.5" class="txt" style="fill:#0f172a;font-weight:700">1</text>
+  <circle cx="554.74" cy="200.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="551.14" y="204.5" class="txt" style="fill:#0f172a;font-weight:700">2</text>
+  <circle cx="554.74" cy="310.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="551.14" y="314.5" class="txt" style="fill:#0f172a;font-weight:700">3</text>
+  <circle cx="650.0" cy="365.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="646.4" y="369.5" class="txt" style="fill:#0f172a;font-weight:700">4</text>
+  <circle cx="745.26" cy="310.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="741.66" y="314.5" class="txt" style="fill:#0f172a;font-weight:700">5</text>
+  <circle cx="745.26" cy="200.0" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="741.66" y="204.5" class="txt" style="fill:#0f172a;font-weight:700">6</text>
+  <text x="480" y="394" class="txt">粗边 {1,2} 配第三点 4、5、6：三个蓝虚线三角形</text>
+  <text x="480" y="412" class="txt">都与 T 共边 → 每条边 n − 3 个，共 3(n − 3) 个</text>
+  <text x="480" y="432" class="small">无序对：C(n,3)·3(n−3)/2 = 6·C(n,4)</text>
+  <text x="480" y="448" class="small">n = 4 时两种数法碰巧都是 6；</text>
+  <text x="480" y="464" class="small">n = 5 时真值 30 对，平面画面只数出 15 对</text>
+</svg>
