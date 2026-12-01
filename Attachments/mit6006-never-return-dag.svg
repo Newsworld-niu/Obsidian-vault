@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 12.5px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 12.5px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .node { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .w { font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #334155; }
+    </style>
+    <marker id="mInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="mBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="mOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+    <marker id="mGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="28" y="38" class="title" text-anchor="start">Never Return：用“到 gorge 的距离”给每条 trail 定方向，得到 DAG</text>
+  <text x="28" y="62" class="subtitle" text-anchor="start">对每条 trail {a, b}：a → b 可走 ⇔ φ(a) &lt; φ(b)（严格小于），φ(v) = |v − g|²。图中数字是 trail 长度；蓝色是最短的永不返回路线 g → A → B → Y，长 8。</text>
+  <circle cx="250" cy="300" r="135" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="250" y="427" class="small" text-anchor="middle" style="fill:#047857">Honor Stone 内部</text>
+  <circle cx="250" cy="300" r="50" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/>
+  <circle cx="250" cy="300" r="100" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/>
+  <circle cx="250" cy="300" r="111.8" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/>
+  <circle cx="250" cy="300" r="158.1" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/>
+  <circle cx="250" cy="300" r="200" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 4"/>
+  <line x1="265.0" y1="300.0" x2="284.0" y2="300.0" stroke="#2563eb" stroke-width="3" marker-end="url(#mBlue)"/>
+  <text x="275.0" y="292.0" text-anchor="middle" class="w" style="fill:#2563eb">1</text>
+  <line x1="293.3" y1="286.6" x2="257.2" y2="214.3" stroke="#2563eb" stroke-width="3" marker-end="url(#mBlue)"/>
+  <text x="264.3" y="259.4" text-anchor="middle" class="w" style="fill:#2563eb">4</text>
+  <line x1="250.0" y1="185.0" x2="250.0" y2="116.0" stroke="#2563eb" stroke-width="3" marker-end="url(#mBlue)"/>
+  <text x="262.0" y="154.0" text-anchor="middle" class="w" style="fill:#2563eb">3</text>
+  <line x1="235.0" y1="300.0" x2="166.0" y2="300.0" stroke="#334155" stroke-width="2" marker-end="url(#mInk)"/>
+  <text x="200.0" y="292.0" text-anchor="middle" class="w">2</text>
+  <line x1="310.6" y1="289.4" x2="338.7" y2="261.3" stroke="#334155" stroke-width="2" marker-end="url(#mInk)"/>
+  <text x="333.5" y="287.5" text-anchor="middle" class="w">2</text>
+  <line x1="263.4" y1="206.7" x2="335.7" y2="242.8" stroke="#334155" stroke-width="2" marker-end="url(#mInk)"/>
+  <text x="305.4" y="218.3" text-anchor="middle" class="w">1</text>
+  <line x1="365.0" y1="250.0" x2="384.0" y2="250.0" stroke="#334155" stroke-width="2" marker-end="url(#mInk)"/>
+  <text x="375.0" y="242.0" text-anchor="middle" class="w">6</text>
+  <line x1="160.6" y1="289.4" x2="239.4" y2="210.6" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="208.5" y="262.5" text-anchor="middle" class="w" style="fill:#ea580c">1</text>
+  <text x="96" y="232" class="small" text-anchor="start" style="fill:#ea580c">等距：φ 都是 4</text>
+  <text x="96" y="246" class="small" text-anchor="start" style="fill:#ea580c">两个方向都不能走</text>
+  <circle cx="250" cy="300" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="250" y="305" class="node" text-anchor="middle">g</text>
+  <text x="231" y="321" class="small" text-anchor="end">φ=0</text>
+  <circle cx="300" cy="300" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="300" y="305" class="node" text-anchor="middle">A</text>
+  <text x="319" y="319" class="small" text-anchor="start">φ=1</text>
+  <circle cx="250" cy="200" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="250" y="205" class="node" text-anchor="middle">B</text>
+  <text x="267" y="186" class="small" text-anchor="start">φ=4</text>
+  <circle cx="350" cy="250" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="350" y="255" class="node" text-anchor="middle">C</text>
+  <text x="350" y="231" class="small" text-anchor="middle">φ=5</text>
+  <circle cx="150" cy="300" r="15" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="150" y="305" class="node" text-anchor="middle">D</text>
+  <text x="169" y="319" class="small" text-anchor="start">φ=4</text>
+  <circle cx="400" cy="250" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="400" y="255" class="node" text-anchor="middle">X</text>
+  <text x="419" y="269" class="small" text-anchor="start">φ=10</text>
+  <circle cx="250" cy="100" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="250" y="105" class="node" text-anchor="middle">Y</text>
+  <text x="269" y="119" class="small" text-anchor="start">φ=16</text>
+  <rect x="484" y="88" width="388" height="404" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="500" y="116" class="h3" text-anchor="start">① 只比较 φ = |v − g|²（到 gorge 距离的平方）</text>
+  <text x="500" y="140" class="txt" text-anchor="start">境内：g 0｜A 1｜B 4｜D 4｜C 5；境外：X 10｜Y 16</text>
+  <text x="500" y="164" class="txt" text-anchor="start">trail C–B：5 &gt; 4，只能 B → C；trail D–B：等距，删掉</text>
+  <text x="500" y="196" class="h3" text-anchor="start">② 每走一步 φ 严格变大 ⇒ 绕不回原处 ⇒ DAG</text>
+  <text x="500" y="220" class="txt" text-anchor="start">有向环 v₀→…→v₀ 会推出 φ(v₀) &lt; φ(v₀)，矛盾</text>
+  <text x="500" y="252" class="h3" text-anchor="start">③ 出界即停：境外地标只当终点</text>
+  <text x="500" y="276" class="txt" text-anchor="start">边长为正，出界后再走只会更长；顶点 ≤ 6n，边 ≤ 5n</text>
+  <text x="500" y="308" class="h3" text-anchor="start">④ DFS 拓扑序 + DAG relaxation，O(n)</text>
+  <text x="500" y="332" class="txt" text-anchor="start">拓扑序 g, A, D, B, C, Y, X 依次松弛：</text>
+  <text x="500" y="356" class="txt" text-anchor="start">d = 0, 1, 2, 5, min(1+2, 5+1) = 3, 8, 9</text>
+  <text x="500" y="380" class="txt" text-anchor="start">答案 = min(d(X), d(Y)) = 8，沿父指针得 g→A→B→Y</text>
+  <text x="500" y="412" class="h3" text-anchor="start" style="fill:#ea580c">对照：不加规则时最短是 g→D→B→Y = 6</text>
+  <text x="500" y="436" class="txt" text-anchor="start">它用了等距的 D → B，违反“严格变大”</text>
+</svg>
