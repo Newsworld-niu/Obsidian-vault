@@ -1,16 +1,8 @@
 {
   "recentFiles": [
     {
-      "basename": "热学（李椿第3版）",
-      "path": "References/热学（李椿第3版）.md"
-    },
-    {
-      "basename": "Physics",
-      "path": "Areas/Physics.md"
-    },
-    {
-      "basename": "Lectures",
-      "path": "Categories/Lectures.md"
+      "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
+      "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
     },
     {
       "basename": "Harvard Stat 110",
@@ -21,16 +13,176 @@
       "path": "Areas/Math.md"
     },
     {
-      "basename": "Scholar",
-      "path": "Areas/Scholar.md"
+      "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
+      "path": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md"
+    },
+    {
+      "basename": "L2 离散概率论",
+      "path": "References/L2 离散概率论.md"
+    },
+    {
+      "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
+      "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
+    },
+    {
+      "basename": "Introduction to Probability",
+      "path": "Attachments/Introduction to Probability.pdf"
+    },
+    {
+      "basename": "MIT 6.006 最短路建模 DAG 构造与状态分层错题反思",
+      "path": "MIT 6.006 最短路建模 DAG 构造与状态分层错题反思.md"
+    },
+    {
+      "basename": "Stat 110 指示变量、协方差与概率方法错题反思",
+      "path": "Stat 110 指示变量、协方差与概率方法错题反思.md"
+    },
+    {
+      "basename": "Physics",
+      "path": "Areas/Physics.md"
+    },
+    {
+      "basename": "MIT 6.006",
+      "path": "References/MIT 6.006.md"
+    },
+    {
+      "basename": "Algorithm",
+      "path": "Areas/Algorithm.md"
+    },
+    {
+      "basename": "PD-09-概率不等式与协方差相关系数",
+      "path": "Lectures/PD-09-概率不等式与协方差相关系数.md"
+    },
+    {
+      "basename": "00-期末总复习全景导图与公式速查手册",
+      "path": "Lectures/00-期末总复习全景导图与公式速查手册.md"
+    },
+    {
+      "basename": "11-03-多元函数极值与曲面切平面",
+      "path": "Lectures/11-03-多元函数极值与曲面切平面.md"
     },
     {
       "basename": "数学分析（多元微分学）",
       "path": "References/数学分析（多元微分学）.md"
     },
     {
-      "basename": "Algorithm",
-      "path": "Areas/Algorithm.md"
+      "basename": "Stat110-02-Ch7-联合分布与多元正态",
+      "path": "Lectures/Stat110-02-Ch7-联合分布与多元正态.md"
+    },
+    {
+      "basename": "PD-08-数学期望与转移公式及矩与方差",
+      "path": "Lectures/PD-08-数学期望与转移公式及矩与方差.md"
+    },
+    {
+      "basename": "PD-07-常用离散分布族与可和族级数理论",
+      "path": "Lectures/PD-07-常用离散分布族与可和族级数理论.md"
+    },
+    {
+      "basename": "Introduction to Probability (Blitzstein & Hwang)",
+      "path": "References/Introduction to Probability (Blitzstein & Hwang).md"
+    },
+    {
+      "basename": "CS",
+      "path": "Areas/CS.md"
+    },
+    {
+      "basename": "Joint Distributions",
+      "path": "Joint Distributions.md"
+    },
+    {
+      "basename": "Stat 110 多元分布与联合 PDF 错题反思",
+      "path": "Stat 110 多元分布与联合 PDF 错题反思.md"
+    },
+    {
+      "basename": "stat110-joint-pdf-page-02",
+      "path": "Attachments/stat110-joint-pdf-page-02.png"
+    },
+    {
+      "basename": "stat110-joint-pdf-page-01",
+      "path": "Attachments/stat110-joint-pdf-page-01.png"
+    },
+    {
+      "basename": "11-02-高阶Frechet微分与多元Taylor公式",
+      "path": "Lectures/11-02-高阶Frechet微分与多元Taylor公式.md"
+    },
+    {
+      "basename": "11-01-多元函数的微分与基本性质",
+      "path": "Lectures/11-01-多元函数的微分与基本性质.md"
+    },
+    {
+      "basename": "2026-11-29",
+      "path": "Daily/2026-11-29.md"
+    },
+    {
+      "basename": "Concept Template",
+      "path": "Templates/Concept Template.md"
+    },
+    {
+      "basename": "Clipping Template",
+      "path": "Templates/Clipping Template.md"
+    },
+    {
+      "basename": "Book Template",
+      "path": "Templates/Book Template.md"
+    },
+    {
+      "basename": "Area Template",
+      "path": "Templates/Area Template.md"
+    },
+    {
+      "basename": "C++ Primer Plus - 数组与基础知识点",
+      "path": "Lectures/C++ Primer Plus - 数组与基础知识点.md"
+    },
+    {
+      "basename": "C++ Primer Plus",
+      "path": "References/C++ Primer Plus.md"
+    },
+    {
+      "basename": "Books",
+      "path": "Categories/Books.md"
+    },
+    {
+      "basename": "Areas",
+      "path": "Categories/Areas.md"
+    },
+    {
+      "basename": "ch3-h2-heat-capacity-steps",
+      "path": "Attachments/ch3-h2-heat-capacity-steps.svg"
+    },
+    {
+      "basename": "ch1-gas-thermometer-pv",
+      "path": "Attachments/ch1-gas-thermometer-pv.svg"
+    },
+    {
+      "basename": "11-01-多元函数的微分与基本性质-v3",
+      "path": "file:/Users/news/Downloads/11-01-多元函数的微分与基本性质-v3.md"
+    },
+    {
+      "basename": "11-01-多元函数的微分与基本性质-v2",
+      "path": "file:/Users/news/Downloads/11-01-多元函数的微分与基本性质-v2.md"
+    },
+    {
+      "basename": "EDO-02-最大解与生命期及全局解判别与初值连续依赖性",
+      "path": "Lectures/EDO-02-最大解与生命期及全局解判别与初值连续依赖性.md"
+    },
+    {
+      "basename": "CLRS - Ch02.1 插入排序 (Insertion Sort)",
+      "path": "Lectures/CLRS - Ch02.1 插入排序 (Insertion Sort).md"
+    },
+    {
+      "basename": "CLRS (Introduction to Algorithms)",
+      "path": "References/CLRS (Introduction to Algorithms).md"
+    },
+    {
+      "basename": "热学（李椿第3版）",
+      "path": "References/热学（李椿第3版）.md"
+    },
+    {
+      "basename": "Lectures",
+      "path": "Categories/Lectures.md"
+    },
+    {
+      "basename": "Scholar",
+      "path": "Areas/Scholar.md"
     },
     {
       "basename": "多元微分学讲义(学习)",
@@ -47,106 +199,6 @@
     {
       "basename": "11-03-多元函数极值与曲面切平面",
       "path": "课内/多元函数/11-03-多元函数极值与曲面切平面.md"
-    },
-    {
-      "basename": "Introduction to Probability",
-      "path": "Stat 110/Introduction to Probability.pdf"
-    },
-    {
-      "basename": "01_ch6_moments_mgf",
-      "path": "Stat 110/stat110_post_midterm/01_ch6_moments_mgf.md"
-    },
-    {
-      "basename": "11-02-高阶Frechet微分与多元Taylor公式",
-      "path": "课内/多元函数/11-02-高阶Frechet微分与多元Taylor公式.md"
-    },
-    {
-      "basename": "02_ch7_joint_distributions",
-      "path": "Stat 110/stat110_post_midterm/02_ch7_joint_distributions.md"
-    },
-    {
-      "basename": "PD-10-分布函数与概率母函数精讲",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-10-分布函数与概率母函数精讲.md"
-    },
-    {
-      "basename": "PD-11-依概率收敛与强大数定律",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-11-依概率收敛与强大数定律.md"
-    },
-    {
-      "basename": "PD-12-中心极限定理与置信区间假设检验",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-12-中心极限定理与置信区间假设检验.md"
-    },
-    {
-      "basename": "PD-09-概率不等式与协方差相关系数",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-09-概率不等式与协方差相关系数.md"
-    },
-    {
-      "basename": "PD-08-数学期望与转移公式及矩与方差",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-08-数学期望与转移公式及矩与方差.md"
-    },
-    {
-      "basename": "PD-07-常用离散分布族与可和族级数理论",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-07-常用离散分布族与可和族级数理论.md"
-    },
-    {
-      "basename": "PD-06-离散随机变量与联合边际分布及独立性",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-06-离散随机变量与联合边际分布及独立性.md"
-    },
-    {
-      "basename": "PD-05-条件概率与全概率贝叶斯及独立性",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-05-条件概率与全概率贝叶斯及独立性.md"
-    },
-    {
-      "basename": "PD-04-离散与一般概率空间公理化",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-04-离散与一般概率空间公理化.md"
-    },
-    {
-      "basename": "L2-Maths-知识全景图谱",
-      "path": "课内/L2-Maths-Liu-2025-2026/L2-Maths-知识全景图谱.canvas"
-    },
-    {
-      "basename": "00-MOC-课程学习总导航",
-      "path": "课内/L2-Maths-Liu-2025-2026/00-MOC-课程学习总导航.md"
-    },
-    {
-      "basename": "PD-00-MOC-离散概率论导学与全局脉络",
-      "path": "课内/L2-Maths-Liu-2025-2026/01-Probabilites-Discretes/PD-00-MOC-离散概率论导学与全局脉络.md"
-    },
-    {
-      "basename": "00-期末总复习全景导图与公式速查手册",
-      "path": "课内/thermal-physics-notes/notes/00-期末总复习全景导图与公式速查手册.md"
-    },
-    {
-      "basename": "00_README_roadmap_and_resources",
-      "path": "Stat 110/stat110_post_midterm/00_README_roadmap_and_resources.md"
-    },
-    {
-      "basename": "Stat110_L1-L15",
-      "path": "Stat 110/Stat110_L1-L15.md"
-    },
-    {
-      "basename": "Stat110-5",
-      "path": "Stat 110/Stat110-5.md"
-    },
-    {
-      "basename": "Quiz 1",
-      "path": "Quiz 1/Quiz 1.md"
-    },
-    {
-      "basename": "AVL 相关内容",
-      "path": "AVL 相关内容.md"
-    },
-    {
-      "basename": "反思",
-      "path": "Problem Set 4/反思.md"
-    },
-    {
-      "basename": "笔记2",
-      "path": "Introduction to algorithm/Chapter 2/Chapter 2.1/笔记2.md"
-    },
-    {
-      "basename": "Chapter 2",
-      "path": "Introduction to algorithm/Chapter 2/Chapter 2.1/Chapter 2.md"
     }
   ],
   "omittedPaths": [],

@@ -37,6 +37,4 @@ views:
       - status
       - year
       - updated
-    sort:
-      - property: file.name
-        direction: ASC
+    sort: []

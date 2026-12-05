@@ -30,14 +30,16 @@
       "environmentVariables": "",
       "installationMethodsByHost": {},
       "modelAliases": {},
-      "preferredReasoningByModel": {},
+      "preferredReasoningByModel": {
+        "gemini-4-neon": "xhigh"
+      },
       "visibleModels": [
         "gemini-4-neon"
       ],
       "wslDistroOverridesByHost": {},
       "selectedModelsByHost": {
         "device-e0dc995cd19e618eee94336243afbf37ee3d41d9595cafaeda31db83afee10d1": {
-          "defaultModelId": null,
+          "defaultModelId": "gemini-4-neon",
           "models": [
             {
               "displayName": "Gemini 4 Neon",
@@ -56,20 +58,20 @@
                   "value": "high"
                 },
                 {
-                  "label": "xHigh",
+                  "label": "Extra",
                   "value": "xhigh"
                 }
               ]
             }
           ],
-          "refreshedAt": 1795879088842
+          "refreshedAt": 1796454856988
         }
       }
     },
     "claude": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "enabled": true,
+      "enabled": false,
       "outputStyle": null,
       "promptSuggestions": false,
       "discoveredOutputStyles": [
@@ -209,14 +211,16 @@
       "selectedModels": []
     }
   },
-  "settingsProvider": "claude",
+  "settingsProvider": "pi",
   "lastSelectedChatModel": {
     "providerId": "antigravity",
     "model": "antigravity/gemini-4-neon"
   },
   "inlineEditModel": null,
   "savedProviderModel": {},
-  "savedProviderEffort": {},
+  "savedProviderEffort": {
+    "antigravity": "xhigh"
+  },
   "savedProviderServiceTier": {},
   "savedProviderPermissionMode": {
     "claude": "auto",
