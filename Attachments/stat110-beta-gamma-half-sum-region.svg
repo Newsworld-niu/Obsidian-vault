@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .h3 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-style: italic; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <text x="32" y="40" class="title">P(X + Y/2 ≤ x)：同一个三角形，两种切法</text>
+  <text x="32" y="64" class="subtitle">(s, t) 是 (X, Y) 的取值。区域 {s ≥ 0, t ≥ 0, s + t/2 ≤ x} 是顶点为 (0,0)、(x,0)、(0,2x) 的三角形。“以谁为条件”= “谁放在外层积分”。</text>
+
+  <!-- Left card: outer t (condition on Y) -->
+  <rect x="40" y="84" width="380" height="396" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="60" y="110" class="h3">外层 t（以 Y 为条件）：横着切</text>
+
+  <polygon points="110,420 250,420 110,140" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="110" y="300" width="80" height="10" fill="#f59e0b" opacity="0.85"/>
+  <line x1="96" y1="305" x2="110" y2="305" stroke="#334155" stroke-width="1"/>
+  <text x="70" y="309" class="math">t</text>
+  <text x="196" y="300" class="small">s 从 0 到 x − t/2</text>
+  <text x="196" y="316" class="small">（内层 = F_X(x − t/2)）</text>
+  <line x1="110" y1="420" x2="290" y2="420" stroke="#334155" stroke-width="1.5"/>
+  <line x1="110" y1="420" x2="110" y2="126" stroke="#334155" stroke-width="1.5"/>
+  <text x="296" y="424" class="math">s</text>
+  <text x="104" y="120" class="math">t</text>
+  <text x="106" y="438" class="small">0</text>
+  <text x="246" y="438" class="small">x</text>
+  <text x="80" y="144" class="small">2x</text>
+  <text x="178" y="226" class="txt" transform="rotate(63 178 226)">s + t/2 = x</text>
+
+  <text x="60" y="458" class="txt">t 只需从 0 走到 2x：t &gt; 2x 时横线与三角形不相交，</text>
+  <text x="60" y="474" class="txt">对应 F_X(x − t/2) = 0。条件化写法最容易漏掉这个上限。</text>
+
+  <!-- Right card: outer s (condition on X) -->
+  <rect x="460" y="84" width="380" height="396" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="480" y="110" class="h3">外层 s（以 X 为条件）：竖着切</text>
+
+  <polygon points="530,420 670,420 530,140" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <rect x="580" y="250" width="10" height="170" fill="#f59e0b" opacity="0.85"/>
+  <line x1="585" y1="420" x2="585" y2="432" stroke="#334155" stroke-width="1"/>
+  <text x="581" y="448" class="math">s</text>
+  <text x="626" y="232" class="small">t 从 0 到 2(x − s)</text>
+  <text x="626" y="248" class="small">（内层 = F_Y(2(x − s))）</text>
+  <line x1="530" y1="420" x2="710" y2="420" stroke="#334155" stroke-width="1.5"/>
+  <line x1="530" y1="420" x2="530" y2="126" stroke="#334155" stroke-width="1.5"/>
+  <text x="716" y="424" class="math">s</text>
+  <text x="524" y="120" class="math">t</text>
+  <text x="526" y="438" class="small">0</text>
+  <text x="666" y="438" class="small">x</text>
+  <text x="500" y="144" class="small">2x</text>
+
+  <text x="480" y="474" class="txt">s 只需从 0 走到 x。两种切法的积分值都是 (1 − e^(−λx))²。</text>
+</svg>
