@@ -1,470 +1,55 @@
 {
-	"nodes": [
-		{
-			"id": "3a78feb7cba0af6f",
-			"type": "text",
-			"x": -40,
-			"y": 0,
-			"width": 600,
-			"height": 150,
-			"text": "## 拿到一道最短路 / 图搜索题\n先建图：结点是什么、有向还是无向、算法怎么访问边（边列表 / 邻接表 / 矩阵）。\n再写“三行”：状态寿命、调用次数、O(1) 无解判定。",
-			"color": "2"
-		},
-		{
-			"id": "63786e69e5f6000d",
-			"type": "text",
-			"x": 0,
-			"y": 240,
-			"width": 520,
-			"height": 120,
-			"text": "### 关系是乘积 / 比值吗？\n例：a / b = 2，求 a / c（LeetCode 399）、汇率换算",
-			"color": "3"
-		},
-		{
-			"id": "1e16f5d5f27926d6",
-			"type": "text",
-			"x": 0,
-			"y": 800,
-			"width": 520,
-			"height": 120,
-			"text": "### 要全源还是单源？\n所有点对之间都要问 → 全源",
-			"color": "3"
-		},
-		{
-			"id": "57854585cf968871",
-			"type": "text",
-			"x": 0,
-			"y": 480,
-			"width": 520,
-			"height": 120,
-			"text": "### 边数有上限吗？\n“最多 / 恰好 k 条边、k 站中转、k 步”（LeetCode 787）",
-			"color": "3"
-		},
-		{
-			"id": "9bb4d8939e1b6d23",
-			"type": "text",
-			"x": 0,
-			"y": 1080,
-			"width": 520,
-			"height": 120,
-			"text": "### 图里有环吗？\n没有保证无环时，Kahn 要检查 len(order) == n",
-			"color": "3"
-		},
-		{
-			"id": "28cf4bcc6661e739",
-			"type": "text",
-			"x": 0,
-			"y": 1340,
-			"width": 520,
-			"height": 120,
-			"text": "### 边权都非负吗？",
-			"color": "3"
-		},
-		{
-			"id": "912bffbb26c7c80e",
-			"type": "text",
-			"x": 0,
-			"y": 1620,
-			"width": 520,
-			"height": 120,
-			"text": "### 边权都相等（无权）吗？",
-			"color": "3"
-		},
-		{
-			"id": "9ddce7282ac5820b",
-			"type": "text",
-			"x": -680,
-			"y": 820,
-			"width": 560,
-			"height": 240,
-			"text": "#### Floyd\n- 前提：无负环；点数少或图稠密\n- 复杂度：O(V³)，邻接矩阵\n- 顺序从哪来：按“中转点 k”逐个放开，d[i][j] = min(d[i][j], d[i][k] + d[k][j])\n- 稀疏图全源：Johnson（讲义第 03 篇）",
-			"color": "4"
-		},
-		{
-			"id": "28cf585b47f2e930",
-			"type": "text",
-			"x": -680,
-			"y": 400,
-			"width": 560,
-			"height": 360,
-			"text": "#### 分层 Bellman-Ford（787）\n- 前提：段数上限 B = k + 1\n- 复杂度：O(B·(V+E))，直接用边列表\n- 顺序从哪来：所有边重扫 B 轮\n- **至多 B 段**：每轮 new = dist[:]（复制旧层）\n- **恰好 B 段**：每轮 new = [INF] * n（清空新层）\n- 另一写法：状态 (城市, 已用段数) 上跑 Dijkstra（要求边权非负），按状态记 best，不能只按城市定案",
-			"color": "4"
-		},
-		{
-			"id": "bfeb4c86d56ce956",
-			"type": "text",
-			"x": -680,
-			"y": 1120,
-			"width": 560,
-			"height": 200,
-			"text": "#### DAG 松弛\n- 前提：无环（负权也行）\n- 复杂度：O(V+E)，邻接表\n- 顺序从哪来：拓扑序（Kahn：入度为 0 的点先出）",
-			"color": "4"
-		},
-		{
-			"id": "e4b65a91a95be6b8",
-			"type": "text",
-			"x": -680,
-			"y": 1380,
-			"width": 560,
-			"height": 240,
-			"text": "#### Bellman-Ford\n- 前提：无须前提即可运行，能报告从源点可达的负环；有限距离要求终点不受可达负环影响\n- 复杂度：O(VE)，边列表\n- 顺序从哪来：不知道顺序，所有边原地重扫 V−1 轮；第 V 轮还能松弛 = 有负环",
-			"color": "4"
-		},
-		{
-			"id": "42ac517b63dc3606",
-			"type": "text",
-			"x": -680,
-			"y": 1680,
-			"width": 560,
-			"height": 200,
-			"text": "#### BFS\n- 前提：边权都相等\n- 复杂度：O(V+E)，邻接表\n- 顺序从哪来：先进先出的队列，一层一层",
-			"color": "4"
-		},
-		{
-			"id": "292e4b1cc2d586c0",
-			"type": "text",
-			"x": -20,
-			"y": 1900,
-			"width": 560,
-			"height": 220,
-			"text": "#### Dijkstra\n- 前提：边权非负\n- 复杂度：O((V+E) log V)，邻接表 + 堆\n- 顺序从哪来：每次弹出 dist 最小的点；堆里放 (距离, 点)，d > dist[u] 就跳过",
-			"color": "4"
-		},
-		{
-			"id": "4a8eafcb76e29c7b",
-			"type": "text",
-			"x": 700,
-			"y": 240,
-			"width": 560,
-			"height": 160,
-			"text": "### 399 型：方程会不会互相矛盾？查询有多少？\n建图：a / b = v 拆成 a→b 权 v、b→a 权 1/v，沿路径连乘",
-			"color": "5"
-		},
-		{
-			"id": "deebb48a4c015718",
-			"type": "text",
-			"x": 700,
-			"y": 580,
-			"width": 440,
-			"height": 320,
-			"text": "#### DFS / BFS\n- 适用：查询少、图小（面试首选）\n- 复杂度：每次查询 O(V+E)\n- 顺序从哪来：沿边往外走，乘积随路径累积\n- 要点：visited 在查询入口新建、各层共享；递归只调一次；先判两端是否在图中",
-			"color": "5"
-		},
-		{
-			"id": "18be40dbb694fb43",
-			"type": "text",
-			"x": 1200,
-			"y": 580,
-			"width": 440,
-			"height": 320,
-			"text": "#### 带权并查集\n- 适用：查询很多，或方程动态加入\n- 复杂度：只做路径压缩时均摊 O(log V)；再加按大小合并可到 O(α(V))\n- 要点：ratio[x] = x / parent[x]，find 时路径压缩并累乘",
-			"color": "5"
-		},
-		{
-			"id": "7e92f407ae2e2168",
-			"type": "text",
-			"x": 1700,
-			"y": 580,
-			"width": 440,
-			"height": 320,
-			"text": "#### Floyd（传递闭包）\n- 适用：变量少、查询极多\n- 复杂度：预处理 O(V³)，查询 O(1)\n- 要点：方程自洽时第一次算出的 i / j 就是最终值，不用取 min",
-			"color": "5"
-		},
-		{
-			"id": "1df4ab744bc53db7",
-			"type": "text",
-			"x": 1380,
-			"y": 200,
-			"width": 560,
-			"height": 240,
-			"text": "#### 可能矛盾：取 −ln + Bellman-Ford\n- 乘积变加法，矛盾的环 = 负环\n- 查整张图：超级源点或 dist 全部初始化为 0\n- 同一模型：外汇套利检测（QR），见 [[MIT6006-02-Week07-Bellman-Ford与负权环]]\n- 浮点比较要留容差",
-			"color": "5"
-		},
-		{
-			"id": "8705c7cefc3160fd",
-			"type": "file",
-			"x": 1380,
-			"y": -40,
-			"width": 460,
-			"height": 140,
-			"file": "LeetCode 787、399 最短路与图搜索错题反思.md",
-			"color": "6"
-		},
-		{
-			"id": "71c4b21cb7b4b790",
-			"type": "file",
-			"x": -1400,
-			"y": 1450,
-			"width": 520,
-			"height": 140,
-			"file": "Lectures/MIT6006-01-Week06-DFS与带权DAG最短路.md",
-			"color": "6"
-		},
-		{
-			"id": "672ff5c86fa343fb",
-			"type": "file",
-			"x": -1400,
-			"y": 510,
-			"width": 520,
-			"height": 140,
-			"file": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md",
-			"color": "6"
-		},
-		{
-			"id": "d3ee59738b4f42df",
-			"type": "file",
-			"x": -1400,
-			"y": 1940,
-			"width": 520,
-			"height": 140,
-			"file": "Lectures/MIT6006-03-Week08-Dijkstra与Johnson全源最短路.md",
-			"color": "6"
-		},
-		{
-			"id": "74689091c071be38",
-			"type": "file",
-			"x": -1400,
-			"y": 870,
-			"width": 520,
-			"height": 140,
-			"file": "Lectures/MIT6006-05-Week10-动态规划下与Floyd-Warshall.md",
-			"color": "6"
-		},
-		{
-			"id": "62ba0d4f746cad28",
-			"type": "file",
-			"x": -1400,
-			"y": 40,
-			"width": 520,
-			"height": 140,
-			"file": "Lectures/MIT6006-07-Week12-全课总复习与算法选型.md",
-			"color": "6"
-		}
+	"nodes":[
+		{"id":"3a78feb7cba0af6f","type":"text","text":"## 拿到一道最短路 / 图搜索题\n先建图：结点是什么、有向还是无向、算法怎么访问边（边列表 / 邻接表 / 矩阵）。\n再写“三行”：状态寿命、调用次数、O(1) 无解判定。","x":-40,"y":0,"width":600,"height":150,"color":"2"},
+		{"id":"63786e69e5f6000d","type":"text","text":"### 关系是乘积 / 比值吗？\n例：a / b = 2，求 a / c（LeetCode 399）、汇率换算","x":0,"y":240,"width":520,"height":120,"color":"3"},
+		{"id":"1e16f5d5f27926d6","type":"text","text":"### 要全源还是单源？\n所有点对之间都要问 → 全源","x":0,"y":800,"width":520,"height":120,"color":"3"},
+		{"id":"57854585cf968871","type":"text","text":"### 边数有上限吗？\n“最多 / 恰好 k 条边、k 站中转、k 步”（LeetCode 787）","x":0,"y":480,"width":520,"height":120,"color":"3"},
+		{"id":"9bb4d8939e1b6d23","type":"text","text":"### 图里有环吗？\n没有保证无环时，Kahn 要检查 len(order) == n","x":0,"y":1080,"width":520,"height":120,"color":"3"},
+		{"id":"28cf4bcc6661e739","type":"text","text":"### 边权都非负吗？","x":0,"y":1340,"width":520,"height":120,"color":"3"},
+		{"id":"912bffbb26c7c80e","type":"text","text":"### 边权都相等（无权）吗？","x":0,"y":1620,"width":520,"height":120,"color":"3"},
+		{"id":"9ddce7282ac5820b","type":"text","text":"#### Floyd\n- 前提：无负环；点数少或图稠密\n- 复杂度：O(V³)，邻接矩阵\n- 顺序从哪来：按“中转点 k”逐个放开，d[i][j] = min(d[i][j], d[i][k] + d[k][j])\n- 稀疏图全源：Johnson（讲义第 03 篇）","x":-680,"y":820,"width":560,"height":240,"color":"4"},
+		{"id":"28cf585b47f2e930","type":"text","text":"#### 分层 Bellman-Ford（787）\n- 前提：段数上限 B = k + 1\n- 复杂度：O(B·(V+E))，直接用边列表\n- 顺序从哪来：所有边重扫 B 轮\n- **至多 B 段**：每轮 new = dist[:]（复制旧层）\n- **恰好 B 段**：每轮 new = [INF] * n（清空新层）\n- 另一写法：状态 (城市, 已用段数) 上跑 Dijkstra（要求边权非负），按状态记 best，不能只按城市定案","x":-680,"y":400,"width":560,"height":360,"color":"4"},
+		{"id":"bfeb4c86d56ce956","type":"text","text":"#### DAG 松弛\n- 前提：无环（负权也行）\n- 复杂度：O(V+E)，邻接表\n- 顺序从哪来：拓扑序（Kahn：入度为 0 的点先出）","x":-680,"y":1120,"width":560,"height":200,"color":"4"},
+		{"id":"e4b65a91a95be6b8","type":"text","text":"#### Bellman-Ford\n- 前提：无须前提即可运行，能报告从源点可达的负环；有限距离要求终点不受可达负环影响\n- 复杂度：O(VE)，边列表\n- 顺序从哪来：不知道顺序，所有边原地重扫 V−1 轮；第 V 轮还能松弛 = 有负环","x":-680,"y":1380,"width":560,"height":240,"color":"4"},
+		{"id":"42ac517b63dc3606","type":"text","text":"#### BFS\n- 前提：边权都相等\n- 复杂度：O(V+E)，邻接表\n- 顺序从哪来：先进先出的队列，一层一层","x":-680,"y":1680,"width":560,"height":200,"color":"4"},
+		{"id":"292e4b1cc2d586c0","type":"text","text":"#### Dijkstra\n- 前提：边权非负\n- 复杂度：O((V+E) log V)，邻接表 + 堆\n- 顺序从哪来：每次弹出 dist 最小的点；堆里放 (距离, 点)，d > dist[u] 就跳过","x":-20,"y":1900,"width":560,"height":220,"color":"4"},
+		{"id":"4a8eafcb76e29c7b","type":"text","text":"### 399 型：方程会不会互相矛盾？查询有多少？\n建图：a / b = v 拆成 a→b 权 v、b→a 权 1/v，沿路径连乘","x":700,"y":240,"width":560,"height":160,"color":"5"},
+		{"id":"deebb48a4c015718","type":"text","text":"#### DFS / BFS\n- 适用：查询少、图小（面试首选）\n- 复杂度：每次查询 O(V+E)\n- 顺序从哪来：沿边往外走，乘积随路径累积\n- 要点：visited 在查询入口新建、各层共享；递归只调一次；先判两端是否在图中","x":700,"y":580,"width":440,"height":320,"color":"5"},
+		{"id":"18be40dbb694fb43","type":"text","text":"#### 带权并查集\n- 适用：查询很多，或方程动态加入\n- 复杂度：只做路径压缩时均摊 O(log V)；再加按大小合并可到 O(α(V))\n- 要点：ratio[x] = x / parent[x]，find 时路径压缩并累乘","x":1200,"y":580,"width":440,"height":320,"color":"5"},
+		{"id":"7e92f407ae2e2168","type":"text","text":"#### Floyd（传递闭包）\n- 适用：变量少、查询极多\n- 复杂度：预处理 O(V³)，查询 O(1)\n- 要点：方程自洽时第一次算出的 i / j 就是最终值，不用取 min","x":1700,"y":580,"width":440,"height":320,"color":"5"},
+		{"id":"1df4ab744bc53db7","type":"text","text":"#### 可能矛盾：取 −ln + Bellman-Ford\n- 乘积变加法，矛盾的环 = 负环\n- 查整张图：超级源点或 dist 全部初始化为 0\n- 同一模型：外汇套利检测（QR），见 [[MIT6006-02-Week07-Bellman-Ford与负权环]]\n- 浮点比较要留容差","x":1380,"y":200,"width":560,"height":240,"color":"5"},
+		{"id":"8705c7cefc3160fd","type":"file","file":"LeetCode 787、399 最短路与图搜索错题反思.md","x":1380,"y":-40,"width":460,"height":140,"color":"6"},
+		{"id":"71c4b21cb7b4b790","type":"file","file":"Lectures/MIT6006-01-Week06-DFS与带权DAG最短路.md","x":-1400,"y":1450,"width":520,"height":140,"color":"6"},
+		{"id":"672ff5c86fa343fb","type":"file","file":"Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md","x":-1400,"y":510,"width":520,"height":140,"color":"6"},
+		{"id":"d3ee59738b4f42df","type":"file","file":"Lectures/MIT6006-03-Week08-Dijkstra与Johnson全源最短路.md","x":-1400,"y":1940,"width":520,"height":140,"color":"6"},
+		{"id":"74689091c071be38","type":"file","file":"Lectures/MIT6006-05-Week10-动态规划下与Floyd-Warshall.md","x":-1400,"y":870,"width":520,"height":140,"color":"6"},
+		{"id":"62ba0d4f746cad28","type":"file","file":"Lectures/MIT6006-07-Week12-全课总复习与算法选型.md","x":-1400,"y":40,"width":520,"height":140,"color":"6"}
 	],
-	"edges": [
-		{
-			"id": "20da0130f104aad1",
-			"fromNode": "3a78feb7cba0af6f",
-			"toNode": "63786e69e5f6000d",
-			"toEnd": "arrow",
-			"fromSide": "bottom",
-			"toSide": "top"
-		},
-		{
-			"id": "0038dfaeff0407bf",
-			"fromNode": "63786e69e5f6000d",
-			"toNode": "4a8eafcb76e29c7b",
-			"toEnd": "arrow",
-			"fromSide": "right",
-			"toSide": "left",
-			"label": "是"
-		},
-		{
-			"id": "19cd4c93b44bca72",
-			"fromNode": "1e16f5d5f27926d6",
-			"toNode": "9ddce7282ac5820b",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "全源（点数少 / 稠密）"
-		},
-		{
-			"id": "7e821cddb27d35b9",
-			"fromNode": "57854585cf968871",
-			"toNode": "28cf585b47f2e930",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "有"
-		},
-		{
-			"id": "e0819ddd8715c393",
-			"fromNode": "9bb4d8939e1b6d23",
-			"toNode": "bfeb4c86d56ce956",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "无环"
-		},
-		{
-			"id": "8c44de52eb0b1851",
-			"fromNode": "9bb4d8939e1b6d23",
-			"toNode": "28cf4bcc6661e739",
-			"toEnd": "arrow",
-			"fromSide": "bottom",
-			"toSide": "top",
-			"label": "有环"
-		},
-		{
-			"id": "15196a51acc1291d",
-			"fromNode": "28cf4bcc6661e739",
-			"toNode": "e4b65a91a95be6b8",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "有负权"
-		},
-		{
-			"id": "9b2b80fbd6f25bcb",
-			"fromNode": "28cf4bcc6661e739",
-			"toNode": "912bffbb26c7c80e",
-			"toEnd": "arrow",
-			"fromSide": "bottom",
-			"toSide": "top",
-			"label": "非负"
-		},
-		{
-			"id": "dc15e002276c7542",
-			"fromNode": "912bffbb26c7c80e",
-			"toNode": "42ac517b63dc3606",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "相等"
-		},
-		{
-			"id": "c205acc90c457765",
-			"fromNode": "912bffbb26c7c80e",
-			"toNode": "292e4b1cc2d586c0",
-			"toEnd": "arrow",
-			"fromSide": "bottom",
-			"toSide": "top",
-			"label": "不等"
-		},
-		{
-			"id": "4d0b35824b76f4cd",
-			"fromNode": "4a8eafcb76e29c7b",
-			"toNode": "deebb48a4c015718",
-			"toEnd": "arrow",
-			"fromSide": "bottom",
-			"toSide": "top",
-			"label": "无矛盾 · 查询少"
-		},
-		{
-			"id": "7173849e3a4499e0",
-			"fromNode": "28cf585b47f2e930",
-			"toNode": "672ff5c86fa343fb",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "b443465cb61cd136",
-			"fromNode": "e4b65a91a95be6b8",
-			"toNode": "672ff5c86fa343fb",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "c46e7f8aa23f73a0",
-			"fromNode": "bfeb4c86d56ce956",
-			"toNode": "71c4b21cb7b4b790",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "8bc463a2a0216dc9",
-			"fromNode": "42ac517b63dc3606",
-			"toNode": "71c4b21cb7b4b790",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "9d01229920d6c0b7",
-			"fromNode": "292e4b1cc2d586c0",
-			"toNode": "d3ee59738b4f42df",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "7ab967eaf5a266ca",
-			"fromNode": "9ddce7282ac5820b",
-			"toNode": "74689091c071be38",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "讲义"
-		},
-		{
-			"id": "48e236416d98b681",
-			"fromNode": "3a78feb7cba0af6f",
-			"toNode": "62ba0d4f746cad28",
-			"toEnd": "arrow",
-			"fromSide": "left",
-			"toSide": "right",
-			"label": "全课决策树"
-		},
-		{
-			"id": "a1c3e5f70b2d4c61",
-			"fromNode": "63786e69e5f6000d",
-			"fromSide": "bottom",
-			"toNode": "57854585cf968871",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "否"
-		},
-		{
-			"id": "b2d4f6a81c3e5d72",
-			"fromNode": "57854585cf968871",
-			"fromSide": "bottom",
-			"toNode": "1e16f5d5f27926d6",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "没有"
-		},
-		{
-			"id": "c3e5a7b92d4f6e83",
-			"fromNode": "1e16f5d5f27926d6",
-			"fromSide": "bottom",
-			"toNode": "9bb4d8939e1b6d23",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "单源"
-		},
-		{
-			"id": "d4f6b8ca3e5a7f94",
-			"fromNode": "4a8eafcb76e29c7b",
-			"fromSide": "bottom",
-			"toNode": "18be40dbb694fb43",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "无矛盾 · 查询多 / 动态加方程"
-		},
-		{
-			"id": "e5a7c9db4f6b8a05",
-			"fromNode": "4a8eafcb76e29c7b",
-			"fromSide": "bottom",
-			"toNode": "7e92f407ae2e2168",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "无矛盾 · 变量少、查询极多"
-		},
-		{
-			"id": "f6b8daec5a7c9b16",
-			"fromNode": "4a8eafcb76e29c7b",
-			"fromSide": "right",
-			"toNode": "1df4ab744bc53db7",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "可能矛盾"
-		},
-		{
-			"id": "07c9ebfd6b8dac27",
-			"fromNode": "3a78feb7cba0af6f",
-			"fromSide": "right",
-			"toNode": "8705c7cefc3160fd",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "本篇笔记"
-		}
+	"edges":[
+		{"id":"20da0130f104aad1","fromNode":"3a78feb7cba0af6f","fromSide":"bottom","toNode":"63786e69e5f6000d","toSide":"top"},
+		{"id":"0038dfaeff0407bf","fromNode":"63786e69e5f6000d","fromSide":"right","toNode":"4a8eafcb76e29c7b","toSide":"left","label":"是"},
+		{"id":"19cd4c93b44bca72","fromNode":"1e16f5d5f27926d6","fromSide":"left","toNode":"9ddce7282ac5820b","toSide":"right","label":"全源（点数少 / 稠密）"},
+		{"id":"7e821cddb27d35b9","fromNode":"57854585cf968871","fromSide":"left","toNode":"28cf585b47f2e930","toSide":"right","label":"有"},
+		{"id":"e0819ddd8715c393","fromNode":"9bb4d8939e1b6d23","fromSide":"left","toNode":"bfeb4c86d56ce956","toSide":"right","label":"无环"},
+		{"id":"8c44de52eb0b1851","fromNode":"9bb4d8939e1b6d23","fromSide":"bottom","toNode":"28cf4bcc6661e739","toSide":"top","label":"有环"},
+		{"id":"15196a51acc1291d","fromNode":"28cf4bcc6661e739","fromSide":"left","toNode":"e4b65a91a95be6b8","toSide":"right","label":"有负权"},
+		{"id":"9b2b80fbd6f25bcb","fromNode":"28cf4bcc6661e739","fromSide":"bottom","toNode":"912bffbb26c7c80e","toSide":"top","label":"非负"},
+		{"id":"dc15e002276c7542","fromNode":"912bffbb26c7c80e","fromSide":"left","toNode":"42ac517b63dc3606","toSide":"right","label":"相等"},
+		{"id":"c205acc90c457765","fromNode":"912bffbb26c7c80e","fromSide":"bottom","toNode":"292e4b1cc2d586c0","toSide":"top","label":"不等"},
+		{"id":"4d0b35824b76f4cd","fromNode":"4a8eafcb76e29c7b","fromSide":"bottom","toNode":"deebb48a4c015718","toSide":"top","label":"无矛盾 · 查询少"},
+		{"id":"7173849e3a4499e0","fromNode":"28cf585b47f2e930","fromSide":"left","toNode":"672ff5c86fa343fb","toSide":"right","label":"讲义"},
+		{"id":"b443465cb61cd136","fromNode":"e4b65a91a95be6b8","fromSide":"left","toNode":"672ff5c86fa343fb","toSide":"right","label":"讲义"},
+		{"id":"c46e7f8aa23f73a0","fromNode":"bfeb4c86d56ce956","fromSide":"left","toNode":"71c4b21cb7b4b790","toSide":"right","label":"讲义"},
+		{"id":"8bc463a2a0216dc9","fromNode":"42ac517b63dc3606","fromSide":"left","toNode":"71c4b21cb7b4b790","toSide":"right","label":"讲义"},
+		{"id":"9d01229920d6c0b7","fromNode":"292e4b1cc2d586c0","fromSide":"left","toNode":"d3ee59738b4f42df","toSide":"right","label":"讲义"},
+		{"id":"7ab967eaf5a266ca","fromNode":"9ddce7282ac5820b","fromSide":"left","toNode":"74689091c071be38","toSide":"right","label":"讲义"},
+		{"id":"48e236416d98b681","fromNode":"3a78feb7cba0af6f","fromSide":"left","toNode":"62ba0d4f746cad28","toSide":"right","label":"全课决策树"},
+		{"id":"a1c3e5f70b2d4c61","fromNode":"63786e69e5f6000d","fromSide":"bottom","toNode":"57854585cf968871","toSide":"top","label":"否"},
+		{"id":"b2d4f6a81c3e5d72","fromNode":"57854585cf968871","fromSide":"bottom","toNode":"1e16f5d5f27926d6","toSide":"top","label":"没有"},
+		{"id":"c3e5a7b92d4f6e83","fromNode":"1e16f5d5f27926d6","fromSide":"bottom","toNode":"9bb4d8939e1b6d23","toSide":"top","label":"单源"},
+		{"id":"d4f6b8ca3e5a7f94","fromNode":"4a8eafcb76e29c7b","fromSide":"bottom","toNode":"18be40dbb694fb43","toSide":"top","label":"无矛盾 · 查询多 / 动态加方程"},
+		{"id":"e5a7c9db4f6b8a05","fromNode":"4a8eafcb76e29c7b","fromSide":"bottom","toNode":"7e92f407ae2e2168","toSide":"top","label":"无矛盾 · 变量少、查询极多"},
+		{"id":"f6b8daec5a7c9b16","fromNode":"4a8eafcb76e29c7b","fromSide":"right","toNode":"1df4ab744bc53db7","toSide":"left","label":"可能矛盾"},
+		{"id":"07c9ebfd6b8dac27","fromNode":"3a78feb7cba0af6f","fromSide":"right","toNode":"8705c7cefc3160fd","toSide":"left","label":"本篇笔记"}
 	]
 }

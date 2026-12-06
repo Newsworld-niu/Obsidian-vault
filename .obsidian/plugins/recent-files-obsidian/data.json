@@ -1,24 +1,44 @@
 {
   "recentFiles": [
     {
-      "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
-      "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
+      "basename": "LeetCode 787、399 最短路与图搜索错题反思",
+      "path": "LeetCode 787、399 最短路与图搜索错题反思.md"
+    },
+    {
+      "basename": "Introduction to Probability",
+      "path": "Attachments/Introduction to Probability.pdf"
+    },
+    {
+      "basename": "Algorithm",
+      "path": "Areas/Algorithm.md"
+    },
+    {
+      "basename": "CS",
+      "path": "Areas/CS.md"
     },
     {
       "basename": "Harvard Stat 110",
       "path": "References/Harvard Stat 110.md"
     },
     {
+      "basename": "LeetCode 787、399 最短路算法选型",
+      "path": "Attachments/LeetCode 787、399 最短路算法选型.canvas"
+    },
+    {
+      "basename": "MIT 6.006",
+      "path": "References/MIT 6.006.md"
+    },
+    {
       "basename": "Math",
       "path": "Areas/Math.md"
     },
     {
-      "basename": "L2 离散概率论",
-      "path": "References/L2 离散概率论.md"
+      "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
+      "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
     },
     {
-      "basename": "Introduction to Probability",
-      "path": "Attachments/Introduction to Probability.pdf"
+      "basename": "L2 离散概率论",
+      "path": "References/L2 离散概率论.md"
     },
     {
       "basename": "PD-12-中心极限定理与置信区间假设检验",
@@ -47,14 +67,6 @@
     {
       "basename": "Physics",
       "path": "Areas/Physics.md"
-    },
-    {
-      "basename": "MIT 6.006",
-      "path": "References/MIT 6.006.md"
-    },
-    {
-      "basename": "Algorithm",
-      "path": "Areas/Algorithm.md"
     },
     {
       "basename": "PD-09-概率不等式与协方差相关系数",
@@ -87,10 +99,6 @@
     {
       "basename": "Introduction to Probability (Blitzstein & Hwang)",
       "path": "References/Introduction to Probability (Blitzstein & Hwang).md"
-    },
-    {
-      "basename": "CS",
-      "path": "Areas/CS.md"
     },
     {
       "basename": "Joint Distributions",
@@ -191,14 +199,6 @@
     {
       "basename": "Scholar",
       "path": "Areas/Scholar.md"
-    },
-    {
-      "basename": "多元微分学讲义(学习)",
-      "path": "课内/多元微分学讲义(学习).md"
-    },
-    {
-      "basename": "多元函数微分学(深入)",
-      "path": "课内/多元函数微分学(深入).md"
     }
   ],
   "omittedPaths": [],
