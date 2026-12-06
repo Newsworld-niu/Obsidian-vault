@@ -25,6 +25,12 @@ last_reviewed:
 > **配套目录与规划链接**：[[MIT6006-00-学习导航与官方资源指南|00_README_roadmap_and_resources.md]] ｜ [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md)（对齐阶段一第 2–3 周：模块 B `207`、`210` 及带权图建模基础）  
 > **防剧透约定**：本文 **Part 1 – Part 3** 仅覆盖 Lecture & Recitation 核心理论、证明与 LeetCode 建模，**100% 不包含 Problem Session 5 剧透**；本周 PS5 思考引导严格隔离在文末 **Part 4** 折叠区。
 
+> [!example] ✍️ 闭卷检测
+> 第一次读之前可当预测题，复习时先不往下看，闭卷作答再点链接对照正文：
+> 1. 不看笔记说出有向图 DFS 四类边的判定条件，并用完成时间证明“有向图存在有向环 $\iff$ DFS 出现某类特定边”以及“无环时按完成时间逆序一定构成合法拓扑排序”（同时说明为什么按发现时间正序不行） → [[#3. 零跳步核心证明：判环定理与拓扑排序定理]]
+> 2. 写出带权最短路 $\delta(s, v)$ 取有限值、$+\infty$、$-\infty$ 的三种情形以及通用松弛框架（General Relaxation）保持的两个全局不变量，并证明为什么通用松弛无论按什么顺序执行都不会把距离估计 $d(s, v)$ 压低到真实值 $\delta(s, v)$ 以下 → [[#2. 严格数学定义：$w: E \to \mathbb{R}$、$\delta(s, v)$（含 $\pm\infty$）与最短路树]]、[[#3. 零跳步核心证明：最优子结构、三角不等式、通用松弛与 DAG Relaxation]]
+> 3. 证明为什么 DAG Relaxation 按拓扑序单遍松弛所有出边就能在 $O(\lvert V \rvert + \lvert E \rvert)$ 内得到精确最短路、且允许任意负边权；再说明为什么把边权取反即可求 DAG 最长路，而同样做法放到一般有环图上为什么会失效 → [[#3. 零跳步核心证明：最优子结构、三角不等式、通用松弛与 DAG Relaxation]]、[[#3.1 高危易错坑与反例清单（5 条）]]
+
 ---
 
 ## Part 1：本周知识地图与 L9 前置衔接桥

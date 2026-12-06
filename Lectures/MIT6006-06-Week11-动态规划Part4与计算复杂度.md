@@ -26,6 +26,12 @@ last_reviewed:
 > - 上一周笔记（L17 DP Part 3：Floyd-Warshall 与区间 DP）：[[MIT6006-05-Week10-动态规划下与Floyd-Warshall|05_week10_L17_dp_part3.md]]
 > - 阶段一执行打卡与 LeetCode 清单：[phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md)（对齐第 6 周 L18 与模块 E `416` 分割等和子集 / `494` 目标和；按完整掌握标准补全 L19 复杂度理论）
 
+> [!example] ✍️ 闭卷检测
+> 第一次读之前可当预测题，复习时先不往下看，闭卷作答再点链接对照正文：
+> 1. 写出 0-1 背包与完全背包在一维空间压缩时内层容量循环各自的方向要求，构造一个不超过 2 个元素的最小反例演示方向写反如何破坏语义，并用输入编码比特长度辨析为什么 Rod Cutting 的 $\Theta(L^2)$ 是真多项式时间而 Subset Sum 的 $\Theta(nT)$ 只是伪多项式时间 → [[#1. Rod Cutting（切钢条：数值长度本身就是唯一状态）]]、[[#4. 输入规模 vs 数值大小：伪多项式时间（Pseudopolynomial Time）]]、[[#3.1 高危易错坑与反例清单（5 条）]]
+> 2. 不看笔记区分 $P$、$NP$、$NP$-Hard 与 $NP$-Complete 四个概念（说明 $NP$ 不是“非多项式”，并举出一个 $NP$-Hard 但非 $NP$-Complete 的经典问题）；写出多项式归约 $A \le_p B$ 的严格定义、证明新问题 $B$ 为 $NP$-Complete 时归约箭头应指向哪端，以及遗漏反向证明会造成什么漏洞 → [[#2. 五大核心复杂度类与层级谱系：$P \subseteq NP \subseteq EXP \subsetneq R \subsetneq \text{All Problems}$]]、[[#3. 多项式时间归约（$A \le_p B$）：严格定义与头号方向铁律]]
+> 3. 脱稿复述从 `3-SAT` 到 `Subset Sum` 的多项式归约核心构造（数位设计、如何彻底杜绝加法进位串扰以及双向正确性要点），并彻底解释为什么“存在 $O(nT)$ DP 算法”与“`Subset Sum` 是 $NP$-Complete”之间毫无矛盾 → [[#3.2 一屏速查表（L18–L19 核心算法与复杂度判别总表）]]、[[#3.3 合书脱稿自检题（5 题，先独立纸推再点开核对）]]
+
 ---
 
 ## Part 1：本周知识地图与前置依赖

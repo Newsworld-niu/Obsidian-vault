@@ -25,6 +25,13 @@ last_reviewed:
 
 # MIT 6.006 最短路建模｜DAG 构造与状态分层错题反思
 
+> [!example] ✍️ 闭卷重做
+> - **图 1 · Problem 6-2（Never Return）**：Honor Stone 内外有若干地标（境内共 $n$ 个），已知每个地标的 $(x,y)$ 坐标及境内/境外标记；每条双向小路有正整数长度，每个地标至多连 5 条小路，且从起点 **gorge** 可达所有地标。若从 $a$ 到 $b$ 满足 $a$ 到 gorge 的距离严格小于 $b$ 到 gorge 的距离，则称该步「永不返回」。设计 $O(n)$ 时间算法，求从 gorge 出发、仅走「永不返回」步到达任一境外地标的最短路径 → [[#1｜图 1 · Problem 6-2：Never Return]]
+> - **图 2 · Problem 6-4（Tipsy Tannister）**：地图有 $n$ 座城镇和双向道路（每城至多连 7 条路），每条路标有可收的非负整数金币税，每座城标有去酒馆喝酒需花的正整数金币（不足可记欠条）。Lyrion 从 Prince’s Pier 离开酒馆时身无分文且无欠款，此后沿途每到第 3 座城就在该城酒馆喝酒，直到抵达 Summerrise。设计 $O(n^2)$ 时间算法，求遵守该喝酒规则抵达 Summerrise 时最多能剩多少金币（减去欠款）→ [[#2｜图 2 · Problem 6-4：Tipsy Tannister]]
+> - **图 3 · Problem 6-5（Cloud Computing）**：云端有充足相同机器可任意并行。作业由代码列表 $C$（元素 $(f,t)$ 为文件名与正整数耗时微秒）和依赖列表 $D$（元素 $(f_1,f_2)$ 表示 $f_1$ 须在 $f_2$ 开始前完成；每个文件都出现在某条依赖中）给出。(a) 设计 $O(\lvert D\rvert)$ 时间算法判断作业能否完成；(b) 设计 $O(\lvert D\rvert)$ 时间算法求完成整个作业的最短耗时（或报告无法完成）；(c) 写出实现 (b) 的 Python 函数 `min_time(C, D)` → [[#3｜图 3 · Problem 6-5：Cloud Computing]]
+> 
+> 先别往下看，自己做一遍；做完更新 `last_reviewed`，做错就把 `mastery` 调低。
+
 原题共三张图，下文“图 1”到“图 3”按顺序对应 Problem 6-2 Never Return、Problem 6-4 Tipsy Tannister、Problem 6-5 Cloud Computing。从题号、题材和“加权最短路”单元的内容看，题目像是 MIT 6.006（Spring 2020）的 Problem Set 6。原图没有标出处，见文末“待确认”。
 
 配套讲义：[[MIT6006-01-Week06-DFS与带权DAG最短路]]（DFS、拓扑排序、DAG relaxation），[[MIT6006-02-Week07-Bellman-Ford与负权环]]（Bellman-Ford，以及把图按边数展开成分层 DAG，与图 2 的错误直接相关），[[MIT6006-03-Week08-Dijkstra与Johnson全源最短路]]（Dijkstra）。算法选型可对照 [[MIT6006-07-Week12-全课总复习与算法选型]]。上一次算法复盘见 [[MIT 6.006 Problem Set 4 反思]]。

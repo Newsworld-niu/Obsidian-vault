@@ -24,6 +24,12 @@ last_reviewed:
 > **前后衔接**：总导航 [[MIT6006-00-学习导航与官方资源指南|00_README_roadmap_and_resources.md]] ｜ 上一篇 [[MIT6006-01-Week06-DFS与带权DAG最短路|01_week06_L10_L11_dfs_weighted_sp.md]] ｜ 下一篇 [[MIT6006-03-Week08-Dijkstra与Johnson全源最短路|03_week08_L13_L14_dijkstra_johnson.md]]  
 > **防剧透声明**：**Part 1–3 为 100% 无剧透正课精讲与通用方法论**；Week 7 独立练习（`Problem Session 6`、`Quiz 1`、`Problem Set 5`）全部隔离在文末 **Part 4** 折叠区。
 
+> [!example] ✍️ 闭卷检测
+> 第一次读之前可当预测题，复习时先不往下看，闭卷作答再点链接对照正文：
+> 1. 不看笔记说明 MIT 6.006 如何把任意可能含环的带权图 $G$ 展开成 $(\lvert V \rvert + 1)$ 层图 $G'$，证明 $G'$ 严格无环且精确编码 $k$-边受限最短路 $\delta_k(s, v)$，并解释由此导出 Bellman-Ford 时为何只需运行 $\lvert V \rvert - 1$ 轮（无可达负环前提下） → [[#1. $k$-边受限最短路定义与分层图构造]]、[[#3. 从 $G'$ 上的 DAG Relaxation 推出 Bellman-Ford 与空间压缩]]
+> 2. 为什么第 $\lvert V \rvert$ 轮松弛后仅把本轮距离继续变小的节点 $v$ 标成 $-\infty$ 是错误的？构造一个反例说明哪些受负环影响的节点在第 $\lvert V \rvert$ 轮根本不会被松弛，并写出完整检测与全图传播 $-\infty$ 的正确步骤与复杂度 → [[#定理 2.4（第 $\lvert V \rvert$ 轮 Witness 检测与全图 $-\infty$ 传播定理——核心严密证明）]]
+> 3. 对比 Bellman-Ford 原地更新与层同步快照两种写法的本质区别：何时两者等价、遇到“最多允许 $k$ 次中转”约束时为何原地更新会出错？再写出把外汇汇率乘积套利转化为最短路问题的数学变换 → [[#3.1 高危易错坑与最小反例清单（5 条）]]、[[#经典应用 ①（R12 金融经典）：外汇无风险套利检测（Currency Arbitrage）]]
+
 ---
 
 ## Part 1：本周知识地图与前置依赖

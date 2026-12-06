@@ -23,6 +23,12 @@ last_reviewed:
 > **优先级**：`[QR 高频重点]`（对照 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 4–5 周核心进度，全面覆盖 LeetCode `198`→`213`、`329`、`1143`/`72`、`300`、`322`、`121`→`188`）  
 > **系列导航**：[[MIT6006-00-学习导航与官方资源指南|总目录与资源指南]] ｜ 上一篇：[[MIT6006-03-Week08-Dijkstra与Johnson全源最短路|Week 8（L13–L14）Dijkstra 与 Johnson 算法]] ｜ 下一篇：[[MIT6006-05-Week10-动态规划下与Floyd-Warshall|Week 10（L17）DP Part 3：子问题扩展与区间 DP]] ｜ 阶段打卡：[phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md)
 
+> [!example] ✍️ 闭卷检测
+> 第一次读之前可当预测题，复习时先不往下看，闭卷作答再点链接对照正文：
+> 1. 不看笔记写出 SRTBOT 六个字母对应的完整步骤，并说明哪些 DP 问题与普通 DAG 最短/最长路严格等价、哪些问题（举至少两类反例）只能画依赖 DAG/超图却不等价于 DAG 路径极值 → [[#2. 完整 SRTBOT 六步标准设计框架]]、[[#母题二：DAG 最短路作为 DP（单前驱加权极值 DP 的通用原型）]]
+> 2. 在求最长递增子序列（LIS）时，为什么朴素子问题 $L(i) = A[i:]$ 的 LIS 长度无法闭合递推？如何通过加约束修复状态写出 $O(n^2)$ 递推与原问题聚合公式，并说明如何把复杂度进一步压到 $O(n\log n)$（以及中间维护的数组为何通常不是真实 LIS 本身） → [[#第一步：为什么朴素子问题 $L(i)$ 会彻底卡死？（缺失约束信息）]]、[[#第二步：用“子问题加约束（Subproblem Constraint）”打通 $O(n^2)$ SRTBOT]]
+> 3. 写出双序列（如 LCS / 编辑距离）与单序列区间博弈（Alternating Coin Game）各自的子问题空间大小、递推边界以及严格无环的填表拓扑序；说明为什么区间 DP 外层不能按 `(i, j)` 从左上到右下正向遍历 → [[#1. 序列子问题设计三大通用模板（Sequence Subproblem Taxonomy）]]、[[#3.1 高危易错坑与反例清单（5 条，均附可手算反例）]]
+
 ---
 
 ## Part 1：本周知识地图与前置依赖
