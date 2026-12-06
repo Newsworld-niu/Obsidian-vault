@@ -14,6 +14,9 @@ topics:
 status: review
 created: 2026-11-22
 updated: 2026-11-22
+error_types:
+mastery:
+last_reviewed:
 ---
 
 # MIT 6.006 Quiz 1

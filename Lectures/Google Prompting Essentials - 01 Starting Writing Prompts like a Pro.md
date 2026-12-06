@@ -12,6 +12,7 @@ topics:
 status: learning
 created: 2026-07-22
 updated: 2026-07-22
+last_reviewed:
 ---
 
 # Good Prompt

@@ -15,6 +15,7 @@ aliases:
 chapter: "Chapitre 3 : Équations différentielles linéaires autonomes"
 created: 2026-11-23
 updated: 2026-11-23
+last_reviewed:
 ---
 
 # EDO-04 自治线性微分方程组与矩阵指数及渐近行为 `[按首页大纲补全拓展]`

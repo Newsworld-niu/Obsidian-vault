@@ -12,6 +12,10 @@ topics:
 status: review
 created: 2026-08-15
 updated: 2026-08-15
+error_types:
+  - 状态管理出错
+mastery: 3
+last_reviewed:
 ---
 
 > [!question] Question

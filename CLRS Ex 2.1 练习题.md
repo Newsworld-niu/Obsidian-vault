@@ -12,6 +12,11 @@ topics:
 status: review
 created: 2026-04-21
 updated: 2026-04-21
+error_types:
+  - 状态管理出错
+  - 边界与细节
+mastery: 3
+last_reviewed:
 ---
 
 # Ex 2.1

@@ -16,6 +16,7 @@ aliases:
 chapter: "Chapitre 0 — Présentation du cours et feuille de route"
 created: 2026-11-23
 updated: 2026-11-23
+last_reviewed:
 ---
 
 # 离散概率论导学与全局脉络（Présentation du cours）

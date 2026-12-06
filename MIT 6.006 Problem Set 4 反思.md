@@ -13,6 +13,9 @@ topics:
 status: review
 created: 2026-11-22
 updated: 2026-11-22
+error_types:
+mastery:
+last_reviewed:
 ---
 
 Problem Set 4 的最后一题是 **$Problem 4-6: (\pi z^2 a) Optimization$**（披萨切片最美味优化问题）。该题目要求在带有正负权值美味度 $(t_i)$的二维配料点集中，选择一个分割点 $(x_0, y_0)$ 进行向下向左的直角切割，使得包含在区域 $(x \le x_0)$ 且 $(y \le y_0)$ 内的配料权值总和达到最大。

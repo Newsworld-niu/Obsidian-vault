@@ -15,6 +15,7 @@ aliases:
 chapter: "Chapitre 4 : Stabilité des équilibres (Linéarisation et Lyapunov)"
 created: 2026-11-23
 updated: 2026-11-23
+last_reviewed:
 ---
 
 # EDO-06 平衡点稳定性与线性化及Lyapunov函数方法 `[按首页大纲补全拓展]`

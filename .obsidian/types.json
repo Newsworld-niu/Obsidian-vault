@@ -19,6 +19,9 @@
     "source": "text",
     "pdf": "text",
     "url": "text",
-    "chapter": "text"
+    "chapter": "text",
+    "error_types": "multitext",
+    "mastery": "number",
+    "last_reviewed": "date"
   }
 }

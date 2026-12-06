@@ -16,6 +16,13 @@ topics:
 status: review
 created: 2026-12-01
 updated: 2026-12-01
+error_types:
+  - 想不到 story
+  - 概念理解偏差
+  - 做复杂了
+  - 判断证明出错
+mastery: 2
+last_reviewed:
 ---
 
 # Stat 110 指示变量、协方差与概率方法｜错题反思

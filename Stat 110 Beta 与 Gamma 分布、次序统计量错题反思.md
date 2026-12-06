@@ -16,6 +16,13 @@ topics:
 status: review
 created: 2026-12-06
 updated: 2026-12-06
+error_types:
+  - 想不到 story
+  - 做复杂了
+  - 判断证明出错
+  - 概念理解偏差
+mastery: 2
+last_reviewed:
 ---
 
 # Stat 110 Beta 与 Gamma 分布、次序统计量｜错题反思

@@ -17,6 +17,13 @@ topics:
 status: review
 created: 2026-12-06
 updated: 2026-12-06
+error_types:
+  - 代码骨架写不出
+  - 状态管理出错
+  - 做复杂了
+  - 边界与细节
+mastery: 1
+last_reviewed:
 ---
 
 # LeetCode 787、399 最短路与图搜索｜错题反思

@@ -12,6 +12,7 @@ topics:
 status: learning
 created: 2026-05-05
 updated: 2026-05-05
+last_reviewed:
 ---
 
 1.在shell里空格分隔开不同的参数

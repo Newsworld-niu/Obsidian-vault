@@ -16,6 +16,7 @@ aliases:
 chapter: "Chapitre 1 (§1.1-§1.2) - 基本概念与局部存在唯一性"
 created: 2026-11-23
 updated: 2026-11-23
+last_reviewed:
 ---
 
 # EDO-01：微分方程基本概念与 Cauchy-Lipschitz 局部存在唯一性 `[PDF原文精讲 + 省略证明补全]`

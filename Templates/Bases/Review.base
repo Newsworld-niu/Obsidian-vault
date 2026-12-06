@@ -1,0 +1,266 @@
+filters:
+  and:
+    - or:
+        - categories.contains(link("Problems"))
+        - categories.contains(link("Lectures"))
+    - '!file.inFolder("Templates")'
+formulas:
+  kind: 'if(categories.contains(link("Problems")), "错题", "讲义")'
+  days_since: 'if(last_reviewed, (today() - date(last_reviewed)).days, "")'
+  review_bucket: 'if(!last_reviewed, "① 从未复习", if((today() - date(last_reviewed)).days > 30, "② 超过 30 天", if((today() - date(last_reviewed)).days > 7, "③ 7–30 天", "④ 7 天内")))'
+properties:
+  file.name:
+    displayName: 笔记
+  note.course:
+    displayName: 课程
+  note.error_types:
+    displayName: 错误类型
+  note.mastery:
+    displayName: 掌握度
+  note.last_reviewed:
+    displayName: 上次复习
+  note.order:
+    displayName: "#"
+  formula.kind:
+    displayName: 类型
+  formula.days_since:
+    displayName: 距今天数
+  formula.review_bucket:
+    displayName: 复习状态
+views:
+  - type: table
+    name: 最久没复习
+    groupBy:
+      property: formula.review_bucket
+      direction: ASC
+    order:
+      - formula.kind
+      - file.name
+      - course
+      - last_reviewed
+      - formula.days_since
+      - mastery
+    sort:
+      - property: last_reviewed
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 错题按掌握度
+    filters:
+      and:
+        - categories.contains(link("Problems"))
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+      - formula.days_since
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: kanban
+    name: 掌握度看板
+    filters:
+      and:
+        - categories.contains(link("Problems"))
+    groupBy:
+      property: note.mastery
+      direction: ASC
+    groupOrder:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - null
+    order:
+      - file.name
+      - course
+      - error_types
+      - last_reviewed
+  - type: table
+    name: 讲义复习进度
+    filters:
+      and:
+        - categories.contains(link("Lectures"))
+    groupBy:
+      property: course
+      direction: ASC
+    order:
+      - order
+      - file.name
+      - last_reviewed
+      - formula.days_since
+    sort:
+      - property: order
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: "类型：建模不会"
+    filters:
+      and:
+        - list(error_types).contains("建模不会")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：概念理解偏差"
+    filters:
+      and:
+        - list(error_types).contains("概念理解偏差")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：想不到 story"
+    filters:
+      and:
+        - list(error_types).contains("想不到 story")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：做复杂了"
+    filters:
+      and:
+        - list(error_types).contains("做复杂了")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：判断证明出错"
+    filters:
+      and:
+        - list(error_types).contains("判断证明出错")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：代码骨架写不出"
+    filters:
+      and:
+        - list(error_types).contains("代码骨架写不出")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：状态管理出错"
+    filters:
+      and:
+        - list(error_types).contains("状态管理出错")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：语言语义不清"
+    filters:
+      and:
+        - list(error_types).contains("语言语义不清")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+  - type: table
+    name: "类型：边界与细节"
+    filters:
+      and:
+        - list(error_types).contains("边界与细节")
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - last_reviewed
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average

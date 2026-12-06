@@ -15,6 +15,12 @@ topics:
 status: review
 created: 2026-12-01
 updated: 2026-12-01
+error_types:
+  - 建模不会
+  - 概念理解偏差
+  - 做复杂了
+mastery: 2
+last_reviewed:
 ---
 
 # MIT 6.006 最短路建模｜DAG 构造与状态分层错题反思

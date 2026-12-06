@@ -13,6 +13,9 @@ topics:
 status: review
 created: 2026-11-22
 updated: 2026-11-22
+error_types:
+mastery:
+last_reviewed:
 ---
 
 # 08｜跨章概率建模盲题实战集：读题前 3 分钟工具决策树 + 20 道零剧透混编盲题

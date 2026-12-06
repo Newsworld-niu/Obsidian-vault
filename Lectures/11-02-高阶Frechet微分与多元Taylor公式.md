@@ -13,6 +13,7 @@ topics:
 status: learning
 created: 2026-11-28
 updated: 2026-11-29
+last_reviewed:
 ---
 
 # 11-02 高阶 Fréchet 微分与多元 Taylor 公式

@@ -15,6 +15,13 @@ topics:
 status: review
 created: 2026-11-29
 updated: 2026-11-29
+error_types:
+  - 概念理解偏差
+  - 做复杂了
+  - 想不到 story
+  - 建模不会
+mastery: 2
+last_reviewed:
 ---
 
 # Stat 110 多元分布与联合 PDF｜错题反思

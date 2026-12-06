@@ -13,6 +13,7 @@ topics:
 status: learning
 created: 2026-05-19
 updated: 2026-05-19
+last_reviewed:
 ---
 
 # Classes and Dynamic Memory Allocation

@@ -17,6 +17,7 @@ aliases:
 chapter: "Chapitre 1 (§1.3-§1.5) - 最大解、生命期、全局解与连续依赖性"
 created: 2026-11-23
 updated: 2026-11-23
+last_reviewed:
 ---
 
 # EDO-02：最大解与生命期及全局解判别与初值连续依赖性 `[PDF原文精讲 + 省略证明补全]`

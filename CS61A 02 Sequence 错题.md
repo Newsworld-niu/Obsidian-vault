@@ -12,6 +12,10 @@ topics:
 status: review
 created: 2026-08-06
 updated: 2026-08-06
+error_types:
+  - 语言语义不清
+mastery: 4
+last_reviewed:
 ---
 
 ```

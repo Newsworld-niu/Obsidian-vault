@@ -12,6 +12,11 @@ topics:
 status: review
 created: 2026-05-23
 updated: 2026-05-23
+error_types:
+  - 语言语义不清
+  - 边界与细节
+mastery: 4
+last_reviewed:
 ---
 
 1.特殊命令 `--` 告诉命令: 后面的内容不要再当作选项解析了, 都当作普通参数

@@ -11,6 +11,9 @@ topics:
 status: learning
 created: 2026-08-31
 updated: 2026-08-31
+error_types:
+mastery:
+last_reviewed:
 ---
 
 ```

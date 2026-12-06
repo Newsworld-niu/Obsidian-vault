@@ -12,6 +12,10 @@ topics:
 status: review
 created: 2026-08-25
 updated: 2026-08-25
+error_types:
+  - 语言语义不清
+mastery: 3
+last_reviewed:
 ---
 
 # 局部变量, 赋值/对象, 闭包

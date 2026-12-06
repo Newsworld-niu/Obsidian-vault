@@ -12,6 +12,11 @@ topics:
 status: review
 created: 2026-08-01
 updated: 2026-08-01
+error_types:
+  - 代码骨架写不出
+  - 语言语义不清
+mastery: 3
+last_reviewed:
 ---
 
 ## Basic Error

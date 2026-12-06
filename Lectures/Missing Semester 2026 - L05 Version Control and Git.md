@@ -12,6 +12,7 @@ topics:
 status: learning
 created: 2026-05-24
 updated: 2026-05-24
+last_reviewed:
 ---
 
 Version control systems (VCSs) are tools used to track changes to source code
