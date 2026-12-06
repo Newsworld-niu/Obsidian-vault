@@ -50,13 +50,13 @@ updated: 2026-12-06
 
 这组题有一个共同点：你大多能算出来，卡住的是“讲故事”。讲故事并不神秘，它只做一件事：**把题目里的随机变量写成另一个你熟悉的随机机制的产物**，然后结论在那个机制里一眼可见。所以每个分布至少要记两张“身份证”，一张是公式，另一张（或几张）是它的生成机制：
 
-| 分布 | 公式身份 | 生成机制（story） |
-|---|---|---|
-| $\operatorname{Expo}(\lambda)$，$\lambda>0$ | 密度 $\lambda e^{-\lambda x}$（$x>0$，其余为 $0$） | 泊松过程的到达间隔；无记忆，随时可以“重启计时” |
-| $\operatorname{Gamma}(a,\lambda)$，$a$ 为正整数 | 密度 $\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-\lambda x}$（$x>0$；一般 $a,\lambda>0$） | 泊松过程第 $a$ 次到达的时刻 $=a$ 个独立 $\operatorname{Expo}(\lambda)$ 之和 |
-| $\operatorname{Beta}(a,b)$，$a,b>0$ | 密度 $\propto x^{a-1}(1-x)^{b-1}$（$0<x<1$） | ① 二项分布 $p$ 的共轭先验；② 银行邮局：$\frac{X}{X+Y}$，$X\sim\operatorname{Gamma}(a,\lambda)$、$Y\sim\operatorname{Gamma}(b,\lambda)$ 独立、同速率；③ $a,b$ 为正整数时：$a+b-1$ 个独立 $\operatorname{Unif}(0,1)$ 点中第 $a$ 小的那个 |
-| 次序统计量 $X_{(j)}$ | 密度公式 | 数轴上排队：第 $j$ 小 $\le x$ 当且仅当至少 $j$ 个点 $\le x$ |
-| $\operatorname{NBin}(r,p)$，$r$ 为正整数 | PMF | 伯努利试验中第 $r$ 次成功前的失败次数；连续版是 $\operatorname{Gamma}(r,\cdot)$ |
+| 分布                                         | 公式身份                                                                          | 生成机制（story）                                                                                                                                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $\operatorname{Expo}(\lambda)$，$\lambda>0$ | 密度 $\lambda e^{-\lambda x}$（$x>0$，其余为 $0$）                                    | 泊松过程的到达间隔；无记忆，随时可以“重启计时”                                                                                                                                                                       |
+| $\operatorname{Gamma}(a,\lambda)$，$a$ 为正整数 | 密度 $\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-\lambda x}$（$x>0$；一般 $a,\lambda>0$） | 泊松过程第 $a$ 次到达的时刻 $=a$ 个独立 $\operatorname{Expo}(\lambda)$ 之和                                                                                                                                    |
+| $\operatorname{Beta}(a,b)$，$a,b>0$         | 密度 $\propto x^{a-1}(1-x)^{b-1}$（$0<x<1$）                                      | ① 二项分布 $p$ 的共轭先验；② 银行邮局：$\frac{X}{X+Y}$，$X\sim\operatorname{Gamma}(a,\lambda)$、$Y\sim\operatorname{Gamma}(b,\lambda)$ 独立、同速率；③ $a,b$ 为正整数时：$a+b-1$ 个独立 $\operatorname{Unif}(0,1)$ 点中第 $a$ 小的那个 |
+| 次序统计量 $X_{(j)}$                            | 密度公式                                                                          | 数轴上排队：第 $j$ 小 $\le x$ 当且仅当至少 $j$ 个点 $\le x$                                                                                                                                                    |
+| $\operatorname{NBin}(r,p)$，$r$ 为正整数        | PMF                                                                           | 伯努利试验中第 $r$ 次成功前的失败次数；连续版是 $\operatorname{Gamma}(r,\cdot)$                                                                                                                                     |
 
 **银行邮局定理（完整陈述，全篇反复用到）。** 设 $X\sim\operatorname{Gamma}(a,\lambda)$、$Y\sim\operatorname{Gamma}(b,\lambda)$ 独立，$a,b>0$ 为任意实数，**速率相同**。则 $W=\frac X{X+Y}\sim\operatorname{Beta}(a,b)$，$T=X+Y\sim\operatorname{Gamma}(a+b,\lambda)$，并且 $W$ 与 $T$ 独立。讲义里常取 $\lambda=1$ 来证；一般的 $\lambda$ 只是把 $X$、$Y$ 同时乘以常数 $\frac1\lambda$，份额 $W$ 不变，总时间 $T$ 只被缩放，所以结论照样成立。
 

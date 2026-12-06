@@ -13,20 +13,28 @@
       "path": "Areas/Math.md"
     },
     {
-      "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
-      "path": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md"
-    },
-    {
       "basename": "L2 离散概率论",
       "path": "References/L2 离散概率论.md"
     },
     {
-      "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
-      "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
-    },
-    {
       "basename": "Introduction to Probability",
       "path": "Attachments/Introduction to Probability.pdf"
+    },
+    {
+      "basename": "PD-12-中心极限定理与置信区间假设检验",
+      "path": "Lectures/PD-12-中心极限定理与置信区间假设检验.md"
+    },
+    {
+      "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
+      "path": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md"
+    },
+    {
+      "basename": "Stat 110 Beta 与 Gamma 分布、次序统计量错题反思",
+      "path": "Stat 110 Beta 与 Gamma 分布、次序统计量错题反思.md"
+    },
+    {
+      "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
+      "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
     },
     {
       "basename": "MIT 6.006 最短路建模 DAG 构造与状态分层错题反思",
@@ -191,14 +199,6 @@
     {
       "basename": "多元函数微分学(深入)",
       "path": "课内/多元函数微分学(深入).md"
-    },
-    {
-      "basename": "11-01-多元函数的微分与基本性质",
-      "path": "课内/多元函数/11-01-多元函数的微分与基本性质.md"
-    },
-    {
-      "basename": "11-03-多元函数极值与曲面切平面",
-      "path": "课内/多元函数/11-03-多元函数极值与曲面切平面.md"
     }
   ],
   "omittedPaths": [],
