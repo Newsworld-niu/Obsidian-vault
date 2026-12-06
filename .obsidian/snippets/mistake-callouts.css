@@ -1,0 +1,29 @@
+/* 错题反思专用 callout（配合 Minimal 主题；未启用本片段时会按默认 note 样式显示）
+ * 用法：> [!wrong] 错在哪   > [!signal] 看到这些信号就想到   > [!remember] 一句话记住
+ *       > [!verify]- 🔍 验算记录   > [!tldr] 📌 速览
+ */
+
+.callout[data-callout="wrong"]    { --callout-color: 220, 38, 38;   --callout-icon: lucide-circle-x; }
+.callout[data-callout="signal"]   { --callout-color: 217, 119, 6;   --callout-icon: lucide-radar; }
+.callout[data-callout="remember"] { --callout-color: 124, 58, 237;  --callout-icon: lucide-bookmark; }
+.callout[data-callout="verify"]   { --callout-color: 100, 116, 139; --callout-icon: lucide-check-check; }
+.callout[data-callout="tldr"]     { --callout-color: 37, 99, 235;   --callout-icon: lucide-list-checks; }
+
+/* 「一句话记住」做成更醒目的卡片：左侧粗色条 + 加粗正文 */
+.callout[data-callout="remember"] {
+  border-left: 4px solid rgb(var(--callout-color));
+}
+.callout[data-callout="remember"] > .callout-content {
+  font-weight: 600;
+}
+
+/* 验算记录弱化，不抢正文 */
+.callout[data-callout="verify"] {
+  opacity: 0.85;
+  font-size: 0.92em;
+}
+
+/* 所有 callout 之间留点呼吸空间，正文段落不再挤在一起 */
+.markdown-rendered .callout {
+  margin: 1em 0;
+}

@@ -2,5 +2,8 @@
   "theme": "obsidian",
   "cssTheme": "Minimal",
   "showRibbon": true,
-  "accentColor": "#cf7530"
+  "accentColor": "#cf7530",
+  "enabledCssSnippets": [
+    "mistake-callouts"
+  ]
 }
