@@ -20,8 +20,8 @@ last_reviewed:
 
 > **OCW 周次**：Week 10（MIT 6.006 Spring 2020 官方日程：**本周无 Problem Session**，课后独立演练为 `Quiz 2` 与 `Problem Set 7`）  
 > **讲次**：Lecture 17 & Recitation 17（Dynamic Programming, Part 3: APSP, Parens, Piano）  
-> **优先级**：`[QR 高频重点]`（对照 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 6 周：区间 DP 与 LeetCode `516` / `312`；第 5 周已铺垫 PS7 状态设计）  
-> **系列导航**：[[MIT6006-00-学习导航与官方资源指南|总目录与资源指南]] ｜ 上一篇：[[MIT6006-04-Week09-动态规划上中与SRTBOT|Week 9（L15–L16）DP Part 1–2：SRTBOT 与经典序列 DP]] ｜ 下一篇：[[MIT6006-06-Week11-动态规划Part4与计算复杂度|Week 11（L18–L19）DP Part 4 与复杂性理论]] ｜ 阶段打卡：[phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md)
+> **优先级**：`[QR 高频重点]`（对照 RoadMap 仓库 `phase1_checklist.md` 第 6 周：区间 DP 与 LeetCode `516` / `312`；第 5 周已铺垫 PS7 状态设计）  
+> **系列导航**：[[MIT6006-00-学习导航与官方资源指南|总目录与资源指南]] ｜ 上一篇：[[MIT6006-04-Week09-动态规划上中与SRTBOT|Week 9（L15–L16）DP Part 1–2：SRTBOT 与经典序列 DP]] ｜ 下一篇：[[MIT6006-06-Week11-动态规划Part4与计算复杂度|Week 11（L18–L19）DP Part 4 与复杂性理论]] ｜ 阶段打卡：`phase1_checklist.md`（RoadMap 仓库）
 
 > [!example] ✍️ 闭卷检测
 > 第一次读之前可当预测题，复习时先不往下看，闭卷作答再点链接对照正文：
@@ -356,7 +356,7 @@ def max_parenthesization(nums: list[int], ops: list[str]) -> tuple[int, str]:
 
 #### 4. LeetCode 区间 DP 双核映射（`516` 与 `312`）
 
-对照 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 6 周与第 3 节模块 E：
+对照 `phase1_checklist.md`（RoadMap 仓库）第 6 周与第 3 节模块 E：
 
 1. **`LC 516` 最长回文子序列（Longest Palindromic Subsequence）**：
    - **SRTBOT**：定义 $dp(i, j)$ 为闭区间 `s[i..j]` 内的最长回文子序列长度（$0 \le i \le j < n$）。
@@ -414,7 +414,7 @@ def max_coins(nums: list[int]) -> int:
 
 > [!TIP]
 > **首读停步线（First-Read Checkpoint｜Day 1 vs Day 2 拆分建议）**  
-> 对照 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 6 周节奏，如果今天是第一天集中攻克 L17：只要把上方的 **Day 1 核心（2.1 子问题扩展总原则 + 2.2 `Floyd-Warshall` $O(\lvert V \rvert^3)$ 顶点前缀推导与原地覆盖证明 + 2.3 算术加括号 $\max/\min$ 双状态与 `LC 516` / `LC 312`）** 独立敲通并过一遍 3.1 陷阱清单第 1–4 条、3.3 自检第 1–4 题，就可以在这里安全停步，明日再切入 **Day 2**！  
+> 对照 `phase1_checklist.md`（RoadMap 仓库）第 6 周节奏，如果今天是第一天集中攻克 L17：只要把上方的 **Day 1 核心（2.1 子问题扩展总原则 + 2.2 `Floyd-Warshall` $O(\lvert V \rvert^3)$ 顶点前缀推导与原地覆盖证明 + 2.3 算术加括号 $\max/\min$ 双状态与 `LC 516` / `LC 312`）** 独立敲通并过一遍 3.1 陷阱清单第 1–4 条、3.3 自检第 1–4 题，就可以在这里安全停步，明日再切入 **Day 2**！  
 > 下方 **2.4（钢琴指法 $O(nF^2)$ 与 R17 和弦/多阶高维状态扩展思维）**、**3.3 第 5 题** 以及 **Part 4（`Quiz 2` 与 `Problem Set 7` 建模演练）** 留待 Day 2 精学与练习时一并推进。
 
 ---
@@ -585,7 +585,7 @@ def piano_fingering(
 > [!WARNING]
 > **防剧透隔离警告（Week 10 专属日程提醒）**
 > 1. **日程提醒**：根据 MIT 6.006 Spring 2020 官方教学安排，**Week 10 没有 Problem Session（No Problem Sessions）**，本周的独立练习与考核材料为 **`Quiz 2`** 与 **`Problem Set 7`**。
-> 2. **独立作答红线**：请务必先在**合书、不看任何提示**的情况下限时模拟 `Quiz 2` 历年/对应模块训练，并按 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 要求从 `Problem Set 7` 中挑选 **2 道状态设计建模题**在草稿纸上独立试推（单题思考不超过 30 分钟；卡壳后再按顺序逐层点开下方折叠提示）。
+> 2. **独立作答红线**：请务必先在**合书、不看任何提示**的情况下限时模拟 `Quiz 2` 历年/对应模块训练，并按 `phase1_checklist.md`（RoadMap 仓库）要求从 `Problem Set 7` 中挑选 **2 道状态设计建模题**在草稿纸上独立试推（单题思考不超过 30 分钟；卡壳后再按顺序逐层点开下方折叠提示）。
 > 3. **禁止跳过**：下方全部引导严格折叠在三个递进层级中；未自行纸推前**切勿直接点开 Level 2 / Level 3**。
 
 > [!question]- Level 1：苏格拉底式诊断提问（Quiz 2 与 PS7 卡壳自检，不给模型提示）

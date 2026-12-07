@@ -18,7 +18,7 @@ last_reviewed:
 
 # 02｜Week 7：Bellman-Ford 算法、分层 DAG 展开与负权环完整传播（L12 & R12）
 
-> **OCW 周次**：Week 7（对应 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 3 周核心任务）  
+> **OCW 周次**：Week 7（对应 RoadMap 仓库 `phase1_checklist.md` 第 3 周核心任务）  
 > **讲次**：Lecture 12 & Recitation 12（Bellman-Ford）  
 > **优先级**：`[QR 高频重点]`（单源最短路通用底座 + 步数限制 DP + 套汇/负环检测原型）  
 > **前后衔接**：总导航 [[MIT6006-00-学习导航与官方资源指南|00_README_roadmap_and_resources.md]] ｜ 上一篇 [[MIT6006-01-Week06-DFS与带权DAG最短路|01_week06_L10_L11_dfs_weighted_sp.md]] ｜ 下一篇 [[MIT6006-03-Week08-Dijkstra与Johnson全源最短路|03_week08_L13_L14_dijkstra_johnson.md]]  
@@ -80,7 +80,7 @@ flowchart TD
 
 ## Part 2：Lecture 12 & Recitation 12 核心概念、零跳步证明与 Python 实现
 
-> **本节严格防剧透**：本节所有证明、模板与例题均来自 L12/R12 正课理论、通用金融套汇建模与 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 指定的公开 LeetCode 题（`787`、`399`），绝不泄露本周 Problem Session / Quiz / Problem Set 原题内容。
+> **本节严格防剧透**：本节所有证明、模板与例题均来自 L12/R12 正课理论、通用金融套汇建模与 `phase1_checklist.md`（RoadMap 仓库）指定的公开 LeetCode 题（`787`、`399`），绝不泄露本周 Problem Session / Quiz / Problem Set 原题内容。
 
 ### 2.1 动机与核心直觉：为什么带环一般图不能直接用 DAG Relaxation？
 
@@ -192,7 +192,8 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 
 下面分三步给出完整的零跳步证明——**既证明不漏检任何一个负环，又证明仅标记 $W$ 远远不够、必须从 $W$ 做 BFS/DFS 传播 $-\infty$！**
 
-##### 第一步（充要性左向）：第 $\lvert V \rvert$ 轮只要有 Witness，必可达负权环且 $\delta(s, w^*) = -\infty$
+**第一步（充要性左向）：第 $\lvert V \rvert$ 轮只要有 Witness，必可达负权环且 $\delta(s, w^*) = -\infty$**
+
 > **命题 2.4a**：若顶点 $w^* \in W$（即在第 $\lvert V \rvert$ 轮中 `d[w*]` 发生严格下降），则必存在一个从 $s$ 可达的负权环 $C$，且 $C$ 可达 $w^*$，从而 $\delta(s, w^*) = -\infty$。
 
 **证明**
@@ -203,7 +204,8 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
    $$\delta_{\lvert V \rvert - 1}(s, w^*) \le w(P_0) \le w(P) = d_{\text{new}}[w^*] < \delta_{\lvert V \rvert - 1}(s, w^*)$$
    矛盾！因此游走 $P$ 上**至少包含一个负权环** $C$（且 $C$ 位于从 $s$ 到 $w^*$ 的路径上，即 $s \leadsto C \leadsto w^*$），故 $\delta(s, w^*) = -\infty$。证毕！
 
-##### 第二步（充要性右向）：每个从 $s$ 可达的负权环，必在第 $\lvert V \rvert$ 轮产生至少一个 Witness
+**第二步（充要性右向）：每个从 $s$ 可达的负权环，必在第 $\lvert V \rvert$ 轮产生至少一个 Witness**
+
 > **命题 2.4b**：设 $C = \langle v_0, v_1, \dots, v_{m-1}, v_m=v_0 \rangle$ 是任一个从 $s$ 可达的负权环（$w(C) = \sum_{i=1}^{m} w(v_{i-1}, v_i) < 0$）。则**至少有一个顶点 $v_i \in C$ 必定进入 Witness 集合** $W$（即在第 $\lvert V \rvert$ 轮距离严格下降）。
 
 > **证明直觉先导**：为什么负权环不可能在所有边上都“躲过”第 $\lvert V \rvert$ 轮的松弛检查？试想如果环上每条边 $(v_{i-1}, v_i)$ 都不再触发松弛，就等价于每一步的净权差 $d[v_i] - d[v_{i-1}]$ 都不超过边权 $w(v_{i-1}, v_i)$；一旦沿整个闭环累加，所有顶点估值会像势能差一样首尾相消归零——与“绕环一圈总权和为负”直接打架！
@@ -219,7 +221,8 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
    $$0 \le w(C) < 0$$
    矛盾！故必至少存在一个顶点 $v_i \in C$ 在第 $\lvert V \rvert$ 轮发生松弛并进入 $W$。证毕！
 
-##### 第三步（关键推论）：为什么必须从 Witness 集合 $W$ 出发做 BFS/DFS 传播 $-\infty$？
+**第三步（关键推论）：为什么必须从 Witness 集合 $W$ 出发做 BFS/DFS 传播 $-\infty$？**
+
 初学者最常犯的致命误区是：“只把在第 $\lvert V \rvert$ 轮掉值的 Witness $w^* \in W$ 设为 $-\infty$ 就完事了”。**这是错的！** 因为从负环出发经过若干条正权或常规路径的下游顶点，在第 $\lvert V \rvert$ 轮可能暂时没有变得比已有的直连捷径更短（详见 Part 3 反例 1），导致它们根本不在 $W$ 中，但它们的真实最短路依然是 $-\infty$！
 
 > **定理 2.4c（全图 $-\infty$ 精确刻画定理）**：设 $W$ 为第 $\lvert V \rvert$ 轮收集到的全部 Witness 集合。对原图 $G$ 中的任意顶点 $u \in V$：
@@ -231,7 +234,8 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 
 > **实战落地**：因此，第 $\lvert V \rvert$ 轮结束后只需将所有 $w^* \in W$ 一起放入队列，在原图 $G$ 上跑一次标准多源 BFS（或 DFS），将所有访问到的顶点统一置为 `float("-inf")`，就能在 $O(\lvert V \rvert + \lvert E \rvert)$ 时间内**不重不漏**地标出全图每一个 $\delta(s, u) = -\infty$ 的顶点！
 
-##### 第四步（附赠核心证明）：如何用 `parent` 指针从 Witness 还原出一条真正的负权环？
+**第四步（附赠核心证明）：如何用 `parent` 指针从 Witness 还原出一条真正的负权环？**
+
 > **证明直觉先导**：多轮异步松弛期间各点的 `d` 值反复下降，`parent` 指针一直在动态改写，凭什么回溯落入的环一定不是正权环或零权环？破局关键在于盯住环上**时间顺序最后一次被改写**的那条 `parent` 边：它写入瞬间的严格下降条件与其余已冻结边的历史不等式相加，恰好再现一次“全环 `d` 值精确对消”！
 
 如果在第 $\lvert V \rvert$ 轮同时更新了 `parent[v] = u`，那么任取一个 Witness $w^* \in W$，从 $w^*$ 出发沿着 `parent` 反向回溯 **$\lvert V \rvert$** 步：
@@ -254,7 +258,7 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 > [!TIP]
 > **首读停步线（First-Read Checkpoint｜Day-1 vs Day-2 节奏切分）**
 > - **Day-1 核心掌握线（读到这里可以先停笔！）**：能够合书口述“为什么带环图破坏拓扑序 $\to$ 如何展开成 $(\lvert V \rvert+1)$ 层 DAG $G'$ 并压缩为一维数组 $\to$ 原地更新 vs `prev_d` 快照的本质区别 $\to$ 归纳法证明 $\lvert V \rvert - 1$ 轮收敛以及第 $\lvert V \rvert$ 轮 Witness 存在后为何必须做 BFS 传播 $-\infty$”，即已拿下 L12 的 80% 核心理论！
-> - **Day-2 代码与实战延伸（继续攻克 2.4 节）**：下一次学习再深入 `parent` 抽环证明的“最后更新边对消”细节、敲通完整 Python 模板、$-\ln R$ 套利建图以及完成 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 3 周指定题 `LC 787`、`LC 399`。
+> - **Day-2 代码与实战延伸（继续攻克 2.4 节）**：下一次学习再深入 `parent` 抽环证明的“最后更新边对消”细节、敲通完整 Python 模板、$-\ln R$ 套利建图以及完成 `phase1_checklist.md`（RoadMap 仓库）第 3 周指定题 `LC 787`、`LC 399`。
 
 ---
 
@@ -545,13 +549,13 @@ def calcEquation(equations: list[list[str]], values: list[float], queries: list[
 > 2. **`Problem Session 6`**：Week 7 正课配套习题（`6-1 Topological Training`、`6-2 Never Return`、`6-3 DigBuild`）；
 > 3. **`Quiz 1`**：覆盖前 6 周核心内容（渐近复杂度与递归式、排序、基础数据结构设计与增广、图遍历基础）。
 >
-> **严格执行 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 红线**：未在草稿纸上独立思考、建图或限时作答 **20–30 分钟**前，**严禁点开下方折叠框**！每次卡壳只允许先点开 **Level 1**，合上笔记自行推进后再决定是否展开下一级。
+> **严格执行 `phase1_checklist.md`（RoadMap 仓库）红线**：未在草稿纸上独立思考、建图或限时作答 **20–30 分钟**前，**严禁点开下方折叠框**！每次卡壳只允许先点开 **Level 1**，合上笔记自行推进后再决定是否展开下一级。
 
 ---
 
 ### 一、Problem Set 5（精选 2 道算法建模题思路引导｜对齐红线“作业绝不全写”）
 
-> 按照 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 建议，PS5 不必陷入繁琐手工描边（Graph Practice 简单过一遍邻接矩阵/邻接表手画树即可），重点挑出 **冲突分组建模题** 与 **滑块推盘最少步数题** 两道核心建模题精做。
+> 按照 `phase1_checklist.md`（RoadMap 仓库）建议，PS5 不必陷入繁琐手工描边（Graph Practice 简单过一遍邻接矩阵/邻接表手画树即可），重点挑出 **冲突分组建模题** 与 **滑块推盘最少步数题** 两道核心建模题精做。
 
 > [!question]- Level 1：破冰方向提示（苏格拉底追问，零算法名称与代码剧透）
 > 1. **冲突分组建模题（如不兼容关系拆两组）**：如果去枚举所有成员的组别分配，情况数会指数爆炸。试着换个问法：只盯着“哪两个人绝不能分在同一组”的互斥约束，这个约束网络长什么样？当你先强制确定好其中任意一个人的归属后，所有与他直接冲突的人还有选择的余地吗？什么时候会彻底矛盾无解？

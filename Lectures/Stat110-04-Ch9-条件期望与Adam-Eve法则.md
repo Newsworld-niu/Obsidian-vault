@@ -20,7 +20,7 @@ last_reviewed:
 
 > **教材章节**：Blitzstein & Hwang *Introduction to Probability* (2nd ed.) Ch 9（Conditional Expectation）  
 > **对应 YouTube 讲次**：Lecture 25 后半 – Lecture 27  
-> **对应 `phase1_checklist.md` 周次**：第 3 周（12.02–12.08，全课程最高频核心章节；对接 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 3 周及自检第 4、5 项）  
+> **对应 `phase1_checklist.md` 周次**：第 3 周（12.02–12.08，全课程最高频核心章节；对接 RoadMap 仓库 `phase1_checklist.md` 第 3 周及自检第 4、5 项）  
 > **核心定位**：完成从“把条件期望当成数字”到“把 $E[Y \mid X]$ 当作关于 $X$ 的随机变量”的思维跃迁——用**一步分析法**打穿硬币等待时间（`HH=6` vs `HT=4`）与双信封悖论，零跳步拿下**条件期望六大核心性质与 $L^2$ 正交投影**，并熟练运用 **Adam's Law 与 Eve's Law** 拆解总方差与复合随机和。
 
 > [!example] ✍️ 闭卷检测
@@ -101,7 +101,7 @@ flowchart TD
 
 ### 2.2 `[高频重点]` 一步分析法（First-Step Analysis）与双信封悖论（Ch 9.1–9.2）
 
-> **对齐打卡红线**：本节精准覆盖 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 3 周核心及第四节第 5 项自检——“能列出状态方程算出均匀硬币连续抛出 `HH`（期望 6 次）与 `HT`（期望 4 次）为什么期望步数不同，并讲清直觉。”
+> **对齐打卡红线**：本节精准覆盖 `phase1_checklist.md`（RoadMap 仓库）第 3 周核心及第四节第 5 项自检——“能列出状态方程算出均匀硬币连续抛出 `HH`（期望 6 次）与 `HT`（期望 4 次）为什么期望步数不同，并讲清直觉。”
 
 #### 一、一步分析法核心思想
 在重复随机试验（如抛硬币匹配模式、随机游走吸收、排队等待）中，如果从头硬算第 $k$ 步恰好停止的概率分布 $P(N=k)$ 再求 $\sum k P(N=k)$，往往需要极其复杂的组合计数或生成函数。**一步分析法**的哲学是：
@@ -114,7 +114,8 @@ flowchart TD
 
 设独立重复抛掷均匀硬币，每次正面 `H` 与反面 `T` 概率各为 $1/2$（下面也同时给出一般正面概率 $p \in (0,1),\ q=1-p$ 的检验）。记 $N_{HH}$ 为首次出现连续两次正面 `HH` 的总抛掷次数，$N_{HT}$ 为首次出现连续 `HT` 的总抛掷次数。
 
-##### 情况 A：计算 `HH` 的期望等待次数 $E[N_{HH}]$
+**情况 A：计算 `HH` 的期望等待次数 $E[N_{HH}]$**
+
 1. **确认有限性**：把抛掷过程每 2 次切成互不重叠的独立块 $(1,2),(3,4),\dots$，每块恰好出现 `HH` 的概率为 $1/4$，所以 $N_{HH}$ 不超过“直到某块出 `HH` 的块数 $\times 2$”，其期望被 $2 \times \frac{1}{1/4} = 8 < \infty$ 严格控制，故方程移项合法！
 2. **定义状态与未知数**：
    - 状态 $0$（初始态，或上一步刚抛出 `T`，当前没有任何连续 `H` 前缀）：设还需期望步数为 $e_0 = E[N_{HH}]$；
@@ -135,7 +136,8 @@ flowchart TD
    $$\frac{1}{4} e_0 = \frac{3}{2} \implies e_0 = 6 \qquad (\text{同时回代得 } e_H = 1 + 3 = 4)$$
    *(注：若是正面概率为 $p$、$q=1-p$ 的偏心硬币，方程为 $e_0 = 1 + q e_0 + p e_H$ 与 $e_H = 1 + q e_0$，解得 $p e_0 = 1 + p + pq e_0 \implies p(1-q)e_0 = p^2 e_0 = 1 + p \implies E[N_{HH}] = \frac{1+p}{p^2}$，代入 $p=1/2$ 得 $\frac{3/2}{1/4} = 6$！)*
 
-##### 情况 B：计算 `HT` 的期望等待次数 $E[N_{HT}]$
+**情况 B：计算 `HT` 的期望等待次数 $E[N_{HT}]$**
+
 1. **确认有限性**：同理两步块中出 `HT` 概率为 $1/4$，期望必有限（$\le 8$）。
 2. **定义状态与未知数**：
    - 状态 $0$（初始态，尚未拿到开启序列的 `H`）：设还需期望步数为 $m_0 = E[N_{HT}]$；
@@ -156,13 +158,15 @@ flowchart TD
    $$m_0 = 1 + \frac{1}{2} m_0 + \frac{1}{2}\cdot 2 = 2 + \frac{1}{2} m_0 \implies \frac{1}{2} m_0 = 2 \implies m_0 = 4$$
    *(注：若是正面概率为 $p$ 的偏心硬币，方程为 $m_H = 1 + p m_H \implies m_H = \frac{1}{q}$，代入 $m_0 = 1 + q m_0 + p\cdot\frac{1}{q} \implies p m_0 = \frac{1}{q} \implies E[N_{HT}] = \frac{1}{pq}$，代入 $p=q=1/2$ 恰好得 $4$！)*
 
-##### 深度拆解直觉：为什么 `HH` 要 6 次而 `HT` 只要 4 次？
+**深度拆解直觉：为什么 `HH` 要 6 次而 `HT` 只要 4 次？**
+
 1. **打破“所有长度为 2 的模式概率都是 1/4 所以等待都是 4”的错觉**：在大量独立重复抛掷的长序列里，`HH` 与 `HT` 出现的平均频率确实都是 $1/4$（所以连续 2 步块法里两者的期望间隔在某种意义下都和 4 有关——注意在 `HH` 序列里一旦出现 `HHH`，两个 `HH` 是**重叠抱团出现**的，每隔一团中间隔得特别远，拉高了首次等待均值，却保持了长期总出现密度 1/4 不变！）。
 2. **进度清零 vs 进度继承（状态机自环机制）**：
    - 算 `HT` 等价于先等**第 1 个 `H`**（首达几何分布 $E[\text{FS}(1/2)] = 2$ 次），拿到 `H` 后再从头独立等**第 1 个 `T`**（无论中间出多少个 `H` 都无所谓，只需等下一个 `T`，又是 $E[\text{FS}(1/2)] = 2$ 次），两段相加恰好 $2 + 2 = 4$ 次！
    - 算 `HH` 时，好不容易花了 2 次等到第 1 个 `H`，接下来有 $1/2$ 的概率抛出 `T`，这一步直接把你打回原点 $0$，前面那枚 `H` 彻底白抛了，不得不重新花 $e_0$ 步来过！正是这个“惩罚性清零返回原点”，让总期望从 $4$ 跳涨到 $6$！
 
-##### 脱稿口述框架与面试追问角度
+**脱稿口述框架与面试追问角度**
+
 - **60 秒脱稿口述模板**：
   > “虽然公平硬币连抛两次出 `HH` 和 `HT` 的概率都是 $1/4$，但首次等待时间不是 $4$ 和 $4$，而是 $6$ 和 $4$。因为设初始态期望为 $e_0$、拿到一个 `H` 后的状态期望为 $e_H$：对 `HT`，拿到 `H` 后若再出 `T` 就结束，若再出 `H` 进度不清零仍停在 $H$（相当于先后独立等一个 `H` 再等一个 `T`），方程 $m_H = 1 + \frac{1}{2}m_H \implies m_H=2$，总期望 $4$；对 `HH`，拿到 `H` 后若出 `T` 则整个前缀作废退回 $0$，方程变成 $e_H = 1 + \frac{1}{2}e_0$ 与 $e_0 = 1 + \frac{1}{2}e_0 + \frac{1}{2}e_H$，解得 $e_0 = 6$。用频率不变直觉验证：`HH` 会以 `HHH` 形式抱团连着出现，团内间距短、团间首次等待就必须更长。”
 - **面试追问 1**：如果要等**连续 $k$ 个正面**（如 `HHH`）期望抛几次？
@@ -175,14 +179,15 @@ flowchart TD
 
 #### 三、经典悖论剖析：Two Envelopes Paradox（双信封悖论）
 
-##### 1. 悖论陈述
+**1. 悖论陈述**
+
 桌上有两个外观相同的信封，分别装有 $W$ 美元和 $2W$ 美元（$W > 0$ 是某个未知的随机正金额）。你随机等概率选一个打开，看到里面的金额为 $X = x$ 美元，另一个未打开信封里的金额记为 $Y$ 美元。有人给出如下“看似无懈可击的期望计算”：
 - 你打开的信封有一半概率是较小的那个（此时 $Y = 2x$），有一半概率是较大的那个（此时 $Y = x/2$）；
 - 于是换信封的期望收益为：
   $$E[Y \mid X = x] \stackrel{\text{?}}{=} \frac{1}{2}(2x) + \frac{1}{2}\left(\frac{x}{2}\right) = \frac{5}{4}x > x$$
 - 既然对**任何**观测值 $x$ 换信封都平均多赚 25%，甚至不用打开看金额就直接把手里信封换成另一个也稳赚 25%——可两封信封完全对称，换完之后还能按同样逻辑再换回来，显然彻底荒谬！
 
-##### 2. 彻底剖析到底错在哪（两大核心数学漏洞）
+**2. 彻底剖析到底错在哪（两大核心数学漏洞）**
 
 1. **核心漏洞一：把“无条件先验概率 $1/2$”偷换成了“给定 $X=x$ 后的条件概率 $P(Y=2x \mid X=x)$”！**
    - 设事件 $S$ 表示“你选到了较小的那个信封（$X=W,\ Y=2W$）”。在**打开信封之前**，确实有 $P(S) = P(S^c) = \frac{1}{2}$。
@@ -231,7 +236,8 @@ $$g(x) = E[Y \mid X = x] := \begin{cases} \displaystyle\sum_{y} y\, P(Y = y \mid
 
 以下默认各随机变量满足绝对可积条件（性质 1–4、6 要求 $E[|Y|], E[|Z|], E[|h(X)Y|] < \infty$；性质 5 要求二阶矩有限 $E[Y^2], E[h(X)^2] < \infty$）。证明同时覆盖离散/连续本质。
 
-##### 性质 1：线性性（Linearity）
+**性质 1：线性性（Linearity）**
+
 对任意常数 $a, b \in \mathbb{R}$：
 
 $$E[aY + bZ \mid X] = aE[Y \mid X] + bE[Z \mid X]$$
@@ -240,7 +246,8 @@ $$E[aY + bZ \mid X] = aE[Y \mid X] + bE[Z \mid X]$$
   $$E[aY + bZ \mid X = x] = a E[Y \mid X = x] + b E[Z \mid X = x]$$
   把具体实现值 $x$ 替换回随机变量 $X$，等式两边作为 $X$ 的函数依然逐点相等（a.s.），故 $E[aY + bZ \mid X] = aE[Y \mid X] + bE[Z \mid X]$。
 
-##### 性质 2：提已知量（Taking Out What Is Known）
+**性质 2：提已知量（Taking Out What Is Known）**
+
 对任意实值函数 $h$（使 $E[|h(X)Y|] < \infty$）：
 
 $$E[h(X) Y \mid X] = h(X) E[Y \mid X]$$
@@ -251,7 +258,8 @@ $$E[h(X) Y \mid X] = h(X) E[Y \mid X]$$
   再将 $x$ 替换为随机变量 $X$，立得 $E[h(X) Y \mid X] = h(X) E[Y \mid X]$！
 - **特别推论**：取 $Y \equiv 1$，立刻得到 $E[h(X) \mid X] = h(X)$（特别地 $E[X \mid X] = X$）。
 
-##### 性质 3：独立性消去条件（Independence Drops the Conditioning）
+**性质 3：独立性消去条件（Independence Drops the Conditioning）**
+
 若 $X$ 与 $Y$ 相互独立，则：
 
 $$E[Y \mid X] = E[Y]$$
@@ -261,7 +269,8 @@ $$E[Y \mid X] = E[Y]$$
   $$g(x) = E[Y \mid X = x] = \int_{-\infty}^{\infty} y \, f_{Y \mid X}(y \mid x)\,dy = \int_{-\infty}^{\infty} y \, f_Y(y)\,dy = E[Y]$$
   函数 $g(x)$ 恒等于常数 $E[Y]$，于是 $E[Y \mid X] = g(X) \equiv E[Y]$。
 
-##### 性质 4：Adam's Law（全期望法则 / 重期望法则）与塔性质（Tower Property）
+**性质 4：Adam's Law（全期望法则 / 重期望法则）与塔性质（Tower Property）**
+
 - **基本形态（Adam's Law）**：$E\big[E[Y \mid X]\big] = E[Y]$；
 - **进阶形态（塔性质 Tower Property）**：对任意三个随机变量 $(X, Y, Z)$，有：
   $$E\big[E[Y \mid X, Z] \mid X\big] = E[Y \mid X]$$
@@ -286,7 +295,8 @@ $$E[Y \mid X] = E[Y]$$
      $$= \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} \frac{f_{X,Y,Z}(x,y,z)}{f_X(x)}\,dz\right) dy = \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} f_{Y,Z \mid X}(y, z \mid x)\,dz\right) dy = \int_{-\infty}^{\infty} y \, f_{Y \mid X}(y \mid x)\,dy = E[Y \mid X = x]$$
      将 $x$ 换回随机变量 $X$，即证 $E[E[Y \mid X, Z] \mid X] = E[Y \mid X]$！
 
-##### 性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）
+**性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）**
+
 假设 $E[Y^2] < \infty$（即 $Y \in L^2$ 空间）。如果我们只能观测到信息 $X$，试图构造一个函数 $g(X)$ 来尽可能精准地预测未知量 $Y$，并以**均方误差（Mean Squared Error, MSE）** $E\big[(Y - g(X))^2\big]$ 作为损失函数，谁是最优预测器？答案正是条件期望 $E[Y \mid X]$！
 
 1. **正交性引理**：预测残差 $\varepsilon := Y - E[Y \mid X]$ 不仅均值为 $0$，而且与**任何**只依赖于 $X$ 的（平方可积）函数 $h(X)$ 都**正交（内积 $E[\varepsilon h(X)] = 0$）且不相关（$\operatorname{Cov}(\varepsilon, h(X)) = 0$）**！
@@ -316,7 +326,8 @@ $$E[Y \mid X] = E[Y]$$
 - **几何图像与机器学习直觉**：把一切二阶矩有限的随机变量想象成希尔伯特空间 $L^2$ 中的向量，定义内积 $\langle U, V \rangle = E[UV]$、长度平方 $\|U\|^2 = E[U^2]$。所有只依赖于 $X$ 的函数 $\{g(X)\}$ 组成一个闭线性子空间 $\mathcal{M}_X$。求最小化 $\|Y - g(X)\|^2$ 的 $g(X)$，就是在找 $\mathcal{M}_X$ 上离向量 $Y$ **距离最近的点**——根据欧几里得几何，从点 $Y$ 向子空间 $\mathcal{M}_X$ 作**垂线**得到的垂足 $E[Y\mid X]$ 距离最短，而“残差向量 $Y - E[Y\mid X]$ 垂直于子空间内所有向量 $h(X)$”正是内积等于 $0$ 的几何必然！
   *(对比 Ch 6：如果什么条件都没有，$X$ 退化为常数，此时最优均方预测就是垂足 $E[Y]$；如果强行把函数 $g(X)$ 限制在仿射直线 $a + bX$ 里面做投影，得到的是线性回归 OLS / BLP；而不做任何函数形式限制在全体 $g(X)$ 里投影，就得到一般非线性最优预测 $E[Y \mid X]$！)*
 
-##### 性质 6：对称性（Symmetry）
+**性质 6：对称性（Symmetry）**
+
 设 $X_1, X_2, \dots, X_n$ 相互独立同分布（实际上只需联合分布关于下标对称可交换即可，且 $E[|X_1|]<\infty$），令 $S_n = \sum_{i=1}^n X_i$，则对任意 $j \in \{1, \dots, n\}$：
 
 $$E[X_j \mid S_n] = \frac{S_n}{n} = \bar{X}_n$$
@@ -330,7 +341,8 @@ $$E[X_j \mid S_n] = \frac{S_n}{n} = \bar{X}_n$$
 
 #### 3. 经典母题（条件期望六大性质综合实战）
 
-##### 母题 A：两阶段混合贝叶斯与 Adam's Law 交叉验算
+**母题 A：两阶段混合贝叶斯与 Adam's Law 交叉验算**
+
 设 $X \sim \text{Expo}(1)$，给定 $X = x$ 时 $Y \mid (X=x) \sim \text{Pois}(x)$。求 $E[Y]$、$E[Y^2]$ 以及已知 $Y=k$ 时对 $X$ 的最优均方预测 $E[X \mid Y=k]$。
 - **解**：
   1. 写出作为 $X$ 的随机变量条件期望与条件二阶矩：给定 $X=x$，泊松分布均值和方差都是 $x$，故 $E[Y \mid X] = X$，$\operatorname{Var}(Y \mid X) = X$，进而 $E[Y^2 \mid X] = \operatorname{Var}(Y \mid X) + (E[Y \mid X])^2 = X + X^2$。
@@ -344,7 +356,8 @@ $$E[X_j \mid S_n] = \frac{S_n}{n} = \bar{X}_n$$
      故 $E[X \mid Y=k] = \frac{k+1}{2}$，即 $E[X \mid Y] = \frac{Y+1}{2}$！
   4. **用 Adam's Law 交叉检验**：$E[E[X \mid Y]] = E\left[\frac{Y+1}{2}\right] = \frac{E[Y]+1}{2} = \frac{1+1}{2} = 1 = E[X]$，严丝合缝！
 
-##### 母题 B：正交残差分解与对称性求条件二阶矩
+**母题 B：正交残差分解与对称性求条件二阶矩**
+
 设 $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$，记 $S = \sum_{i=1}^n X_i$。求 $E[X_1^2 \mid S]$（检验与对称性结合）。
 - **解**：注意 $X_1$ 不能直接说和 $S$ 独立，也不能简单把 $E[X_1^2 \mid S]$ 写成 $(E[X_1 \mid S])^2$（**大忌！**），我们要用**正交残差分解**！
   令 $R_1 := X_1 - E[X_1 \mid S] = X_1 - \frac{S}{n}$。由于 $(X_1, \dots, X_n)$ 联合正态，$(R_1, S)$ 是其线性变换故仍联合正态；计算协方差：
@@ -387,7 +400,8 @@ $$\operatorname{Var}(Y) = E\big[\operatorname{Var}(Y \mid X)\big] + \operatornam
 
 #### 3. 不跳步完整推导（双路径证明）
 
-##### 推导路径一：条件方差定义展开 + Adam's Law（代数零跳步）
+**推导路径一：条件方差定义展开 + Adam's Law（代数零跳步）**
+
 1. 展开公式右边第一项，利用条件方差等价式与期望线性性：
    $$E\big[\operatorname{Var}(Y \mid X)\big] = E\Big[E[Y^2 \mid X] - \big(E[Y \mid X]\big)^2\Big] = E\big[E[Y^2 \mid X]\big] - E\Big[\big(E[Y \mid X]\big)^2\Big]$$
    对 $E[E[Y^2 \mid X]]$ 应用 Adam's Law 得 $E[Y^2]$，因此：
@@ -401,7 +415,8 @@ $$\operatorname{Var}(Y) = E\big[\operatorname{Var}(Y \mid X)\big] + \operatornam
    $$= E[Y^2] - (E[Y])^2 = \operatorname{Var}(Y)$$
    证毕！
 
-##### 推导路径二：$L^2$ 正交勾股定理（几何与 ANOVA 一眼看透）
+**推导路径二：$L^2$ 正交勾股定理（几何与 ANOVA 一眼看透）**
+
 把总偏差 $Y - E[Y]$ 在 $E[Y \mid X]$ 处拆成两段：
 
 $$Y - E[Y] = \big(Y - E[Y \mid X]\big) + \big(E[Y \mid X] - E[Y]\big)$$
@@ -427,7 +442,7 @@ $$\operatorname{Var}(Y) = E\big[(Y - E[Y])^2\big] = E\big[(Y - E[Y\mid X])^2\big
 
 ### 2.5 `[高频重点]` 随机个独立同分布变量之和（Compound / Random Sum, Ch 9.5）
 
-> **对齐打卡红线**：本节精准覆盖 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 3 周核心及第四节第 4 项自检——“能准确默写 Eve's Law $\operatorname{Var}(Y) = E[\operatorname{Var}(Y \mid X)] + \operatorname{Var}(E[Y \mid X])$，并算对‘随机个数 $N$ 个独立同分布变量之和 $\sum_{i=1}^N X_i$’的期望与方差。”
+> **对齐打卡红线**：本节精准覆盖 `phase1_checklist.md`（RoadMap 仓库）第 3 周核心及第四节第 4 项自检——“能准确默写 Eve's Law $\operatorname{Var}(Y) = E[\operatorname{Var}(Y \mid X)] + \operatorname{Var}(E[Y \mid X])$，并算对‘随机个数 $N$ 个独立同分布变量之和 $\sum_{i=1}^N X_i$’的期望与方差。”
 
 #### 1. 严格设定与核心适用前提
 设：
@@ -474,7 +489,8 @@ $$S := \sum_{i=1}^{N} X_i \qquad (\text{约定当 } N = 0 \text{ 时空和 } S =
 
 #### 4. 经典母题与双例验证
 
-##### 母题 A：商店单日营业额 / 保险索赔总额（复合泊松分布）
+**母题 A：商店单日营业额 / 保险索赔总额（复合泊松分布）**
+
 假设某商店每天光顾的顾客数 $N \sim \text{Pois}(\lambda)$，每位顾客的消费金额 $X_i \stackrel{\text{i.i.d.}}{\sim} (\mu, \sigma^2)$（$N$ 与 $\{X_i\}$ 独立）。求当日总营业额 $S = \sum_{i=1}^N X_i$ 的期望与方差。
 - **解**：利用 $E[N] = \lambda,\ \operatorname{Var}(N) = \lambda$，直接代入公式：
   $$E[S] = \lambda \mu$$
@@ -483,7 +499,8 @@ $$S := \sum_{i=1}^{N} X_i \qquad (\text{约定当 } N = 0 \text{ 时空和 } S =
   $$E[S] = \lambda p, \qquad \operatorname{Var}(S) = \lambda\big(p(1-p)\big) + \lambda p^2 = \lambda p(1 - p + p) = \lambda p$$
   严丝合缝！
 
-##### 母题 B：先掷骰子定次数 $N$，再掷 $N$ 颗骰子求总点数 $S$
+**母题 B：先掷骰子定次数 $N$，再掷 $N$ 颗骰子求总点数 $S$**
+
 设先独立掷一颗均匀 6 面骰子，所得点数记为 $N \in \{1,\dots,6\}$；然后再独立掷 $N$ 颗均匀 6 面骰子，点数分别记为 $X_1,\dots,X_N$，求总点数 $S = \sum_{i=1}^N X_i$ 的期望与方差。
 - **解**：单颗均匀骰子的均值与方差为：
   $$E[N] = E[X] = \frac{1+6}{2} = \frac{7}{2}, \qquad E[X^2] = \frac{1^2+2^2+3^2+4^2+5^2+6^2}{6} = \frac{91}{6}$$

@@ -21,7 +21,7 @@ last_reviewed:
 
 > **OCW 周次**：Week 8（MIT 6.006 *Introduction to Algorithms*, Spring 2020）  
 > **对应讲次**：Lecture 13 & Recitation 13（Dijkstra 算法）｜Lecture 14 & Recitation 14（APSP & Johnson 算法）  
-> **课程定位与优先级**：L13 **`[QR 高频重点]`**（对齐 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 4 周核心任务）｜L14 **`[完整掌握/进阶选修]`**（清单允许初刷跳过以保主线，但本文仍按正课标准给出零跳步完整证明与代码实现，供彻底打通最短路体系及高阶面试深挖）  
+> **课程定位与优先级**：L13 **`[QR 高频重点]`**（对齐 RoadMap 仓库 `phase1_checklist.md` 第 4 周核心任务）｜L14 **`[完整掌握/进阶选修]`**（清单允许初刷跳过以保主线，但本文仍按正课标准给出零跳步完整证明与代码实现，供彻底打通最短路体系及高阶面试深挖）  
 > **关联导航与前置笔记**：总导航 [[MIT6006-00-学习导航与官方资源指南|00_README_roadmap_and_resources.md]] ｜ 上一篇 [[MIT6006-02-Week07-Bellman-Ford与负权环|02_week07_L12_bellman_ford.md]]  
 > **防剧透声明**：**Part 1–Part 3 为 100% 无剧透正课精讲与通用方法论**；本周 `Problem Session 7`、`Quiz 2 Review` 与 `Problem Set 6` 的建模引导全部隔离在文末 **Part 4** 的三级折叠框中。
 
@@ -257,7 +257,7 @@ def dijkstra(
 
 在面试中，Dijkstra 很少直接问“求两点最短路”，而是把边权和路径聚合运算伪装成**时间、概率或体力瓶颈**。关键永远在于：**验证广义增量是否单调非减（对应非负前提），从而保住贪心切割证明！**
 
-##### (1) `LC 743` 网络延迟时间（Network Delay Time）
+**(1) `LC 743` 网络延迟时间（Network Delay Time）**
 
 - **建模**：$n$ 个节点（编号 $1 \dots n$），有向边 `times[i] = (u, v, w)` 且 $w \ge 0$。从节点 `k` 发送信号，所有节点都收到信号的最短时间即 $\max_{1 \le v \le n} \delta(k, v)$；若有任一节点不可达（$+\infty$），返回 `-1`。
 
@@ -290,7 +290,7 @@ def network_delay_time(times: List[List[int]], n: int, k: int) -> int:
     return -1 if ans == INF else int(ans)
 ```
 
-##### (2) `LC 1514` 概率最大的路径（Path with Maximum Probability）
+**(2) `LC 1514` 概率最大的路径（Path with Maximum Probability）**
 
 - **建模与前提严格证明**：无向边附带成功概率 $p(u, v) \in [0, 1]$，目标是最大化路径边权**乘积** $\prod_{e \in P} p(e)$。
   忽略掉绝对走不通的 $p = 0$ 边，对其余边 $0 < p(e) \le 1$ 两边取负对数：
@@ -336,7 +336,7 @@ def max_probability(
     return 0.0
 ```
 
-##### (3) `LC 1631` 最小体力消耗路径（Path With Minimum Effort）
+**(3) `LC 1631` 最小体力消耗路径（Path With Minimum Effort）**
 
 - **建模与前提严格证明**：$R \times C$ 网格四连通移动，一条路径的代价不是高度差之和，而是**路径上单步最大落差**：$f(P) = \max_{e \in P} \lvert h(u) - h(v) \rvert$，求左上到右下的最小可能路径代价（Minimax Path）。
 - **为什么非加和目标依然满足 Dijkstra 贪心证明？**
@@ -376,7 +376,7 @@ def minimum_effort_path(heights: List[List[int]]) -> int:
 ---
 
 > [!TIP]
-> **首读停步线 B（L13 整讲验收线｜可先跳过 L14 选修，对齐 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第 4 周与红线 2）**  
+> **首读停步线 B（L13 整讲验收线｜可先跳过 L14 选修，对齐 RoadMap 仓库 `phase1_checklist.md` 第 4 周与红线 2）**  
 > **初刷阶段可直接在此停步！** 如果你当前正处于第 4 周学期主线（课业或面试时间紧），只要达到以下三条验收标准：  
 > 1. 能合书口述 L13 强归纳证明，并精准指出哪一步用到了 $w \ge 0$；  
 > 2. 能独立写出 Python `heapq` 懒惰删除模板并解释为何总复杂度不退化；  
@@ -385,7 +385,7 @@ def minimum_effort_path(heights: List[List[int]]) -> int:
 
 ### 2.2 `[完整掌握/进阶选修]` L14 & R14 全源最短路（APSP）与 Johnson 算法
 
-> **说明**：虽然 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 建议在时间紧张时略过 L14 与 PS6，但 Johnson 算法完美串联了 **L11 三角不等式 + L12 Bellman-Ford + L13 Dijkstra**，是 MIT 6.006 图论算法设计思维（重赋权归约 Reduction）的最高结晶。下面给出完整的零跳步推导与实现。
+> **说明**：虽然 `phase1_checklist.md`（RoadMap 仓库）建议在时间紧张时略过 L14 与 PS6，但 Johnson 算法完美串联了 **L11 三角不等式 + L12 Bellman-Ford + L13 Dijkstra**，是 MIT 6.006 图论算法设计思维（重赋权归约 Reduction）的最高结晶。下面给出完整的零跳步推导与实现。
 
 #### 1. APSP 问题与两大朴素基线
 
@@ -687,7 +687,7 @@ def johnson(
 > [!WARNING]
 > **防剧透停步警示（STOP BEFORE OPENING）**  
 > 本区仅用于 MIT 6.006 Spring 2020 Week 8 独立练习与复盘的启发式辅助，覆盖 **`Problem Session 7`**、**`Quiz 2 Review`** 与 **`Problem Set 6`**。  
-> **严格执行 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 30 分钟独立思考红线**：未在草稿纸上独立尝试建图、推导状态或编写代码满 **20–30 分钟** 前，**严禁点开下方折叠框**！卡壳时每次只允许先打开 **Level 1**，合上笔记自行推进后再决定是否查看下一级。
+> **严格执行 `phase1_checklist.md`（RoadMap 仓库）30 分钟独立思考红线**：未在草稿纸上独立尝试建图、推导状态或编写代码满 **20–30 分钟** 前，**严禁点开下方折叠框**！卡壳时每次只允许先打开 **Level 1**，合上笔记自行推进后再决定是否查看下一级。
 
 ---
 
@@ -751,7 +751,7 @@ def johnson(
 
 ### 三、`Problem Set 6` 建模引导（带权最短路进阶变形与全源视角）
 
-> **优先级提醒**：根据 [phase1_checklist.md](file:///Users/news/RoadMap/phase1_checklist.md) 第二条红线，学期中时间吃紧时**可跳过 PS6 与 L14 专注主线**；若你正在按全套零跳步标准攻克 PS6，请严格先独立纸推 30 分钟后再逐层点开下方引导。
+> **优先级提醒**：根据 `phase1_checklist.md`（RoadMap 仓库）第二条红线，学期中时间吃紧时**可跳过 PS6 与 L14 专注主线**；若你正在按全套零跳步标准攻克 PS6，请严格先独立纸推 30 分钟后再逐层点开下方引导。
 
 > [!question]- Level 1：破冰方向提示（Socratic 诊断追问——先独立思考 30 分钟再点开）
 > 1. 当题目看似存在“补贴/折扣/负权边”却要求比多次慢速松弛更高的效率时，先自问：这些负权能否被一组只依赖于顶点的“相对标高（偏移值）”一次性抵消成非负，同时不扭曲任意路径之间的胜负排序？
