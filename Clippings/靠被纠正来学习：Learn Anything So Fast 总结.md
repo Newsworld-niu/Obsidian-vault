@@ -1,7 +1,8 @@
 ---
 categories:
   - "[[Clippings]]"
-areas: []
+areas:
+  - "[[Learning]]"
 author:
   - msclz
 topics:

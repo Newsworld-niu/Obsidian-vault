@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[References]]"
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # Vault Style Guide
@@ -22,7 +22,7 @@ updated: 2026-11-29
 | Folder | Role | What goes here |
 | :--- | :--- | :--- |
 | `/`（根目录） | **我的思考与输出** | 原子概念（Concepts）、错题/刷题/Quiz 复盘（Problems）、思考碎片（Unique note） |
-| `Areas/` | **学科工作台** | `[[Algorithm]]`、`[[CS]]`、`[[Math]]`、`[[Scholar]]`、`[[Physics]]` |
+| `Areas/` | **学科工作台** | `[[Algorithm]]`、`[[CS]]`、`[[Math]]`、`[[Scholar]]`、`[[Physics]]`、`[[Learning]]`（学习方法） |
 | `Categories/` | **分类数据库入口** | `[[Courses]]`、`[[Lectures]]`、`[[Papers]]`、`[[Problems]]`、`[[Concepts]]`、`[[Books]]`、`[[References]]`、`[[Clippings]]` |
 | `Lectures/` | **成套课程讲义** | 扁平存放各门课的长讲义，靠 `course` + `order` 在 Base 中排序 |
 | `References/` | **外部客观实体** | 课程主页、书籍、论文精读卡、学者、公式速查表与词典 |
@@ -34,7 +34,7 @@ updated: 2026-11-29
 ## Standard Properties
 
 - `categories`：笔记类型（`"[[Papers]]"`, `"[[Lectures]]"`, `"[[Problems]]"`, `"[[Concepts]]"`, `"[[Courses]]"`, `"[[Books]]"`, `"[[References]]"`, `"[[Clippings]]"`）
-- `areas`：所属学科（`"[[Algorithm]]"`, `"[[CS]]"`, `"[[Math]]"`, `"[[Scholar]]"`, `"[[Physics]]"`）
+- `areas`：所属学科（`"[[Algorithm]]"`, `"[[CS]]"`, `"[[Math]]"`, `"[[Scholar]]"`, `"[[Physics]]"`, `"[[Learning]]"`）
 - `course`：关联课程实体（如 `"[[MIT 6.006]]"`, `"[[Harvard Stat 110]]"`）
 - `topics`：关联核心概念双链（如 `"[[Dynamic Programming]]"`, `"[[Information Theory]]"`）
 - `status`：进度状态（`to-read` / `reading` / `learning` / `review` / `mastered` / `done`）

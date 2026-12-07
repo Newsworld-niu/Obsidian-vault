@@ -4,12 +4,13 @@ categories:
 areas:
   - "[[Math]]"
   - "[[Algorithm]]"
+  - "[[Learning]]"
 topics:
   - "[[Study System]]"
   - "[[Prompt Engineering]]"
 status: done
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-07
 ---
 
 # 硬核数理 / CS 课程自学与复习：可复用防缩水提示词工程系统
