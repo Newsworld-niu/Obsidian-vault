@@ -1,20 +1,28 @@
 ---
 categories:
   - "[[Areas]]"
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 ## Courses
 
 ![[Courses.base#By Area]]
 
+## Lectures
+
+![[Lectures.base#By Area]]
+
 ## Problems & Reflections
 
 ![[Problems.base#By Area]]
 
-## Lectures
+## Concepts
 
-![[Lectures.base#By Area]]
+![[Concepts.base#By Area]]
+
+## Papers
+
+![[Papers.base#By Area]]
 
 ## Books & References
 
@@ -22,6 +30,6 @@ updated: 2026-11-29
 
 ![[References.base#By Area]]
 
-## Papers
+## Clippings
 
-![[Papers.base#By Area]]
+![[Clippings.base#By Area]]

@@ -8,9 +8,9 @@ updated: {{date}}
 
 ![[Courses.base#By Area]]
 
-## Papers
+## Lectures
 
-![[Papers.base#By Area]]
+![[Lectures.base#By Area]]
 
 ## Problems & Reflections
 
@@ -20,6 +20,16 @@ updated: {{date}}
 
 ![[Concepts.base#By Area]]
 
-## Lectures
+## Papers
 
-![[Lectures.base#By Area]]
+![[Papers.base#By Area]]
+
+## Books & References
+
+![[Books.base#By Area]]
+
+![[References.base#By Area]]
+
+## Clippings
+
+![[Clippings.base#By Area]]
