@@ -1,24 +1,72 @@
 {
   "recentFiles": [
     {
-      "basename": "CLRS (Introduction to Algorithms)",
-      "path": "References/CLRS (Introduction to Algorithms).md"
+      "basename": "LeetCode 787、399 最短路与图搜索错题反思",
+      "path": "LeetCode 787、399 最短路与图搜索错题反思.md"
     },
     {
       "basename": "Learning",
       "path": "Areas/Learning.md"
     },
     {
-      "basename": "CS",
-      "path": "Areas/CS.md"
+      "basename": "Math",
+      "path": "Areas/Math.md"
+    },
+    {
+      "basename": "Scholar",
+      "path": "Areas/Scholar.md"
+    },
+    {
+      "basename": "References",
+      "path": "Categories/References.md"
+    },
+    {
+      "basename": "Problems",
+      "path": "Categories/Problems.md"
+    },
+    {
+      "basename": "Papers",
+      "path": "Categories/Papers.md"
+    },
+    {
+      "basename": "Lectures",
+      "path": "Categories/Lectures.md"
+    },
+    {
+      "basename": "Courses",
+      "path": "Categories/Courses.md"
+    },
+    {
+      "basename": "Concepts",
+      "path": "Categories/Concepts.md"
+    },
+    {
+      "basename": "Clippings",
+      "path": "Categories/Clippings.md"
+    },
+    {
+      "basename": "Books",
+      "path": "Categories/Books.md"
+    },
+    {
+      "basename": "Areas",
+      "path": "Categories/Areas.md"
+    },
+    {
+      "basename": "CLRS (Introduction to Algorithms)",
+      "path": "References/CLRS (Introduction to Algorithms).md"
     },
     {
       "basename": "Algorithm",
       "path": "Areas/Algorithm.md"
     },
     {
-      "basename": "Math",
-      "path": "Areas/Math.md"
+      "basename": "CS",
+      "path": "Areas/CS.md"
+    },
+    {
+      "basename": "靠被纠正来学习：Learn Anything So Fast 总结",
+      "path": "Clippings/靠被纠正来学习：Learn Anything So Fast 总结.md"
     },
     {
       "basename": "Introduction to Probability",
@@ -35,10 +83,6 @@
     {
       "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
       "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
-    },
-    {
-      "basename": "LeetCode 787、399 最短路与图搜索错题反思",
-      "path": "LeetCode 787、399 最短路与图搜索错题反思.md"
     },
     {
       "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
@@ -67,14 +111,6 @@
     {
       "basename": "2026-11-29",
       "path": "Daily/2026-11-29.md"
-    },
-    {
-      "basename": "Problems",
-      "path": "Categories/Problems.md"
-    },
-    {
-      "basename": "Areas",
-      "path": "Categories/Areas.md"
     },
     {
       "basename": "Backlinks",
@@ -163,42 +199,6 @@
     {
       "basename": "Stat110-02-Ch7-联合分布与多元正态",
       "path": "Lectures/Stat110-02-Ch7-联合分布与多元正态.md"
-    },
-    {
-      "basename": "PD-08-数学期望与转移公式及矩与方差",
-      "path": "Lectures/PD-08-数学期望与转移公式及矩与方差.md"
-    },
-    {
-      "basename": "PD-07-常用离散分布族与可和族级数理论",
-      "path": "Lectures/PD-07-常用离散分布族与可和族级数理论.md"
-    },
-    {
-      "basename": "Introduction to Probability (Blitzstein & Hwang)",
-      "path": "References/Introduction to Probability (Blitzstein & Hwang).md"
-    },
-    {
-      "basename": "Joint Distributions",
-      "path": "Joint Distributions.md"
-    },
-    {
-      "basename": "Stat 110 多元分布与联合 PDF 错题反思",
-      "path": "Stat 110 多元分布与联合 PDF 错题反思.md"
-    },
-    {
-      "basename": "stat110-joint-pdf-page-02",
-      "path": "Attachments/stat110-joint-pdf-page-02.png"
-    },
-    {
-      "basename": "stat110-joint-pdf-page-01",
-      "path": "Attachments/stat110-joint-pdf-page-01.png"
-    },
-    {
-      "basename": "11-02-高阶Frechet微分与多元Taylor公式",
-      "path": "Lectures/11-02-高阶Frechet微分与多元Taylor公式.md"
-    },
-    {
-      "basename": "11-01-多元函数的微分与基本性质",
-      "path": "Lectures/11-01-多元函数的微分与基本性质.md"
     }
   ],
   "omittedPaths": [],
