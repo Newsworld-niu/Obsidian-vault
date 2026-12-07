@@ -5,9 +5,9 @@ filters:
         - categories.contains(link("Lectures"))
     - '!file.inFolder("Templates")'
 formulas:
-  kind: 'if(categories.contains(link("Problems")), "错题", "讲义")'
-  days_since: 'if(last_reviewed, (today() - date(last_reviewed)).days, "")'
-  review_bucket: 'if(!last_reviewed, "① 从未复习", if((today() - date(last_reviewed)).days > 30, "② 超过 30 天", if((today() - date(last_reviewed)).days > 7, "③ 7–30 天", "④ 7 天内")))'
+  kind: if(categories.contains(link("Problems")), "错题", "讲义")
+  days_since: if(last_reviewed, (today() - date(last_reviewed)).days, "")
+  review_bucket: if(!last_reviewed, "① 从未复习", if((today() - date(last_reviewed)).days > 30, "② 超过 30 天", if((today() - date(last_reviewed)).days > 7, "③ 7–30 天", "④ 7 天内")))
 properties:
   file.name:
     displayName: 笔记
@@ -70,7 +70,7 @@ views:
       and:
         - categories.contains(link("Problems"))
     groupBy:
-      property: note.mastery
+      property: mastery
       direction: ASC
     groupOrder:
       - 1
@@ -78,7 +78,7 @@ views:
       - 3
       - 4
       - 5
-      - null
+      - 
     order:
       - file.name
       - course
@@ -103,7 +103,7 @@ views:
       - property: file.name
         direction: ASC
   - type: table
-    name: "类型：建模不会"
+    name: 类型：建模不会
     filters:
       and:
         - list(error_types).contains("建模不会")
@@ -121,7 +121,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：概念理解偏差"
+    name: 类型：概念理解偏差
     filters:
       and:
         - list(error_types).contains("概念理解偏差")
@@ -139,7 +139,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：想不到 story"
+    name: 类型：想不到 story
     filters:
       and:
         - list(error_types).contains("想不到 story")
@@ -157,7 +157,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：做复杂了"
+    name: 类型：做复杂了
     filters:
       and:
         - list(error_types).contains("做复杂了")
@@ -175,7 +175,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：判断证明出错"
+    name: 类型：判断证明出错
     filters:
       and:
         - list(error_types).contains("判断证明出错")
@@ -193,7 +193,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：代码骨架写不出"
+    name: 类型：代码骨架写不出
     filters:
       and:
         - list(error_types).contains("代码骨架写不出")
@@ -211,7 +211,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：状态管理出错"
+    name: 类型：状态管理出错
     filters:
       and:
         - list(error_types).contains("状态管理出错")
@@ -229,7 +229,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：语言语义不清"
+    name: 类型：语言语义不清
     filters:
       and:
         - list(error_types).contains("语言语义不清")
@@ -247,7 +247,7 @@ views:
     summaries:
       mastery: Average
   - type: table
-    name: "类型：边界与细节"
+    name: 类型：边界与细节
     filters:
       and:
         - list(error_types).contains("边界与细节")

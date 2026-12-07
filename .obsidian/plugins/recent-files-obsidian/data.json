@@ -1,40 +1,120 @@
 {
   "recentFiles": [
     {
-      "basename": "LeetCode 787、399 最短路与图搜索错题反思",
-      "path": "LeetCode 787、399 最短路与图搜索错题反思.md"
+      "basename": "CLRS (Introduction to Algorithms)",
+      "path": "References/CLRS (Introduction to Algorithms).md"
     },
     {
-      "basename": "Introduction to Probability",
-      "path": "Attachments/Introduction to Probability.pdf"
-    },
-    {
-      "basename": "Algorithm",
-      "path": "Areas/Algorithm.md"
+      "basename": "Learning",
+      "path": "Areas/Learning.md"
     },
     {
       "basename": "CS",
       "path": "Areas/CS.md"
     },
     {
-      "basename": "Harvard Stat 110",
-      "path": "References/Harvard Stat 110.md"
-    },
-    {
-      "basename": "LeetCode 787、399 最短路算法选型",
-      "path": "Attachments/LeetCode 787、399 最短路算法选型.canvas"
-    },
-    {
-      "basename": "MIT 6.006",
-      "path": "References/MIT 6.006.md"
+      "basename": "Algorithm",
+      "path": "Areas/Algorithm.md"
     },
     {
       "basename": "Math",
       "path": "Areas/Math.md"
     },
     {
+      "basename": "Introduction to Probability",
+      "path": "Attachments/Introduction to Probability.pdf"
+    },
+    {
+      "basename": "Stat110-05-Ch10-概率不等式极限定理与抽样分布",
+      "path": "Lectures/Stat110-05-Ch10-概率不等式极限定理与抽样分布.md"
+    },
+    {
+      "basename": "Harvard Stat 110",
+      "path": "References/Harvard Stat 110.md"
+    },
+    {
       "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
       "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
+    },
+    {
+      "basename": "LeetCode 787、399 最短路与图搜索错题反思",
+      "path": "LeetCode 787、399 最短路与图搜索错题反思.md"
+    },
+    {
+      "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
+      "path": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md"
+    },
+    {
+      "basename": "MIT 6.006",
+      "path": "References/MIT 6.006.md"
+    },
+    {
+      "basename": "Clippings",
+      "path": "Templates/Bases/Clippings.base"
+    },
+    {
+      "basename": "Review",
+      "path": "Templates/Bases/Review.base"
+    },
+    {
+      "basename": "Book Template",
+      "path": "Templates/Book Template.md"
+    },
+    {
+      "basename": "Area Template",
+      "path": "Templates/Area Template.md"
+    },
+    {
+      "basename": "2026-11-29",
+      "path": "Daily/2026-11-29.md"
+    },
+    {
+      "basename": "Problems",
+      "path": "Categories/Problems.md"
+    },
+    {
+      "basename": "Areas",
+      "path": "Categories/Areas.md"
+    },
+    {
+      "basename": "Backlinks",
+      "path": "Templates/Bases/Backlinks.base"
+    },
+    {
+      "basename": "Areas",
+      "path": "Templates/Bases/Areas.base"
+    },
+    {
+      "basename": "Daily",
+      "path": "Templates/Bases/Daily.base"
+    },
+    {
+      "basename": "Problem Template",
+      "path": "Templates/Problem Template.md"
+    },
+    {
+      "basename": "Paper Template",
+      "path": "Templates/Paper Template.md"
+    },
+    {
+      "basename": "Lecture Template",
+      "path": "Templates/Lecture Template.md"
+    },
+    {
+      "basename": "Daily Note Template",
+      "path": "Templates/Daily Note Template.md"
+    },
+    {
+      "basename": "Course Template",
+      "path": "Templates/Course Template.md"
+    },
+    {
+      "basename": "Concept Template",
+      "path": "Templates/Concept Template.md"
+    },
+    {
+      "basename": "LeetCode 787、399 最短路算法选型",
+      "path": "Attachments/LeetCode 787、399 最短路算法选型.canvas"
     },
     {
       "basename": "L2 离散概率论",
@@ -43,10 +123,6 @@
     {
       "basename": "PD-12-中心极限定理与置信区间假设检验",
       "path": "Lectures/PD-12-中心极限定理与置信区间假设检验.md"
-    },
-    {
-      "basename": "MIT6006-02-Week07-Bellman-Ford与负权环",
-      "path": "Lectures/MIT6006-02-Week07-Bellman-Ford与负权环.md"
     },
     {
       "basename": "Stat 110 Beta 与 Gamma 分布、次序统计量错题反思",
@@ -123,82 +199,6 @@
     {
       "basename": "11-01-多元函数的微分与基本性质",
       "path": "Lectures/11-01-多元函数的微分与基本性质.md"
-    },
-    {
-      "basename": "2026-11-29",
-      "path": "Daily/2026-11-29.md"
-    },
-    {
-      "basename": "Concept Template",
-      "path": "Templates/Concept Template.md"
-    },
-    {
-      "basename": "Clipping Template",
-      "path": "Templates/Clipping Template.md"
-    },
-    {
-      "basename": "Book Template",
-      "path": "Templates/Book Template.md"
-    },
-    {
-      "basename": "Area Template",
-      "path": "Templates/Area Template.md"
-    },
-    {
-      "basename": "C++ Primer Plus - 数组与基础知识点",
-      "path": "Lectures/C++ Primer Plus - 数组与基础知识点.md"
-    },
-    {
-      "basename": "C++ Primer Plus",
-      "path": "References/C++ Primer Plus.md"
-    },
-    {
-      "basename": "Books",
-      "path": "Categories/Books.md"
-    },
-    {
-      "basename": "Areas",
-      "path": "Categories/Areas.md"
-    },
-    {
-      "basename": "ch3-h2-heat-capacity-steps",
-      "path": "Attachments/ch3-h2-heat-capacity-steps.svg"
-    },
-    {
-      "basename": "ch1-gas-thermometer-pv",
-      "path": "Attachments/ch1-gas-thermometer-pv.svg"
-    },
-    {
-      "basename": "11-01-多元函数的微分与基本性质-v3",
-      "path": "file:/Users/news/Downloads/11-01-多元函数的微分与基本性质-v3.md"
-    },
-    {
-      "basename": "11-01-多元函数的微分与基本性质-v2",
-      "path": "file:/Users/news/Downloads/11-01-多元函数的微分与基本性质-v2.md"
-    },
-    {
-      "basename": "EDO-02-最大解与生命期及全局解判别与初值连续依赖性",
-      "path": "Lectures/EDO-02-最大解与生命期及全局解判别与初值连续依赖性.md"
-    },
-    {
-      "basename": "CLRS - Ch02.1 插入排序 (Insertion Sort)",
-      "path": "Lectures/CLRS - Ch02.1 插入排序 (Insertion Sort).md"
-    },
-    {
-      "basename": "CLRS (Introduction to Algorithms)",
-      "path": "References/CLRS (Introduction to Algorithms).md"
-    },
-    {
-      "basename": "热学（李椿第3版）",
-      "path": "References/热学（李椿第3版）.md"
-    },
-    {
-      "basename": "Lectures",
-      "path": "Categories/Lectures.md"
-    },
-    {
-      "basename": "Scholar",
-      "path": "Areas/Scholar.md"
     }
   ],
   "omittedPaths": [],
