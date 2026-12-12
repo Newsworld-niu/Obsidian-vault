@@ -1,35 +1,140 @@
+# 复习面板（错题 + 对应讲义）
+# 用法：复习完在笔记 frontmatter 手动更新 last_reviewed（YYYY-MM-DD）与 mastery（1–5）；详细说明见 study-notes/review/README.md。
+# 说明：对话式复习确认的误解会转成错题反思，从而出现在面板里；误解直接进面板的功能待定（后续如需纳入「误解」，可在此扩展 filters 并追加误解视图）。
+
 filters:
   and:
     - or:
         - categories.contains(link("Problems"))
         - categories.contains(link("Lectures"))
     - '!file.inFolder("Templates")'
+
 formulas:
-  kind: if(categories.contains(link("Problems")), "错题", "讲义")
-  days_since: if(last_reviewed, (today() - date(last_reviewed)).days, "")
-  review_bucket: if(!last_reviewed, "① 从未复习", if((today() - date(last_reviewed)).days > 30, "② 超过 30 天", if((today() - date(last_reviewed)).days > 7, "③ 7–30 天", "④ 7 天内")))
+  kind: 'if(categories.contains(link("Problems")), "错题", "讲义")'
+  days_since: 'if(last_reviewed, (today() - date(last_reviewed)).days.round(0), "")'
+  days_since_touch: 'if(last_reviewed, (today() - date(last_reviewed)).days.round(0), (now() - file.mtime).days.round(0))'
+  last_activity: 'if(last_reviewed, date(last_reviewed).format("YYYY-MM-DD"), file.mtime.format("YYYY-MM-DD") + "（修改）")'
+  review_bucket: 'if(!last_reviewed, "① 从未复习", if((today() - date(last_reviewed)).days > 30, "② 超过 30 天", if((today() - date(last_reviewed)).days > 7, "③ 7–30 天", "④ 7 天内")))'
+  needs_review: 'if(mastery == 5, false, if(!last_reviewed, true, if(mastery, if(mastery <= 2, (today() - date(last_reviewed)).days >= 3, if(mastery == 3, (today() - date(last_reviewed)).days >= 7, (today() - date(last_reviewed)).days >= 14)), (today() - date(last_reviewed)).days >= 14)))'
+  linked_lectures: 'list(file.links).filter(if(value.asFile(), value.asFile().inFolder("Lectures"), false)).map(value.asFile().asLink()).unique()'
+  linked_problems: 'list(file.backlinks).filter(if(value.asFile(), list(value.asFile().properties.categories).contains(link("Problems")), false)).map(value.asFile().asLink()).unique()'
+  linked_problem_count: 'formula.linked_problems.length'
+
 properties:
   file.name:
-    displayName: 笔记
+    displayName: "笔记"
+  file.mtime:
+    displayName: "修改时间"
   note.course:
-    displayName: 课程
+    displayName: "课程"
   note.error_types:
-    displayName: 错误类型
+    displayName: "错误类型"
   note.mastery:
-    displayName: 掌握度
+    displayName: "掌握度"
   note.last_reviewed:
-    displayName: 上次复习
+    displayName: "上次复习"
   note.order:
     displayName: "#"
   formula.kind:
-    displayName: 类型
+    displayName: "类型"
   formula.days_since:
-    displayName: 距今天数
+    displayName: "距今天数"
+  formula.days_since_touch:
+    displayName: "距今天数（含修改）"
+  formula.last_activity:
+    displayName: "上次复习/修改"
   formula.review_bucket:
-    displayName: 复习状态
+    displayName: "复习状态"
+  formula.needs_review:
+    displayName: "待复习"
+  formula.linked_lectures:
+    displayName: "对应讲义"
+  formula.linked_problems:
+    displayName: "关联错题"
+  formula.linked_problem_count:
+    displayName: "关联错题数"
+
 views:
+  # ==================== 复习面板主视图 ====================
   - type: table
-    name: 最久没复习
+    name: "待复习错题"
+    filters:
+      and:
+        - categories.contains(link("Problems"))
+        - 'status == "review"'
+        - 'formula.needs_review == true'
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - formula.last_activity
+      - formula.days_since_touch
+      - formula.linked_lectures
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+
+  - type: table
+    name: "薄弱错题（掌握度 1–2）"
+    filters:
+      and:
+        - categories.contains(link("Problems"))
+        - 'if(mastery, mastery <= 2, false)'
+    order:
+      - file.name
+      - course
+      - mastery
+      - error_types
+      - formula.last_activity
+      - formula.linked_lectures
+    sort:
+      - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      mastery: Average
+
+  - type: table
+    name: "错题关联讲义"
+    filters:
+      and:
+        - categories.contains(link("Lectures"))
+        - 'formula.linked_problem_count > 0'
+    order:
+      - file.name
+      - course
+      - order
+      - formula.linked_problem_count
+      - formula.linked_problems
+      - formula.last_activity
+      - formula.days_since_touch
+    sort:
+      - property: formula.linked_problem_count
+        direction: DESC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
+        direction: ASC
+      - property: order
+        direction: ASC
+
+  # ==================== 原有综合视图（保留） ====================
+  - type: table
+    name: "最久没复习"
     groupBy:
       property: formula.review_bucket
       direction: ASC
@@ -37,16 +142,19 @@ views:
       - formula.kind
       - file.name
       - course
-      - last_reviewed
-      - formula.days_since
+      - formula.last_activity
+      - formula.days_since_touch
       - mastery
     sort:
       - property: last_reviewed
         direction: ASC
+      - property: file.mtime
+        direction: ASC
       - property: file.name
         direction: ASC
+
   - type: table
-    name: 错题按掌握度
+    name: "错题按掌握度"
     filters:
       and:
         - categories.contains(link("Problems"))
@@ -55,17 +163,21 @@ views:
       - course
       - mastery
       - error_types
-      - last_reviewed
-      - formula.days_since
+      - formula.last_activity
+      - formula.days_since_touch
+      - formula.linked_lectures
     sort:
       - property: mastery
         direction: ASC
       - property: last_reviewed
         direction: ASC
+      - property: file.mtime
+        direction: ASC
     summaries:
       mastery: Average
+
   - type: kanban
-    name: 掌握度看板
+    name: "掌握度看板"
     filters:
       and:
         - categories.contains(link("Problems"))
@@ -78,14 +190,15 @@ views:
       - 3
       - 4
       - 5
-      - 
+      - null
     order:
       - file.name
       - course
       - error_types
       - last_reviewed
+
   - type: table
-    name: 讲义复习进度
+    name: "讲义复习进度"
     filters:
       and:
         - categories.contains(link("Lectures"))
@@ -95,172 +208,231 @@ views:
     order:
       - order
       - file.name
-      - last_reviewed
-      - formula.days_since
+      - formula.linked_problem_count
+      - formula.last_activity
+      - formula.days_since_touch
     sort:
       - property: order
         direction: ASC
       - property: file.name
         direction: ASC
+
+  # ==================== 按 9 词 error_types 专项视图（保留） ====================
   - type: table
-    name: 类型：建模不会
+    name: "类型：建模不会"
     filters:
       and:
-        - list(error_types).contains("建模不会")
+        - 'list(error_types).contains("建模不会")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：概念理解偏差
+    name: "类型：概念理解偏差"
     filters:
       and:
-        - list(error_types).contains("概念理解偏差")
+        - 'list(error_types).contains("概念理解偏差")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：想不到 story
+    name: "类型：想不到 story"
     filters:
       and:
-        - list(error_types).contains("想不到 story")
+        - 'list(error_types).contains("想不到 story")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：做复杂了
+    name: "类型：做复杂了"
     filters:
       and:
-        - list(error_types).contains("做复杂了")
+        - 'list(error_types).contains("做复杂了")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：判断证明出错
+    name: "类型：判断证明出错"
     filters:
       and:
-        - list(error_types).contains("判断证明出错")
+        - 'list(error_types).contains("判断证明出错")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：代码骨架写不出
+    name: "类型：代码骨架写不出"
     filters:
       and:
-        - list(error_types).contains("代码骨架写不出")
+        - 'list(error_types).contains("代码骨架写不出")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：状态管理出错
+    name: "类型：状态管理出错"
     filters:
       and:
-        - list(error_types).contains("状态管理出错")
+        - 'list(error_types).contains("状态管理出错")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：语言语义不清
+    name: "类型：语言语义不清"
     filters:
       and:
-        - list(error_types).contains("语言语义不清")
+        - 'list(error_types).contains("语言语义不清")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
   - type: table
-    name: 类型：边界与细节
+    name: "类型：边界与细节"
     filters:
       and:
-        - list(error_types).contains("边界与细节")
+        - 'list(error_types).contains("边界与细节")'
     order:
       - file.name
       - course
       - mastery
       - error_types
-      - last_reviewed
+      - formula.last_activity
+      - formula.linked_lectures
     sort:
       - property: mastery
+        direction: ASC
+      - property: last_reviewed
+        direction: ASC
+      - property: file.mtime
         direction: ASC
       - property: file.name
         direction: ASC
     summaries:
       mastery: Average
+
+  # ==================== 预留：误解视图（待定） ====================
+  # 对话式复习确认的误解会转成错题反思，从而出现在面板里；误解直接进面板的功能待定。
