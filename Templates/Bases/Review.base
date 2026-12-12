@@ -1,16 +1,16 @@
-# 复习面板（错题 + 对应讲义）
-# 用法：复习完在笔记 frontmatter 手动更新 last_reviewed（YYYY-MM-DD）与 mastery（1–5）；详细说明见 study-notes/review/README.md。
-# 说明：对话式复习确认的误解会转成错题反思，从而出现在面板里；误解直接进面板的功能待定（后续如需纳入「误解」，可在此扩展 filters 并追加误解视图）。
+# 复习面板（错题 + 对应讲义 + 对话式复习未解决误解）
+# 用法：讲义/错题复习完手动更新 last_reviewed（YYYY-MM-DD）与 mastery（1–5）；对话式复习记录存于 Reviews/<课程页名>/<主题>.md，同步维护 open_misconceptions 与 last_session；详细说明见 study-notes/review/README.md。
 
 filters:
   and:
     - or:
         - categories.contains(link("Problems"))
         - categories.contains(link("Lectures"))
+        - categories.contains(link("Reviews"))
     - '!file.inFolder("Templates")'
 
 formulas:
-  kind: 'if(categories.contains(link("Problems")), "错题", "讲义")'
+  kind: 'if(categories.contains(link("Problems")), "错题", if(categories.contains(link("Lectures")), "讲义", "复习记录"))'
   days_since: 'if(last_reviewed, (today() - date(last_reviewed)).days.round(0), "")'
   days_since_touch: 'if(last_reviewed, (today() - date(last_reviewed)).days.round(0), (now() - file.mtime).days.round(0))'
   last_activity: 'if(last_reviewed, date(last_reviewed).format("YYYY-MM-DD"), file.mtime.format("YYYY-MM-DD") + "（修改）")'
@@ -19,6 +19,8 @@ formulas:
   linked_lectures: 'list(file.links).filter(if(value.asFile(), value.asFile().inFolder("Lectures"), false)).map(value.asFile().asLink()).unique()'
   linked_problems: 'list(file.backlinks).filter(if(value.asFile(), list(value.asFile().properties.categories).contains(link("Problems")), false)).map(value.asFile().asLink()).unique()'
   linked_problem_count: 'formula.linked_problems.length'
+  linked_reviews: 'list(file.backlinks).filter(if(value.asFile(), !value.asFile().inFolder("Templates") && list(value.asFile().properties.categories).contains(link("Reviews")), false)).map(value.asFile().asLink()).unique()'
+  open_misconception_count: 'if(open_misconceptions, list(open_misconceptions).filter(!value.isEmpty()).length, 0)'
 
 properties:
   file.name:
@@ -27,6 +29,14 @@ properties:
     displayName: "修改时间"
   note.course:
     displayName: "课程"
+  note.topic:
+    displayName: "主题"
+  note.scope:
+    displayName: "复习范围"
+  note.last_session:
+    displayName: "最近复习"
+  note.open_misconceptions:
+    displayName: "未解决误解"
   note.error_types:
     displayName: "错误类型"
   note.mastery:
@@ -53,6 +63,10 @@ properties:
     displayName: "关联错题"
   formula.linked_problem_count:
     displayName: "关联错题数"
+  formula.linked_reviews:
+    displayName: "关联复习记录"
+  formula.open_misconception_count:
+    displayName: "未解决数"
 
 views:
   # ==================== 复习面板主视图 ====================
@@ -71,6 +85,7 @@ views:
       - formula.last_activity
       - formula.days_since_touch
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -96,6 +111,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -122,6 +138,7 @@ views:
       - formula.linked_problems
       - formula.last_activity
       - formula.days_since_touch
+      - formula.linked_reviews
     sort:
       - property: formula.linked_problem_count
         direction: DESC
@@ -135,6 +152,10 @@ views:
   # ==================== 原有综合视图（保留） ====================
   - type: table
     name: "最久没复习"
+    filters:
+      or:
+        - categories.contains(link("Problems"))
+        - categories.contains(link("Lectures"))
     groupBy:
       property: formula.review_bucket
       direction: ASC
@@ -145,6 +166,7 @@ views:
       - formula.last_activity
       - formula.days_since_touch
       - mastery
+      - formula.linked_reviews
     sort:
       - property: last_reviewed
         direction: ASC
@@ -166,6 +188,7 @@ views:
       - formula.last_activity
       - formula.days_since_touch
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -211,6 +234,7 @@ views:
       - formula.linked_problem_count
       - formula.last_activity
       - formula.days_since_touch
+      - formula.linked_reviews
     sort:
       - property: order
         direction: ASC
@@ -230,6 +254,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -254,6 +279,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -278,6 +304,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -302,6 +329,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -326,6 +354,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -350,6 +379,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -374,6 +404,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -398,6 +429,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -422,6 +454,7 @@ views:
       - error_types
       - formula.last_activity
       - formula.linked_lectures
+      - formula.linked_reviews
     sort:
       - property: mastery
         direction: ASC
@@ -434,5 +467,28 @@ views:
     summaries:
       mastery: Average
 
-  # ==================== 预留：误解视图（待定） ====================
-  # 对话式复习确认的误解会转成错题反思，从而出现在面板里；误解直接进面板的功能待定。
+  # ==================== 对话式复习：未解决误解视图 ====================
+  - type: table
+    name: "未解决误解"
+    filters:
+      and:
+        - categories.contains(link("Reviews"))
+        - '!open_misconceptions.isEmpty()'
+        - 'formula.open_misconception_count > 0'
+    order:
+      - file.name
+      - course
+      - topic
+      - open_misconceptions
+      - formula.open_misconception_count
+      - last_session
+      - scope
+    sort:
+      - property: formula.open_misconception_count
+        direction: DESC
+      - property: last_session
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.open_misconception_count: Sum
