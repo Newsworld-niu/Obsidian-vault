@@ -5,7 +5,7 @@ areas:
   - "[[Math]]"
 course:
   - "[[Harvard Stat 110]]"
-source: "Stat 110 Strategic Practice & HW 7"
+source: Stat 110 Strategic Practice & HW 7
 topics:
   - "[[Joint Distributions]]"
   - "[[Order Statistics]]"
@@ -20,8 +20,8 @@ error_types:
   - 做复杂了
   - 想不到 story
   - 建模不会
-mastery: 2
-last_reviewed:
+mastery: 4
+last_reviewed: 2026-12-07
 ---
 
 # Stat 110 多元分布与联合 PDF｜错题反思
