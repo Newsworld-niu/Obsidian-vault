@@ -340,3 +340,9 @@ enum class : short pizza {Small, Medium, Large, XLarge};
 # ADTs(Abstract Data Types)
 1.stack
 ![[Pasted image 20260420193803.png]]
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

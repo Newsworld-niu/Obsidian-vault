@@ -446,3 +446,9 @@ using debts::getDebt ， 无需再using namespace pers
 ![[Pasted image 20260413203208.png]]
 
 1.如果头文件中的一个命名空间声明了一个函数，那么在另一个文件中书写函数定义时，应该加上前缀命名空间，不要using namespace ... 直接使用
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

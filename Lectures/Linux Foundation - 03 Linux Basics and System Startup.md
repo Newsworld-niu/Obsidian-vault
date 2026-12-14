@@ -97,3 +97,9 @@ stick to lowercase letters for any files and directroies you create yourself
 注意⚠️: 对于现在的绝大多数发行版, /bin is symbolic link pointing to /usr/bin
 
 ## hello
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

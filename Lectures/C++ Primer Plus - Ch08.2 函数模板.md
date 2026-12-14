@@ -158,3 +158,9 @@ auto gt(T1 x, T2 y) -> decltype(x + y)
 template <class T>
 void foo(const T &a, const T &b)
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

@@ -635,3 +635,9 @@ def piano_fingering(
 >    - **单状态非递归工作量** $\text{work per subproblem}$（特别是内层循环枚举了几个分割点 $k$ 或几种手指 $f'$）；
 >    - **合并总时间** $\#\text{subproblems} \times \text{work} + \text{O(原问题汇总时间)}$，以及是否有父指针空间复杂度 $\Theta(\#\text{subproblems})$。
 > 5. **正确性证明必备三件套**：Base case 检验 + 归纳法假设与最优子结构（证明不仅最优解能被转移覆盖，且任何转移分支都对应真实合法解，不存在“非法构造”）。
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

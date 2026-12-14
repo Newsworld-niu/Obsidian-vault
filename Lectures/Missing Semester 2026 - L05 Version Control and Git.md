@@ -434,3 +434,9 @@ class website](https://github.com/missing-semester/missing-semester).
        terminal-based merge tool.
     7. Use `git log --graph --oneline` to visualize the merge history you just
        created.
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

@@ -437,3 +437,8 @@ str = 0;   // sets str to the null pointer
 str = nullptr;     // C++11 null pointer notation
 ```
 
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

@@ -308,3 +308,9 @@ IDEs are powerful tools, made even more powerful by _extensions_. We can't cover
 2. Complete a challenge from [VimGolf](https://www.vimgolf.com/).
 3. Configure an IDE extension and language server for a project that you're working on. Ensure that all the expected functionality, such as jump-to-definition for library dependencies, works as expected. If you don't have code that you can use for this exercise, you can use some open-source project from GitHub (such as [this one](https://github.com/spf13/cobra)).
 4. Browse a list of IDE extensions and install one that seems useful to you.
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

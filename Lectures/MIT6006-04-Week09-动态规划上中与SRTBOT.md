@@ -797,3 +797,9 @@ def max_profit_k(k: int, prices: list[int]) -> int:
 ---
 
 > **下周衔接（Week 10）**：本周的 LIS 钉死起点与股票多维状态已经让人尝到“给子问题增加限制条件”的甜头；[[MIT6006-05-Week10-动态规划下与Floyd-Warshall|05_week10_L17_dp_part3.md]] 将在 **Lecture 17** 中把 **子问题扩展（Subproblem Expansion）** 升华为系统方法论，攻克 $O(\lvert V \rvert^3)$ 原地优化的 **Floyd-Warshall 全源最短路**、应对负数的双极值 **算术加括号区间 DP** 以及 **钢琴指法扩展**。
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

@@ -433,3 +433,9 @@ dotfiles 应该怎么组织？推荐的做法是：放在一个单独的目录�
 
 # AI in the Shell
 **命令生成(Command generation)** 
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

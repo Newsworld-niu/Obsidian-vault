@@ -290,3 +290,9 @@ total = pennyD.opertor+(jennySt);    // not meaningful
 Stonewt operator+(double x);    // member function
 friend Stonewt operator+(double x, Stonewt & s);
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

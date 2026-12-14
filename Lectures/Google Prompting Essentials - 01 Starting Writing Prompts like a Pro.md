@@ -47,3 +47,9 @@ Method:
 3.Try different phrasing or switching to an analogous task
 4.Introduce constraints
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

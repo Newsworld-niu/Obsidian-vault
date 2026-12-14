@@ -620,3 +620,9 @@ def reconstruct_path(parent, s, t):
 ---
 
 > **下周衔接（Week 7）**：一旦图中有环且带有负权边，拓扑序彻底不复存在——[[MIT6006-02-Week07-Bellman-Ford与负权环|02_week07_L12_bellman_ford.md]] 将展示 MIT 6.006 如何用“**把一般图展开为 $(\lvert V \rvert + 1)$ 层分层 DAG**”把带环图强行拉回本周的 DAG 松弛框架，推导出 Bellman-Ford 算法与负权环全图传播定理。
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

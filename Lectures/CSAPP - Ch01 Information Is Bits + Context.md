@@ -26,3 +26,8 @@ last_reviewed:
 
 # 1.3 It Pays to Understand How Compilation Systems Work
 
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

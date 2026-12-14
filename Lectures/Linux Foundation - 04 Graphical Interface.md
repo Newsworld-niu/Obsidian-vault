@@ -20,3 +20,8 @@ last_reviewed:
 sudo systemctl start gdm3/gdm    (don't use stop)
 ```
 
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

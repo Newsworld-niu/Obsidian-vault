@@ -219,3 +219,9 @@ find . -type f -name "*.sh" -print0 | xargs -0 tar -cvzf archive.tar.gz
 
 xargs能将标准输入中的内容作为参数
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

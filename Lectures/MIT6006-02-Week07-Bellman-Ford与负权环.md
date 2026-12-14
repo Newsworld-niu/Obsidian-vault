@@ -630,3 +630,9 @@ def calcEquation(equations: list[list[str]], values: list[float], queries: list[
 > 1. **算法复杂度写错参数与隐藏假设**：值域很大时基数排序（Radix Sort）为 $O(n(1 + \log_n u))$（仅当 $u = n^{O(1)}$ 才线性！）；图算法必须同时写出 $\lvert V \rvert$ 与 $\lvert E \rvert$。
 > 2. **AVL 增强违背局部性**：千万别在节点里存“全局排名 `rank`”（插入一个最小值会导致后面 $O(n)$ 个节点全部失效），只能存只依赖子树的局部增量（如 `subtree_size`），查询时再边走边累加。
 > 3. **写完设计题的 30 秒口头自查**：(a) 是否交代了需要维护的核心不变量？(b) 每个接口时间界是否标清了“期望（expected）”“均摊（amortized）”或“最坏（worst-case）”？(c) 是否验证了空结构、重复关键字（tie-breaking）与查无此键三大边界？
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

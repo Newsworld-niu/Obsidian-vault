@@ -612,3 +612,9 @@ def verify_subset_sum(A: list[int], T: int, cert_indices: list[int]) -> bool:
 > [!success]- Level 3：终极自检对照话术（答辨析题必写的两句话）
 > 1. **下结论先锚定条件**：如果是未证明的猜想命题（如“$B$ 是否在 $P$ 中”且 $B \in NPC$），标准严密表述必须加上 **“Assuming $P \ne NP$, $B \notin P$”**，而不要在未经证明时把 $P \ne NP$ 当成已知定理来用！
 > 2. **区分“特例可解”与“全输入多项式可解”**：当一个 $NP$-Complete 问题同时拥有伪多项式 DP（如 Subset Sum、0-1 Knapsack）时，规范总结应表述为：**“若数值大小被 $n$ 的多项式上界约束（或输入采用一元编码），该伪多项式算法退化为真正的多项式时间算法；但在标准二进制编码的一般输入下，它仍然需要指数时间，与该问题的 $NP$-Completeness 完全自洽。”**
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

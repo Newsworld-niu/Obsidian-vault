@@ -184,3 +184,8 @@ echo #!/bin/sh > file         错 #代表注释，！即使被双引号包裹也
 echo '#!/bin/sh' > file      right
 ```
 
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

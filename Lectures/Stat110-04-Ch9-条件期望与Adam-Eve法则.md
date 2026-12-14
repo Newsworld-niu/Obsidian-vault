@@ -634,3 +634,9 @@ $$\operatorname{Cov}(X, Y) = E\big[\operatorname{Cov}(X, Y \mid Z)\big] + \opera
    > [!tip]- 展开核对核心要点
    > 1. 全协方差证明：$E[\operatorname{Cov}(X,Y\mid Z)] = E[XY] - E[E[X\mid Z]E[Y\mid Z]]$，且 $\operatorname{Cov}(E[X\mid Z], E[Y\mid Z]) = E[E[X\mid Z]E[Y\mid Z]] - E[X]E[Y]$，两式相加直接消项得 $E[XY]-E[X]E[Y]=\operatorname{Cov}(X,Y)$。
    > 2. 塔性质辩伪：因为 $E[Y\mid X]$ 本身就是只依赖于 $X$ 的函数，在给定更细信息 $(X,Z)$ 时属于“已知量”，可直接从 $E[\cdot \mid X, Z]$ 中原封不动提出来，因此 $E[E[Y\mid X]\mid X,Z] = E[Y\mid X]$；反例取独立 $X,Z\sim\text{Bernoulli}(1/2)$ 与 $Y=X+Z$，左边等于 $X+1/2$ 而 $E[Y\mid X,Z]=X+Z$。
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

@@ -156,3 +156,9 @@ t1 is t   -> True
 generator -> generator function -> yiel
 a special case of iterator
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

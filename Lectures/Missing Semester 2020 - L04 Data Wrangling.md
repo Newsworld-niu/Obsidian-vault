@@ -263,3 +263,9 @@ ffmpeg -loglevel panic -i /dev/video0 -frames 1 -f image2 -
  | gzip
  | ssh mymachine 'gzip -d | tee copy.jpg | env DISPLAY=:0 feh -'
 ```
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]

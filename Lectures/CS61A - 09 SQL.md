@@ -56,3 +56,9 @@ fur 相同 height 升序排列
 ---
 
 参考资料：[[CS61A-SQL-BASIC-KNOWLEDGE.pdf]]
+
+---
+
+## 复习追踪：本篇未解决误解
+
+![[Review.base#本篇未解决误解]]
