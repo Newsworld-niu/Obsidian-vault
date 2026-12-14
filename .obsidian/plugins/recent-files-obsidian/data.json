@@ -1,12 +1,40 @@
 {
   "recentFiles": [
     {
+      "basename": "Introduction to Probability",
+      "path": "Attachments/Introduction to Probability.pdf"
+    },
+    {
+      "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
+      "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
+    },
+    {
+      "basename": "Harvard Stat 110",
+      "path": "References/Harvard Stat 110.md"
+    },
+    {
+      "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
+      "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
+    },
+    {
       "basename": "Math",
       "path": "Areas/Math.md"
     },
     {
+      "basename": "Stat110-05-Ch10-概率不等式极限定理与抽样分布",
+      "path": "Lectures/Stat110-05-Ch10-概率不等式极限定理与抽样分布.md"
+    },
+    {
       "basename": "Stat110-06-Ch11-马尔可夫链与可逆性",
       "path": "Lectures/Stat110-06-Ch11-马尔可夫链与可逆性.md"
+    },
+    {
+      "basename": "11-03-多元函数极值与曲面切平面",
+      "path": "Lectures/11-03-多元函数极值与曲面切平面.md"
+    },
+    {
+      "basename": "数学分析（多元）",
+      "path": "References/数学分析（多元）.md"
     },
     {
       "basename": "12-01-多元Riemann积分与Lebesgue可积判据",
@@ -17,24 +45,8 @@
       "path": "Lectures/11-01-多元函数的微分与基本性质.md"
     },
     {
-      "basename": "Introduction to Probability",
-      "path": "Attachments/Introduction to Probability.pdf"
-    },
-    {
-      "basename": "Harvard Stat 110",
-      "path": "References/Harvard Stat 110.md"
-    },
-    {
-      "basename": "Stat110-05-Ch10-概率不等式极限定理与抽样分布",
-      "path": "Lectures/Stat110-05-Ch10-概率不等式极限定理与抽样分布.md"
-    },
-    {
       "basename": "Stat110-02-Ch7-联合分布与多元正态",
       "path": "Lectures/Stat110-02-Ch7-联合分布与多元正态.md"
-    },
-    {
-      "basename": "Stat110-04-Ch9-条件期望与Adam-Eve法则",
-      "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
     },
     {
       "basename": "未命名",
@@ -99,10 +111,6 @@
     {
       "basename": "Stat 110 多元分布与联合 PDF 错题反思",
       "path": "Stat 110 多元分布与联合 PDF 错题反思.md"
-    },
-    {
-      "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
-      "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
     },
     {
       "basename": "Physics",
@@ -191,10 +199,6 @@
     {
       "basename": "Lecture Template",
       "path": "Templates/Lecture Template.md"
-    },
-    {
-      "basename": "Daily Note Template",
-      "path": "Templates/Daily Note Template.md"
     }
   ],
   "omittedPaths": [],
