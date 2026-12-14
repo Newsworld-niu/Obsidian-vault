@@ -6,7 +6,7 @@ areas:
 course:
   - "[[L2 离散概率论]]"
   - "[[L2 常微分方程]]"
-  - "[[数学分析（多元微分学）]]"
+  - "[[数学分析（多元）]]"
 topics:
   - "[[Formula Sheet]]"
 status: done
