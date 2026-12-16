@@ -93,7 +93,7 @@ flowchart TD
 
 ## §2 线性系统与仿射系统平衡点的稳定性谱判据（Le cas linéaire et le cas affine）
 
-承接 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] §4 渐近行为定理，立即给出大纲明确列出的 **Le cas linéaire** 与 **Le cas affine** 完整判据。
+承接 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为#§4 解的渐近行为（Comportement asymptotique des solutions）|§4]] 渐近行为定理，立即给出大纲明确列出的 **Le cas linéaire** 与 **Le cas affine** 完整判据。
 
 > [!important] 定理：线性系统与仿射系统平衡点稳定性充要谱判据
 > 1. **线性系统 $y'(t) = A y(t)$（$A \in \mathcal{M}_n(\mathbb{R})$）在原点 $0$ 处的稳定性**：
@@ -108,10 +108,10 @@ flowchart TD
 > - **重要推论（退化零特征值情形的辨析）**：当 $\det A = 0$ 且 $-b \in \operatorname{Im} A$ 时，平衡点形成至少一维的仿射子空间 $\mathcal{E} = y^* + \ker A$。此时哪怕 $A$ 的非零特征值全在左半平面、$0$ 半单使得 $y^*$ 是 **Lyapunov 稳定**的，由于任何邻域内都有属于 $\mathcal{E}$ 的**其他平衡点**停在原地不趋于 $y^*$，故 $y^*$ **绝对不可能是渐近稳定的**！（任何渐近稳定的平衡点在相空间中必定是孤立的。）
 
 > [!note]- 完整严格证明：从算子范数性质到 $\varepsilon$-$\delta$ 稳定性互推
-> - **指数估计 $\implies$ Hurwitz 情形**：若 $A$ 为 Hurwitz 矩阵，由 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] §4 定理，取任意 $\sigma \in \,]0, -\alpha(A)[$ 即存在 $C_\sigma \ge 1$ 使 $\lVert e^{tA} \rVert \le C_\sigma e^{-\sigma t}$ 对所有 $t \ge 0$ 成立。从而对一切 $y_0 \in \mathbb{R}^n$ 有 $\lVert \phi_t(y_0) \rVert = \lVert e^{tA} y_0 \rVert \le C_\sigma e^{-\sigma t} \lVert y_0 \rVert$，直接满足**全局指数稳定**的定义，从而必**全局渐近稳定**。
+> - **指数估计 $\implies$ Hurwitz 情形**：若 $A$ 为 Hurwitz 矩阵，由 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为#§4 解的渐近行为（Comportement asymptotique des solutions）|§4]] 定理，取任意 $\sigma \in \,]0, -\alpha(A)[$ 即存在 $C_\sigma \ge 1$ 使 $\lVert e^{tA} \rVert \le C_\sigma e^{-\sigma t}$ 对所有 $t \ge 0$ 成立。从而对一切 $y_0 \in \mathbb{R}^n$ 有 $\lVert \phi_t(y_0) \rVert = \lVert e^{tA} y_0 \rVert \le C_\sigma e^{-\sigma t} \lVert y_0 \rVert$，直接满足**全局指数稳定**的定义，从而必**全局渐近稳定**。
 > - **Lyapunov 稳定 $\iff \sup_{t \ge 0} \lVert e^{tA} \rVert < +\infty$**：
 >   - 若 $\sup_{t \ge 0}\lVert e^{tA} \rVert = M < +\infty$（等价于谱条件 ii），则对任意 $\varepsilon > 0$，取 $\delta := \varepsilon / M > 0$，凡 $\lVert y_0 \rVert < \delta$ 均有 $\lVert e^{tA}y_0 \rVert \le M \lVert y_0 \rVert < \varepsilon$ 对所有 $t \ge 0$ 成立，故 Lyapunov 稳定；
->   - 反之，若原点 Lyapunov 稳定，取 $\varepsilon = 1$，存在 $\delta > 0$ 使得 $\lVert y_0 \rVert < \delta \implies \forall t \ge 0,\; \lVert e^{tA} y_0 \rVert < 1$。由线性齐次性，对任意非零向量 $x \in \mathbb{R}^n$，取 $y_0 = \frac{\delta}{2\lVert x \rVert}x$（其范数为 $\delta/2 < \delta$），则对一切 $t \ge 0$ 有 $\lVert e^{tA} x \rVert < \frac{2}{\delta} \lVert x \rVert$，即 $\sup_{t\ge 0} \lVert e^{tA} \rVert \le \frac{2}{\delta} < +\infty$！再结合 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] §4 的有界充要条件即证毕。
+>   - 反之，若原点 Lyapunov 稳定，取 $\varepsilon = 1$，存在 $\delta > 0$ 使得 $\lVert y_0 \rVert < \delta \implies \forall t \ge 0,\; \lVert e^{tA} y_0 \rVert < 1$。由线性齐次性，对任意非零向量 $x \in \mathbb{R}^n$，取 $y_0 = \frac{\delta}{2\lVert x \rVert}x$（其范数为 $\delta/2 < \delta$），则对一切 $t \ge 0$ 有 $\lVert e^{tA} x \rVert < \frac{2}{\delta} \lVert x \rVert$，即 $\sup_{t\ge 0} \lVert e^{tA} \rVert \le \frac{2}{\delta} < +\infty$！再结合 [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为#§4 解的渐近行为（Comportement asymptotique des solutions）|§4]] 的有界充要条件即证毕。
 
 ---
 
@@ -141,7 +141,7 @@ $$
 >
 > ### 一、证明稳定部分（$\forall \lambda,\; \operatorname{Re}(\lambda) < 0$）—— 两种经典全满分证法
 > #### 证法 A：指数估计 + Duhamel 公式 + Gronwall 引导时间法
-> 取固定 $\sigma \in \,]0, -\alpha(A)[$。由 §2 已知存在 $C \ge 1$ 使得对一切 $t \ge 0$ 有 $\lVert e^{tA} \rVert \le C e^{-\sigma t}$。再择定一个严格正的小衰减率 $\sigma' \in \,]0, \sigma[$（实际上稍后可知可以取任意 $\gamma \in \,]0, \sigma[$, 或直接取 $\varepsilon = \frac{\sigma - \sigma'}{C} > 0$）。
+> 取固定 $\sigma \in \,]0, -\alpha(A)[$。由 [[#§2 线性系统与仿射系统平衡点的稳定性谱判据（Le cas linéaire et le cas affine）|§2]] 已知存在 $C \ge 1$ 使得对一切 $t \ge 0$ 有 $\lVert e^{tA} \rVert \le C e^{-\sigma t}$。再择定一个严格正的小衰减率 $\sigma' \in \,]0, \sigma[$（实际上稍后可知可以取任意 $\gamma \in \,]0, \sigma[$, 或直接取 $\varepsilon = \frac{\sigma - \sigma'}{C} > 0$）。
 > 由于 $R(y) = o(\lVert y \rVert)$，存在 $r > 0$（且 $\overline{B}(x^*, r) \subset \Omega$）使得
 > $$
 > \lVert y \rVert \le r \implies \lVert R(y) \rVert \le \varepsilon \lVert y \rVert, \qquad \varepsilon := \frac{\sigma - \sigma'}{C} > 0.
@@ -149,7 +149,7 @@ $$
 > 现令 $\delta := \frac{r}{2C} \le \frac{r}{2} < r$。任取初值 $y_0$ 满足 $\lVert y_0 \rVert < \delta$，设 $y(t) = \phi_t(x^* + y_0) - x^*$ 为最大解，最大生命期含 $[0, T_+[$.
 > **引导时间（Bootstrap）断言**：对一切 $t \in [0, T_+[$, 恒有 $\lVert y(t) \rVert < r$（从而不离开紧集 $\overline{B}(x^*, r)$，立得 $T_+ = +\infty$！）。
 > - *反证*：若断言不成立，因 $\lVert y(0) \rVert = \lVert y_0 \rVert < r/2 < r$，定义首次到达半径 $r$ 的时间 $T_1 := \inf\{t \in [0, T_+[ \mid \lVert y(t) \rVert = r\}$。由连续性，$0 < T_1 < T_+$，且对一切 $t \in [0, T_1]$ 均有 $\lVert y(t) \rVert \le r$，从而 $\lVert R(y(t)) \rVert \le \varepsilon \lVert y(t) \rVert$。
-> - 将 $y'(t) = Ay(t) + R(y(t))$ 视为以 $R(y(t))$ 为已知右端的非齐次系统，套用 Duhamel 公式（[[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] §2）：
+> - 将 $y'(t) = Ay(t) + R(y(t))$ 视为以 $R(y(t))$ 为已知右端的非齐次系统，套用 Duhamel 公式（[[EDO-04-自治线性微分方程组与矩阵指数及渐近行为]] [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为#§2 自治线性系统求解与 Duhamel 常数变易公式|§2]]）：
 > $$
 > y(t) = e^{tA} y_0 + \int_0^t e^{(t-s)A} R\bigl(y(s)\bigr)\,ds, \qquad \forall t \in [0, T_1].
 > $$
@@ -161,7 +161,7 @@ $$
 > $$
 > \psi(t) \le C \lVert y_0 \rVert + C\varepsilon \int_0^t \psi(s)\,ds, \qquad \forall t \in [0, T_1].
 > $$
-> 应用 Gronwall 引理（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] 引理 1.10）：
+> 应用 Gronwall 引理（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^lem-1-10|引理 1.10]]）：
 > $$
 > \psi(t) \le C \lVert y_0 \rVert e^{C\varepsilon t} \implies \lVert y(t) \rVert \le C \lVert y_0 \rVert e^{(C\varepsilon - \sigma)t} = C \lVert y_0 \rVert e^{-\sigma' t}, \qquad \forall t \in [0, T_1].
 > $$
@@ -210,7 +210,7 @@ $$
 > $$
 > W\bigl(y(t)\bigr) \ge e^{2\beta t} W(y_0) \xrightarrow{t \to +\infty} +\infty!
 > $$
-> 但连续函数 $W$ 在紧集 $\overline{B}(0, r)$ 上有界！这就迫使轨线 $y(t)$ **绝不能永远留在 $\overline{B}(0, r)$ 内**：要么在有限时间 $T_+ < +\infty$ 离开定义域，要么必存在有限时刻 $t_0 > 0$ 使 $\lVert y(t_0) \rVert_2 = r = \varepsilon_0$！由 §1 不稳定定义，$x^*$ 必不稳定！
+> 但连续函数 $W$ 在紧集 $\overline{B}(0, r)$ 上有界！这就迫使轨线 $y(t)$ **绝不能永远留在 $\overline{B}(0, r)$ 内**：要么在有限时间 $T_+ < +\infty$ 离开定义域，要么必存在有限时刻 $t_0 > 0$ 使 $\lVert y(t_0) \rVert_2 = r = \varepsilon_0$！由 [[#§1 平衡点稳定性严格定义体系与物理直觉|§1]] 不稳定定义，$x^*$ 必不稳定！
 
 > [!quote] 高阶拓扑视角：Hartman–Grobman 局部拓扑共轭定理（L3 衔接）
 > 如果不仅想问稳定性，还想问“双曲平衡点附近的相图整体长什么样”？**Hartman–Grobman 定理**给出了惊人的回答：
@@ -302,7 +302,7 @@ $$
 > $$
 > m \le V\bigl(x(t^*)\bigr) \le V(x_0) < m!
 > $$
-> 于是解曲线 $x([0, T_+(x_0)[)$ 始终落在紧集 $\overline{B}(x^*, \varepsilon) \subset \Omega$ 内。由出紧引理推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] Corollary 1.8）立得 **$T_+(x_0) = +\infty$** 且 $\forall t \ge 0,\; \lVert \phi_t(x_0) - x^* \rVert < \varepsilon$，即 $x^*$ Lyapunov 稳定！
+> 于是解曲线 $x([0, T_+(x_0)[)$ 始终落在紧集 $\overline{B}(x^*, \varepsilon) \subset \Omega$ 内。由出紧引理推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^cor-1-8|Corollary 1.8]]）立得 **$T_+(x_0) = +\infty$** 且 $\forall t \ge 0,\; \lVert \phi_t(x_0) - x^* \rVert < \varepsilon$，即 $x^*$ Lyapunov 稳定！
 >
 > ---
 > ### 证明二：Lyapunov 渐近稳定定理（紧环域上的严格反证法）
@@ -495,7 +495,7 @@ $$
 > L_f V_1(x, y) = y(y^3 + x^5) + x(x^3 + y^5) = x^4 + y^4 + x^5 y + x y^5.
 > $$
 > 在 $\mathcal{W}_r$ 上每一项都严格为正，故 $L_f V_1(x, y) \ge x^4 + y^4 > 0$！
-> 完全满足 §4 **Chetaev 不稳定定理**的全部假设，从而 $(\text{S}_1)$ 的原点 $(0,0)$ **不稳定**！
+> 完全满足 [[#§4 Lyapunov 函数直接法（第二方法：Fonctions de Lyapunov, LaSalle et Chetaev）|§4]] **Chetaev 不稳定定理**的全部假设，从而 $(\text{S}_1)$ 的原点 $(0,0)$ **不稳定**！
 >
 > **2. 系统 $(\text{S}_2)$ 的全局渐近稳定证明**：
 > 先试算常见的欧氏二次型 $V(x,y) = \frac{1}{2}(x^2+y^2)$：会得出 $L_f V = x(-y^3 - x^5) + y(x^3 - y^5) = xy(x^2 - y^2) - (x^6 + y^6)$，其中混合项 $xy(x^2 - y^2)$ 符号不定且**次数（4 次）比耗散项（6 次）更低**！这说明二次型选错了。
@@ -511,7 +511,7 @@ $$
 > L_f V_2(x, y) = x^3(-y^3 - x^5) + y^3(x^3 - y^5) = -x^3 y^3 - x^8 + x^3 y^3 - y^8 = -\bigl(x^8 + y^8\bigr).
 > $$
 > 对一切 $(x,y) \in \mathbb{R}^2 \setminus \{(0,0)\}$ 严格成立 $L_f V_2(x,y) < 0$！
-> 由 §4 **全局渐近稳定定理（径向无界条件）**，系统 $(\text{S}_2)$ 的原点 $(0,0)$ **全局渐近稳定**！（尽管它不是指数稳定的，因为衰减仅是多项式级的。）
+> 由 [[#§4 Lyapunov 函数直接法（第二方法：Fonctions de Lyapunov, LaSalle et Chetaev）|§4]] **全局渐近稳定定理（径向无界条件）**，系统 $(\text{S}_2)$ 的原点 $(0,0)$ **全局渐近稳定**！（尽管它不是指数稳定的，因为衰减仅是多项式级的。）
 
 ---
 
