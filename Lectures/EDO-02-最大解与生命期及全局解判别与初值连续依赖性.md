@@ -23,7 +23,7 @@ last_reviewed:
 # EDO-02：最大解与生命期及全局解判别与初值连续依赖性 `[PDF原文精讲 + 省略证明补全]`
 
 > [!abstract] 本章定位与来源标注
-> **来源标注**：`[PDF原文精讲 + 省略证明补全]` —— 对应刘全升教授讲义 **P.5–10（Chapitre 1, §1.3–§1.5）** 及 **P.1 大纲重点（*Solutions globales : un exemple sans condition de sous-linéarité*）**。本章精讲并补全讲义中省略的全部核心证明：**粘合引理（Lemme 1.5，利用区间连通性）**、**最大解存在唯一性（Théorème 1.4）**、**一致局部 Cauchy-Lipschitz（Théorème 1.7）**、**紧集逃逸引理（Lemme 1.6）与推论 1.8**、**Gronwall 引理（Lemme 1.10）**、**次线性增长全局解定理（Théorème 1.9）**、**无次线性增长条件下的全局解能量与先验界方法（补全大纲专项）**、**标量一阶线性与分离变量方程求解陷阱及勘误**、以及**对初值连续依赖性定理（Théorème 1.15）**。
+> **来源标注**：`[PDF原文精讲 + 省略证明补全]` —— 对应刘全升教授讲义 **P.5–10（Chapitre 1, [[#1.3.1 粘合引理、最大解的存在唯一性与有限时间爆破|§1.3]]–[[#^sec-1-5|§1.5]]）** 及 **P.1 大纲重点（*Solutions globales : un exemple sans condition de sous-linéarité*）**。本章精讲并补全讲义中省略的全部核心证明：**粘合引理（[[#^lem-1-5|Lemme 1.5]]，利用区间连通性）**、**最大解存在唯一性（[[#^th-1-4|Théorème 1.4]]）**、**一致局部 Cauchy-Lipschitz（[[#^th-1-7|Théorème 1.7]]）**、**紧集逃逸引理（[[#^lem-1-6|Lemme 1.6]]）与[[#^cor-1-8|推论 1.8]]**、**Gronwall 引理（[[#^lem-1-10|Lemme 1.10]]）**、**次线性增长全局解定理（[[#^th-1-9|Théorème 1.9]]）**、**无次线性增长条件下的全局解能量与先验界方法（补全大纲专项）**、**标量一阶线性与分离变量方程求解陷阱及勘误**、以及**对初值连续依赖性定理（[[#^th-1-15|Théorème 1.15]]）**。
 >
 > 上一章：[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性]] ｜ 导学：[[EDO-00-MOC-常微分方程导学与全局脉络]] ｜ 下一章：[[EDO-03-非自治线性微分方程组与预解矩阵]]
 
@@ -44,7 +44,7 @@ last_reviewed:
 > - 若 $I \subset \tilde{I}$ 且对一切 $t \in I$ 有 $v(t) = u(t)$，则称 $v$ 是 $u$ 的一个**延拓（prolongement）**（即 $u$ 是 $v$ 在 $I$ 上的限制 $v|_I$）；若 $I \subsetneq \tilde{I}$，则称 $v$ 是**真延拓**。
 > - 如果 $(1.1)$ 的一个解 $u$ 不能被延拓成定义在严格更大开区间上的解（讲义原文：*« si elle ne peut pas être prolongée en une solution définie sur un intervalle strictement plus grand »*），则称 $u$ 是一个**最大解（solution maximale）**。
 
-为构造最大解，我们需要先把讲义 P.5 的 **Lemme 1.5（粘合引理）** 证明彻底。注意它的证明思路在 L2 考试中极具代表性——**用实数区间的连通性（connexité）证明局部相等必然全局相等**！
+为构造最大解，我们需要先把讲义 P.5 的 **[[#^lem-1-5|Lemme 1.5]]（粘合引理）** 证明彻底。注意它的证明思路在 L2 考试中极具代表性——**用实数区间的连通性（connexité）证明局部相等必然全局相等**！
 
 > [!important] Lemme 1.5（讲义 P.5：Recollement / 粘合引理）
 > 设 $U \subset \mathbb{R} \times \mathbb{R}^n$ 为开集，$f : U \to \mathbb{R}^n$ 连续且关于第二变量局部 Lipschitz。设 $u : I_1 \to \mathbb{R}^n$ 与 $v : I_2 \to \mathbb{R}^n$ 是方程 $x'(t) = f(t, x(t))$ 的两个解（$I_1, I_2$ 为开区间），且它们在某个公共时刻 $t_0 \in I_1 \cap I_2$ 处取相同的值：$u(t_0) = v(t_0)$。则：
@@ -58,6 +58,8 @@ last_reviewed:
 > $$
 > 且 $w$ 仍是方程 $x'(t) = f(t, x(t))$ 在开区间 $I_1 \cup I_2$ 上的解。
 
+^lem-1-5
+
 > [!note]- 折叠证明：Lemme 1.5 完整证明（闭开子集与区间连通性论证）
 > **第一步：分析交集 $I := I_1 \cap I_2$ 的拓扑性质**。
 > 因为 $I_1, I_2$ 都是开区间且 $t_0 \in I_1 \cap I_2$，故 $I = I_1 \cap I_2$ 是一个**非空开区间**。在实轴 $\mathbb{R}$ 上，区间等价于**连通集（ensemble connexe）**——即：$I$ 中既非空又同时相对开、相对闭的子集只能是 $I$ 自身。（即便不想直接引用拓扑学“连通性”名词，也可以用下面的上确界论证替代，二者本质完全一致。）
@@ -70,7 +72,7 @@ last_reviewed:
 > 我们验证 $E$ 满足“非空 + 闭 + 开”三条性质：
 > 1. **$E$ 非空**：已知 $t_0 \in I$ 且 $u(t_0) = v(t_0)$，故 $t_0 \in E$，$E \ne \emptyset$。
 > 2. **$E$ 在 $I$ 中相对闭**：定义差函数 $\Delta(t) := u(t) - v(t)$。由于 $u, v$ 在 $I$ 上可导从而连续，$\Delta : I \to \mathbb{R}^n$ 连续。集合 $E = \Delta^{-1}(\{0\})$ 是单点闭集 $\{0\} \subset \mathbb{R}^n$ 在连续映射下的原像，因此 **$E$ 在 $I$ 中是闭集**。
-> 3. **$E$ 在 $I$ 中相对开**：任取 $\tau \in E$，记 $y_\tau := u(\tau) = v(\tau)$，则 $(\tau, y_\tau) \in U$。对以 $(\tau, y_\tau)$ 为初值的 Cauchy 问题应用局部 Cauchy-Lipschitz 定理（[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] Théorème 1.1）：存在 $\delta > 0$，使得该 Cauchy 问题在区间 $]\tau - \delta, \tau + \delta[$ 上**最多只有一个解**（并且因为 $I$ 是开区间，可以适当缩小 $\delta > 0$ 使得 $]\tau - \delta, \tau + \delta[ \, \subset I$）。
+> 3. **$E$ 在 $I$ 中相对开**：任取 $\tau \in E$，记 $y_\tau := u(\tau) = v(\tau)$，则 $(\tau, y_\tau) \in U$。对以 $(\tau, y_\tau)$ 为初值的 Cauchy 问题应用局部 Cauchy-Lipschitz 定理（[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-1|Théorème 1.1]]）：存在 $\delta > 0$，使得该 Cauchy 问题在区间 $]\tau - \delta, \tau + \delta[$ 上**最多只有一个解**（并且因为 $I$ 是开区间，可以适当缩小 $\delta > 0$ 使得 $]\tau - \delta, \tau + \delta[ \, \subset I$）。
 >    然而 $u$ 和 $v$ 限制在 $]\tau - \delta, \tau + \delta[$ 上都满足方程 $x'(t) = f(t, x(t))$ 与初值 $x(\tau) = y_\tau$！由局部唯一性必有：
 >    $$
 >    u(t) = v(t), \qquad \forall t \in \,]\tau - \delta, \tau + \delta[\, \subset I.
@@ -95,9 +97,11 @@ last_reviewed:
 > 2. 在任何包含 $t_0$ 的开区间 $I$ 上，Cauchy 问题 $(1.1)$ **至多存在一个解**；
 > 3. **推论（Conséquence）**：$(1.1)$ 的任意解 $v : I \to \mathbb{R}^n$ 都满足 $I \subset \,]t_-, t_+[$，且 $v$ 恰好是 $u_{\max}$ 在 $I$ 上的限制（即 $v = u_{\max}|_I$）。
 
+^th-1-4
+
 > [!note]- 折叠证明：Théorème 1.4 完整构造性证明（所有解之并集）
 > **第一步：收集所有解的集合**。
-> 记 $\mathcal{F}$ 为 Cauchy 问题 $(1.1)$ 的全体解 $(I, u)$ 构成的族（其中 $I$ 为含 $t_0$ 的开区间，$u : I \to \mathbb{R}^n$ 是 $(1.1)$ 的解）。由局部 Cauchy-Lipschitz 定理（Théorème 1.1），存在 $\delta > 0$ 及在 $]t_0 - \delta, t_0 + \delta[$ 上的解，故 $\mathcal{F}$ **非空**。
+> 记 $\mathcal{F}$ 为 Cauchy 问题 $(1.1)$ 的全体解 $(I, u)$ 构成的族（其中 $I$ 为含 $t_0$ 的开区间，$u : I \to \mathbb{R}^n$ 是 $(1.1)$ 的解）。由局部 Cauchy-Lipschitz 定理（[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-1|Théorème 1.1]]），存在 $\delta > 0$ 及在 $]t_0 - \delta, t_0 + \delta[$ 上的解，故 $\mathcal{F}$ **非空**。
 >
 > **第二步：定义最大存在区间与最大解**。
 > 令
@@ -112,7 +116,7 @@ last_reviewed:
 > $$
 > u_{\max}(t) := u_1(t).
 > $$
-> **良定义性检验**：若同时有另一解 $(I_2, u_2) \in \mathcal{F}$ 使 $t \in I_2$，因为 $t_0 \in I_1 \cap I_2$ 且 $u_1(t_0) = x_0 = u_2(t_0)$，由 **Lemme 1.5（粘合引理）** 得 $u_1$ 与 $u_2$ 在 $I_1 \cap I_2$ 上处处相等，故 $u_1(t) = u_2(t)$！因此 $u_{\max}(t)$ 的取值与具体选取哪个局部解 $(I_1, u_1)$ 无关。
+> **良定义性检验**：若同时有另一解 $(I_2, u_2) \in \mathcal{F}$ 使 $t \in I_2$，因为 $t_0 \in I_1 \cap I_2$ 且 $u_1(t_0) = x_0 = u_2(t_0)$，由 **[[#^lem-1-5|Lemme 1.5]]（粘合引理）** 得 $u_1$ 与 $u_2$ 在 $I_1 \cap I_2$ 上处处相等，故 $u_1(t) = u_2(t)$！因此 $u_{\max}(t)$ 的取值与具体选取哪个局部解 $(I_1, u_1)$ 无关。
 >
 > **第三步：验证 $(I_{\max}, u_{\max})$ 是解、最大解且唯一**。
 > 1. **是解**：显然 $u_{\max}(t_0) = x_0$。对任一 $t \in I_{\max}$，取含 $t$ 的 $(I_1, u_1) \in \mathcal{F}$。因 $I_1$ 是开集，在 $t$ 的某小邻域 $]t - \eta, t + \eta[\, \subset I_1$ 内 $u_{\max}$ 与 $u_1$ 完全重合，故 $(t, u_{\max}(t)) = (t, u_1(t)) \in U$ 且 $u_{\max}'(t) = u_1'(t) = f(t, u_1(t)) = f(t, u_{\max}(t))$。于是 $(I_{\max}, u_{\max}) \in \mathcal{F}$。
@@ -171,7 +175,9 @@ last_reviewed:
 > $$
 > **对称版本**：同理，若 $t_- > \inf J$，则对任意紧集 $K \subset \Omega$，存在 $\sigma_K \in \,]t_-, t_0]$ 使得 $\forall t \in \,]t_-, \sigma_K],\; u(t) \notin K$。
 
-在证明紧集逃逸引理之前，讲义 P.6 引入了一个非常精巧的桥梁定理——**一致局部版 Cauchy-Lipschitz（Théorème 1.7）**。注意它与 Théorème 1.1 的本质区别：在 Théorème 1.1 中，步长 $\delta$ 依赖初值 $(t_0, x_0)$；而在 Théorème 1.7 中，只要初值 $(t_1, x_1)$ 落在参考点 $(t_0, x_0)$ 的某个小邻域 $V_0$ 内，所有解共享**同一个步长 $\delta$**！
+^lem-1-6
+
+在证明紧集逃逸引理之前，讲义 P.6 引入了一个非常精巧的桥梁定理——**一致局部版 Cauchy-Lipschitz（[[#^th-1-7|Théorème 1.7]]）**。注意它与 [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-1|Théorème 1.1]] 的本质区别：在 Théorème 1.1 中，步长 $\delta$ 依赖初值 $(t_0, x_0)$；而在 Théorème 1.7 中，只要初值 $(t_1, x_1)$ 落在参考点 $(t_0, x_0)$ 的某个小邻域 $V_0$ 内，所有解共享**同一个步长 $\delta$**！
 
 > [!important] Théorème 1.7（讲义 P.6：Cauchy-Lipschitz, version uniforme locale / 一致局部版）
 > 设 $U \subset \mathbb{R} \times \mathbb{R}^n$ 为开集，$f : U \to \mathbb{R}^n$ 连续且关于第二变量局部 Lipschitz。则对任意 $(t_0, x_0) \in U$，存在 $(t_0, x_0)$ 的一个开邻域 $V_0 \subset U$ 和一个**公共正数** $\delta > 0$，使得对**任意**初值 $(t_1, x_1) \in V_0$，Cauchy 问题
@@ -183,13 +189,15 @@ last_reviewed:
 > $$
 > 都存在唯一解定义在 $]t_1 - \delta, t_1 + \delta[$ 上（$\delta$ 对所有 $(t_1, x_1) \in V_0$ 一致适用）。
 
+^th-1-7
+
 > [!note]- 折叠证明：Théorème 1.7（一致局部版）与 Lemme 1.6（紧集逃逸引理）完整证明
 > **（一）证明 Théorème 1.7（一致局部 Cauchy-Lipschitz）**：
 > 因为 $(t_0, x_0) \in U$ 且 $U$ 开，选取足够小的 $a > 0$ 与 $r > 0$，使得**加倍半径的紧闭圆柱**仍完全落于 $U$ 内：
 > $$
 > Q := [t_0 - 2a, t_0 + 2a] \times \overline{B(x_0, 2r)} \subset U.
 > $$
-> 1. 由 $f$ 在紧集 $Q$ 上连续且由性质 1.1 关于第二变量在 $Q$ 上局部（从而一致）Lipschitz，定义**只依赖于 $Q$（即只依赖于 $(t_0, x_0)$）的两个一致常数**：
+> 1. 由 $f$ 在紧集 $Q$ 上连续且由[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^pty-1-1|性质 1.1]] 关于第二变量在 $Q$ 上局部（从而一致）Lipschitz，定义**只依赖于 $Q$（即只依赖于 $(t_0, x_0)$）的两个一致常数**：
 > $$
 > M := \sup_{(t, x) \in Q} \lVert f(t, x) \rVert < +\infty, \qquad L := L_Q > 0 \text{（使 }\forall (t,x),(t,y)\in Q,\;\lVert f(t,x)-f(t,y)\rVert \le L\lVert x-y\rVert\text{）}.
 > $$
@@ -205,13 +213,13 @@ last_reviewed:
 > Q_1 = [t_1 - a, t_1 + a] \times \overline{B(x_1, r)} \subset Q!
 > $$
 > 从而在每一个 $Q_1$ 上，$f$ 的上界均不超过 $M$，Lipschitz 常数均不超过 $L$！
-> 4. 照搬 [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] Théorème 1.1 的第三步，令：
+> 4. 照搬 [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-1|Théorème 1.1]] 的第三步，令：
 > $$
 > \delta := \min\!\left(a,\; \frac{r}{2(M + 1)},\; \frac{1}{2L}\right) > 0.
 > $$
 > 注意右端只出现 $a, r, M, L$，**完全独立于 $(t_1, x_1) \in V_0$**！对任意 $(t_1, x_1) \in V_0$，Picard 算子在 $[t_1 - \delta, t_1 + \delta] \times \overline{B(x_1, r)} \subset Q_1 \subset Q$ 上必是 $\frac{1}{2}$-压缩自映射，故问题 $(1.8)$ 在 $]t_1 - \delta, t_1 + \delta[$ 上存在唯一解！
 >
-> **（二）证明 Lemme 1.6（紧集逃逸引理，反证法）**：
+> **（二）证明 [[#^lem-1-6|Lemme 1.6]]（紧集逃逸引理，反证法）**：
 > 设 $t_+ < \sup J$。因为 $t_0 \in J$，$t_0 < t_+ < \sup J$ 且 $J$ 是开区间，所以**$t_+$ 本身是一个落在开区间 $J$ 内部的有限实数**（$t_+ \in J$！）。
 > 用反证法：假设结论不成立，即存在某个紧集 $K \subset \Omega$，使得 $u(t)$ 并没有最终离开 $K$。这意味着对任意小的左邻域都能在里面抓到回到 $K$ 里的时刻——即存在一个单调递增序列 $\{t_k\}_{k \ge 1} \subset [t_0, t_+[$ 满足：
 > $$
@@ -223,7 +231,7 @@ last_reviewed:
 > 4. 因为 $\lim_{j \to \infty} (t_{k_j}, u(t_{k_j})) = (t_+, x^*) \in V_0$，可以选取足够大的下标 $j$ 同时满足以下两条：
 >    - $(t_{k_j}, u(t_{k_j})) \in V_0$；
 >    - $t_{k_j} > t_+ - \dfrac{\delta}{2}$（即 $t_{k_j} + \delta > t_+ + \dfrac{\delta}{2} > t_+$）。
-> 5. 于是从 $(t_1, x_1) := (t_{k_j}, u(t_{k_j})) \in V_0$ 出发的 Cauchy 问题 $(1.8)$ 存在一个解 $v : \,]t_{k_j} - \delta, t_{k_j} + \delta[\, \to \Omega$。由于 $v(t_{k_j}) = u(t_{k_j})$，应用 **Lemme 1.5（粘合引理）**，将 $u$ 与 $v$ 粘合得到一个定义在更大开区间
+> 5. 于是从 $(t_1, x_1) := (t_{k_j}, u(t_{k_j})) \in V_0$ 出发的 Cauchy 问题 $(1.8)$ 存在一个解 $v : \,]t_{k_j} - \delta, t_{k_j} + \delta[\, \to \Omega$。由于 $v(t_{k_j}) = u(t_{k_j})$，应用 **[[#^lem-1-5|Lemme 1.5]]（粘合引理）**，将 $u$ 与 $v$ 粘合得到一个定义在更大开区间
 > $$
 > ]t_-, t_+[\, \cup \,]t_{k_j} - \delta, t_{k_j} + \delta[\, = \,]t_-, t_{k_j} + \delta[
 > $$
@@ -241,13 +249,15 @@ last_reviewed:
 > $$
 > \lim_{t \to t_+^-} \lVert u(t) \rVert = +\infty.
 > $$
-> （原因：对任意 $R > 0$，闭球 $K_R = \overline{B(0, R)} \subset \mathbb{R}^n$ 是紧集！由 Lemme 1.6，只要 $t$ 充分接近 $t_+$ 就必有 $\lVert u(t) \rVert > R$。注意这排除了“来回震荡、上极限为 $+\infty$ 而下极限有界”的可能！）
+> （原因：对任意 $R > 0$，闭球 $K_R = \overline{B(0, R)} \subset \mathbb{R}^n$ 是紧集！由 [[#^lem-1-6|Lemme 1.6]]，只要 $t$ 充分接近 $t_+$ 就必有 $\lVert u(t) \rVert > R$。注意这排除了“来回震荡、上极限为 $+\infty$ 而下极限有界”的可能！）
 > 3. **一般真开集 $\Omega \subsetneq \mathbb{R}^n$ 时的边界逃逸**：若 $t_+ < \sup J$，取紧集穷竭 $K_m := \{ x \in \Omega \mid \lVert x \rVert \le m,\; \operatorname{dist}(x, \partial \Omega) \ge \frac{1}{m} \}$（若 $\partial \Omega = \emptyset$ 则无此项），可得 $\lim_{t \to t_+^-} \min\big(\operatorname{dist}(u(t), \partial \Omega),\; \frac{1}{\lVert u(t) \rVert}\big) = 0$——要么范数冲向无穷，要么轨道撞向 $\partial \Omega$。
+
+^cor-1-8
 
 > [!quote] 原讲义 P.5–6 排版勘误标注 (`Errata P.5–6`)
 > - **P.5 1.3.1 首句**：`stricetement` 应为 `strictement`。
 > - **P.5 1.3.2 首段**：`où J \subset est un intervalle ouvert` 漏掉了集合符号 $\mathbb{R}$，应为 $J \subset \mathbb{R}$。
-> - **P.6 Corollaire 1.8**：原文 `pour un certain compact compact K ⊂ Ω` 重复印了两次 `compact`。
+> - **P.6 [[#^cor-1-8|Corollaire 1.8]]**：原文 `pour un certain compact compact K ⊂ Ω` 重复印了两次 `compact`。
 
 ---
 
@@ -265,6 +275,8 @@ last_reviewed:
 > \psi(t) \le c_0 \mathrm{e}^{c \lvert t - t_0 \rvert}, \qquad \forall t \in I.
 > $$
 > **特别推论（$c_0 = 0$ 唯一性核心工具）**：若 $0 \le \psi(t) \le c \left\lvert \int_{t_0}^t \psi(s)\,ds \right\rvert$，则 $\psi(t) \equiv 0$ 对一切 $t \in I$ 成立！
+
+^lem-1-10
 
 > [!note]- 折叠证明：Lemme 1.10（积分因子求导法 + 时间反演对称性，含 $c_0 = 0$）
 > 注意到在求导前不能直接对 $\psi$ 求导（因为 $\psi$ 只是连续，未必可导！），必须把“积分部分”设成辅助函数 $g(t)$ 来求导！
@@ -312,6 +324,8 @@ last_reviewed:
 > $$
 > 则对任意 $(t_0, x_0) \in J \times \mathbb{R}^n$，Cauchy 问题 $(1.1)$ 的最大解都是**全局解**（即定义域为全区间 $J$，$t_- = \inf J$ 且 $t_+ = \sup J$）。
 
+^th-1-9
+
 > [!note]- 折叠证明：Théorème 1.9 完整证明（积分估计 + Gronwall + 紧集围困推论 1.8）
 > 任取 $(t_0, x_0) \in J \times \mathbb{R}^n$，设 $u : \,]t_-, t_+[\, \to \mathbb{R}^n$ 为最大解。我们用反证法证明 $t_+ = \sup J$（$t_- = \inf J$ 的证明完全对称）。
 >
@@ -323,7 +337,7 @@ last_reviewed:
 > $$
 > \lVert f(s, x) \rVert \le C_1 + C_2 \lVert x \rVert, \qquad \forall (s, x) \in [t_0, t_+] \times \mathbb{R}^n.
 > $$
-> 现在对任意 $t \in [t_0, t_+[$，利用 Lemme 1.2（积分等价形式）和积分三角不等式：
+> 现在对任意 $t \in [t_0, t_+[$，利用 [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^lem-1-2|Lemme 1.2]]（积分等价形式）和积分三角不等式：
 > $$
 > u(t) = x_0 + \int_{t_0}^t f(s, u(s))\,ds \implies \lVert u(t) \rVert \le \lVert x_0 \rVert + \int_{t_0}^t \lVert f(s, u(s)) \rVert\,ds \le \lVert x_0 \rVert + \int_{t_0}^t \big(C_1 + C_2 \lVert u(s) \rVert\big)\,ds.
 > $$
@@ -331,7 +345,7 @@ last_reviewed:
 > $$
 > \lVert u(t) \rVert \le \Big(\lVert x_0 \rVert + C_1 (t_+ - t_0)\Big) + C_2 \int_{t_0}^t \lVert u(s) \rVert\,ds.
 > $$
-> 令 $\psi(t) := \lVert u(t) \rVert$（在区间 $[t_0, t_+[$ 上连续非负），$c_0 := \lVert x_0 \rVert + C_1(t_+ - t_0) + 1 > 0$（加 $1$ 防止 $x_0=0, C_1=0$ 时 $c_0=0$ 以便直接套用讲义版 $c_0 > 0$），$c := C_2 > 0$。应用 **Lemme 1.10（Gronwall 引理）** 于区间 $[t_0, t_+[$：
+> 令 $\psi(t) := \lVert u(t) \rVert$（在区间 $[t_0, t_+[$ 上连续非负），$c_0 := \lVert x_0 \rVert + C_1(t_+ - t_0) + 1 > 0$（加 $1$ 防止 $x_0=0, C_1=0$ 时 $c_0=0$ 以便直接套用讲义版 $c_0 > 0$），$c := C_2 > 0$。应用 **[[#^lem-1-10|Lemme 1.10]]（Gronwall 引理）** 于区间 $[t_0, t_+[$：
 > $$
 > \lVert u(t) \rVert \le c_0 \mathrm{e}^{C_2 (t - t_0)} \le c_0 \mathrm{e}^{C_2 (t_+ - t_0)} =: R, \qquad \forall t \in [t_0, t_+[.
 > $$
@@ -339,7 +353,7 @@ last_reviewed:
 > $$
 > u([t_0, t_+[\,) \subset K \subset \mathbb{R}^n.
 > $$
-> 由 **Corollaire 1.8**（或 Lemme 1.6），这必然推出 $t_+ = \sup J$，与假设 $t_+ < \sup J$ 矛盾！
+> 由 **[[#^cor-1-8|Corollaire 1.8]]**（或 [[#^lem-1-6|Lemme 1.6]]），这必然推出 $t_+ = \sup J$，与假设 $t_+ < \sup J$ 矛盾！
 > 同理，在左半侧假设 $t_- > \inf J$，取紧区间 $[t_-, t_0] \subset J$，利用 Gronwall 引理的绝对值形式 $\lvert \int_{t_0}^t \psi(s)\,ds \rvert$ 同样得出 $\lVert u(t) \rVert \le \tilde{R}$ 对一切 $t \in \,]t_-, t_0]$ 成立，再次矛盾。故 $t_- = \inf J$ 且 $t_+ = \sup J$，最大解必为全局解。$\blacksquare$
 
 > [!warning] Théorème 1.9 的两个禁区
@@ -356,7 +370,7 @@ last_reviewed:
 > - $x' = +x^3$：粒子往外跑得比线性指数还快，导致有限时间爆破（$t_+ < +\infty$）。
 > - $x' = -x^3$：虽然右端也是超线性的（$\lvert -x^3 \rvert$ 涨得比 $C_1 + C_2 \lvert x \rvert$ 快得多），但**符号是负的**！$x > 0$ 时速度朝左推回原点，$x < 0$ 时速度朝右推回原点——这是一个强力的“向心恢复/耗散力”，把轨道死死关在初始半径内部！
 >
-> 通用绝招：**先验估计（Estimations a priori）+ 紧集围困准则（Corollaire 1.8）** —— 用一个不增的 Lyapunov/能量函数 $V(u(t))$ 证明轨道永远不会跑出某个紧集 $K$，从而直接绕开 Théorème 1.9 的次线性要求！
+> 通用绝招：**先验估计（Estimations a priori）+ 紧集围困准则（[[#^cor-1-8|Corollaire 1.8]]）** —— 用一个不增的 Lyapunov/能量函数 $V(u(t))$ 证明轨道永远不会跑出某个紧集 $K$，从而直接绕开 [[#^th-1-9|Théorème 1.9]] 的次线性要求！
 
 > [!example] 示范模型一（一维耗散模型：$x' = -x^3$ —— 正向全局、负向爆破的经典对比！）
 > 考虑全平面 $\mathbb{R} \times \mathbb{R}$ 上的 Cauchy 问题：
@@ -366,7 +380,7 @@ last_reviewed:
 > x(0) = x_0 \in \mathbb{R}.
 > \end{cases}
 > $$
-> 1. **局部与唯一最大解**：$f(t, x) = -x^3$ 属于 $C^1(\mathbb{R}^2)$，故存在唯一最大解 $u : \,]t_-, t_+[\, \to \mathbb{R}$。注意 $\lim_{\lvert x \rvert \to \infty} \frac{\lvert -x^3 \rvert}{\lvert x \rvert} = +\infty$，**不满足次线性增长条件**，不能套用 Théorème 1.9！
+> 1. **局部与唯一最大解**：$f(t, x) = -x^3$ 属于 $C^1(\mathbb{R}^2)$，故存在唯一最大解 $u : \,]t_-, t_+[\, \to \mathbb{R}$。注意 $\lim_{\lvert x \rvert \to \infty} \frac{\lvert -x^3 \rvert}{\lvert x \rvert} = +\infty$，**不满足次线性增长条件**，不能套用 [[#^th-1-9|Théorème 1.9]]！
 > 2. **不用解方程，先证明正时间全局存在（$t_+ = +\infty$）**：
 >    构造非负能量（平方）函数 $V(t) := \frac{1}{2} u(t)^2$（对 $t \in \,]t_-, t_+[$ 可导）。求导得：
 >    $$
@@ -376,13 +390,13 @@ last_reviewed:
 >    $$
 >    \frac{1}{2} u(t)^2 = V(t) \le V(0) = \frac{1}{2} x_0^2 \implies \lvert u(t) \rvert \le \lvert x_0 \rvert.
 >    $$
->    于是正半轨被困在紧区间 $K = [-\lvert x_0 \rvert, \lvert x_0 \rvert] \subset \mathbb{R}$ 内！直接调用 **Corollaire 1.8**，立即得 **$t_+ = +\infty$**！
+>    于是正半轨被困在紧区间 $K = [-\lvert x_0 \rvert, \lvert x_0 \rvert] \subset \mathbb{R}$ 内！直接调用 **[[#^cor-1-8|Corollaire 1.8]]**（轨线困于紧集 $\Rightarrow$ 全局存在），立即得 **$t_+ = +\infty$**！
 > 3. **反向时间警示（为什么只能保右半轴？）**：
 >    若 $x_0 = 0$，则 $u \equiv 0$ 全轴全局；若 $x_0 \ne 0$，实际显式求解 $\frac{-u'}{u^3} = 1 \implies \frac{1}{2 u(t)^2} - \frac{1}{2 x_0^2} = t$，得：
 >    $$
 >    u(t) = \frac{\operatorname{sgn}(x_0)}{\sqrt{2t + x_0^{-2}}}, \qquad I_{\max} = \left]-\frac{1}{2 x_0^2}, +\infty\right[.
 >    $$
->    看！负方向在 $t_- = -\frac{1}{2 x_0^2}$ 处**确实有限时间爆破了**！这是因为往回走等价于时间反演 $\tau = -t$ 下的 $x' = +x^3$。这个例子深刻展示了 Corollaire 1.8 可以**单侧独立判定** $t_+ = +\infty$！
+>    看！负方向在 $t_- = -\frac{1}{2 x_0^2}$ 处**确实有限时间爆破了**！这是因为往回走等价于时间反演 $\tau = -t$ 下的 $x' = +x^3$。这个例子深刻展示了 [[#^cor-1-8|Corollaire 1.8]] 可以**单侧独立判定** $t_+ = +\infty$！
 
 > [!example] 示范模型二（二维保守振子系统：$x'' + x^3 = 0$ —— 绕开次线性证明双向全实轴 $\mathbb{R}$ 全局存在！）
 > 考虑非线性无阻尼弹簧（Duffing 硬弹簧振子）Cauchy 问题：
@@ -400,7 +414,7 @@ last_reviewed:
 > \end{cases}
 > \qquad (x(t_0), y(t_0)) = (x_0, y_0).
 > $$
-> 右端 $f(t, x, y) = (y, -x^3)^\top \in C^\infty(\mathbb{R}^3, \mathbb{R}^2)$，故存在唯一最大解 $(x, y) : \,]t_-, t_+[\, \to \mathbb{R}^2$。同样，$\lVert f(t, x, 0) \rVert = \lvert x \rvert^3$ 严重违背次线性增长，Théorème 1.9 彻底失效！
+> 右端 $f(t, x, y) = (y, -x^3)^\top \in C^\infty(\mathbb{R}^3, \mathbb{R}^2)$，故存在唯一最大解 $(x, y) : \,]t_-, t_+[\, \to \mathbb{R}^2$。同样，$\lVert f(t, x, 0) \rVert = \lvert x \rvert^3$ 严重违背次线性增长，[[#^th-1-9|Théorème 1.9]] 彻底失效！
 >
 > **第二步（构造机械能量守恒量 / 第一积分）**：定义哈密顿能量函数
 > $$
@@ -420,7 +434,7 @@ last_reviewed:
 > \lvert x(t) \rvert \le (4 E_0)^{1/4}, \qquad \lvert y(t) \rvert \le (2 E_0)^{1/2}, \qquad \forall t \in \,]t_-, t_+[.
 > $$
 > 令紧矩形 $K := [-(4E_0)^{1/4}, (4E_0)^{1/4}] \times [-(2E_0)^{1/2}, (2E_0)^{1/2}] \subset \mathbb{R}^2$（或直接用水平集 $K = \{(x, y) \in \mathbb{R}^2 \mid E(x, y) \le E_0\}$，因 $E$ 连续且强制/径向无界 $\lim_{\lVert (x,y) \rVert \to \infty} E(x,y) = +\infty$，故 $K$ 有界闭，即紧集！）。
-> 因为整个轨迹 $(x, y)(\,]t_-, t_+[\,) \subset K \subset \mathbb{R}^2$，在正时间与负时间方向**同时应用 Corollaire 1.8**，必有：
+> 因为整个轨迹 $(x, y)(\,]t_-, t_+[\,) \subset K \subset \mathbb{R}^2$，在正时间与负时间方向**同时应用 [[#^cor-1-8|Corollaire 1.8]]**，必有：
 > $$
 > t_+ = +\infty \quad \text{且} \quad t_- = -\infty \implies I_{\max} = \mathbb{R}!
 > $$
@@ -460,6 +474,8 @@ $$
 >    u(t) = \mathrm{e}^{\int_{t_0}^t a(s)\,ds} \left(x_0 + \int_{t_0}^t b(s) \mathrm{e}^{-\int_{t_0}^s a(\tau)\,d\tau}\,ds\right), \qquad \forall t \in J.
 >    $$
 
+^th-1-11
+
 > [!note]- 折叠证明：不靠 Cauchy-Lipschitz 也不除以 $x(t)$ 的积分因子直接证明（Remarque 1.12 严格化）
 > 原讲义 P.7 先假定 $x(t) \ne 0$ 然后写 $\frac{x'(t)}{x(t)} = a(t)$，其实这一步需要解释万一初值 $x_0 \ne 0$ 为什么解中途不会穿零！实际上有一条更干净、**完全无需假设 $x(t) \ne 0$ 也不用提前引用 Cauchy-Lipschitz** 的 **积分因子法（facteur intégrant）**：
 > 任取 $(1.9)$ 在 $J$ 上的解 $u$，令 $A(t) := \int_{t_0}^t a(s)\,ds$，构造辅助函数 $z(t) := u(t) \mathrm{e}^{-A(t)}$。因为 $u$ 与 $\mathrm{e}^{-A(t)}$ 都在 $J$ 上可导，直接对乘积求导：
@@ -471,7 +487,7 @@ $$
 
 > [!quote] 原讲义 P.7–8 变量名与公式编号勘误 (`Errata P.7–8`)
 > 1. **区间符号混用**：P.7 §1.4.1 首行写 `t ∈ I`，紧接着下一行写 `a, b : J → R`。按上下文统一使用开区间 $J$（并在全本笔记中保留区间连通性条件）。
-> 2. **公式号错引**：P.7 的 `(1.10)` 是齐次方程 $x' = a(t)x$，`(1.11)` 是变形后的 $\frac{x'}{x} = a(t)$；而 P.8 的 Théorème 1.11、Remarque 1.12 与 Théorème 1.13 均将其错引作 `(1.11)`（该处本意指齐次方程 `(1.10)`，因为 $x_0 = 0$ 时 `u(t) = 0` 也满足 `(1.10)` 而不满足分母含 $x$ 的 `(1.11)`）。
+> 2. **公式号错引**：P.7 的 `(1.10)` 是齐次方程 $x' = a(t)x$，`(1.11)` 是变形后的 $\frac{x'}{x} = a(t)$；而 P.8 的 [[#^th-1-11|Théorème 1.11]]、[[#^th-1-11|Remarque 1.12]] 与 [[#^th-1-11|Théorème 1.13]] 均将其错引作 `(1.11)`（该处本意指齐次方程 `(1.10)`，因为 $x_0 = 0$ 时 `u(t) = 0` 也满足 `(1.10)` 而不满足分母含 $x$ 的 `(1.11)`）。
 > 3. **P.8 变量符号 $x$ 与 $t$ 严重混用**：讲义 P.8 写 `Soit a(x) une fonction continue sur I`、`où A(x) est une primitive de a(x)`、`C'(x) = b(x)e^{-A(x)}`、甚至同一行出现 `u_0(x) = C(x)e^{A(t)}`！这是把“以 $x$ 为自变量的 $y'(x) = a(x)y + b(x)$”和“以 $t$ 为自变量的 $x'(t) = a(t)x + b(t)$”写串了行。本笔记已全部严格统一为自变量 $t$ 与未知函数 $x(t)$。
 
 ---
@@ -491,7 +507,7 @@ $$
 
 > [!note]- 标准解题四步模板：分离变量方程的满分无漏洞写法（当 $g$ 局部 Lipschitz 时）
 > 设 $f \in C(J, \mathbb{R})$ 且 $g \in C(\Omega, \mathbb{R})$ **局部 Lipschitz**（例如 $g \in C^1(\Omega)$），初值 $(t_0, x_0) \in J \times \Omega$：
-> 1. **第一步（寻找全部平衡解 / Solutions stationnaires）**：解代数方程 $g(\xi) = 0$（$\xi \in \Omega$）。对每个根 $\xi$，常值函数 $u(t) \equiv \xi$（定义在全区间 $J$ 上）是全局解。若初值满足 $g(x_0) = 0$，由局部 Cauchy-Lipschitz 唯一性（Théorème 1.4），**唯一最大解就是 $u_{\max}(t) \equiv x_0$（定义在 $J$ 上）**，求解立即结束！
+> 1. **第一步（寻找全部平衡解 / Solutions stationnaires）**：解代数方程 $g(\xi) = 0$（$\xi \in \Omega$）。对每个根 $\xi$，常值函数 $u(t) \equiv \xi$（定义在全区间 $J$ 上）是全局解。若初值满足 $g(x_0) = 0$，由局部 Cauchy-Lipschitz 唯一性（[[#^th-1-4|Théorème 1.4]]），**唯一最大解就是 $u_{\max}(t) \equiv x_0$（定义在 $J$ 上）**，求解立即结束！
 > 2. **第二步（非平衡解的保号性与轨道隔离原理）**：设 $g(x_0) \ne 0$。令 $u : \,]t_-, t_+[\, \to \Omega$ 为满足 $u(t_0) = x_0$ 的最大解。则**对一切 $t \in \,]t_-, t_+[\,$，必有 $g(u(t)) \ne 0$**（因此 $g(u(t))$ 保持与 $g(x_0)$ 相同的严格正/负号，且 $u(t)$ 被夹在 $x_0$ 所在的两个相邻零点之间开区间 $\Omega_0 \subset \Omega$ 内！）。
 >    *理由（必写！）*：若存在 $t_1 \in \,]t_-, t_+[$ 使得 $g(u(t_1)) = 0$，记 $\xi := u(t_1)$。则常值函数 $v(t) \equiv \xi$ 也是同一方程过点 $(t_1, \xi)$ 的解。由 Cauchy-Lipschitz 唯一性，在 $t_1$ 处两条解重合，即 $u \equiv \xi$ 在 $]t_-, t_+[$ 上恒为常数，特别地 $g(x_0) = g(u(t_0)) = g(\xi) = 0$，矛盾！
 > 3. **第三步（分离变量与隐函数反演）**：既然在整个最大存在区间 $]t_-, t_+[$ 上均有 $g(u(t)) \ne 0$，放心除以 $g(u(t))$ 并从 $t_0$ 到 $t$ 定积分：
@@ -525,13 +541,17 @@ $$
 >   - 若 $C = 0$（例如初值 $x(1) = \ln 2 \implies \mathrm{e}^{-\ln 2} = \frac{1}{2} = \frac{1^2}{2} + C \implies C = 0$）：要求 $t \ne 0$，因此若 $t_0 > 0$ 则 $I_{\max} = \,]0, +\infty[$，若 $t_0 < 0$ 则 $I_{\max} = \,]-\infty, 0[$，解为 $x(t) = -\ln(t^2 / 2)$（在 $t \to 0$ 时爆破到 $+\infty$！）。
 >   - 若 $C = -\frac{a^2}{2} < 0$（$a > 0$）：要求 $\lvert t \rvert > a$，依 $t_0$ 在哪一支分别取 $I_{\max} = \,]a, +\infty[$ 或 $I_{\max} = \,]-\infty, -a[$。
 
+^ex-1-14
+
 ---
 
 ## §1.5 对初值的连续依赖性 (`Continuité par rapport aux données initiales`) `[PDF原文精讲 + 省略证明补全]`
 
 > [!tip] 零基础直觉：蝴蝶效应的上界控制（Hadamard 适定性的最后一环）
 > 在物理和数值计算中，我们永远无法把初始时刻 $t_0$ 和初始位置 $x_0$ 测量到无穷位小数，只能输入带有微扰的初值 $(t_1, x_1)$。如果初值相差一点点，经过一段有限时间后，两条轨迹的偏差会瞬间失控变成天壤之别吗？
-> **Théorème 1.15** 用 Gronwall 引理回答：**不会瞬间失控**，在有限时间段上两条解的偏差至多以 $\mathrm{e}^{L \lvert t - t_0 \rvert}$ 的速度放大，从而保证偏离初值趋于 $0$ 时，解曲线在紧区间上一致收敛于原解！这就是偏微分与常微分方程中 **Hadamard 适定性（bien-posé au sens de Hadamard）** 的第三大支柱（存在性 + 唯一性 + 对初值的连续依赖性）。
+> **[[#^th-1-15|Théorème 1.15]]** 用 Gronwall 引理回答：**不会瞬间失控**，在有限时间段上两条解的偏差至多以 $\mathrm{e}^{L \lvert t - t_0 \rvert}$ 的速度放大，从而保证偏离初值趋于 $0$ 时，解曲线在紧区间上一致收敛于原解！这就是偏微分与常微分方程中 **Hadamard 适定性（bien-posé au sens de Hadamard）** 的第三大支柱（存在性 + 唯一性 + 对初值的连续依赖性）。
+
+^sec-1-5
 
 > [!important] Théorème 1.15（讲义 P.10：初值连续依赖性定量估计）
 > 设 $U = J \times \Omega \subset \mathbb{R} \times \mathbb{R}^n$ 为开集，$f : J \times \Omega \to \mathbb{R}^n$ 连续且关于第二变量局部 Lipschitz。固定两组初值 $(t_0, x_0), (t_1, x_1) \in J \times \Omega$。设 $u_0, u_1 : I \to \mathbb{R}^n$ 分别为对应 Cauchy 问题
@@ -548,6 +568,8 @@ $$
 > \lVert u_1(t) - u_0(t) \rVert \le \lVert x_1 - x_0 \rVert \mathrm{e}^{L \lvert t - t_0 \rvert}, \qquad \forall t \in I.
 > $$
 
+^th-1-15
+
 > [!note]- 折叠证明：Théorème 1.15 完整证明（积分拆段 + 紧集轨迹包络 + Gronwall）
 > **第一步：澄清“$I$ 为紧区间”为何隐含在局部 Lipschitz 常数 $L, M$ 的存在性中**。
 > 原讲义框中只写了“*définies sur le même intervalle $I$*”。在一般局部 Lipschitz（而非全局 Lipschitz）假设下，要保证像 $x' = x^2$ 这样的解在 $I$ 上有一致的 $L, M$，严格说需要 $I \subset J$ 是**紧区间**（或至少 $u_0(I), u_1(I)$ 落在某个固定紧集 $K \subset \Omega$ 内，且当 $t_1 \ne t_0$ 时 $f$ 在 $I$ 与轨迹上有一致界 $M$）。下面按标准的紧区间 $I \subset J$（含 $t_0, t_1$）给出无懈可击的证明：
@@ -557,14 +579,14 @@ $$
 > $$
 > 因为 $s \mapsto (s, u_i(s))$ 连续且 $I$ 是紧区间，作为两个紧集的并，$K$ 是 $J \times \Omega$ 中的**紧集**！
 > - 由 $f$ 在紧集 $K$ 上连续，记 $M := \sup_{(s, x) \in K} \lVert f(s, x) \rVert + 1 > 0$（加 $1$ 确保 $M > 0$）。
-> - 在利用均值估计时，$u_0(s)$ 与 $u_1(s)$ 的线段连线未必完全在 $K$ 内部，但我们可以取一个更大的紧集！具体地：对每一点 $(s, u_i(s))$，若只想比较 $(s, u_0(s))$ 和 $(s, u_1(s))$ 这对点，由于两点均属于同一个紧集 $K \subset J \times \Omega$，直接调用 **[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] 性质 1.1（局部 Lipschitz 的紧集刻画）**，存在统一常数 $L > 0$（不妨取 $L > 0$），使得对任意两个在同一时刻 $s$ 落于 $K$ 中的点 $(s, u_0(s)), (s, u_1(s)) \in K$，均满足：
+> - 在利用均值估计时，$u_0(s)$ 与 $u_1(s)$ 的线段连线未必完全在 $K$ 内部，但我们可以取一个更大的紧集！具体地：对每一点 $(s, u_i(s))$，若只想比较 $(s, u_0(s))$ 和 $(s, u_1(s))$ 这对点，由于两点均属于同一个紧集 $K \subset J \times \Omega$，直接调用 **[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^pty-1-1|性质 1.1]]（局部 Lipschitz 的紧集刻画）**，存在统一常数 $L > 0$（不妨取 $L > 0$），使得对任意两个在同一时刻 $s$ 落于 $K$ 中的点 $(s, u_0(s)), (s, u_1(s)) \in K$，均满足：
 > $$
 > \lVert f(s, u_1(s)) - f(s, u_0(s)) \rVert \le L \lVert u_1(s) - u_0(s) \rVert, \qquad \forall s \in I!
 > $$
-> （这完美展示了性质 1.1 紧集刻画的巨大威力——无需假设 $\Omega$ 凸！）
+> （这完美展示了[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^pty-1-1|性质 1.1]] 紧集刻画的巨大威力——无需假设 $\Omega$ 凸！）
 >
 > **第二步：将积分方程拆分并做差估计**。
-> 对一切 $t \in I$，由 Lemme 1.2 写出两个解的积分表达式：
+> 对一切 $t \in I$，由 [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^lem-1-2|Lemme 1.2]] 写出两个解的积分表达式：
 > $$
 > u_0(t) = x_0 + \int_{t_0}^t f(s, u_0(s))\,ds,
 > $$
@@ -581,7 +603,7 @@ $$
 > $$
 > **第三步：调用 Gronwall 引理收尾**。
 > 令非负连续函数 $\psi(t) := \lVert u_1(t) - u_0(t) \rVert$（$t \in I$），并记 $c_0 := \lVert x_1 - x_0 \rVert + M \lvert t_1 - t_0 \rvert \ge 0$。
-> - 若 $c_0 > 0$，直接由 **Lemme 1.10（Gronwall 引理）** 于区间 $I$ 和基点 $t_0$ 得：
+> - 若 $c_0 > 0$，直接由 **[[#^lem-1-10|Lemme 1.10]]（Gronwall 引理）** 于区间 $I$ 和基点 $t_0$ 得：
 > $$
 > \lVert u_1(t) - u_0(t) \rVert \le \big(\lVert x_1 - x_0 \rVert + M \lvert t_1 - t_0 \rvert\big) \mathrm{e}^{L \lvert t - t_0 \rvert}, \qquad \forall t \in I.
 > $$
@@ -610,8 +632,8 @@ $$
 >
 > **解答**：
 > 1. **局部存在唯一性与正向先验界**：
->    右端 $f(t, x) = tx - x^3 \in C^\infty(\mathbb{R}^2)$，故对任意 $x_0 \in \mathbb{R}$ 存在唯一最大解 $u : \,]t_-, t_+[\, \to \mathbb{R}$。注意因含 $-x^3$ 项，$f$ 不满足次线性增长条件，不能直接套用 Théorème 1.9。
->    用**紧集围困（Corollaire 1.8）**：假定 $t_+ < +\infty$，用反证法！此时区间 $[0, t_+]$ 是紧区间。在 $t \in [0, t_+[$ 上构造辅助能量函数 $V(t) := \frac{1}{2} u(t)^2$，求导得：
+>    右端 $f(t, x) = tx - x^3 \in C^\infty(\mathbb{R}^2)$，故对任意 $x_0 \in \mathbb{R}$ 存在唯一最大解 $u : \,]t_-, t_+[\, \to \mathbb{R}$。注意因含 $-x^3$ 项，$f$ 不满足次线性增长条件，不能直接套用 [[#^th-1-9|Théorème 1.9]]。
+>    用**紧集围困（[[#^cor-1-8|Corollaire 1.8]]）**：假定 $t_+ < +\infty$，用反证法！此时区间 $[0, t_+]$ 是紧区间。在 $t \in [0, t_+[$ 上构造辅助能量函数 $V(t) := \frac{1}{2} u(t)^2$，求导得：
 >    $$
 >    V'(t) = u(t) u'(t) = t u(t)^2 - u(t)^4 \le t u(t)^2 = 2 t V(t), \qquad \forall t \in [0, t_+[.
 >    $$
@@ -624,7 +646,7 @@ $$
 >    $$
 >    \lvert u(t) \rvert \le \lvert x_0 \rvert \mathrm{e}^{t^2 / 2} \le \lvert x_0 \rvert \mathrm{e}^{t_+^2 / 2} =: R.
 >    $$
->    这说明 $u([0, t_+[\,) \subset [-R, R] \subset \mathbb{R}$ 落在紧集内！由 Corollaire 1.8 得 $t_+ = +\infty$，与假设 $t_+ < +\infty$ 矛盾！故一切最大解均为**右全局解**（$t_+ = +\infty$）。
+>    这说明 $u([0, t_+[\,) \subset [-R, R] \subset \mathbb{R}$ 落在紧集内！由 [[#^cor-1-8|Corollaire 1.8]] 得 $t_+ = +\infty$，与假设 $t_+ < +\infty$ 矛盾！故一切最大解均为**右全局解**（$t_+ = +\infty$）。
 > 2. **负时间方向讨论（$t_- > -\infty$ 的反例！）**：
 >    - 若 $x_0 = 0$，则 $u \equiv 0$ 在全实轴 $\mathbb{R}$ 上有定义，$t_- = -\infty$。
 >    - 若 $x_0 \ne 0$，这是一个 **Bernoulli 方程**！令 $z(t) := u(t)^{-2} > 0$（由唯一性，$x_0 \ne 0 \implies u(t)$ 永远不碰平衡解 $x \equiv 0$），则 $z' = -2 u^{-3} u' = -2 u^{-3}(tu - u^3) = -2t z + 2$。用一阶线性方程积分因子 $\mathrm{e}^{t^2}$ 求得：
@@ -659,7 +681,7 @@ $$
 >    1 + u(t) = k\mathrm{e}^{t^2}\big(1 - u(t)\big) \implies u(t) = \frac{k\mathrm{e}^{t^2} - 1}{k\mathrm{e}^{t^2} + 1}.
 >    $$
 >    现在根据 $x_0$ 的区域精确确定**最大存在区间 $]t_-, t_+[$**（即使分母 $k\mathrm{e}^{t^2} + 1 > 0$ 或 $< 0$ 且含 $0$ 的最大开区间）：
->    - **情形 A：$\lvert x_0 \rvert < 1$**。此时 $k = \frac{1 + x_0}{1 - x_0} > 0$，分母 $k\mathrm{e}^{t^2} + 1 > 1 > 0$ 对所有 $t \in \mathbb{R}$ 成立！事实上，这也完全符合紧集围困推论 1.8，因为轨道始终被夹在紧区间 $[-1, 1]$ 内！故 **$I_{\max} = \mathbb{R}$**（全局解，且 $t \to \pm \infty$ 时 $u(t) \to +1$）。
+>    - **情形 A：$\lvert x_0 \rvert < 1$**。此时 $k = \frac{1 + x_0}{1 - x_0} > 0$，分母 $k\mathrm{e}^{t^2} + 1 > 1 > 0$ 对所有 $t \in \mathbb{R}$ 成立！事实上，这也完全符合紧集围困[[#^cor-1-8|推论 1.8]]，因为轨道始终被夹在紧区间 $[-1, 1]$ 内！故 **$I_{\max} = \mathbb{R}$**（全局解，且 $t \to \pm \infty$ 时 $u(t) \to +1$）。
 >    - **情形 B：$x_0 > 1$**。此时 $k = \frac{1 + x_0}{1 - x_0} < -1$，记 $-k = \frac{x_0 + 1}{x_0 - 1} > 1$。分母为零的条件是 $(-k)\mathrm{e}^{t^2} = 1 \iff \mathrm{e}^{t^2} = \frac{x_0 - 1}{x_0 + 1} < 1$，此方程无实数解（因 $\mathrm{e}^{t^2} \ge 1$）！所以对所有 $t \in \mathbb{R}$ 分母恒负，**$I_{\max} = \mathbb{R}$**！（并且 $t \to \pm \infty$ 时 $u(t) \to 1^+$。）
 >    - **情形 C：$x_0 < -1$**。此时 $-1 < k = \frac{x_0 + 1}{1 - x_0} < 0$，即 $0 < -k = \frac{\lvert x_0 \rvert - 1}{\lvert x_0 \rvert + 1} < 1$。在 $t = 0$ 时 $k + 1 > 0$，而当 $\mathrm{e}^{t^2} = \frac{1}{-k} = \frac{\lvert x_0 \rvert + 1}{\lvert x_0 \rvert - 1} > 1$ 时，分母在有限正负对称时刻
 >      $$
@@ -699,12 +721,12 @@ $$
 >    $$
 >    \psi(t) \le \left(\delta + \frac{\varepsilon}{L}\right) + L \left\lvert \int_{t_0}^t \left(\lVert v(s) - u(s) \rVert + \frac{\varepsilon}{L}\right) ds \right\rvert = \left(\delta + \frac{\varepsilon}{L}\right) + L \left\lvert \int_{t_0}^t \psi(s)\,ds \right\rvert.
 >    $$
-> 3. **调用 Lemme 1.10（Gronwall 引理）**：
+> 3. **调用 [[#^lem-1-10|Lemme 1.10]]（Gronwall 引理）**：
 >    立即得到 $\psi(t) \le \left(\delta + \frac{\varepsilon}{L}\right)\mathrm{e}^{L \lvert t - t_0 \rvert}$，即：
 >    $$
 >    \lVert v(t) - u(t) \rVert = \psi(t) - \frac{\varepsilon}{L} \le \delta \mathrm{e}^{L \lvert t - t_0 \rvert} + \frac{\varepsilon}{L}\Big(\mathrm{e}^{L \lvert t - t_0 \rvert} - 1\Big). \quad \blacksquare
 >    $$
->    （注：当 $\varepsilon = 0$ 时，这就退化回 Théorème 1.15 中 $t_1 = t_0$ 的情形！）
+>    （注：当 $\varepsilon = 0$ 时，这就退化回 [[#^th-1-15|Théorème 1.15]] 中 $t_1 = t_0$ 的情形！）
 
 ---
 
@@ -712,8 +734,8 @@ $$
 
 1. **三张王牌带走本章**：
    - **粘合引理（连通性） $\to$ 最大解 $]t_-, t_+[$**：同源必不叉，最大定义域必开。
-   - **紧集逃逸引理 $\to$ Corollaire 1.8**：进不了一切紧集才会早夭；若先验界或能量函数能把轨道关进某个紧集 $K \subset \Omega$（不论是否满足次线性！），解必然活到边界 $\sup J$ / $\inf J$。
-   - **Gronwall 不等式**：一根柱子撑起**次线性全局存在（Thm 1.9）**、**初值连续依赖（Thm 1.15）**、**$\varepsilon$-近似解收敛**三大证明！
+   - **紧集逃逸引理 $\to$ [[#^cor-1-8|Corollaire 1.8]]**：进不了一切紧集才会早夭；若先验界或能量函数能把轨道关进某个紧集 $K \subset \Omega$（不论是否满足次线性！），解必然活到边界 $\sup J$ / $\inf J$。
+   - **Gronwall 不等式**：一根柱子撑起**次线性全局存在（[[#^th-1-9|Thm 1.9]]）**、**初值连续依赖（[[#^th-1-15|Thm 1.15]]）**、**$\varepsilon$-近似解收敛**三大证明！
 2. **下一章预告**：有了“存在、唯一、全局、连续依赖”这把利剑，我们终于可以回到第 1 页 *Note* 中留下的 L1 承诺：研究一般变系数线性方程组 $y'(t) = A(t)y(t) + b(t)$！请继续阅读 [[EDO-03-非自治线性微分方程组与预解矩阵]]。
 
 ---
