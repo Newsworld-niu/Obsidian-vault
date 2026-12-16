@@ -33,7 +33,7 @@ last_reviewed:
 ### 2.1.1 物理直觉与算子范数准备
 
 > [!tip] 零基础直觉：L1 留下的承诺如何兑现？为什么线性系统“绝不会有限爆破”？
-> 在 L1 下学期第 10 章（见讲义 P.1 *Note*），我们已经听过这样一个结论：“变系数线性系统 $y'(t) = A(t)y(t) + b(t)$ 的 Cauchy 问题总有唯一解”。当时只是作为已知结论拿来用，现在手握 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] 的次线性全局解定理（Théorème 1.9），我们终于能一举证明它！
+> 在 L1 下学期第 10 章（见讲义 P.1 *Note*），我们已经听过这样一个结论：“变系数线性系统 $y'(t) = A(t)y(t) + b(t)$ 的 Cauchy 问题总有唯一解”。当时只是作为已知结论拿来用，现在手握 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] 的次线性全局解定理（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]），我们终于能一举证明它！
 >
 > 为什么像 $x' = x^2$ 那样简单的非线性方程都会在有限时间爆破，而系数随便随时间剧烈摆动的线性系统 $y'(t) = A(t)y(t) + b(t)$（只要 $A(t), b(t)$ 在开区间 $J$ 上连续）却**永远不会在 $J$ 内部提前爆炸**？
 > 直观原因在于“速度至多与状态成正比”：在 $J$ 的任意紧子区间 $I$ 上，系数矩阵的放大倍数 $\lVert A(t) \rVert_{\mathrm{op}}$ 是有界的，因此状态至多以指数速度 $\mathrm{e}^{C \lvert t - t_0 \rvert}$ 增长——指数函数虽然长得快，但在任何有限时刻都取有限值！只要时间不跑出 $A(t)$ 或 $b(t)$ 连续的区间 $J$，解就永远活着！
@@ -73,6 +73,8 @@ $$
 > \lVert u(t) \rVert \le \left(\lVert y_0 \rVert + \left\lvert \int_{t_0}^t \lVert b(s) \rVert\,ds \right\rvert\right) \exp\!\left(\left\lvert \int_{t_0}^t \lVert A(s) \rVert_{\mathrm{op}}\,ds \right\rvert\right).
 > $$
 
+^th-2-1
+
 > [!note]- 折叠证明：定理 2.1（验证局部 Lipschitz + 次线性增长 $\to$ 调用 EDO-02 Théorème 1.9 + 直接证明增长估计）
 > **第一步：套用第 1 章通用非线性理论证明全局存在唯一性**。
 > 定义全空间开集 $U := J \times \mathbb{K}^n$（此处 $\Omega = \mathbb{K}^n$ 是全空间！）及右端向量场
@@ -92,8 +94,8 @@ $$
 >    $$
 >    \lVert f(t, y) \rVert = \lVert A(t) y + b(t) \rVert \le \lVert A(t) \rVert_{\mathrm{op}} \lVert y \rVert + \lVert b(t) \rVert \le (B_I + 1) + (L_I + 1) \lVert y \rVert,
 >    $$
->    严格满足 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] **Théorème 1.9** 的次线性增长条件（取 $C_1 = B_I + 1 > 0,\; C_2 = L_I + 1 > 0$）！
-> 3. 因此由 Théorème 1.4 与 Théorème 1.9，对一切 $(t_0, y_0) \in J \times \mathbb{K}^n$，Cauchy 问题存在唯一最大解 $u$，且其定义域必为全区间 $J$（即 $u \in C^1(J, \mathbb{K}^n)$）。
+>    严格满足 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] **[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]** 的次线性增长条件（取 $C_1 = B_I + 1 > 0,\; C_2 = L_I + 1 > 0$）！
+> 3. 因此由 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-4|Théorème 1.4]]（最大解存在唯一）与 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]（次线性增长 $\Rightarrow$ 全局解），对一切 $(t_0, y_0) \in J \times \mathbb{K}^n$，Cauchy 问题存在唯一最大解 $u$，且其定义域必为全区间 $J$（即 $u \in C^1(J, \mathbb{K}^n)$）。
 >
 > **第二步：证明变系数 Gronwall 增长估计（独立于紧区间常数 $L_I$ 的精确积分形式）**。
 > 为不失一般性先考察 $t \in J \cap [t_0, +\infty[$（左半侧用时间反演同理），记 $\alpha(s) := \lVert A(s) \rVert_{\mathrm{op}}$，$\beta(s) := \lVert b(s) \rVert$。由积分形式 $u(t) = y_0 + \int_{t_0}^t \big(A(s) u(s) + b(s)\big)\,ds$ 取范数：
@@ -111,7 +113,7 @@ $$
 > $$
 > t y'(t) + y(t) = \sin t.
 > $$
-> **绝对禁止在 $\mathbb{R}$ 上直接宣称存在全局唯一解！** 必须先除以首项系数 $t$ 化为显式方程 $y'(t) = -\frac{1}{t} y(t) + \frac{\sin t}{t}$，系数 $A(t) = -\frac{1}{t}$ 在 $t = 0$ 处**不连续**！所以定理 2.1 只能分别在两个连通开区间 $J_- = \,]-\infty, 0[$ 和 $J_+ = \,]0, +\infty[$ 上保证存在唯一全局解！
+> **绝对禁止在 $\mathbb{R}$ 上直接宣称存在全局唯一解！** 必须先除以首项系数 $t$ 化为显式方程 $y'(t) = -\frac{1}{t} y(t) + \frac{\sin t}{t}$，系数 $A(t) = -\frac{1}{t}$ 在 $t = 0$ 处**不连续**！所以[[#^th-2-1|定理 2.1]] 只能分别在两个连通开区间 $J_- = \,]-\infty, 0[$ 和 $J_+ = \,]0, +\infty[$ 上保证存在唯一全局解！
 
 ---
 
@@ -140,12 +142,14 @@ $$
 >    - (b) 存在**某一个**时刻 $t_0 \in J$，使得向量组 $\big(y_1(t_0), \dots, y_n(t_0)\big)$ 在 $\mathbb{K}^n$ 中线性无关；
 >    - (c) 对**一切**时刻 $t \in J$，向量组 $\big(y_1(t), \dots, y_n(t)\big)$ 都在 $\mathbb{K}^n$ 中线性无关。
 
+^th-2-2
+
 > [!note]- 折叠证明：定理 2.2（线性同构与基的逐点等价性）
 > **1. $\mathcal{S}_H$ 是线性子空间**：常值零函数 $0 \in \mathcal{S}_H$；若 $y_1, y_2 \in \mathcal{S}_H$ 且 $\lambda, \mu \in \mathbb{K}$，则 $(\lambda y_1 + \mu y_2)'(t) = \lambda y_1'(t) + \mu y_2'(t) = \lambda A(t)y_1(t) + \mu A(t)y_2(t) = A(t)(\lambda y_1 + \mu y_2)(t)$，故 $\lambda y_1 + \mu y_2 \in \mathcal{S}_H$。
 >
 > **2. $\operatorname{ev}_{t_0}$ 是线性同构**：
 > - **线性性**：$\operatorname{ev}_{t_0}(\lambda y_1 + \mu y_2) = (\lambda y_1 + \mu y_2)(t_0) = \lambda y_1(t_0) + \mu y_2(t_0) = \lambda \operatorname{ev}_{t_0}(y_1) + \mu \operatorname{ev}_{t_0}(y_2)$。
-> - **双射性（恰好等价于全局存在唯一性！）**：对任意 $y_0 \in \mathbb{K}^n$，由定理 2.1，以 $y(t_0) = y_0$ 为初值的 Cauchy 问题在 $J$ 上存在**存在且唯一**的解 $y \in \mathcal{S}_H$。存在性给出 $\operatorname{ev}_{t_0}$ 满射，唯一性给出 $\operatorname{ev}_{t_0}$ 单射（等价地 $\ker \operatorname{ev}_{t_0} = \{0\}$）。
+> - **双射性（恰好等价于全局存在唯一性！）**：对任意 $y_0 \in \mathbb{K}^n$，由[[#^th-2-1|定理 2.1]]，以 $y(t_0) = y_0$ 为初值的 Cauchy 问题在 $J$ 上存在**存在且唯一**的解 $y \in \mathcal{S}_H$。存在性给出 $\operatorname{ev}_{t_0}$ 满射，唯一性给出 $\operatorname{ev}_{t_0}$ 单射（等价地 $\ker \operatorname{ev}_{t_0} = \{0\}$）。
 > 因此 $\operatorname{ev}_{t_0}$ 是同构，故 $\dim_{\mathbb{K}} \mathcal{S}_H = \dim_{\mathbb{K}} \mathbb{K}^n = n$。
 >
 > **3. $(a) \iff (b) \iff (c)$**：
@@ -159,7 +163,7 @@ $$
 > X'(t) = A(t) X(t), \qquad t \in J, \quad X \in C^1\big(J, \mathcal{M}_n(\mathbb{K})\big).
 > $$
 > 若记 $X(t) = \big(C_1(t) \;\mid\; C_2(t) \;\mid\; \dots \;\mid\; C_n(t)\big)$ 为其 $n$ 个列向量，则 $X'(t) = A(t) X(t) \iff$ 每一列 $C_j(t)$ 都是向量系统 $y' = A(t)y$ 的解（$C_j \in \mathcal{S}_H$）。
-> 2. **基本解矩阵（Matrice fondamentale）**：称矩阵值解 $X \in C^1(J, \mathcal{M}_n(\mathbb{K}))$ 为齐次系统 $(LH)$ 的一个**基本解矩阵**，如果它的 $n$ 个列向量 $C_1, \dots, C_n$ 构成 $\mathcal{S}_H$ 的一组基——等价地（由定理 2.2），在**某一点**（从而在**一切点** $t \in J$）矩阵 $X(t)$ 都可逆，即 $X(t) \in \mathrm{GL}_n(\mathbb{K})$！
+> 2. **基本解矩阵（Matrice fondamentale）**：称矩阵值解 $X \in C^1(J, \mathcal{M}_n(\mathbb{K}))$ 为齐次系统 $(LH)$ 的一个**基本解矩阵**，如果它的 $n$ 个列向量 $C_1, \dots, C_n$ 构成 $\mathcal{S}_H$ 的一组基——等价地（由[[#^th-2-2|定理 2.2]]），在**某一点**（从而在**一切点** $t \in J$）矩阵 $X(t)$ 都可逆，即 $X(t) \in \mathrm{GL}_n(\mathbb{K})$！
 > 3. **Wronskien 行列式**：对于任意矩阵解 $X \in C^1(J, \mathcal{M}_n(\mathbb{K}))$（即其列 $C_1, \dots, C_n \in \mathcal{S}_H$），定义其 **Wronskien** 为标量函数：
 > $$
 > W_X(t) := \det X(t) = \det\big(C_1(t), \dots, C_n(t)\big), \qquad t \in J.
@@ -176,7 +180,9 @@ $$
 > $$
 > \det X(t) = \det X(t_0)\,\exp\!\left(\int_{t_0}^t \operatorname{tr} A(s)\,ds\right).
 > $$
-> **推论（可逆性的全区间刚性）**：由于指数函数永不为零，若在某一点 $t_0 \in J$ 处 $\det X(t_0) \ne 0$，则对一切 $t \in J$ 均有 $\det X(t) \ne 0$；反之若在某一点奇异，则全区间处处奇异（这再次给出定理 2.2 第 3 条的独立分析证明！）。
+> **推论（可逆性的全区间刚性）**：由于指数函数永不为零，若在某一点 $t_0 \in J$ 处 $\det X(t_0) \ne 0$，则对一切 $t \in J$ 均有 $\det X(t) \ne 0$；反之若在某一点奇异，则全区间处处奇异（这再次给出[[#^th-2-2|定理 2.2]] 第 3 条的独立分析证明！）。
+
+^th-2-3
 
 > [!note]- 折叠证明：Liouville-Jacobi 公式（多重线性求导 + 稠密性延拓至一般矩阵，无任何漏洞）
 > **第一步：用行列式的 $n$-多重线性（multilinéarité）求导法则计算 $W'(t)$**。
@@ -214,7 +220,7 @@ $$
 > $$
 > W'(t) = \operatorname{tr}\big(A(t)\big) W(t), \qquad \forall t \in J.
 > $$
-> 这恰好是 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] §1.4.1（Théorème 1.11）中的一阶标量线性齐次方程（注：若 $\mathbb{K} = \mathbb{C}$，积分因子法 $z(t) = W(t)\exp(-\int_{t_0}^t \operatorname{tr} A(s)\,ds) \implies z'(t) = 0$ 同样对复值函数毫发无损地成立！），立即得出：
+> 这恰好是 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#1.4.1 标量一阶线性微分方程与常数变易法|§1.4.1]]（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-11|Théorème 1.11]]）中的一阶标量线性齐次方程（注：若 $\mathbb{K} = \mathbb{C}$，积分因子法 $z(t) = W(t)\exp(-\int_{t_0}^t \operatorname{tr} A(s)\,ds) \implies z'(t) = 0$ 同样对复值函数毫发无损地成立！），立即得出：
 > $$
 > \det X(t) = \det X(t_0)\,\exp\!\left(\int_{t_0}^t \operatorname{tr} A(s)\,ds\right). \quad \blacksquare
 > $$
@@ -261,19 +267,19 @@ $$
 
 > [!note]- 折叠证明：定理 2.4 全部性质逐条严格证明（特别注意反向偏导 $\partial_s R = -R A(s)$！）
 > **1. $R(t, s)$ 的存在唯一性与 $y(t) = R(t, t_0) y_0$**：
-> 对每个 $j \in \{1, \dots, n\}$，记 $e_j$ 为 $\mathbb{K}^n$ 第 $j$ 个标准基向量。由定理 2.1，以 $C_j(s) = e_j$ 为初值的齐次 Cauchy 问题 $C_j'(t) = A(t) C_j(t)$ 存在唯一全局解 $C_j \in C^1(J, \mathbb{K}^n)$。将 $C_1(t), \dots, C_n(t)$ 拼成列矩阵 $R(t, s) := \big(C_1(t) \;\mid\; \dots \;\mid\; C_n(t)\big)$，它显然是矩阵 Cauchy 问题的唯一解！
+> 对每个 $j \in \{1, \dots, n\}$，记 $e_j$ 为 $\mathbb{K}^n$ 第 $j$ 个标准基向量。由[[#^th-2-1|定理 2.1]]，以 $C_j(s) = e_j$ 为初值的齐次 Cauchy 问题 $C_j'(t) = A(t) C_j(t)$ 存在唯一全局解 $C_j \in C^1(J, \mathbb{K}^n)$。将 $C_1(t), \dots, C_n(t)$ 拼成列矩阵 $R(t, s) := \big(C_1(t) \;\mid\; \dots \;\mid\; C_n(t)\big)$，它显然是矩阵 Cauchy 问题的唯一解！
 > 进一步地，对任意 $y_0 \in \mathbb{K}^n$，函数 $y(t) := R(t, t_0) y_0$ 满足 $y(t_0) = R(t_0, t_0) y_0 = I_n y_0 = y_0$，且由于常向量 $y_0$ 不依赖 $t$：
 > $$
 > y'(t) = \frac{\partial R}{\partial t}(t, t_0) y_0 = \big(A(t) R(t, t_0)\big) y_0 = A(t) y(t).
 > $$
-> 由全局唯一性（定理 2.1），这就是过 $(t_0, y_0)$ 的唯一解！且由此直接说明 $R(t, t_0) = \operatorname{ev}_t \circ \operatorname{ev}_{t_0}^{-1} \in \mathrm{GL}_n(\mathbb{K})$。
+> 由全局唯一性（[[#^th-2-1|定理 2.1]]），这就是过 $(t_0, y_0)$ 的唯一解！且由此直接说明 $R(t, t_0) = \operatorname{ev}_t \circ \operatorname{ev}_{t_0}^{-1} \in \mathrm{GL}_n(\mathbb{K})$。
 >
 > **2. $R(t, s) = X(t) X(s)^{-1}$ 与行列式公式**：
 > 设 $X \in C^1(J, \mathrm{GL}_n(\mathbb{K}))$ 为任意基本解矩阵，固定 $s \in J$，令 $M(t) := X(t) X(s)^{-1}$。注意 $X(s)^{-1}$ 是不依赖 $t$ 的常矩阵！求导得：
 > $$
 > M'(t) = X'(t) X(s)^{-1} = \big(A(t) X(t)\big) X(s)^{-1} = A(t) M(t), \qquad M(s) = X(s) X(s)^{-1} = I_n.
 > $$
-> 由矩阵 Cauchy 问题解的唯一性，必有 $R(t, s) = X(t) X(s)^{-1}$！由此可见 $X(t) X(s)^{-1}$ 完全不依赖 $X$ 的选取。再由 Liouville-Jacobi 公式（定理 2.3）得：
+> 由矩阵 Cauchy 问题解的唯一性，必有 $R(t, s) = X(t) X(s)^{-1}$！由此可见 $X(t) X(s)^{-1}$ 完全不依赖 $X$ 的选取。再由 Liouville-Jacobi 公式（[[#^th-2-3|定理 2.3]]）得：
 > $$
 > \det R(t, s) = \frac{\det X(t)}{\det X(s)} = \exp\!\left(\int_s^t \operatorname{tr} A(\tau)\,d\tau\right).
 > $$
@@ -352,7 +358,7 @@ $$
 ### 2.4.1 仿射解空间结构与向量常数变易法
 
 > [!tip] 零基础直觉：叠加原理与“脉冲响应积分”
-> 在标量情形（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] §1.4.1）我们用“常数变易法”求出了特解。在 $n$ 维向量系统 $y'(t) = A(t)y(t) + b(t)$ 中，把齐次通解 $X(t) c$ 中的常向量 $c \in \mathbb{K}^n$ 替换成随时间变化的向量函数 $c(t)$，同样会魔法般地消去烦人的 $A(t) X(t) c(t)$ 项！
+> 在标量情形（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#1.4.1 标量一阶线性微分方程与常数变易法|§1.4.1]]）我们用“常数变易法”求出了特解。在 $n$ 维向量系统 $y'(t) = A(t)y(t) + b(t)$ 中，把齐次通解 $X(t) c$ 中的常向量 $c \in \mathbb{K}^n$ 替换成随时间变化的向量函数 $c(t)$，同样会魔法般地消去烦人的 $A(t) X(t) c(t)$ 项！
 >
 > **物理上的 Duhamel 原理直觉**：在时间段 $[t_0, t]$ 内，非齐次驱动项 $b(s)$（比如外加推力或源项）在每个微元时刻 $[s, s+ds]$ 对系统注入了一个瞬时脉冲增量 $b(s)\,ds$；这个在 $s$ 时刻产生的小扰动，接着沿着**齐次系统**演化到终点 $t$，于是到了时刻 $t$ 时它变成了 $R(t, s) b(s)\,ds$。线性性允许我们把所有过去时刻 $s \in [t_0, t]$ 注入并演化到现在的响应直接积分叠加起来，再加上初始状态 $y_0$ 演化过来的 $R(t, t_0)y_0$，就构成了全部响应！
 
@@ -375,6 +381,8 @@ $$
 >    $$
 >    y(t) = X(t) X(t_0)^{-1} y_0 + X(t) \int_{t_0}^t X(s)^{-1} b(s)\,ds, \qquad \forall t \in J.
 >    $$
+
+^th-2-5
 
 > [!note]- 折叠证明：定理 2.5 完整证明（双向推导 + 含参变上限积分求导验算）
 > **1. 仿射结构**：$y \in \mathcal{S}_{NH} \iff (y - y_p)'(t) = (A(t)y(t) + b(t)) - (A(t)y_p(t) + b(t)) = A(t)(y(t) - y_p(t)) \iff y - y_p \in \mathcal{S}_H$。
@@ -433,7 +441,7 @@ $$
 > g(t)
 > \end{pmatrix}.
 > $$
-> 矩阵 $A(t)$ 称为 $(H_n)$ 的**伴随矩阵（matrice compagnon）**。由于 $A, B$ 在 $J$ 上连续，由定理 2.1 与定理 2.2 立即得出：
+> 矩阵 $A(t)$ 称为 $(H_n)$ 的**伴随矩阵（matrice compagnon）**。由于 $A, B$ 在 $J$ 上连续，由[[#^th-2-1|定理 2.1]]（线性系统全局存在唯一）与[[#^th-2-2|定理 2.2]]（齐次解空间维数为 $n$）立即得出：
 > 1. **全局存在唯一性**：给定任意 $t_0 \in J$ 和 $n$ 个初始导数值 $(x_0, x_1, \dots, x_{n-1}) \in \mathbb{K}^n$，$(E_n)$ 在全区间 $J$ 上存在唯一的 $C^n(J, \mathbb{K})$ 解，使 $x^{(k)}(t_0) = x_k$（$0 \le k \le n-1$）；
 > 2. **解空间结构**：齐次解空间 $\mathcal{S}_H^{(n)}$ 是 $C^n(J, \mathbb{K})$ 的 **$n$ 维**线性子空间（映射 $x \mapsto (x(t_0), x'(t_0), \dots, x^{(n-1)}(t_0))^\top$ 是线性同构）；非齐次通解为 $x_p + \mathcal{S}_H^{(n)}$。
 
@@ -450,7 +458,7 @@ $$
 > \end{pmatrix}.
 > $$
 > 当 $x_1, \dots, x_n \in \mathcal{S}_H^{(n)}$ 均为齐次 $n$ 阶方程 $(H_n)$ 的解时：
-> 1. 矩阵 $\Phi(t) = (X_1(t), \dots, X_n(t))$ 满足 $\Phi'(t) = A(t) \Phi(t)$。注意伴随矩阵的迹恰为 $\operatorname{tr} A(t) = -a_{n-1}(t)$！代入定理 2.3 立刻得到 **Abel-Liouville 公式**：
+> 1. 矩阵 $\Phi(t) = (X_1(t), \dots, X_n(t))$ 满足 $\Phi'(t) = A(t) \Phi(t)$。注意伴随矩阵的迹恰为 $\operatorname{tr} A(t) = -a_{n-1}(t)$！代入[[#^th-2-3|定理 2.3]]（Liouville-Jacobi 公式）立刻得到 **Abel-Liouville 公式**：
 >    $$
 >    W(t) = W(t_0)\,\exp\!\left(-\int_{t_0}^t a_{n-1}(s)\,ds\right), \qquad \forall t, t_0 \in J.
 >    $$
@@ -462,7 +470,7 @@ $$
 > 2. **Peano 警告：对任意函数而言，“$W \equiv 0$”推不出“线性相关”！**
 >    若 $x_1, x_2 \in C^1(\mathbb{R})$ **不是**某个正则线性方程组的解（例如在同一点处系数发散），即便 $W(x_1, x_2) \equiv 0$，它们也可能是线性无关的！经典反例：在 $\mathbb{R}$ 上取 $x_1(t) = t^2$ 与 $x_2(t) = t \lvert t \rvert \in C^1(\mathbb{R})$。验证：$t \ge 0$ 时 $x_2 = t^2$ 故 $W=0$；$t \le 0$ 时 $x_2 = -t^2$ 故 $W=0$。所以 $W(x_1, x_2) \equiv 0$ 恒为零，但显然 $x_1, x_2$ 在 $\mathbb{R}$ 上**线性无关**！（原因：它们不可能同时成为某个在 $\mathbb{R}$ 上连续系数二阶方程 $x'' + a_1(t)x' + a_0(t)x = 0$ 的解！）反之，任何区间上只要 $W(t_0) \ne 0$（对一般 $C^{n-1}$ 函数都成立！），就一定线性无关。
 > 3. **Lagrange 常数变易法的严格公式（以二阶 $x'' + a_1(t)x' + a_0(t)x = g(t)$ 为例）**：
->    设 $x_1, x_2$ 是对应齐次方程的一组基本解系（$W(t) = x_1 x_2' - x_1' x_2 \ne 0$）。将其伴随系统 $X(t) = \begin{pmatrix} x_1 & x_2 \\ x_1' & x_2' \end{pmatrix}$ 代入定理 2.5 的矩阵常数变易条件 $X(t) \begin{pmatrix} c_1'(t) \\ c_2'(t) \end{pmatrix} = \begin{pmatrix} 0 \\ g(t) \end{pmatrix}$：
+>    设 $x_1, x_2$ 是对应齐次方程的一组基本解系（$W(t) = x_1 x_2' - x_1' x_2 \ne 0$）。将其伴随系统 $X(t) = \begin{pmatrix} x_1 & x_2 \\ x_1' & x_2' \end{pmatrix}$ 代入[[#^th-2-5|定理 2.5]]（向量常数变易法） 的矩阵常数变易条件 $X(t) \begin{pmatrix} c_1'(t) \\ c_2'(t) \end{pmatrix} = \begin{pmatrix} 0 \\ g(t) \end{pmatrix}$：
 >    $$
 >    \begin{cases}
 >    c_1'(t) x_1(t) + c_2'(t) x_2(t) = 0, \\
