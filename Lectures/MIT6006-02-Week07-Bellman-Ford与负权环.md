@@ -91,6 +91,8 @@ flowchart TD
 #### 情况 A：图中没有从 $s$ 可达的负权环（Simple Path Theorem）
 > **定理 2.1（简单路径上界引理）**：若在图 $G=(V,E)$ 中，不存在任何从源点 $s$ 可达的负权环（即对所有从 $s$ 可达的环 $C$ 都有 $w(C) \ge 0$），则对于每一个从 $s$ 可达的顶点 $v \in V$，都**至少存在一条只包含不超过 $\lvert V \rvert - 1$ 条边的简单最短路径**（不重复经过任何顶点）使其权重等于 $\delta(s, v)$。
 
+^th-2-1
+
 **完整证明（剥环法，Cycle Peeling）**：
 1. 任取一条从 $s$ 到 $v$ 的有向游走（walk）$P = \langle u_0, u_1, \dots, u_L \rangle$（其中 $u_0 = s, u_L = v$）。若 $P$ 中存在某个顶点重复出现，即存在下标 $0 \le i < j \le L$ 使得 $u_i = u_j$，则子段 $C = \langle u_i, u_{i+1}, \dots, u_j \rangle$ 构成一个从 $s$ 可达的有向环。
 2. 根据前提，图上不存在从 $s$ 可达的负权环，故必有 $w(C) \ge 0$。
@@ -180,7 +182,7 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 - **归纳步（假设 $P(k-1)$ 成立，证 $P(k)$）**：任取顶点 $v \in V$。若 $\delta_k(s, v) = +\infty$，不等式自动成立。否则必存在一条从 $s$ 到 $v$ 且边数 $\le k$ 的最优路径实现 $\delta_k(s, v)$：
   - 若某条最优路径实际边数 $\le k-1$，则 $\delta_k(s, v) = \delta_{k-1}(s, v)$。因为原地松弛过程中 `d[v]` 单调非增，故 $d^{(k)}[v] \le d^{(k-1)}[v] \le \delta_{k-1}(s, v) = \delta_k(s, v)$。
   - 若最优路径恰用 $k$ 条边，设其最后一条边为 $(u, v)$，则其前缀是 $s$ 到 $u$ 且边数 $\le k-1$ 的最优路径（若前缀能更短，拼接 $(u, v)$ 后总权和更小，与最优性矛盾），因此 $\delta_k(s, v) = \delta_{k-1}(s, u) + w(u, v)$。在第 $k$ 轮内当循环扫描到边 $(u, v)$ 的那一刻，记当时数组值为 $d_{\text{now}}$，由单调非增性与归纳假设有 $d_{\text{now}}[u] \le d^{(k-1)}[u] \le \delta_{k-1}(s, u)$。执行 `relax(u, v)` 后必保证 $d_{\text{after}}[v] \le d_{\text{now}}[u] + w(u, v) \le \delta_{k-1}(s, u) + w(u, v) = \delta_k(s, v)$。第 $k$ 轮结束时 `d[v]` 只可能进一步不增，故 $d^{(k)}[v] \le d_{\text{after}}[v] \le \delta_k(s, v)$。
-- **收束结论**：若无从 $s$ 可达的负权环，对于不可达点 $v$，由无路径性质恒有 $d^{(\lvert V \rvert - 1)}[v] = +\infty = \delta(s, v)$；对于可达点 $v$，结合 L11 上界性质、上述定理（$k = \lvert V \rvert - 1$）与定理 2.1（$\delta(s, v) = \delta_{\lvert V \rvert - 1}(s, v)$），得到三明治夹逼：
+- **收束结论**：若无从 $s$ 可达的负权环，对于不可达点 $v$，由无路径性质恒有 $d^{(\lvert V \rvert - 1)}[v] = +\infty = \delta(s, v)$；对于可达点 $v$，结合 L11 上界性质、上述定理（$k = \lvert V \rvert - 1$）与[[#^th-2-1|定理 2.1]]（$\delta(s, v) = \delta_{\lvert V \rvert - 1}(s, v)$），得到三明治夹逼：
   $$\delta(s, v) \le d^{(\lvert V \rvert - 1)}[v] \le \delta_{\lvert V \rvert - 1}(s, v) = \delta(s, v)$$
   迫使 **$d^{(\lvert V \rvert - 1)}[v] = \delta(s, v)$** 对全图所有顶点严格成立！证毕。
 
@@ -196,11 +198,13 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 
 > **命题 2.4a**：若顶点 $w^* \in W$（即在第 $\lvert V \rvert$ 轮中 `d[w*]` 发生严格下降），则必存在一个从 $s$ 可达的负权环 $C$，且 $C$ 可达 $w^*$，从而 $\delta(s, w^*) = -\infty$。
 
+^prop-2-4a
+
 **证明**
-1. 当 $w^*$ 在第 $\lvert V \rvert$ 轮发生松弛下降时，记更新后的值为 $d_{\text{new}}[w^*]$。根据第 $\lvert V \rvert - 1$ 轮结束时的结果与定理 2.3：
+1. 当 $w^*$ 在第 $\lvert V \rvert$ 轮发生松弛下降时，记更新后的值为 $d_{\text{new}}[w^*]$。根据第 $\lvert V \rvert - 1$ 轮结束时的结果与[[#定理 2.3（路径松弛归纳正确性定理：无可达负权环情形）|定理 2.3]]：
    $$d_{\text{new}}[w^*] < d_{\text{old}}[w^*] \le d^{(\lvert V \rvert - 1)}[w^*] \le \delta_{\lvert V \rvert - 1}(s, w^*)$$
 2. 由松弛操作的构造性定义，自初始化 `d[s]=0` 起每一次 `d` 的有限取值都对应原图 $G$ 中某条从 $s$ 出发的实际游走（walk）的精确权和。记实现 $d_{\text{new}}[w^*]$ 的那条实际游走为 $P$（$s \leadsto w^*$），则 $w(P) = d_{\text{new}}[w^*] < \delta_{\lvert V \rvert - 1}(s, w^*)$。
-3. 假如从 $s$ 到 $w^*$ 所经过的游走 $P$ 上没有任何负权环（即所有环权和 $\ge 0$），那么按定理 2.1 的剥环法不断删去 $P$ 上的所有环后，会得到一条至多 $\lvert V \rvert - 1$ 条边的简单路径 $P_0$（$s \leadsto w^*$），满足：
+3. 假如从 $s$ 到 $w^*$ 所经过的游走 $P$ 上没有任何负权环（即所有环权和 $\ge 0$），那么按[[#^th-2-1|定理 2.1]] 的剥环法不断删去 $P$ 上的所有环后，会得到一条至多 $\lvert V \rvert - 1$ 条边的简单路径 $P_0$（$s \leadsto w^*$），满足：
    $$\delta_{\lvert V \rvert - 1}(s, w^*) \le w(P_0) \le w(P) = d_{\text{new}}[w^*] < \delta_{\lvert V \rvert - 1}(s, w^*)$$
    矛盾！因此游走 $P$ 上**至少包含一个负权环** $C$（且 $C$ 位于从 $s$ 到 $w^*$ 的路径上，即 $s \leadsto C \leadsto w^*$），故 $\delta(s, w^*) = -\infty$。证毕！
 
@@ -208,10 +212,12 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 
 > **命题 2.4b**：设 $C = \langle v_0, v_1, \dots, v_{m-1}, v_m=v_0 \rangle$ 是任一个从 $s$ 可达的负权环（$w(C) = \sum_{i=1}^{m} w(v_{i-1}, v_i) < 0$）。则**至少有一个顶点 $v_i \in C$ 必定进入 Witness 集合** $W$（即在第 $\lvert V \rvert$ 轮距离严格下降）。
 
+^prop-2-4b
+
 > **证明直觉先导**：为什么负权环不可能在所有边上都“躲过”第 $\lvert V \rvert$ 轮的松弛检查？试想如果环上每条边 $(v_{i-1}, v_i)$ 都不再触发松弛，就等价于每一步的净权差 $d[v_i] - d[v_{i-1}]$ 都不超过边权 $w(v_{i-1}, v_i)$；一旦沿整个闭环累加，所有顶点估值会像势能差一样首尾相消归零——与“绕环一圈总权和为负”直接打架！
 
 **证明（反证 + 望远镜求和消项）**：
-1. 因为 $C$ 从 $s$ 可达，故 $C$ 上的每个顶点 $v_i$ 在原图 $G$ 中都存在一条从 $s$ 出发、边数 $\le \lvert V \rvert - 1$ 的简单路径，所以对每个 $v_i \in C$ 均有 $\delta_{\lvert V \rvert - 1}(s, v_i) < +\infty$。结合定理 2.3 可知，第 $\lvert V \rvert - 1$ 轮结束时，$d^{(\lvert V \rvert - 1)}[v_i]$ 全都是有限实数（注意：所有有向边权重都是有限实数，有限轮松弛不可能产生 $-\infty$）。
+1. 因为 $C$ 从 $s$ 可达，故 $C$ 上的每个顶点 $v_i$ 在原图 $G$ 中都存在一条从 $s$ 出发、边数 $\le \lvert V \rvert - 1$ 的简单路径，所以对每个 $v_i \in C$ 均有 $\delta_{\lvert V \rvert - 1}(s, v_i) < +\infty$。结合[[#定理 2.3（路径松弛归纳正确性定理：无可达负权环情形）|定理 2.3]] 可知，第 $\lvert V \rvert - 1$ 轮结束时，$d^{(\lvert V \rvert - 1)}[v_i]$ 全都是有限实数（注意：所有有向边权重都是有限实数，有限轮松弛不可能产生 $-\infty$）。
 2. 为引出矛盾，假设 $C$ 上**没有任何顶点**在第 $\lvert V \rvert$ 轮发生松弛下降。那么在整个第 $\lvert V \rvert$ 轮遍历全部边的过程中，$C$ 上全部顶点 $v_0, \dots, v_{m-1}$ 的 `d` 值始终保持冻结不变（始终等于各自在进入第 $\lvert V \rvert$ 轮之前的有限值 $d^{(\lvert V \rvert - 1)}[v_i]$）。
 3. 于是当第 $\lvert V \rvert$ 轮依次检查到环边 $(v_{i-1}, v_i)$ 时，松弛条件均未触发，即对所有 $i = 1, \dots, m$ 恒有：
    $$d^{(\lvert V \rvert - 1)}[v_i] \le d^{(\lvert V \rvert - 1)}[v_{i-1}] + w(v_{i-1}, v_i)$$
@@ -229,8 +235,8 @@ $$\lvert E' \rvert = \lvert V \rvert \cdot (\lvert V \rvert + \lvert E \rvert) =
 > $$\delta(s, u) = -\infty \quad \Longleftrightarrow \quad \text{在 } G \text{ 中存在某个 } w^* \in W \text{ 使得 } w^* \leadsto u \text{（即 } u \text{ 从 } W \text{ 可达）}$$
 
 **双向零跳步证明**：
-- **($\Longleftarrow$)**：若存在 $w^* \in W$ 可达 $u$，由命题 2.4a 存在从 $s$ 可达的负权环 $C$ 使得 $s \leadsto C \leadsto w^*$，拼接路径得 $s \leadsto C \leadsto w^* \leadsto u$。在 $C$ 上绕圈任意多次即可将到达 $u$ 的路径权和压向 $-\infty$，故 $\delta(s, u) = -\infty$。
-- **($\Longrightarrow$)**：若 $\delta(s, u) = -\infty$，则对任意下界 $M < 0$（特别地取 $M$ 严格小于 $s$ 到 $u$ 全部简单路径权重的最小值），存在游走 $P: s \leadsto u$ 满足 $w(P) < M$。同样用剥环法将 $P$ 分解为简单路径加若干简单环：若所有环权和皆 $\ge 0$，则 $w(P)$ 不可能小于全部简单路径的最小权，矛盾！因此 $P$ 必经过某个从 $s$ 可达的负权环 $C$（且 $C \leadsto u$）。再由命题 2.4b，$C$ 上**必定包含至少一个 Witness** $w^* \in W$；因环上任意两点互相可达且 $C$ 可达 $u$，必有 $w^* \leadsto u$。证毕！
+- **($\Longleftarrow$)**：若存在 $w^* \in W$ 可达 $u$，由[[#^prop-2-4a|命题 2.4a]] 存在从 $s$ 可达的负权环 $C$ 使得 $s \leadsto C \leadsto w^*$，拼接路径得 $s \leadsto C \leadsto w^* \leadsto u$。在 $C$ 上绕圈任意多次即可将到达 $u$ 的路径权和压向 $-\infty$，故 $\delta(s, u) = -\infty$。
+- **($\Longrightarrow$)**：若 $\delta(s, u) = -\infty$，则对任意下界 $M < 0$（特别地取 $M$ 严格小于 $s$ 到 $u$ 全部简单路径权重的最小值），存在游走 $P: s \leadsto u$ 满足 $w(P) < M$。同样用剥环法将 $P$ 分解为简单路径加若干简单环：若所有环权和皆 $\ge 0$，则 $w(P)$ 不可能小于全部简单路径的最小权，矛盾！因此 $P$ 必经过某个从 $s$ 可达的负权环 $C$（且 $C \leadsto u$）。再由[[#^prop-2-4b|命题 2.4b]]，$C$ 上**必定包含至少一个 Witness** $w^* \in W$；因环上任意两点互相可达且 $C$ 可达 $u$，必有 $w^* \leadsto u$。证毕！
 
 > **实战落地**：因此，第 $\lvert V \rvert$ 轮结束后只需将所有 $w^* \in W$ 一起放入队列，在原图 $G$ 上跑一次标准多源 BFS（或 DFS），将所有访问到的顶点统一置为 `float("-inf")`，就能在 $O(\lvert V \rvert + \lvert E \rvert)$ 时间内**不重不漏**地标出全图每一个 $\delta(s, u) = -\infty$ 的顶点！
 
