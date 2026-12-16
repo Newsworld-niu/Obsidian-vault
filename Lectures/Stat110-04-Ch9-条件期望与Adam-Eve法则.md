@@ -212,7 +212,7 @@ flowchart TD
 > [!TIP]
 > **今日停笔点 1（§2.2 末，进入 $E[Y\mid X]$ 前）**：给定事件的条件期望、一步分析状态机与双信封悖论到此结束，进入“条件期望作为随机变量”前可在此收笔。
 > - **闭卷微检（1–2 分钟）**：合书先证明 $E[N_{HH}] < \infty$（确保移项合法），再独立列出 `HH` 与 `HT` 的一步分析方程算出期望步数，并用一句话解释两者为何不同。
-> - **本章验收 & 下次衔接**：立即完成本章 **§3.3 题 1、题 2**；隔天切入 **§2.3（$E[Y\mid X]$ 与投影）**。
+> - **本章验收 & 下次衔接**：立即完成本章 **[[#3.3 合书脱稿自检题（5 题，先自行纸推再展开核对）|§3.3]] 题 1、题 2**；隔天切入 **[[#1. 核心认知：数 vs 随机变量|§2.3]]（$E[Y\mid X]$ 与投影）**。
 
 ---
 
@@ -234,9 +234,9 @@ $$g(x) = E[Y \mid X = x] := \begin{cases} \displaystyle\sum_{y} y\, P(Y = y \mid
 
 #### 2. 不跳步完整证明：条件期望的六大核心性质
 
-以下默认各随机变量满足绝对可积条件（性质 1–4、6 要求 $E[|Y|], E[|Z|], E[|h(X)Y|] < \infty$；性质 5 要求二阶矩有限 $E[Y^2], E[h(X)^2] < \infty$）。证明同时覆盖离散/连续本质。
+以下默认各随机变量满足绝对可积条件（[[#^pty-1|性质 1]]–4、6 要求 $E[|Y|], E[|Z|], E[|h(X)Y|] < \infty$；[[#^pty-5|性质 5]] 要求二阶矩有限 $E[Y^2], E[h(X)^2] < \infty$）。证明同时覆盖离散/连续本质。
 
-**性质 1：线性性（Linearity）**
+**性质 1：线性性（Linearity）** ^pty-1
 
 对任意常数 $a, b \in \mathbb{R}$：
 
@@ -295,7 +295,7 @@ $$E[Y \mid X] = E[Y]$$
      $$= \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} \frac{f_{X,Y,Z}(x,y,z)}{f_X(x)}\,dz\right) dy = \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} f_{Y,Z \mid X}(y, z \mid x)\,dz\right) dy = \int_{-\infty}^{\infty} y \, f_{Y \mid X}(y \mid x)\,dy = E[Y \mid X = x]$$
      将 $x$ 换回随机变量 $X$，即证 $E[E[Y \mid X, Z] \mid X] = E[Y \mid X]$！
 
-**性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）**
+**性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）** ^pty-5
 
 假设 $E[Y^2] < \infty$（即 $Y \in L^2$ 空间）。如果我们只能观测到信息 $X$，试图构造一个函数 $g(X)$ 来尽可能精准地预测未知量 $Y$，并以**均方误差（Mean Squared Error, MSE）** $E\big[(Y - g(X))^2\big]$ 作为损失函数，谁是最优预测器？答案正是条件期望 $E[Y \mid X]$！
 
@@ -352,7 +352,7 @@ $$E[X_j \mid S_n] = \frac{S_n}{n} = \bar{X}_n$$
      （从而 $\operatorname{Var}(Y) = 3 - 1^2 = 2$。）
   3. 求 $E[X \mid Y=k]$：这里条件顺序反转，用 Ch 7 Hybrid Bayes + Ch 8 Gamma 识别后验核函数：
      $$f_{X \mid Y}(x \mid k) \propto P(Y=k \mid X=x) f_X(x) = \left(e^{-x}\frac{x^k}{k!}\right)\left(e^{-x}\right) \propto x^{(k+1)-1} e^{-2x}, \quad x > 0$$
-     直接认出 $X \mid (Y=k) \sim \text{Gamma}(k+1,\, 2)$！（这不就是 [[Stat110-03-Ch8-变量替换卷积与次序统计量|03_ch8_transformations_order_stats.md]] §2.4 讲过的 Gamma–Poisson 共轭吗？先验 $\text{Gamma}(1,1)$ 观测 $1$ 次计数 $k$ 更新为 $\text{Gamma}(1+k, 1+1)$！）
+     直接认出 $X \mid (Y=k) \sim \text{Gamma}(k+1,\, 2)$！（这不就是 [[Stat110-03-Ch8-变量替换卷积与次序统计量|03_ch8_transformations_order_stats.md]] [[Stat110-03-Ch8-变量替换卷积与次序统计量#2.4 Gamma 分布与泊松过程对偶（Ch 8.4）|§2.4]] 讲过的 Gamma–Poisson 共轭吗？先验 $\text{Gamma}(1,1)$ 观测 $1$ 次计数 $k$ 更新为 $\text{Gamma}(1+k, 1+1)$！）
      故 $E[X \mid Y=k] = \frac{k+1}{2}$，即 $E[X \mid Y] = \frac{Y+1}{2}$！
   4. **用 Adam's Law 交叉检验**：$E[E[X \mid Y]] = E\left[\frac{Y+1}{2}\right] = \frac{E[Y]+1}{2} = \frac{1+1}{2} = 1 = E[X]$，严丝合缝！
 
@@ -372,7 +372,7 @@ $$E[X_j \mid S_n] = \frac{S_n}{n} = \bar{X}_n$$
 > [!TIP]
 > **今日停笔点 2（§2.3 末，可选切点，进入 Eve's Law 前）**：若觉得条件期望六大性质与 $L^2$ 投影密度较高，可在跨入条件方差与复合随机和前再停一次。
 > - **闭卷微检（1–2 分钟）**：合书默写条件期望的六大核心性质，并画出 $Y$ 向子空间 $\mathcal{M}_X$ 作 $L^2$ 垂线投影的几何图。
-> - **本章验收 & 下次衔接**：立即完成本章 **§3.3 题 3**；下一时段专攻 **§2.4–2.6（Eve's Law 与复合随机和）** 并验收 **§3.3 题 4、题 5**。
+> - **本章验收 & 下次衔接**：立即完成本章 **[[#3.3 合书脱稿自检题（5 题，先自行纸推再展开核对）|§3.3]] 题 3**；下一时段专攻 **[[#1. 条件方差的严格定义（依然是随机变量！）|§2.4]]–2.6（Eve's Law 与复合随机和）** 并验收 **§3.3 题 4、题 5**。
 
 ---
 
