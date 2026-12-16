@@ -116,8 +116,8 @@ flowchart TD
 
 | 笔记文件 | 来源标签 | 对应大纲与讲义范围 | 核心定理与工具 | 关键法语术语 |
 | :--- | :--- | :--- | :--- | :--- |
-| [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] | `[PDF原文精讲 + 省略证明补全]` | P.1 大纲 *Équations d'ordre $n$*；P.3–4 §1.1–1.2 | $n$ 阶降阶、紧集 Lipschitz 刻画、Lemme 1.2、Banach Thm 1.3、Cauchy-Lipschitz Thm 1.1、Peano 反例 | *équation résolue*, *problème de Cauchy*, *localement Lipschitz*, *point fixe* |
-| [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] | `[PDF原文精讲 + 省略证明补全]` | P.1 大纲 *Solutions globales sans sous-linéarité*；P.5–10 §1.3–1.5 | 粘合引理 1.5、最大解 Thm 1.4、一致局部版 Thm 1.7、紧集逃逸 1.6 & 推论 1.8、Gronwall 1.10、Thm 1.9、Thm 1.15 | *solution maximale*, *durée de vie*, *recollement*, *sortie de compacts*, *croissance sous-linéaire* |
+| [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性\|EDO-01]] | `[PDF原文精讲 + 省略证明补全]` | P.1 大纲 *Équations d'ordre $n$*；P.3–4 §1.1–1.2 | $n$ 阶降阶、紧集 Lipschitz 刻画、[[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^lem-1-2\|Lemme 1.2]]、Banach [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-3\|Thm 1.3]]、Cauchy-Lipschitz [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性#^th-1-1\|Thm 1.1]]、Peano 反例 | *équation résolue*, *problème de Cauchy*, *localement Lipschitz*, *point fixe* |
+| [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] | `[PDF原文精讲 + 省略证明补全]` | P.1 大纲 *Solutions globales sans sous-linéarité*；P.5–10 §1.3–1.5 | 粘合[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^lem-1-5\|引理 1.5]]、最大解 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-4\|Thm 1.4]]、一致局部版 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-7\|Thm 1.7]]、紧集逃逸 1.6 & [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^cor-1-8\|推论 1.8]]、Gronwall 1.10、[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9\|Thm 1.9]]、[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-15\|Thm 1.15]] | *solution maximale*, *durée de vie*, *recollement*, *sortie de compacts*, *croissance sous-linéaire* |
 | [[EDO-03-非自治线性微分方程组与预解矩阵\|EDO-03]] | `[按首页大纲补全拓展]` | P.1 大纲第 2 板块：*Équations différentielles linéaires non autonomes* | 全局存在唯一性、解空间维度 $n$、基本解矩阵与 Liouville-Jacobi 公式、预解矩阵 $R(t,s)$、Duhamel 公式、$n$ 阶伴随矩阵 | *système non autonome*, *matrice fondamentale*, *la résolvante*, *wronskien*, *matrice compagnon* |
 | [[EDO-04-自治线性微分方程组与矩阵指数及渐近行为\|EDO-04]] | `[按首页大纲补全拓展]` | P.1 大纲第 3 板块：*Équations différentielles linéaires autonomes* | 矩阵指数 $\exp(tA)$、Dunford 分解与复/实系数计算、特征值实部与渐近性态 | *exponentielle de matrice*, *système autonome*, *comportement asymptotique* |
 | [[EDO-05-自治系统流与二维相图几何分析\|EDO-05]] | `[按首页大纲补全拓展]` | P.1 大纲第 4 板块前半：*Flots et portraits de phase* | 自治流群性质 $\Phi_{t+s} = \Phi_t \circ \Phi_s$、轨道分类、二维相图、参数连续与可微依赖性 | *flot*, *orbite*, *portrait de phase*, *dépendance par rapport à un paramètre* |
@@ -133,8 +133,8 @@ flowchart TD
 > 刘全升教授的原讲义在 LaTeX 编译与排版中存在几处不影响数学思想但极易误导初学者的笔误，已在相应章节逐一修正并标红提醒：
 > 1. **编码与拼写笔误**：P.4–6 与 P.10 多处法语介词 `à` / 字母 `è` 因编码丢失（如 `par rapport la` $\to$ `par rapport à la`、`hypothèses`、`deuxième`）；P.4 `probleme` $\to$ `problème`、`in point fixe` $\to$ `un point fixe`；P.5 `stricetement` $\to$ `strictement`、`où J \subset est` 漏掉 `\mathbb{R}`；P.6 `compact compact K` 重复词；P.7 `inetrvalle` $\to$ `intervalle`。
 > 2. **P.3 公式缺括号**：定义 Solution 处 `u'(t) = f(t, u(t)` 漏了右括号 `)`，且 P.4 公式编号从 `(1.2)` 直接跳到 `(1.4)`。
-> 3. **P.7–8 变量与公式引用混用**：§1.4.1 同时混用 $I$ 和 $J$；Thm 1.11、1.13 将 `(1.10)` 写成 `(1.11)`；常数变易法一段将自变量 $t$ 与函数符号 $x$ 混写（出现 `a(x)`、`C'(x) = b(x)e^{-A(x)}` 与 `u_0(x) = C(x)e^{A(t)}`），在 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] 中已全部严格统一为自变量 $t$。
-> 4. **P.9 Exemple 1.14 严重印刷错误**：题干写作 `y' = -x e^y`，解答突然跳成 `x(t) = -\ln(t^2/2 + C)`，并且由初值 `x(0) = 0` 应解得 $\mathbf{C = 1}$，讲义却错印成 `(donc C = 0)`（紧接着下一行公式又写对了 $C=1$）。考试与做题时切勿照抄错印！
+> 3. **P.7–8 变量与公式引用混用**：[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#1.4.1 标量一阶线性微分方程与常数变易法|§1.4.1]] 同时混用 $I$ 和 $J$；[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-11|Thm 1.11]]、[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-11|1.13]] 将 `(1.10)` 写成 `(1.11)`；常数变易法一段将自变量 $t$ 与函数符号 $x$ 混写（出现 `a(x)`、`C'(x) = b(x)e^{-A(x)}` 与 `u_0(x) = C(x)e^{A(t)}`），在 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] 中已全部严格统一为自变量 $t$。
+> 4. **P.9 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^ex-1-14|Exemple 1.14]] 严重印刷错误**：题干写作 `y' = -x e^y`，解答突然跳成 `x(t) = -\ln(t^2/2 + C)`，并且由初值 `x(0) = 0` 应解得 $\mathbf{C = 1}$，讲义却错印成 `(donc C = 0)`（紧接着下一行公式又写对了 $C=1$）。考试与做题时切勿照抄错印！
 
 ---
 
