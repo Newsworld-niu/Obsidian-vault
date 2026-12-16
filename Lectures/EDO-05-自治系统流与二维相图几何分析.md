@@ -107,8 +107,8 @@ flowchart LR
 > - 且由唯一性得 $\phi_t(\phi_s(x)) = v(t) = \phi_{t+s}(x)$。
 >
 > **第二步：$\mathcal{D}$ 的开性、下半连续性与逆映射**。
-> - **$\mathcal{D}$ 为开集及 $T_+$ 下半连续**：取任意 $(t^*, x^*) \in \mathcal{D}$（不妨设 $t^* \ge 0$）。在紧凑时间闭区间 $[0, t^*]$ 上，紧轨迹 $K_0 = \{\Phi(t, x^*) \mid 0 \le t \le t^*\} \subset \Omega$ 是紧集。由局部一致 Cauchy–Lipschitz 与连续依赖定理（参见 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] 定理 1.15），沿有限个覆盖 $K_0$ 的局部一致步长 $\delta$ 逐步粘接并利用紧凑区间 $[0, t^* + \varepsilon]$ 上的 Gronwall 估计，存在 $\eta > 0$ 与 $\varepsilon > 0$，使对一切 $x \in B(x^*, \eta)$，从 $x$ 出发的最大解在 $[-\varepsilon, t^* + \varepsilon]$ 上均不离开 $\Omega$！于是 $]-\varepsilon, t^*+\varepsilon[ \times B(x^*, \eta) \subset \mathcal{D}$，证得 $\mathcal{D}$ 为开集；特别取 $(t^* - \varepsilon, x^*)$ 即蕴含 $T_+(x) > t^* - \varepsilon$ 在 $B(x^*, \eta)$ 上成立，即 $T_+$ 下半连续（同理 $T_-$ 上半连续）。
-> - **逆映射**：对 $x \in \Omega_t$，由 $(t, x) \in \mathcal{D}$ 与 $0 = -t + t \in \,]T_-(x), T_+(x)[$，利用已证的充要条件知 $(-t, \phi_t(x)) \in \mathcal{D}$，即 $\phi_t(x) \in \Omega_{-t}$，且 $\phi_{-t}(\phi_t(x)) = \phi_{0}(x) = x$。对称地将 $t$ 换为 $-t$ 知对任意 $y \in \Omega_{-t}$ 有 $\phi_t(\phi_{-t}(y)) = y$。加之 $\Phi \in C^k(\mathcal{D}, \Omega)$（§3 将严格证明）蕴含截面映射 $\phi_t, \phi_{-t}$ 均为 $C^k$，故 $\phi_t : \Omega_t \to \Omega_{-t}$ 是 $C^k$ 微分同胚！
+> - **$\mathcal{D}$ 为开集及 $T_+$ 下半连续**：取任意 $(t^*, x^*) \in \mathcal{D}$（不妨设 $t^* \ge 0$）。在紧凑时间闭区间 $[0, t^*]$ 上，紧轨迹 $K_0 = \{\Phi(t, x^*) \mid 0 \le t \le t^*\} \subset \Omega$ 是紧集。由局部一致 Cauchy–Lipschitz 与连续依赖定理（参见 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-15|定理 1.15]]），沿有限个覆盖 $K_0$ 的局部一致步长 $\delta$ 逐步粘接并利用紧凑区间 $[0, t^* + \varepsilon]$ 上的 Gronwall 估计，存在 $\eta > 0$ 与 $\varepsilon > 0$，使对一切 $x \in B(x^*, \eta)$，从 $x$ 出发的最大解在 $[-\varepsilon, t^* + \varepsilon]$ 上均不离开 $\Omega$！于是 $]-\varepsilon, t^*+\varepsilon[ \times B(x^*, \eta) \subset \mathcal{D}$，证得 $\mathcal{D}$ 为开集；特别取 $(t^* - \varepsilon, x^*)$ 即蕴含 $T_+(x) > t^* - \varepsilon$ 在 $B(x^*, \eta)$ 上成立，即 $T_+$ 下半连续（同理 $T_-$ 上半连续）。
+> - **逆映射**：对 $x \in \Omega_t$，由 $(t, x) \in \mathcal{D}$ 与 $0 = -t + t \in \,]T_-(x), T_+(x)[$，利用已证的充要条件知 $(-t, \phi_t(x)) \in \mathcal{D}$，即 $\phi_t(x) \in \Omega_{-t}$，且 $\phi_{-t}(\phi_t(x)) = \phi_{0}(x) = x$。对称地将 $t$ 换为 $-t$ 知对任意 $y \in \Omega_{-t}$ 有 $\phi_t(\phi_{-t}(y)) = y$。加之 $\Phi \in C^k(\mathcal{D}, \Omega)$（[[#§3 流的线性化、微扰与含参依赖性（Linéarisation, perturbation et dépendance par rapport à un paramètre）|§3]] 将严格证明）蕴含截面映射 $\phi_t, \phi_{-t}$ 均为 $C^k$，故 $\phi_t : \Omega_t \to \Omega_{-t}$ 是 $C^k$ 微分同胚！
 
 > [!warning] 局部流不可当作全局流的反例：$x' = x^2$
 > 设 $\Omega = \mathbb{R}$，考虑最简单的非线性自治方程 $x' = x^2$。解分离变量得流映射为
@@ -187,11 +187,11 @@ flowchart LR
 > 2. **绝无周期振荡**：一维自治系统**绝对不存在非常值的周期解**！
 > 3. **正向极限二分律（当 $t \to T_+^-$ 时）**：由于单调函数必有极限，记 $L_+ := \lim_{t \to T_+^-} u(t) \in [a, b]$。必属于以下两种命运之一：
 > - **命运 A（有限或无限时间逃离开集 $J$）**：$L_+ = b$ 或 $L_+ = a$（如趋向 $\pm\infty$ 或区间开端点）；此时若 $T_+ < +\infty$，则称为**有限时间爆破（explosion en temps fini）**，典型判别是收敛积分 $\int_{u(0)}^{b} \frac{dx}{f(x)} < +\infty$；
-> - **命运 B（无限时间趋于平衡点）**：$L_+ = x^* \in J$ 落在了 $J$ 内部！由紧集停留推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] 引理 1.6 `Sortie de compacts`），$u([0, T_+ [)$ 落在紧集 $[u(0), x^*] \subset J$ 内，故必有 **$T_+ = +\infty$**；并且由 $u(t) \to x^*$ 及 $u'(t) = f(u(t)) \to f(x^*)$ 必迫使 **$f(x^*) = 0$**（即极限必为平衡点！）。
+> - **命运 B（无限时间趋于平衡点）**：$L_+ = x^* \in J$ 落在了 $J$ 内部！由紧集停留推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^lem-1-6|引理 1.6]] `Sortie de compacts`），$u([0, T_+ [)$ 落在紧集 $[u(0), x^*] \subset J$ 内，故必有 **$T_+ = +\infty$**；并且由 $u(t) \to x^*$ 及 $u'(t) = f(u(t)) \to f(x^*)$ 必迫使 **$f(x^*) = 0$**（即极限必为平衡点！）。
 
 > [!note]- 完整严格证明：为何 $L_+ \in J \implies T_+ = +\infty$ 且 $f(L_+) = 0$？
 > 假设 $u(0)$ 满足 $f(u(0)) > 0$（递减情形对称）。因平衡点在 $J$ 中是常值解，由异轨不相交原理，$u$ 的值域不能穿过任何平衡点 $z$（即 $f(z)=0$ 的点）。于是 $u'(t) = f(u(t)) > 0$ 在整个 $]T_-, T_+[$ 上严格成立，$u$ 严格递增，存在极限 $L_+ = \sup_{t \in [0, T_+ [} u(t) \le b$。
-> 若 $L_+ \in J$（即 $a < u(0) < L_+ < b$），则对一切 $t \in [0, T_+[$, 均有 $u(t) \in [u(0), L_+] \subset J$。因为闭有界区间 $K = [u(0), L_+]$ 是 $J$ 的紧子集，由出紧引理推论（Corollary 1.8）立刻得 **$T_+ = +\infty$**。
+> 若 $L_+ \in J$（即 $a < u(0) < L_+ < b$），则对一切 $t \in [0, T_+[$, 均有 $u(t) \in [u(0), L_+] \subset J$。因为闭有界区间 $K = [u(0), L_+]$ 是 $J$ 的紧子集，由出紧引理推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^cor-1-8|Corollary 1.8]]）立刻得 **$T_+ = +\infty$**。
 > 接下来证明 $f(L_+) = 0$：当 $t \to +\infty$ 时，$u(t) \to L_+$ 且 $f$ 连续，故 $u'(t) = f(u(t)) \to f(L_+)$。若 $f(L_+) = \ell > 0$，则存在 $t_1$ 使对所有 $t \ge t_1$ 有 $u'(t) \ge \ell / 2$，积分得 $u(t) \ge u(t_1) + \frac{\ell}{2}(t - t_1) \to +\infty$，与 $u(t) \le L_+$ 矛盾！同理排除 $\ell < 0$。故必有 $f(L_+) = 0$。
 
 ### 2.3 首次积分与二维相图绘制实战套路
@@ -214,7 +214,7 @@ flowchart LR
 > 1. **寻对称性与显式不变集**：检查 $(x_1, x_2) \mapsto (-x_1, x_2)$、$(x_1, -x_2)$ 等变换或坐标轴（如 $x_1 = 0$ 时是否 $x_1' = 0$）是否把向量场映为自身或反向（时间反演对称）。不变直线（如 $x_1 = 0$）把相平面隔成互相不能穿越的区域！
 > 2. **求齐全部平衡点**：解方程组 $f_1(x_1, x_2) = 0,\; f_2(x_1, x_2) = 0$，标出所有孤立点或平衡曲线。
 > 3. **画零倾线（Isoclines zéro）分区判方向**：分别画出水平零倾线 $\Gamma_1 = \{f_1 = 0\}$（轨线垂直穿过）和垂直零倾线 $\Gamma_2 = \{f_2 = 0\}$（轨线水平穿过），它们把平面切分成若干个区域；在每个区域内部 $f_1, f_2$ 符号恒定，标出方向箭头（东北 $\nearrow$、西北 $\nwarrow$、西南 $\swarrow$、东南 $\searrow$）。
-> 4. **局部线性化与守恒量判断局部/闭轨形态**：在每个平衡点 $x^*$ 处算 Jacobi 矩阵 $Df(x^*)$ 判别（鞍点 / 结点 / 焦点，见 §4 与 [[EDO-06-平衡点稳定性与线性化及Lyapunov函数方法]]）；若有保守结构 $x'' = -V'(x)$，立即写出能量首次积分 $H(x, y) = \frac{1}{2}y^2 + V(x)$ 并由 $V(x)$ 图像反推相图等势线。
+> 4. **局部线性化与守恒量判断局部/闭轨形态**：在每个平衡点 $x^*$ 处算 Jacobi 矩阵 $Df(x^*)$ 判别（鞍点 / 结点 / 焦点，见 [[#§4 二维线性系统与仿射系统相图全分类（Portraits de phase en dimension 2）|§4]] 与 [[EDO-06-平衡点稳定性与线性化及Lyapunov函数方法]]）；若有保守结构 $x'' = -V'(x)$，立即写出能量首次积分 $H(x, y) = \frac{1}{2}y^2 + V(x)$ 并由 $V(x)$ 图像反推相图等势线。
 > 5. **拼接分界线（Séparatrices）与无穷远行为**：特别画出鞍点的稳定/不稳定流形（即入流和出流分界线，如同宿环、异宿轨），其余区域内的轨线在方向场夹击下与分界线不相交且单调穿行。
 
 ---
@@ -275,7 +275,7 @@ flowchart LR
 > $$
 > \le \lVert v(0) - x_0 \rVert + \bigl(L_\mu \lVert \mu - \mu_0 \rVert + \varepsilon\bigr)T + L_x \int_0^t \lVert v(s) - u(s) \rVert\,ds.
 > $$
-> 对 $\psi(t) = \lVert v(t) - u(t) \rVert$ 直接应用 Gronwall 引理（参见 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] 引理 1.10），注意上界在 $[0, t]$ 上积分为 $t$ 而非 $T$（或在任意子区间 $[0, t_1]$ 上取 $T = t_1$），即得所证不等式！
+> 对 $\psi(t) = \lVert v(t) - u(t) \rVert$ 直接应用 Gronwall 引理（参见 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^lem-1-10|引理 1.10]]），注意上界在 $[0, t]$ 上积分为 $t$ 而非 $T$（或在任意子区间 $[0, t_1]$ 上取 $T = t_1$），即得所证不等式！
 >
 > **3. 形式推导并严格证明一阶变分方程（以 $D_{x_0}\phi_t$ 为例）**：
 > 对给定紧区间 $[0, T] \subset \,]T_-(x_0), T_+(x_0)[$ 与方向 $h \in \mathbb{R}^n$，令差商函数 $\Delta_\varepsilon(t) := \frac{\phi_t(x_0 + \varepsilon h) - \phi_t(x_0)}{\varepsilon}$（$\varepsilon \neq 0$ 充分小）。利用积分形式以及 $f \in C^1$ 的积分中值公式（带入 $\gamma_s(\theta) := \phi_s(x_0) + \theta(\phi_s(x_0 + \varepsilon h) - \phi_s(x_0))$）：
@@ -423,7 +423,7 @@ flowchart LR
 > H(x, y) := \frac{1}{2}y^2 - \frac{1}{2}x^2 + \frac{1}{4}x^4 = \frac{1}{2}y^2 + \frac{1}{4}(x^2 - 1)^2 - \frac{1}{4}.
 > $$
 > 检验轨道导数：$L_f H = (-x + x^3)y + y(x - x^3) \equiv 0$，故 $H$ 是首次积分。
-> 对任意初值 $(x_0, y_0)$，记 $c = H(x_0, y_0)$。整个轨迹必留在集合 $K_c = \{(x, y) \in \mathbb{R}^2 \mid H(x, y) = c\}$ 中。由不等式 $\frac{1}{2}y^2 \le c + \frac{1}{4}$ 且 $\frac{1}{4}(x^2 - 1)^2 \le c + \frac{1}{4}$，集合 $K_c$ 在 $\mathbb{R}^2$ 中既有界又闭，即**所有等值线 $K_c$ 均为紧集**！由出紧引理推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] Corollary 1.8），每一条最大解均满足 $T_-(x_0, y_0) = -\infty$ 且 $T_+(x_0, y_0) = +\infty$（全局解）。
+> 对任意初值 $(x_0, y_0)$，记 $c = H(x_0, y_0)$。整个轨迹必留在集合 $K_c = \{(x, y) \in \mathbb{R}^2 \mid H(x, y) = c\}$ 中。由不等式 $\frac{1}{2}y^2 \le c + \frac{1}{4}$ 且 $\frac{1}{4}(x^2 - 1)^2 \le c + \frac{1}{4}$，集合 $K_c$ 在 $\mathbb{R}^2$ 中既有界又闭，即**所有等值线 $K_c$ 均为紧集**！由出紧引理推论（[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^cor-1-8|Corollary 1.8]]），每一条最大解均满足 $T_-(x_0, y_0) = -\infty$ 且 $T_+(x_0, y_0) = +\infty$（全局解）。
 > 4. **按能量值 $c$ 完整分类相图（注意：上半平面 $y > 0$ 向右、下半平面 $y < 0$ 向左，整体顺时针）**：
 > - **$c < -\frac{1}{4}$**：$K_c = \varnothing$。
 > - **$c = -\frac{1}{4}$**：$K_{-1/4} = \{(-1, 0), (1, 0)\}$，对应左右两个极小势阱中心平衡点（由此严格确认 $E_\pm$ 确为**非线性中心**！）。
@@ -459,7 +459,7 @@ flowchart LR
 > $$
 > D_\mu f\bigl(\phi_t^0(x_0), 0\bigr) = (1 - r_0^2) \begin{pmatrix} r_0 \cos t \\ r_0 \sin t \end{pmatrix} = r_0(1 - r_0^2) R(t) \begin{pmatrix} 1 \\ 0 \end{pmatrix}.
 > $$
-> 记 $w(t) := \left.\frac{\partial}{\partial \mu}\phi_t^\mu(x_0)\right|_{\mu = 0} \in \mathbb{R}^2$。由 §3.2 参数变分方程定理，$w(t)$ 满足：
+> 记 $w(t) := \left.\frac{\partial}{\partial \mu}\phi_t^\mu(x_0)\right|_{\mu = 0} \in \mathbb{R}^2$。由 [[#3.2 流的光滑性与一阶变分方程（Équations aux variations）|§3.2]] 参数变分方程定理，$w(t)$ 满足：
 > $$
 > w'(t) = J_0 w(t) + r_0(1 - r_0^2) R(t)\begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad w(0) = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
 > $$
