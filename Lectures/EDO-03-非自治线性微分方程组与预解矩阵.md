@@ -95,7 +95,7 @@ $$
 >    \lVert f(t, y) \rVert = \lVert A(t) y + b(t) \rVert \le \lVert A(t) \rVert_{\mathrm{op}} \lVert y \rVert + \lVert b(t) \rVert \le (B_I + 1) + (L_I + 1) \lVert y \rVert,
 >    $$
 >    严格满足 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性\|EDO-02]] **[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]** 的次线性增长条件（取 $C_1 = B_I + 1 > 0,\; C_2 = L_I + 1 > 0$）！
-> 3. 因此由 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-4|Théorème 1.4]]（最大解存在唯一）与 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]（次线性增长 $\Rightarrow$ 全局解），对一切 $(t_0, y_0) \in J \times \mathbb{K}^n$，Cauchy 问题存在唯一最大解 $u$，且其定义域必为全区间 $J$（即 $u \in C^1(J, \mathbb{K}^n)$）。
+> 3. 因此由 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-4|Théorème 1.4]]（最大解存在唯一） 与 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性#^th-1-9|Théorème 1.9]]（次线性增长 $\Rightarrow$ 全局解），对一切 $(t_0, y_0) \in J \times \mathbb{K}^n$，Cauchy 问题存在唯一最大解 $u$，且其定义域必为全区间 $J$（即 $u \in C^1(J, \mathbb{K}^n)$）。
 >
 > **第二步：证明变系数 Gronwall 增长估计（独立于紧区间常数 $L_I$ 的精确积分形式）**。
 > 为不失一般性先考察 $t \in J \cap [t_0, +\infty[$（左半侧用时间反演同理），记 $\alpha(s) := \lVert A(s) \rVert_{\mathrm{op}}$，$\beta(s) := \lVert b(s) \rVert$。由积分形式 $u(t) = y_0 + \int_{t_0}^t \big(A(s) u(s) + b(s)\big)\,ds$ 取范数：
@@ -441,7 +441,7 @@ $$
 > g(t)
 > \end{pmatrix}.
 > $$
-> 矩阵 $A(t)$ 称为 $(H_n)$ 的**伴随矩阵（matrice compagnon）**。由于 $A, B$ 在 $J$ 上连续，由[[#^th-2-1|定理 2.1]]（线性系统全局存在唯一）与[[#^th-2-2|定理 2.2]]（齐次解空间维数为 $n$）立即得出：
+> 矩阵 $A(t)$ 称为 $(H_n)$ 的**伴随矩阵（matrice compagnon）**。由于 $A, B$ 在 $J$ 上连续，由[[#^th-2-1|定理 2.1]]（线性系统全局存在唯一） 与[[#^th-2-2|定理 2.2]]（齐次解空间维数为 $n$） 立即得出：
 > 1. **全局存在唯一性**：给定任意 $t_0 \in J$ 和 $n$ 个初始导数值 $(x_0, x_1, \dots, x_{n-1}) \in \mathbb{K}^n$，$(E_n)$ 在全区间 $J$ 上存在唯一的 $C^n(J, \mathbb{K})$ 解，使 $x^{(k)}(t_0) = x_k$（$0 \le k \le n-1$）；
 > 2. **解空间结构**：齐次解空间 $\mathcal{S}_H^{(n)}$ 是 $C^n(J, \mathbb{K})$ 的 **$n$ 维**线性子空间（映射 $x \mapsto (x(t_0), x'(t_0), \dots, x^{(n-1)}(t_0))^\top$ 是线性同构）；非齐次通解为 $x_p + \mathcal{S}_H^{(n)}$。
 
@@ -458,7 +458,7 @@ $$
 > \end{pmatrix}.
 > $$
 > 当 $x_1, \dots, x_n \in \mathcal{S}_H^{(n)}$ 均为齐次 $n$ 阶方程 $(H_n)$ 的解时：
-> 1. 矩阵 $\Phi(t) = (X_1(t), \dots, X_n(t))$ 满足 $\Phi'(t) = A(t) \Phi(t)$。注意伴随矩阵的迹恰为 $\operatorname{tr} A(t) = -a_{n-1}(t)$！代入[[#^th-2-3|定理 2.3]]（Liouville-Jacobi 公式）立刻得到 **Abel-Liouville 公式**：
+> 1. 矩阵 $\Phi(t) = (X_1(t), \dots, X_n(t))$ 满足 $\Phi'(t) = A(t) \Phi(t)$。注意伴随矩阵的迹恰为 $\operatorname{tr} A(t) = -a_{n-1}(t)$！代入[[#^th-2-3|定理 2.3]]（Liouville-Jacobi 公式） 立刻得到 **Abel-Liouville 公式**：
 >    $$
 >    W(t) = W(t_0)\,\exp\!\left(-\int_{t_0}^t a_{n-1}(s)\,ds\right), \qquad \forall t, t_0 \in J.
 >    $$

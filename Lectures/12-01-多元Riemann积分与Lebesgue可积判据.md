@@ -1030,7 +1030,7 @@ $$
 \lvert\sigma(f;P,\xi)-\sigma(f;Q,\eta)\rvert\le\Omega(P)+\Omega(Q).\tag{*}
 $$
 
-现在证明极限存在。对每个 $m\in\mathbb{N}^*$，由 [[#^prop-12-1-3|Prop 12.1.3]]（步长基非空）任取一个带点分割 $(P_m,\xi^{(m)})\in B_{1/m}$（即 $\lambda(P_m)<1/m$），记实数列 $a_m:=\sigma(f;P_m,\xi^{(m)})$。给定任意 $\varepsilon>0$，由假设存在 $\delta>0$，使一切步长 $<\delta$ 的分割 $P$ 都有 $\Omega(P)<\frac{\varepsilon}{3}$。
+现在证明极限存在。对每个 $m\in\mathbb{N}^*$，由 [[#^prop-12-1-3|Prop 12.1.3]]（步长基非空） 任取一个带点分割 $(P_m,\xi^{(m)})\in B_{1/m}$（即 $\lambda(P_m)<1/m$），记实数列 $a_m:=\sigma(f;P_m,\xi^{(m)})$。给定任意 $\varepsilon>0$，由假设存在 $\delta>0$，使一切步长 $<\delta$ 的分割 $P$ 都有 $\Omega(P)<\frac{\varepsilon}{3}$。
 
 取正整数 $M>1/\delta$，则对一切 $p,q\ge M$，步长皆 $<\delta$，由 $(*)$ 得 $\lvert a_p-a_q\rvert\le\Omega(P_p)+\Omega(P_q)<\frac{2\varepsilon}{3}<\varepsilon$。因此 $\{a_m\}$ 是 $\mathbb{R}$ 中的 Cauchy 列；由 $\mathbb{R}$ 的完备性（[[11-04-隐函数定理-二元与多元及证明#1.8 完备度量空间与压缩映射原理（P22–P23 所用工具）〔编者补充〕|第 4 篇 §1.8]]），存在极限 $L:=\lim_{m\to\infty}a_m\in\mathbb{R}$。
 
@@ -1447,7 +1447,7 @@ $$
 \sum_{i=1}^k\operatorname{osc}(f,I_i)\,\lvert I_i\rvert\ge\sum_{i\in A}\operatorname{osc}(f,I_i)\,\lvert I_i\rvert\ge\frac{1}{2N}\sum_{i\in A}\lvert I_i\rvert\ge\frac{\varepsilon_0}{2N}>0.
 $$
 
-由于正下界 $\frac{\varepsilon_0}{2N}$ 与分割 $P$ 无关，取 $\varepsilon=\frac{\varepsilon_0}{2N}$ 时 [[#^prop-12-1-12|Prop 12.1.12]]（振幅和判据）的条件失败，故 $f\notin R(I)$。$\blacksquare$
+由于正下界 $\frac{\varepsilon_0}{2N}$ 与分割 $P$ 无关，取 $\varepsilon=\frac{\varepsilon_0}{2N}$ 时 [[#^prop-12-1-12|Prop 12.1.12]]（振幅和判据） 的条件失败，故 $f\notin R(I)$。$\blacksquare$
 
 > [!summary] 🔁 证后总结（Th 12.1.13「⇒」）
 > **方法**：**逆否命题 + 可数分层拿统一跳变高度 $1/N$ + 跨缝三角不等式折半为 $1/(2N)$ + 非零测正体积下界 $\varepsilon_0$**。
@@ -1475,7 +1475,7 @@ $$
 D_f=(\mathbb{Q}\cap[0,1])\times[0,1]=\bigcup_{q\in\mathbb{Q}\cap[0,1]}\bigl(\{q\}\times[0,1]\bigr).
 $$
 
-↳ *为什么 $D_f$ 零测*：每一条竖直线段 $\{q\}\times[0,1]$ 是 $\mathbb{R}^2$ 中的退化闭盒（面积 $0$），故零测；$\mathbb{Q}\cap[0,1]$ 可数，由 [[#^lem-12-1-7|Lemme 12.1.7]] b)（可数并零测）得 $\operatorname{Leb}(D_f)=0$。
+↳ *为什么 $D_f$ 零测*：每一条竖直线段 $\{q\}\times[0,1]$ 是 $\mathbb{R}^2$ 中的退化闭盒（面积 $0$），故零测；$\mathbb{Q}\cap[0,1]$ 可数，由 [[#^lem-12-1-7|Lemme 12.1.7]] b)（可数并零测） 得 $\operatorname{Leb}(D_f)=0$。
 
 由 [[#^th-12-1-13|Th 12.1.13]]（Lebesgue 可积判据），立得 $f\in R([0,1]^2)$。（至于它的积分值是多少，我们在 [[#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|§5.4]] 用 Darboux 下和一步就能算出等于 $0$。）$\blacksquare$
 
@@ -1681,7 +1681,7 @@ $$
 
 **证明.** 若闭盒退化（$\lvert I\rvert=0$），一切上下和与上下积分皆为 $0$，定理平凡。下设 $\lvert I\rvert>0$，取常数 $M\ge 1$ 使对所有 $x\in I$ 有 $\lvert f(x)\rvert\le M$。我们先证 $\lim_{\lambda(P)\to 0}S(f,P)=\overline{J}(f)$。
 
-**第一步（固定参考网格 $Q$）**：固定任意 $\varepsilon>0$。由 $\overline{J}(f)=\inf_P S(f,P)$，存在分割 $P_0$ 使得 $S(f,P_0)<\overline{J}(f)+\frac{\varepsilon}{2}$。先由 [[#1.3 Déf 12.1.2 分割、标记与步长|§1.3]] 退化子块消去引理取非退化分割 $P_0^+$（$S(f,P_0^+)=S(f,P_0)$），再收集 $P_0^+$ 中所有闭盒的全部坐标端点（去重升序排列），构成 $I$ 的一个非退化网格分割 $Q$。显然 $P_0^+<Q$，由 [[#^lem-12-1-15|Lemme 12.1.15]] b)（加细使上和不增）得
+**第一步（固定参考网格 $Q$）**：固定任意 $\varepsilon>0$。由 $\overline{J}(f)=\inf_P S(f,P)$，存在分割 $P_0$ 使得 $S(f,P_0)<\overline{J}(f)+\frac{\varepsilon}{2}$。先由 [[#1.3 Déf 12.1.2 分割、标记与步长|§1.3]] 退化子块消去引理取非退化分割 $P_0^+$（$S(f,P_0^+)=S(f,P_0)$），再收集 $P_0^+$ 中所有闭盒的全部坐标端点（去重升序排列），构成 $I$ 的一个非退化网格分割 $Q$。显然 $P_0^+<Q$，由 [[#^lem-12-1-15|Lemme 12.1.15]] b)（加细使上和不增） 得
 
 $$
 S(f,Q)\le S(f,P_0^+)=S(f,P_0)<\overline{J}(f)+\frac{\varepsilon}{2}.
@@ -1827,7 +1827,7 @@ $$
 
 **解.**
 
-**(1) $f_1(x,y)=\mathbf{1}_{\{y\le x^2\}}$**：显然 $0\le f_1\le 1$ 有界。在开区域 $\{y<x^2\}$ 与 $\{y>x^2\}$ 中 $f_1$ 局部常值故连续；在抛物线 $\Gamma:=\{(x,x^2):x\in[0,1]\}$ 上任一点的任意小邻域内都同时含上方点（值 $0$）和下方点（值 $1$），故 $D_{f_1}=\Gamma$。因 $x\mapsto x^2$ 在闭区间 $[0,1]$ 上连续，由 [[#^prop-12-1-9|Prop 12.1.9]]（连续函数图像零测）得 $\operatorname{Leb}(\Gamma)=0$，由 [[#^th-12-1-13|Th 12.1.13]]（Lebesgue 可积判据）立得 $f_1\in R([0,1]^2)$。
+**(1) $f_1(x,y)=\mathbf{1}_{\{y\le x^2\}}$**：显然 $0\le f_1\le 1$ 有界。在开区域 $\{y<x^2\}$ 与 $\{y>x^2\}$ 中 $f_1$ 局部常值故连续；在抛物线 $\Gamma:=\{(x,x^2):x\in[0,1]\}$ 上任一点的任意小邻域内都同时含上方点（值 $0$）和下方点（值 $1$），故 $D_{f_1}=\Gamma$。因 $x\mapsto x^2$ 在闭区间 $[0,1]$ 上连续，由 [[#^prop-12-1-9|Prop 12.1.9]]（连续函数图像零测） 得 $\operatorname{Leb}(\Gamma)=0$，由 [[#^th-12-1-13|Th 12.1.13]]（Lebesgue 可积判据） 立得 $f_1\in R([0,1]^2)$。
 
 下用 Darboux 上下和算积分值：对正整数 $N\ge 1$，把 $x$ 轴 $N$ 等分为节点 $\frac{i}{N}$（$0\le i\le N$），并把 $\{0,1\}$ 与全部抛物线高度 $(\frac{i}{N})^2$ 及其微抬高节点 $(\frac{i}{N})^2+\frac{1}{N^3}$（$1\le i\le N-1$；注意当 $1\le i\le N-1$ 时 $(\frac{i}{N})^2+\frac{1}{N^3}\le 1-\frac{2N^2-N-1}{N^3}<1$）合并去重后升序排列作为 $y$ 轴节点，构成乘积网格分割 $P_N^*$。在第 $i$ 竖条 $[\frac{i-1}{N},\frac{i}{N}]\times[0,1]$（宽 $\frac1N$）内：
 - 高度位于 $[0,(\frac{i-1}{N})^2]$ 以下的全部网格闭块都满足 $y\le(\frac{i-1}{N})^2\le x^2$，每块下确界 $m=1$，贡献下和至少 $\frac1N\cdot(\frac{i-1}{N})^2$（$i=1$ 时为 $0$）；
@@ -1841,7 +1841,7 @@ $$
 
 利用平方和公式 $\sum_{i=1}^N i^2=\frac{N(N+1)(2N+1)}{6}$，左端等于 $\frac{(N-1)(2N-1)}{6N^2}\to\frac13$，右端等于 $\frac{(N+1)(2N+1)}{6N^2}+\frac{1}{N^3}\to\frac13$。由 [[#^th-12-1-17|Th 12.1.17]]（Darboux 可积判据），得 $\int_{[0,1]^2}f_1=\frac13$。
 
-**(2) $f_2(x,y)=\sin\frac{1}{x-y}\ (x\ne y),\ f_2(x,x)=0$**：显然 $\lvert f_2\rvert\le 1$ 有界。在开区域 $\{x\ne y\}$ 上 $f_2$ 是初等函数的复合，处处连续，因此 $D_{f_2}\subset\Delta:=\{(x,x):x\in[0,1]\}$（事实上等号成立：对 $x>0$ 取充分大的 $m$ 令 $y_m=x-\frac{1}{(2m\pm 1/2)\pi}\in[0,1]$ 得 $f_2(x,y_m)=\pm 1$；对 $x=0$ 取 $(0,\frac{1}{(2m\pm 1/2)\pi})\in[0,1]^2$ 得 $f_2=\mp 1$）。对角线 $\Delta$ 是连续函数 $y=x$ 在 $[0,1]$ 上的图像，由 [[#^prop-12-1-9|Prop 12.1.9]] 知 $\operatorname{Leb}(\Delta)=0$，由 [[#^lem-12-1-7|Lemme 12.1.7]] c)（零测集子集零测）得 $\operatorname{Leb}(D_{f_2})=0$，再由 [[#^th-12-1-13|Th 12.1.13]] 知 $f_2\in R([0,1]^2)$。
+**(2) $f_2(x,y)=\sin\frac{1}{x-y}\ (x\ne y),\ f_2(x,x)=0$**：显然 $\lvert f_2\rvert\le 1$ 有界。在开区域 $\{x\ne y\}$ 上 $f_2$ 是初等函数的复合，处处连续，因此 $D_{f_2}\subset\Delta:=\{(x,x):x\in[0,1]\}$（事实上等号成立：对 $x>0$ 取充分大的 $m$ 令 $y_m=x-\frac{1}{(2m\pm 1/2)\pi}\in[0,1]$ 得 $f_2(x,y_m)=\pm 1$；对 $x=0$ 取 $(0,\frac{1}{(2m\pm 1/2)\pi})\in[0,1]^2$ 得 $f_2=\mp 1$）。对角线 $\Delta$ 是连续函数 $y=x$ 在 $[0,1]$ 上的图像，由 [[#^prop-12-1-9|Prop 12.1.9]] 知 $\operatorname{Leb}(\Delta)=0$，由 [[#^lem-12-1-7|Lemme 12.1.7]] c)（零测集子集零测） 得 $\operatorname{Leb}(D_{f_2})=0$，再由 [[#^th-12-1-13|Th 12.1.13]] 知 $f_2\in R([0,1]^2)$。
 
 **(3) $f_3(x,y)=T(x)\cdot y$**：显然 $0\le f_3\le 1$ 有界。分情况求 $D_{f_3}$：
 - 若 $y_0=0$（不管 $x_0$ 有理还是无理），$f_3(x_0,0)=0$，且对任意 $(x,y)\in[0,1]^2$ 有 $0\le f_3(x,y)=T(x)y\le 1\cdot y\to 0$（$(x,y)\to(x_0,0)$），故 $f_3$ 在底边 $[0,1]\times\{0\}$ 上处处连续。
@@ -1883,7 +1883,7 @@ $$
 D_{g\circ f}\subset D_f.
 $$
 
-由 $f\in R(I)$ 及 [[#^th-12-1-13|Th 12.1.13]]（Lebesgue 可积判据）知 $\operatorname{Leb}(D_f)=0$；再由 [[#^lem-12-1-7|Lemme 12.1.7]] c)（零测集子集零测）得 $\operatorname{Leb}(D_{g\circ f})=0$。结合 $g\circ f$ 有界，由 Th 12.1.13 立得 $g\circ f\in R(I)$。
+由 $f\in R(I)$ 及 [[#^th-12-1-13|Th 12.1.13]]（Lebesgue 可积判据） 知 $\operatorname{Leb}(D_f)=0$；再由 [[#^lem-12-1-7|Lemme 12.1.7]] c)（零测集子集零测） 得 $\operatorname{Leb}(D_{g\circ f})=0$。结合 $g\circ f$ 有界，由 Th 12.1.13 立得 $g\circ f\in R(I)$。
 
 **(2)** 取 $m,M$ 使 $f(I)\subset[m,M]$：函数 $t\mapsto\lvert t\rvert$ 与 $t\mapsto t^2$ 均在 $[m,M]$ 上连续，由 (1) 立得 $\lvert f\rvert\in R(I)$ 且 $f^2\in R(I)$。
 
@@ -1897,7 +1897,7 @@ $$
 
 **(3) 削弱前提的反例**：取闭区间 $I=[0,1]$，定义 $f(x):=x\ (0<x\le 1),\ f(0):=1$。$f$ 有界且仅在 $x=0$ 处不连续，故 $f\in R([0,1])$，其值域为 $f(I)=(0,1]\subset[0,1]$。
 
-再定义 $g:[0,1]\to\mathbb{R}$ 为 $g(t):=1/t\ (0<t\le 1),\ g(0):=0$，它在值域 $f(I)=(0,1]$ 上**处处连续**。但复合函数 $(g\circ f)(x)=1/x\ (0<x\le 1),\ (g\circ f)(0)=1$ 在 $[0,1]$ 上**无界**，由 [[#^prop-12-1-5|Prop 12.1.5]]（可积必有界）知 $g\circ f\notin R([0,1])$。$\blacksquare$
+再定义 $g:[0,1]\to\mathbb{R}$ 为 $g(t):=1/t\ (0<t\le 1),\ g(0):=0$，它在值域 $f(I)=(0,1]$ 上**处处连续**。但复合函数 $(g\circ f)(x)=1/x\ (0<x\le 1),\ (g\circ f)(0)=1$ 在 $[0,1]$ 上**无界**，由 [[#^prop-12-1-5|Prop 12.1.5]]（可积必有界） 知 $g\circ f\notin R([0,1])$。$\blacksquare$
 
 > [!summary] 🔁 解题后总结
 > **方法**：**Lebesgue 判据把「连续复合保可积」压缩成 3 行（有界 + $D_{g\circ f}\subset D_f$）；极化恒等式把平方推成乘积**。

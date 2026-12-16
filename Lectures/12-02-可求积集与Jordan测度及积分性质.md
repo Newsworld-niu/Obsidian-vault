@@ -1341,7 +1341,7 @@ $$
   \mathcal{I}(\alpha f+\beta g) = \int_I \bigl(\alpha(f\chi_E)+\beta(g\chi_E)\bigr) = \alpha\int_I f\chi_E + \beta\int_I g\chi_E = \alpha\mathcal{I}(f)+\beta\mathcal{I}(g).
   $$
   这同时证明了 $R(E)$ 是实向量空间（作为 $E\to\mathbb{R}$ 函数空间的子空间）且 $\mathcal{I}$ 是线性形式。
-- **证 c)**：若 $f,g\in R(E)$ 且 $f=g$ p.p. 于 $E$，由 a) 知 $f-g\in R(E)$，且 $\{x\in E:(f-g)(x)\ne 0\}=\{x\in E:f(x)\ne g(x)\}$ 为 Lebesgue 零测集，即 $f-g=0$ p.p. 于 $E$。由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)**（几乎处处为零则积分为零）得 $\mathcal{I}(f-g)=0$；再由 b) 的线性性得 $\mathcal{I}(f)-\mathcal{I}(g)=0$，即 $\mathcal{I}(f)=\mathcal{I}(g)$。$\blacksquare$
+- **证 c)**：若 $f,g\in R(E)$ 且 $f=g$ p.p. 于 $E$，由 a) 知 $f-g\in R(E)$，且 $\{x\in E:(f-g)(x)\ne 0\}=\{x\in E:f(x)\ne g(x)\}$ 为 Lebesgue 零测集，即 $f-g=0$ p.p. 于 $E$。由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)**（几乎处处为零则积分为零） 得 $\mathcal{I}(f-g)=0$；再由 b) 的线性性得 $\mathcal{I}(f)-\mathcal{I}(g)=0$，即 $\mathcal{I}(f)=\mathcal{I}(g)$。$\blacksquare$
 
 > [!summary] 🔁 证后总结
 > **小结**：全程只用到 $E$ 有界，与 $E$ 是否可求积无关；`c)` 是下一节构造商空间 $R(E)/\!\sim$ 的直接地基。
@@ -1437,12 +1437,12 @@ $$
     \int_{E_1\cup E_2} f = \int_{E_1} f + \int_{E_2} f - \int_{E_1\cap E_2} f.
     $$
 - **证 b)**：记 $A:=E_1\cap E_2$，已知 $A$ 可求积且 $\mu(A)=\int_I\chi_A=0$。由上步的容斥公式，只需证明 $\int_A f = 0$。以下两条路线任选其一，皆不前向引用后文：
-  - **路线 A（有界夹逼）**：由 $f\chi_A\in R(I)$ 与非退化盒上的第 6 篇 `Prop 12.1.5`，存在常数 $C\ge 0$ 使 $\lvert f(x)\rvert\le C\ (\forall x\in A)$。于是 $C\chi_A - f\chi_A\ge 0$ 且 $C\chi_A + f\chi_A\ge 0$ 在 $I$ 上处处成立。由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负）与线性性（**[[#^prop-12-1-36|Prop 12.1.36]] b)**）得
+  - **路线 A（有界夹逼）**：由 $f\chi_A\in R(I)$ 与非退化盒上的第 6 篇 `Prop 12.1.5`，存在常数 $C\ge 0$ 使 $\lvert f(x)\rvert\le C\ (\forall x\in A)$。于是 $C\chi_A - f\chi_A\ge 0$ 且 $C\chi_A + f\chi_A\ge 0$ 在 $I$ 上处处成立。由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负） 与线性性（**[[#^prop-12-1-36|Prop 12.1.36]] b)**）得
     $$
     -C\mu(A) \le \int_A f \le C\mu(A).
     $$
     代入 $\mu(A)=0$ 立得 $\int_A f = 0$。
-  - **路线 B（红星引理 `★12.1.35 e)` 首次建功）**：因为 $\chi_A\in R(I)$、$\chi_A\ge 0$ 且 $\int_I\chi_A=\mu(A)=0$，由 **[[#^lem-12-1-35-e|Lemme 12.1.35 e) ★]]**（非负积分为零 $\Rightarrow$ p.p. 为零）得 $\chi_A=0$ p.p. 于 $I$，即 $\operatorname{Leb}(A)=0$。
+  - **路线 B（红星引理 `★12.1.35 e)` 首次建功）**：因为 $\chi_A\in R(I)$、$\chi_A\ge 0$ 且 $\int_I\chi_A=\mu(A)=0$，由 **[[#^lem-12-1-35-e|Lemme 12.1.35 e) ★]]**（非负积分为零 $\Rightarrow$ p.p. 为零） 得 $\chi_A=0$ p.p. 于 $I$，即 $\operatorname{Leb}(A)=0$。
     ↳ *为什么一行就锁死了任意可积函数在 $A$ 上的积分*：从而 $\{x\in I:(f\chi_A)(x)\ne 0\}\subset A$ 也是 Lebesgue 零测集，即 $f\chi_A=0$ p.p. 于 $I$；再由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] a)** 立得 $\int_A f=\int_I f\chi_A=0$！
   两种路线都导出 $\int_{E_1\cup E_2}f=\int_{E_1}f+\int_{E_2}f$。
 - **证 c)**：取 $f\equiv 1$，对集合个数 $m\ge 1$ 施归纳。$m=1$ 平凡成立。设对 $m-1$ 个集合成立；对 $m$ 个两两不交（或两两交集体积为 $0$）的可求积集 $E_1,\dots,E_m$，记 $U_{m-1}:=\bigcup_{i=1}^{m-1}E_i$。由 **[[#^prop-12-1-22|Prop 12.1.22]]**，$U_{m-1}$ 可求积，且 $U_{m-1}\cap E_m = \bigcup_{i=1}^{m-1}(E_i\cap E_m)$（若两两不交则为 $\varnothing$，体积为 $0$；若两两交集体积为 $0$，由路线 B 知各 $E_i\cap E_m$ 均 Lebesgue 零测，其有限并亦零测，故 $U_{m-1}\cap E_m$ 体积为 $0$）。对 $U_{m-1}$ 与 $E_m$ 应用 b)（取 $f\equiv 1$）及归纳假设，即得
@@ -1544,7 +1544,7 @@ $$
 > **避坑**：b) 若只设 $E$ 有界，公式中的 $\mu(E)$ 根本没有定义（见[[#^ex-5-9-1|例 5.9-1]]）；a) 放宽到「$f\le g$ p.p.」时不能直接对 $g-f$ 套 `12.1.35 c)`（因为它在零测集上可能为负），须先拆成正部与负部 $h=h_+-h_-$ 再分别用 `12.1.35 b)` 与 `c)`。
 
 **证明〔补证〕.**
-- **证 a)**：设 $E$ 有界，取非退化闭盒 $I\supset E$。因 $f,g\in R(E)$，由 **[[#^prop-12-1-36|Prop 12.1.36]] a)** 得 $g-f\in R(E)$，即 $(g-f)\chi_E\in R(I)$。由 $f\le g$ 知 $(g-f)\chi_E\ge 0$ 在 $I$ 上处处成立，由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负）与线性性（**Prop 12.1.36 b)**）立得
+- **证 a)**：设 $E$ 有界，取非退化闭盒 $I\supset E$。因 $f,g\in R(E)$，由 **[[#^prop-12-1-36|Prop 12.1.36]] a)** 得 $g-f\in R(E)$，即 $(g-f)\chi_E\in R(I)$。由 $f\le g$ 知 $(g-f)\chi_E\ge 0$ 在 $I$ 上处处成立，由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负） 与线性性（**Prop 12.1.36 b)**）立得
   $$
   \int_E g - \int_E f = \int_E(g-f) = \int_I(g-f)\chi_E \ge 0, \qquad \text{即 } \int_E f \le \int_E g.
   $$
@@ -1612,7 +1612,7 @@ $$
     \int_E h(x)\,dx = \left\lvert\int_E\bigl(f(x)-\theta\bigr)\,dx\right\rvert = \left\lvert\int_E f(x)\,dx - \theta\mu(E)\right\rvert = 0.
     $$
     因 $h\in R(E)$、$h\ge 0$ 且 $\int_E h=0$，由 **[[#^lem-12-1-35-e|Lemme 12.1.35]] e) ★（$E$ 版本）** 得 $h=0$ p.p. 于 $E$，即 $\operatorname{Leb}\{x\in E:h(x)\ne 0\}=0$。但 $h$ 在 $E$ 上处处为正，所以 $\{x\in E:h(x)\ne 0\}=E$，从而 $\operatorname{Leb}(E)=0$！
-    于是对非退化外盒 $I\supset E$，$\chi_E=0$ p.p. 于 $I$；由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] a)**（几乎处处为零则积分为零）得 $\mu(E)=\int_I\chi_E=0$，与 $\mu(E)>0$ 矛盾！
+    于是对非退化外盒 $I\supset E$，$\chi_E=0$ p.p. 于 $I$；由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] a)**（几乎处处为零则积分为零） 得 $\mu(E)=\int_I\chi_E=0$，与 $\mu(E)>0$ 矛盾！
     因此必有 $\theta\in f(E)$，即存在 $\xi\in E$ 使得 $f(\xi)=\theta$，从而 $\int_E f(x)\,dx = f(\xi)\mu(E)$。$\blacksquare$
 
 > [!summary] 🔁 证后总结
@@ -1647,8 +1647,6 @@ $$
 > $$
 > m\int_E g(x)\,dx \le \int_E f(x)g(x)\,dx \le M\int_E g(x)\,dx.
 > $$
-
-^prop-12-1-40-e
 
 > [!question] 🧭 证前思考
 > **入手**：先用 $\chi_E^2=\chi_E$ 把零延拓 $(fg)\chi_E$ 拆成两个 $R(I)$ 函数 $(f\chi_E)$ 与 $(g\chi_E)$ 之积，得到 $fg\in R(E)$；再逐点夹出 $mg\le fg\le Mg$，调用单调性与线性性收尾。
@@ -1687,7 +1685,7 @@ $$
 > **入手**：把离散向量内积里的老朋友「二次三项式恒非负 $\Rightarrow$ 判别式 $\Delta\le 0$」原封不动搬进积分里！构造 $q(t):=\int_E(f+tg)^2\,dx \ge 0\ (\forall t\in\mathbb{R})$，按 $t$ 展开就是一条关于 $t$ 的非负二次函数。
 > **避坑**：**千万别忘了单独讨论退化情形 $\int_E g^2=0$**！当二次项系数为 $0$ 时，它不再是抛物线而是直线，不能直接套判别式公式 $b^2-4ac\le 0$，必须检查一次项系数为何也必为 $0$。
 
-**证明〔编者补充〕.** 由前文乘积封闭性（$(uv)\chi_E=(u\chi_E)(v\chi_E)\in R(I)$），$f^2,\ g^2,\ fg\in R(E)$。对任意 $t\in\mathbb{R}$，函数 $(f+tg)^2 = f^2+2tfg+t^2g^2\in R(E)$ 且处处非负，由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负）与线性性得
+**证明〔编者补充〕.** 由前文乘积封闭性（$(uv)\chi_E=(u\chi_E)(v\chi_E)\in R(I)$），$f^2,\ g^2,\ fg\in R(E)$。对任意 $t\in\mathbb{R}$，函数 $(f+tg)^2 = f^2+2tfg+t^2g^2\in R(E)$ 且处处非负，由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（非负函数积分非负） 与线性性得
 
 $$
 q(t) := \int_E\bigl(f(x)+tg(x)\bigr)^2\,dx = t^2\int_E g^2 + 2t\int_E fg + \int_E f^2 \ge 0 \qquad (\forall t\in\mathbb{R}).
@@ -1748,7 +1746,7 @@ $$
 > - *坑 2（混淆半范数与范数）*：如果忘了作商，直接在 $R(E)$ 上定义 $N(f):=\int_E\lvert f\rvert$，它通常只是**半范数**（*semi-norme*）而非范数——只要 $E$ 非空，任取 $x_0\in E$，单点尖峰 $\chi_{\{x_0\}}$ 立刻反证正定性（唯一例外是退化情形 $E=\varnothing$，此时 $R(\varnothing)$ 仅为零空间；见[[#^ex-5-12-1|例 5.12-1]]）。
 
 **证明〔补证〕.**
-0. **映射良定**：设 $[f_1]=[f_2]\in R(E)/\!\sim$，即 $f_1,f_2\in R(E)$ 且 $f_1=f_2$ p.p. 于 $E$。由有界集版本的 **[[#^prop-12-1-39|Prop 12.1.39]]**（[[#5.8 Prop 12.1.39 绝对值的可积性与积分三角不等式|§5.8]]），$\lvert f_1\rvert,\ \lvert f_2\rvert\in R(E)$；又 $\{x\in E:\lvert f_1(x)\rvert\ne\lvert f_2(x)\rvert\}\subset\{x\in E:f_1(x)\ne f_2(x)\}$ 零测，故 $\lvert f_1\rvert=\lvert f_2\rvert$ p.p. 于 $E$。由 **[[#^prop-12-1-36|Prop 12.1.36]] c)**（p.p. 相等则积分相等）得 $\int_E\lvert f_1\rvert=\int_E\lvert f_2\rvert$，故 $\lVert[f]\rVert$ 不依赖于代表元选取，映射良定。
+0. **映射良定**：设 $[f_1]=[f_2]\in R(E)/\!\sim$，即 $f_1,f_2\in R(E)$ 且 $f_1=f_2$ p.p. 于 $E$。由有界集版本的 **[[#^prop-12-1-39|Prop 12.1.39]]**（[[#5.8 Prop 12.1.39 绝对值的可积性与积分三角不等式|§5.8]]），$\lvert f_1\rvert,\ \lvert f_2\rvert\in R(E)$；又 $\{x\in E:\lvert f_1(x)\rvert\ne\lvert f_2(x)\rvert\}\subset\{x\in E:f_1(x)\ne f_2(x)\}$ 零测，故 $\lvert f_1\rvert=\lvert f_2\rvert$ p.p. 于 $E$。由 **[[#^prop-12-1-36|Prop 12.1.36]] c)**（p.p. 相等则积分相等） 得 $\int_E\lvert f_1\rvert=\int_E\lvert f_2\rvert$，故 $\lVert[f]\rVert$ 不依赖于代表元选取，映射良定。
 1. **非负性与正定性（分离性）**：因 $\lvert f\rvert\ge 0$，由 **[[#^lem-12-1-35-cd|Lemme 12.1.35]] c)**（对非退化外盒上的 $\lvert f\rvert\chi_E\ge 0$）得 $\lVert[f]\rVert\ge 0$。若 $\lVert[f]\rVert=\int_E\lvert f\rvert=0$：
    ↳ *红星引理第三次压轴出场*：因 $\lvert f\rvert\in R(E)$ 且 $\lvert f\rvert\ge 0$，由 **[[#^lem-12-1-35-e|Lemme 12.1.35]] e) ★（$E$ 版本）** 立得 $\lvert f\rvert=0$ p.p. 于 $E$，即 $f=0$ p.p. 于 $E$，也就是 $[f]=[0]$！
 2. **绝对齐次性**：对任意 $\lambda\in\mathbb{R}$ 与 $[f]\in R(E)/\!\sim$，由 **[[#^prop-12-1-36|Prop 12.1.36]] b)** 线性性得
@@ -1817,7 +1815,7 @@ $$
    D_f \subset \bigcup_{r\in\mathbb{Q}\cap[-1,1]} \bigl(\{r\}\times[-1,1]\bigr).
    $$
    右端是可数条二维退化闭盒（竖线段）之并，每条均零测，由第 6 篇 `Lemme 12.1.7 b)c)` 知 $\operatorname{Leb}(D_f)=0$。由 **[[#^th-12-1-26|Th 12.1.26]]**（可求积集上 Lebesgue 可积判据），立得 $f\in R(E)$。
-2. **求积分值**：注意到 $\{p\in E:f(p)\ne 0\}=D_f$ 零测，即 $f=0$ p.p. 于 $E$。既然已证 $f\in R(E)$，由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)**（几乎处处为零则积分为零）立即得到
+2. **求积分值**：注意到 $\{p\in E:f(p)\ne 0\}=D_f$ 零测，即 $f=0$ p.p. 于 $E$。既然已证 $f\in R(E)$，由 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)**（几乎处处为零则积分为零） 立即得到
    $$
    \int_{\overline B(0,1)} f(x,y)\,dx\,dy = 0. \qquad \blacksquare
    $$
@@ -1856,7 +1854,7 @@ $$
   \int_E x\,dx\,dy = \int_{E_1} x + \int_{E_2} x = \frac12 + \frac32 = 2, \qquad \mu(E) = \mu(E_1) + \mu(E_2) = 1 + 1 = 2.
   $$
 
-**(2) 中值点落位**：$E=[0,2]\times[0,1]$ 非空、可求积且凸（从而连通），$f\in C(E)\cap R(E)$，完全满足 **[[#^prop-12-1-40-cd|Prop 12.1.40]] d)**（连通集连续中值定理）的全部前提。函数在 $E$ 上的平均值为 $\theta=\frac{\int_E f}{\mu(E)}=\frac22=1$。解方程 $f(\xi)=1$（$\xi=(x,y)\in E$）得
+**(2) 中值点落位**：$E=[0,2]\times[0,1]$ 非空、可求积且凸（从而连通），$f\in C(E)\cap R(E)$，完全满足 **[[#^prop-12-1-40-cd|Prop 12.1.40]] d)**（连通集连续中值定理） 的全部前提。函数在 $E$ 上的平均值为 $\theta=\frac{\int_E f}{\mu(E)}=\frac22=1$。解方程 $f(\xi)=1$（$\xi=(x,y)\in E$）得
 
 $$
 \{\xi\in E : f(\xi)=1\} = \{1\}\times[0,1] = E_1\cap E_2.

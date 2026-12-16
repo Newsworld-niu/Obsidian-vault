@@ -324,7 +324,7 @@ $$w(p') = w(p_{0i}) + w(p'_{ij}) + w(p_{jk}) < w(p_{0i}) + w(p_{ij}) + w(p_{jk})
 
 **引理 2（三角不等式 / Triangle Inequality）**：  
 对任意源点 $s \in V$ 与任意有向边 $(u, v) \in E$，恒有：
-$$\delta(s, v) \le \delta(s, u) + w(u, v)$$ ^lem-2
+$$\delta(s, v) \le \delta(s, u) + w(u, v)$$
 
 **证明**：分三种情形核验（约定 $+\infty + c = +\infty$，$-\infty + c = -\infty$ 对任意实数 $c \in \mathbb{R}$）：
 - 若 $\delta(s, u) = +\infty$，不等式右边为 $+\infty$，显然 $\delta(s, v) \le +\infty$ 成立；
@@ -345,7 +345,7 @@ $$\delta(s, v) \le \delta(s, u) + w(u, v)$$ ^lem-2
 **零跳步归纳证明**：  
 对松弛操作执行的次数 $t \ge 0$ 施归纳法：
 - **基础步骤（$t = 0$）**：初始化后，对 $v \ne s$ 有 $d[v] = +\infty \ge \delta(s, v)$；对 $v = s$，因空路径长度为 $0$，必有 $\delta(s, s) \le 0 = d[s]$（无负权环时取等）。不变式成立。
-- **归纳步骤**：假设前 $t-1$ 次松弛后对全图均有 $d[v] \ge \delta(s, v)$。设第 $t$ 次松弛边 $(u, v)$ 触发了修改，使 $d[v]$ 更新为 $d_{\text{new}}[v] = d[u] + w(u, v)$。由归纳假设 $d[u] \ge \delta(s, u)$，再结合三角不等式（[[#^lem-2|引理 2]]），立即得到：
+- **归纳步骤**：假设前 $t-1$ 次松弛后对全图均有 $d[v] \ge \delta(s, v)$。设第 $t$ 次松弛边 $(u, v)$ 触发了修改，使 $d[v]$ 更新为 $d_{\text{new}}[v] = d[u] + w(u, v)$。由归纳假设 $d[u] \ge \delta(s, u)$，再结合三角不等式（[[#3. 零跳步核心证明：最优子结构、三角不等式、通用松弛与 DAG Relaxation|引理 2]]），立即得到：
   $$d_{\text{new}}[v] = d[u] + w(u, v) \ge \delta(s, u) + w(u, v) \ge \delta(s, v)$$
   不变式得以保持！最后，由于 `try_to_relax` 仅在 $d_{\text{new}}[v] < d_{\text{old}}[v]$ 时修改（**单调非增**），又永远不能低于 $\delta(s, v)$，所以一旦某刻 $d[v] = \delta(s, v)$，往后任何时候都不可能再被严格减小，即永远锁死在 $\delta(s, v)$。$\blacksquare$
 

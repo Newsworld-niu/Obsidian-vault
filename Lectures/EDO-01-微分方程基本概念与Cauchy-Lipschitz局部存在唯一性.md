@@ -177,7 +177,7 @@ last_reviewed:
 
 ^def-1-1
 
-讲义 P.4 在 Définition 1.1 之后随即给出了一个极为重要却没有给出证明的等价刻画（*Remarquons que...*），以及做题时最常用的 $C^1$ 判别法。下面把这两个核心性质完整补全！
+讲义 P.4 在 [[#^def-1-1|Définition 1.1]] 之后随即给出了一个极为重要却没有给出证明的等价刻画（*Remarquons que...*），以及做题时最常用的 $C^1$ 判别法。下面把这两个核心性质完整补全！
 
 > [!important] 性质 1.1（紧集等价刻画，讲义 P.4 Remarque）与性质 1.2（$C^1$ 充分判别法）
 > 设 $U \subset \mathbb{R} \times \mathbb{R}^n$ 为开集，且 $f : U \to \mathbb{R}^n$ 连续。

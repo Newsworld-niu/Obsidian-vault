@@ -555,7 +555,7 @@ $$
 
 *(数值验真：对[[#^ex-1-1-1|例 1.1-1]] 的 $I=[0,2],J=[3,6],f(x,y)=x+2y$，取分点 $\frac12$ 与 $4$，精确算出 $\frac{185}{4}<\frac{225}{4}<60<\frac{255}{4}<\frac{295}{4}$；另一侧 $G$ 的链条为 $\frac{185}{4}<50<60<70<\frac{295}{4}$，分毫不差。)*
 
-**第三步（取细乘积分割夹出可积性与积分等式）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|第 6 篇 Prop 12.1.12]]（振幅和判据）存在 $\delta'>0$，使 $\lambda(R)<\delta'$ 时 $S(f,R)-s(f,R)<\varepsilon$。按 [[#3.2 乘积分割与步长勾股关系〔补证〕|§3.2]] 取 $\delta=\delta'/\sqrt{2}$ 并调用 `Prop 12.1.3` 取一对分割 $(P,Q)$ 使 $\max(\lambda(P),\lambda(Q))<\delta$，则 $\lambda(R)<\delta'$。代入上面夹逼链立得
+**第三步（取细乘积分割夹出可积性与积分等式）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|第 6 篇 Prop 12.1.12]]（振幅和判据） 存在 $\delta'>0$，使 $\lambda(R)<\delta'$ 时 $S(f,R)-s(f,R)<\varepsilon$。按 [[#3.2 乘积分割与步长勾股关系〔补证〕|§3.2]] 取 $\delta=\delta'/\sqrt{2}$ 并调用 `Prop 12.1.3` 取一对分割 $(P,Q)$ 使 $\max(\lambda(P),\lambda(Q))<\delta$，则 $\lambda(R)<\delta'$。代入上面夹逼链立得
 
 $$
 0 \le \overline{J}(\Phi) - \underline{J}(\Phi) \le S(f,R) - s(f,R) < \varepsilon.
@@ -684,7 +684,7 @@ $$
 \int_E xy\,dx\,dy = \int_0^1 \frac{1}{2}(y^2 - y^3)\,dy = \frac{1}{2}\left(\frac{1}{3} - \frac{1}{4}\right) = \frac{1}{24}.
 $$
 
-**量级复核**：区域面积 $\mu(E)=\int_0^1(x-x^2)\,dx=\frac16$；在 $E$ 上 $0\le xy\le 1$，由 [[12-02-可求积集与Jordan测度及积分性质#5.9 Prop 12.1.40 a)–b) 单调性与上下界估计〔E4〕|第 7 篇 Prop 12.1.40 b)]]（上下界估计）知积分必在 $[0,\frac16]$ 内，结果 $\frac{1}{24}$ 合理且双序一致。$\blacksquare$
+**量级复核**：区域面积 $\mu(E)=\int_0^1(x-x^2)\,dx=\frac16$；在 $E$ 上 $0\le xy\le 1$，由 [[12-02-可求积集与Jordan测度及积分性质#5.9 Prop 12.1.40 a)–b) 单调性与上下界估计〔E4〕|第 7 篇 Prop 12.1.40 b)]]（上下界估计） 知积分必在 $[0,\frac16]$ 内，结果 $\frac{1}{24}$ 合理且双序一致。$\blacksquare$
 
 > [!summary] 🔁 解题后总结
 > **核心方法**：画图定限 → 六步前提链（边界零测 → 可求积 → 零延拓有界可积 → 截面有限间断）→ 双序 Fubini 互验。
