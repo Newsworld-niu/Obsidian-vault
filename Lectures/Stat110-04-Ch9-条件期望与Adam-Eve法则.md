@@ -234,9 +234,9 @@ $$g(x) = E[Y \mid X = x] := \begin{cases} \displaystyle\sum_{y} y\, P(Y = y \mid
 
 #### 2. 不跳步完整证明：条件期望的六大核心性质
 
-以下默认各随机变量满足绝对可积条件（[[#^pty-1|性质 1]]–4、6 要求 $E[|Y|], E[|Z|], E[|h(X)Y|] < \infty$；[[#^pty-5|性质 5]] 要求二阶矩有限 $E[Y^2], E[h(X)^2] < \infty$）。证明同时覆盖离散/连续本质。
+以下默认各随机变量满足绝对可积条件（[[#2. 不跳步完整证明：条件期望的六大核心性质|性质 1]]–[[#^pty-4|4]]、[[#2. 不跳步完整证明：条件期望的六大核心性质|6]] 要求 $E[|Y|], E[|Z|], E[|h(X)Y|] < \infty$；[[#2. 不跳步完整证明：条件期望的六大核心性质|性质 5]] 要求二阶矩有限 $E[Y^2], E[h(X)^2] < \infty$）。证明同时覆盖离散/连续本质。
 
-**性质 1：线性性（Linearity）** ^pty-1
+**性质 1：线性性（Linearity）**
 
 对任意常数 $a, b \in \mathbb{R}$：
 
@@ -276,6 +276,8 @@ $$E[Y \mid X] = E[Y]$$
   $$E\big[E[Y \mid X, Z] \mid X\big] = E[Y \mid X]$$
   （直观记忆：**当外层条件的信息 $\sigma(X)$ 比内层条件的信息 $\sigma(X,Z)$ 更粗糙时，更粗的信息“吞并”更细的信息，只剩下最粗的** $X$！）
 
+^pty-4
+
 - **零跳步证明（先证连续与离散版 Adam's Law，再证塔性质）**：
   1. **连续情形证** $E[E[Y \mid X]] = E[Y]$：
      记 $g(x) = E[Y \mid X = x] = \int_{-\infty}^\infty y \frac{f_{X,Y}(x,y)}{f_X(x)}\,dy$（在 $S_X = \{x: f_X(x) > 0\}$ 上有定义）。由于 $E[Y \mid X] = g(X)$，直接对 $X$ 用一维 LOTUS 计算期望：
@@ -295,7 +297,7 @@ $$E[Y \mid X] = E[Y]$$
      $$= \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} \frac{f_{X,Y,Z}(x,y,z)}{f_X(x)}\,dz\right) dy = \int_{-\infty}^{\infty} y \left(\int_{-\infty}^{\infty} f_{Y,Z \mid X}(y, z \mid x)\,dz\right) dy = \int_{-\infty}^{\infty} y \, f_{Y \mid X}(y \mid x)\,dy = E[Y \mid X = x]$$
      将 $x$ 换回随机变量 $X$，即证 $E[E[Y \mid X, Z] \mid X] = E[Y \mid X]$！
 
-**性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）** ^pty-5
+**性质 5：`[高频重点]` 正交投影与最优均方预测（MMSE / $L^2$ Orthogonality Principle）**
 
 假设 $E[Y^2] < \infty$（即 $Y \in L^2$ 空间）。如果我们只能观测到信息 $X$，试图构造一个函数 $g(X)$ 来尽可能精准地预测未知量 $Y$，并以**均方误差（Mean Squared Error, MSE）** $E\big[(Y - g(X))^2\big]$ 作为损失函数，谁是最优预测器？答案正是条件期望 $E[Y \mid X]$！
 

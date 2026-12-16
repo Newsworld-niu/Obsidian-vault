@@ -368,7 +368,7 @@ last_reviewed:
 > $$
 >
 > **第四步：由 Banach 定理得局部存在性，并补全“无条件唯一性”**。
-> 由 Banach 不动点定理（[[#^th-1-3|Théorème 1.3]]），$T$ 在 $E_\delta$ 中存在**唯一不动点** $u \in E_\delta$。由 [[#^lem-1-2|Lemme 1.2]]（等价积分方程），$u$ 即为 $(1.1)$ 在 $[t_0 - \delta, t_0 + \delta]$ 上的一个解（限制到开区间 $]t_0 - \delta, t_0 + \delta[$ 即严格符合 [[#1.1.1 物理背景与几何直觉：速度场与积分曲线|§1.1]] 的解定义）。
+> 由 Banach 不动点定理（[[#^th-1-3|Théorème 1.3]]），$T$ 在 $E_\delta$ 中存在**唯一不动点** $u \in E_\delta$。由 [[#^lem-1-2|Lemme 1.2]]（等价积分方程），$u$ 即为 $(1.1)$ 在 $[t_0 - \delta, t_0 + \delta]$ 上的一个解（限制到开区间 $]t_0 - \delta, t_0 + \delta[$ 即严格符合 [[#1.1.3 Cauchy 问题的三要素与解的严格定义|§1.1]] 的解定义）。
 >
 > **关键细节（很多教材略过但必须会写！）：为什么不存在一个“跑出了 $E_\delta$（即中途穿出球 $\overline{B(x_0, r)}$）的别的解 $v$”？**
 > 设 $v : [t_0 - \delta, t_0 + \delta] \to \mathbb{R}^n$ 是 $(1.1)$ 的任意解（尚未假设 $v \in E_\delta$，只知 $(t, v(t)) \in U$）。我们断言必有 $v \in E_\delta$。用反证法考察右半区间 $[t_0, t_0 + \delta]$（左半区间同理）：若集合 $A := \{t \in [t_0, t_0 + \delta] \mid \lVert v(t) - x_0 \rVert > r\}$ 非空，令 $t^* := \inf A$。因为 $v$ 连续且 $\lVert v(t_0) - x_0 \rVert = 0 < r$，故 $t^* > t_0$，且由连续性必有 $\lVert v(t^*) - x_0 \rVert = r$，同时对一切 $s \in [t_0, t^*]$ 均有 $\lVert v(s) - x_0 \rVert \le r$，从而 $(s, v(s)) \in Q$。此时把 [[#^lem-1-2|Lemme 1.2]] 用在 $[t_0, t^*]$ 上：
@@ -377,7 +377,7 @@ last_reviewed:
 > $$
 > 矛盾！同理 $[t_0 - \delta, t_0]$ 上也不可能越出 $\overline{B(x_0, r)}$。因此任何在 $[t_0 - \delta, t_0 + \delta]$ 上的解都自动满足 $v \in E_\delta$，从而由 $T$ 在 $E_\delta$ 内不动点的唯一性得出 $v = u$！
 >
-> **关于闭区间 $[t_0-\delta, t_0+\delta]$ 与开区间 $]t_0-\delta, t_0+\delta[$ 的衔接说明**：Théorème 1.1 的框中写作“定义在 $[t_0 - \delta, t_0 + \delta]$ 上”，这是因为证明中必须在紧区间上用 $d_\infty$ 构造完备空间；若要严格匹配 [[#1.1.1 物理背景与几何直觉：速度场与积分曲线|§1.1]] 定义中的开区间要求，只需在最终结论中将 $u$ 限制到 $]t_0 - \delta, t_0 + \delta[$ 即可（且由唯一性，其实在 $[t_0 - \delta, t_0 + \delta]$ 与 $]t_0 - \delta, t_0 + \delta[$ 上的解都唯一，在端点处由连续性唯一确定）。$\blacksquare$
+> **关于闭区间 $[t_0-\delta, t_0+\delta]$ 与开区间 $]t_0-\delta, t_0+\delta[$ 的衔接说明**：Théorème 1.1 的框中写作“定义在 $[t_0 - \delta, t_0 + \delta]$ 上”，这是因为证明中必须在紧区间上用 $d_\infty$ 构造完备空间；若要严格匹配 [[#1.1.3 Cauchy 问题的三要素与解的严格定义|§1.1]] 定义中的开区间要求，只需在最终结论中将 $u$ 限制到 $]t_0 - \delta, t_0 + \delta[$ 即可（且由唯一性，其实在 $[t_0 - \delta, t_0 + \delta]$ 与 $]t_0 - \delta, t_0 + \delta[$ 上的解都唯一，在端点处由连续性唯一确定）。$\blacksquare$
 
 > [!tip] 证明中尺度 $\delta$ 的物理与数值意义（为什么需要两个限制？）
 > 注意公式 $\delta = \min\!\big(a,\; \frac{r}{2(M+1)},\; \frac{1}{2L}\big)$ 中的两项分水岭：

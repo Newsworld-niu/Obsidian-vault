@@ -317,7 +317,7 @@ $$
 
 ### 3.2 武器 ②：实系数矩阵与二维实旋转-缩放标准块（`à coefficients réels`：L1 回顾与深化）
 
-在实线性系统 $y'(t) = Ay(t)$（$A \in \mathcal{M}_n(\mathbb{R})$）中，当 $A$ 拥有非实共轭复特征值 $\lambda = \alpha + i\beta$ 和 $\bar{\lambda} = \alpha - i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）时，我们当然希望最终写出的基本解矩阵和 $\exp(tA)$ **完全不带虚数单位 $i$**（全部由 $e^{\alpha t}\cos(\beta t)$ 与 $e^{\alpha t}\sin(\beta t)$ 构成）。 ^sec-3-2
+在实线性系统 $y'(t) = Ay(t)$（$A \in \mathcal{M}_n(\mathbb{R})$）中，当 $A$ 拥有非实共轭复特征值 $\lambda = \alpha + i\beta$ 和 $\bar{\lambda} = \alpha - i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）时，我们当然希望最终写出的基本解矩阵和 $\exp(tA)$ **完全不带虚数单位 $i$**（全部由 $e^{\alpha t}\cos(\beta t)$ 与 $e^{\alpha t}\sin(\beta t)$ 构成）。
 
 > [!important] 实系数矩阵的标准分块与指数公式（L1 下学期第 10 章核心结论与符号规范）
 > 设 $A \in \mathcal{M}_n(\mathbb{R})$，且 $\lambda = \alpha + i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）是 $A$ 的复特征值，$v \in \mathbb{C}^n \setminus \{0\}$ 是对应的复特征向量，即 $A v = (\alpha + i\beta)v$。将 $v$ 分解为实部与虚部：$v = u + iw$（其中 $u = \operatorname{Re}(v) \in \mathbb{R}^n,\; w = \operatorname{Im}(v) \in \mathbb{R}^n$）。
@@ -341,6 +341,8 @@ $$
 > $$
 > 自动构成对应二维子空间的两个实线性无关解！
 > - 若共轭复根 $(\alpha \pm i\beta)$ 有**高重数**（例如实 Jordan 块或 $A = S + N$ 的**实形式 Dunford 分解**：存在唯一可交换分解使 $S$ 在 $\mathbb{R}$ 上半单可分块为实特征值与 $B(\alpha,\beta)$ 块、$N$ 实幂零），则矩阵指数出现**多项式乘旋转振荡项** $t^k e^{\alpha t}\cos(\beta t)$ 与 $t^k e^{\alpha t}\sin(\beta t)$。
+
+^sec-3-2
 
 > [!warning] 考场重灾区：基底列向量取 $+\operatorname{Im}(v)$ 还是 $-\operatorname{Im}(v)$？
 > 很多同学背诵公式时容易把 $P$ 的第二列写成 $+\operatorname{Im}(v)$ 而仍套用 $\begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix}$，导致符号全部反号！请务必记住口诀并**现场验算 $AP = PB$**：
