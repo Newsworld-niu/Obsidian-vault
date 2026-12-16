@@ -206,7 +206,7 @@ $$
 > $$
 
 > [!note]- 完整自包含证明（不依赖一般非自治理论，直接用乘积积分因子）
-> **齐次情形**：先证存在性。令 $y(t) = \exp((t-t_0)A)y_0$。由 §1 求导公式与链式法则，对任意 $t \in \mathbb{R}$ 有 $y'(t) = A\exp((t-t_0)A)y_0 = Ay(t)$，且 $y(t_0) = \exp(0)y_0 = y_0$，故其为全局解。
+> **齐次情形**：先证存在性。令 $y(t) = \exp((t-t_0)A)y_0$。由 [[#§1 矩阵指数的分析定义与核心性质（Exponentielle de matrices）|§1]] 求导公式与链式法则，对任意 $t \in \mathbb{R}$ 有 $y'(t) = A\exp((t-t_0)A)y_0 = Ay(t)$，且 $y(t_0) = \exp(0)y_0 = y_0$，故其为全局解。
 > 再证唯一性（积分因子法）：设 $u : I \to \mathbb{K}^n$ 是任意区间 $I$（$t_0 \in I$）上的解。引入辅助函数
 > $$
 > z(t) := \exp\bigl(-(t - t_0)A\bigr) u(t), \qquad t \in I.
@@ -317,7 +317,7 @@ $$
 
 ### 3.2 武器 ②：实系数矩阵与二维实旋转-缩放标准块（`à coefficients réels`：L1 回顾与深化）
 
-在实线性系统 $y'(t) = Ay(t)$（$A \in \mathcal{M}_n(\mathbb{R})$）中，当 $A$ 拥有非实共轭复特征值 $\lambda = \alpha + i\beta$ 和 $\bar{\lambda} = \alpha - i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）时，我们当然希望最终写出的基本解矩阵和 $\exp(tA)$ **完全不带虚数单位 $i$**（全部由 $e^{\alpha t}\cos(\beta t)$ 与 $e^{\alpha t}\sin(\beta t)$ 构成）。
+在实线性系统 $y'(t) = Ay(t)$（$A \in \mathcal{M}_n(\mathbb{R})$）中，当 $A$ 拥有非实共轭复特征值 $\lambda = \alpha + i\beta$ 和 $\bar{\lambda} = \alpha - i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）时，我们当然希望最终写出的基本解矩阵和 $\exp(tA)$ **完全不带虚数单位 $i$**（全部由 $e^{\alpha t}\cos(\beta t)$ 与 $e^{\alpha t}\sin(\beta t)$ 构成）。 ^sec-3-2
 
 > [!important] 实系数矩阵的标准分块与指数公式（L1 下学期第 10 章核心结论与符号规范）
 > 设 $A \in \mathcal{M}_n(\mathbb{R})$，且 $\lambda = \alpha + i\beta$（$\alpha \in \mathbb{R},\; \beta > 0$）是 $A$ 的复特征值，$v \in \mathbb{C}^n \setminus \{0\}$ 是对应的复特征向量，即 $A v = (\alpha + i\beta)v$。将 $v$ 分解为实部与虚部：$v = u + iw$（其中 $u = \operatorname{Re}(v) \in \mathbb{R}^n,\; w = \operatorname{Im}(v) \in \mathbb{R}^n$）。
@@ -590,7 +590,7 @@ $$
 > $$
 > v = \begin{pmatrix} 1 \\ 1-i \\ 1-i \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} - i\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}.
 > $$
-> 按 §3.2 规范取 $e_2 = \operatorname{Re}(v) = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ 与 $e_3 = -\operatorname{Im}(v) = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$，构成过渡矩阵
+> 按 [[#^sec-3-2|§3.2]] 规范取 $e_2 = \operatorname{Re}(v) = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ 与 $e_3 = -\operatorname{Im}(v) = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$，构成过渡矩阵
 > $$
 > P = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad \det P = 1.
 > $$
@@ -633,7 +633,7 @@ $$
 > $$
 >
 > **第二步：代入 Duhamel 公式计算齐次项与特解项**。
-> 由 §2 定理，唯一解为
+> 由 [[#§2 自治线性系统求解与 Duhamel 常数变易公式|§2]] 定理，唯一解为
 > $$
 > y(t) = \exp(tA) y(0) + \int_0^t \exp\bigl((t-s)A\bigr) b(s)\,ds.
 > $$
@@ -677,7 +677,7 @@ $$
 > - 当 $\mu > 1$ 时，$\mu^2 - 1 > 0$ 且 $\mu - 1 > 0$；
 > - 当 $\mu < -1$ 时，$\mu^2 - 1 > 0$ 而 $\mu - 1 < 0$。
 >
-> **第二步：逐区间与临界点利用 §4 谱判据定理判别**。
+> **第二步：逐区间与临界点利用 [[#§4 解的渐近行为（Comportement asymptotique des solutions）|§4]] 谱判据定理判别**。
 > 1. **情形 $\mu \in \,]-1, 1[$**：所有特征值严格小于 $0$（Hurwitz 条件成立）。因此**一切解当 $t \to +\infty$ 时指数衰减趋于 $0$**（包括全局有界性自动满足）。
 > 2. **情形 $\mu \in \,]-\infty, -1[ \cup ]1, +\infty[$（即 $\lvert \mu \rvert > 1$）**：特征值 $\lambda_1 = \mu^2 - 1 > 0$ 严格为正，故**存在指数爆破的无界解**（只要初值沿 $\lambda_1$ 特征空间的分量非零，就有 $\lVert y(t) \rVert \sim c e^{(\mu^2-1)t} \to +\infty$）。
 > 3. **临界点 $\mu = -1$（易错精细点！）**：此时
