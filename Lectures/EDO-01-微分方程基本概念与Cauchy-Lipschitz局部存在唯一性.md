@@ -22,7 +22,7 @@ last_reviewed:
 # EDO-01：微分方程基本概念与 Cauchy-Lipschitz 局部存在唯一性 `[PDF原文精讲 + 省略证明补全]`
 
 > [!abstract] 本章定位与来源标注
-> **来源标注**：`[PDF原文精讲 + 省略证明补全]` —— 对应刘全升教授讲义 **P.1 大纲（*Équations d'ordre $n$*）** 与 **P.3–4（Chapitre 1, CM1-2: §1.1–§1.2）**。本章逐条精讲原讲义概念与定理（Théorème 1.1、Lemme 1.2、Théorème 1.3），补全讲义中省略的**高阶方程降阶及 Lipschitz 性质继承证明**、**局部 Lipschitz 紧集等价刻画证明**、**$C^1 \implies$ 局部 Lipschitz 证明**、**Banach 不动点定理完整证明**、**Cauchy-Lipschitz 局部存在唯一性定理完整证明**，并剖析 Peano 非唯一反例与原讲义勘误。
+> **来源标注**：`[PDF原文精讲 + 省略证明补全]` —— 对应刘全升教授讲义 **P.1 大纲（*Équations d'ordre $n$*）** 与 **P.3–4（Chapitre 1, CM1-2: [[#1.1.1 物理背景与几何直觉：速度场与积分曲线|§1.1]]–[[#1.2.1 全局 Lipschitz、局部 Lipschitz、紧集刻画与 $C^1$ 实用判别法|§1.2]]）**。本章逐条精讲原讲义概念与定理（[[#^th-1-1|Théorème 1.1]]、[[#^lem-1-2|Lemme 1.2]]、[[#^th-1-3|Théorème 1.3]]），补全讲义中省略的**高阶方程降阶及 Lipschitz 性质继承证明**、**局部 Lipschitz 紧集等价刻画证明**、**$C^1 \implies$ 局部 Lipschitz 证明**、**Banach 不动点定理完整证明**、**Cauchy-Lipschitz 局部存在唯一性定理完整证明**，并剖析 Peano 非唯一反例与原讲义勘误。
 >
 > 导学总览：[[EDO-00-MOC-常微分方程导学与全局脉络]] ｜ 下一章：[[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]] ｜ 术语：[[REF-01-中法数学核心术语与符号对照词典]]
 
@@ -156,7 +156,7 @@ last_reviewed:
 > [!quote] 原讲义 P.3–4 排版勘误标注 (`Errata P.3–4`)
 > - **P.3 倒数第 1 行**：原文 `u'(t) = f(t, u(t) pour tout t ∈ I` 遗漏了右括号 `)`，完整公式应为 $u'(t) = f(t, u(t))$。
 > - **P.4–6 多处重音与拼写缺失**：原讲义 LaTeX 源码在编译时丢失了若干带重音字母，如 `par rapport  la` 实为 `par rapport à la`、`probleme` 实为 `problème`、`in point fixe` 实为 `un point fixe`、`hypothèses` 被断字符打断。
-> - **P.4 公式编号跳跃**：定义 1.1 中为 $(1.2)$，引理 1.2 中直接跳至 $(1.4)$（缺少 $(1.3)$）。本笔记按原讲义实际编号保留 $(1.1), (1.2), (1.4)$，以便对照查证。
+> - **P.4 公式编号跳跃**：[[#^def-1-1|定义 1.1]] 中为 $(1.2)$，[[#^lem-1-2|引理 1.2]] 中直接跳至 $(1.4)$（缺少 $(1.3)$）。本笔记按原讲义实际编号保留 $(1.1), (1.2), (1.4)$，以便对照查证。
 
 ---
 
@@ -175,6 +175,8 @@ last_reviewed:
 >
 > **关键注意**：该条件**只要求关于状态变量 $x$（第二变量）Lipschitz**，关于时间变量 $t$（第一变量）只需要在 $(t, x)$ 上联合连续即可！例如 $f(t, x) = \sqrt{\lvert t \rvert} \cdot x$ 在 $t=0$ 处关于 $t$ 不可导也不 Lipschitz，但它关于 $x$ 全局连续且满足 $\lvert f(t, x) - f(t, y) \rvert = \sqrt{\lvert t \rvert} \lvert x - y \rvert$，因此在 $\mathbb{R} \times \mathbb{R}$ 上是关于 $x$ 局部 Lipschitz 的。
 
+^def-1-1
+
 讲义 P.4 在 Définition 1.1 之后随即给出了一个极为重要却没有给出证明的等价刻画（*Remarquons que...*），以及做题时最常用的 $C^1$ 判别法。下面把这两个核心性质完整补全！
 
 > [!important] 性质 1.1（紧集等价刻画，讲义 P.4 Remarque）与性质 1.2（$C^1$ 充分判别法）
@@ -184,6 +186,8 @@ last_reviewed:
 > \lVert f(t, x) - f(t, y) \rVert \le L_K \lVert x - y \rVert.
 > $$
 > 2. **$C^1$ 实用判别法**：若 $f$ 在 $U$ 上关于空间变量 $x$ 的一阶偏导数 $\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}$ 均存在且在 $U$ 上联合连续（特别地，若 $f \in C^1(U, \mathbb{R}^n)$），则 $f$ 在 $U$ 上关于第二变量必局部 Lipschitz。
+
+^pty-1-1
 
 > [!note]- 折叠证明：紧集等价刻画（反证法+有限空间连续有界性）与 $C^1$ 中值不等式证明
 > **（一）证明紧集等价刻画**：
@@ -242,6 +246,8 @@ last_reviewed:
 > $$
 > 若将右端记为算子 $(Tu)(t) := x_0 + \int_{t_0}^t f(s, u(s))\,ds$，则 Cauchy 问题的解恰好就是积分算子 $T$ 的**不动点（point fixe）**，即 $u = Tu$。
 
+^lem-1-2
+
 > [!note]- 折叠证明：Lemme 1.2 双向等价
 > - **（$\implies$）**：设 $u$ 是 $(1.1)$ 在区间 $I$ 上的解。则 $u$ 在 $I$ 上可导，故必连续，即 $u \in C(I, \mathbb{R}^n)$。由 $f$ 在 $U$ 上连续及 $(s, u(s)) \in U$，复合函数 $s \mapsto f(s, u(s)) = u'(s)$ 在 $I$ 上连续。对任意 $t \in I$，在 $t_0$ 与 $t$ 之间应用向量值函数的微积分基本定理（即逐分量积分）：
 > $$
@@ -263,6 +269,8 @@ last_reviewed:
 > $$
 > d(x_k, x^*) \le \frac{K^k}{1 - K} d(x_1, x_0) \quad (\text{先验估计}), \qquad d(x_k, x^*) \le \frac{K}{1 - K} d(x_k, x_{k-1}) \quad (\text{后验估计}).
 > $$
+
+^th-1-3
 
 > [!note]- 折叠证明：Banach 不动点定理完整证明（唯一性 + Cauchy 列 + 误差估计）
 > **第一步：证明唯一性**。
@@ -301,6 +309,8 @@ last_reviewed:
 > 设 $U \subset \mathbb{R} \times \mathbb{R}^n$ 为开集，$f : U \to \mathbb{R}^n$ **连续**（讲义正文 P.3 已规定 $f$ 连续，P.4 定理陈述中简记为局部 Lipschitz）且在 $U$ 上关于第二变量**局部 Lipschitz**。
 > 则对任意初值 $(t_0, x_0) \in U$，存在 $\delta > 0$，使得 Cauchy 问题 $(1.1)$ 在闭区间 $[t_0 - \delta, t_0 + \delta]$ 上（从而在开区间 $]t_0 - \delta, t_0 + \delta[$ 上）存在**唯一**的解。
 
+^th-1-1
+
 > [!note]- 折叠证明：Théorème 1.1（Cauchy-Lipschitz 局部存在唯一性）逐行完整证明
 > 整个证明分为四个严谨步骤，也是 L2 期中/期末必考的长证明模板：
 >
@@ -313,11 +323,11 @@ last_reviewed:
 > $$
 > M := \sup_{(t, x) \in Q} \lVert f(t, x) \rVert < +\infty.
 > $$
-> 2. 由性质 1.1（局部 Lipschitz 的紧集刻画），存在常数 $L > 0$ 使得对一切 $(t, x), (t, y) \in Q$：
+> 2. 由[[#^pty-1-1|性质 1.1]]（局部 Lipschitz 的紧集刻画），存在常数 $L > 0$ 使得对一切 $(t, x), (t, y) \in Q$：
 > $$
 > \lVert f(t, x) - f(t, y) \rVert \le L \lVert x - y \rVert.
 > $$
-> （注：更直接地，第一步取 $a, r$ 时也可直接取在 $(t_0, x_0)$ 的局部 Lipschitz 邻域 $U_0$ 内部，这样连性质 1.1 都无需提前调用。）
+> （注：更直接地，第一步取 $a, r$ 时也可直接取在 $(t_0, x_0)$ 的局部 Lipschitz 邻域 $U_0$ 内部，这样连[[#^pty-1-1|性质 1.1]] 都无需提前调用。）
 >
 > **第二步：构造完备度量空间 $(E_\delta, d_\infty)$**。
 > 设 $0 < \delta \le a$（具体大小在第三步选定）。考虑空间 $C([t_0 - \delta, t_0 + \delta], \mathbb{R}^n)$，赋予一致收敛范数（即无穷范数）与诱导度量：
@@ -358,16 +368,16 @@ last_reviewed:
 > $$
 >
 > **第四步：由 Banach 定理得局部存在性，并补全“无条件唯一性”**。
-> 由 Banach 不动点定理（Théorème 1.3），$T$ 在 $E_\delta$ 中存在**唯一不动点** $u \in E_\delta$。由 Lemme 1.2，$u$ 即为 $(1.1)$ 在 $[t_0 - \delta, t_0 + \delta]$ 上的一个解（限制到开区间 $]t_0 - \delta, t_0 + \delta[$ 即严格符合 §1.1 的解定义）。
+> 由 Banach 不动点定理（[[#^th-1-3|Théorème 1.3]]），$T$ 在 $E_\delta$ 中存在**唯一不动点** $u \in E_\delta$。由 [[#^lem-1-2|Lemme 1.2]]（等价积分方程），$u$ 即为 $(1.1)$ 在 $[t_0 - \delta, t_0 + \delta]$ 上的一个解（限制到开区间 $]t_0 - \delta, t_0 + \delta[$ 即严格符合 [[#1.1.1 物理背景与几何直觉：速度场与积分曲线|§1.1]] 的解定义）。
 >
 > **关键细节（很多教材略过但必须会写！）：为什么不存在一个“跑出了 $E_\delta$（即中途穿出球 $\overline{B(x_0, r)}$）的别的解 $v$”？**
-> 设 $v : [t_0 - \delta, t_0 + \delta] \to \mathbb{R}^n$ 是 $(1.1)$ 的任意解（尚未假设 $v \in E_\delta$，只知 $(t, v(t)) \in U$）。我们断言必有 $v \in E_\delta$。用反证法考察右半区间 $[t_0, t_0 + \delta]$（左半区间同理）：若集合 $A := \{t \in [t_0, t_0 + \delta] \mid \lVert v(t) - x_0 \rVert > r\}$ 非空，令 $t^* := \inf A$。因为 $v$ 连续且 $\lVert v(t_0) - x_0 \rVert = 0 < r$，故 $t^* > t_0$，且由连续性必有 $\lVert v(t^*) - x_0 \rVert = r$，同时对一切 $s \in [t_0, t^*]$ 均有 $\lVert v(s) - x_0 \rVert \le r$，从而 $(s, v(s)) \in Q$。此时把 Lemme 1.2 用在 $[t_0, t^*]$ 上：
+> 设 $v : [t_0 - \delta, t_0 + \delta] \to \mathbb{R}^n$ 是 $(1.1)$ 的任意解（尚未假设 $v \in E_\delta$，只知 $(t, v(t)) \in U$）。我们断言必有 $v \in E_\delta$。用反证法考察右半区间 $[t_0, t_0 + \delta]$（左半区间同理）：若集合 $A := \{t \in [t_0, t_0 + \delta] \mid \lVert v(t) - x_0 \rVert > r\}$ 非空，令 $t^* := \inf A$。因为 $v$ 连续且 $\lVert v(t_0) - x_0 \rVert = 0 < r$，故 $t^* > t_0$，且由连续性必有 $\lVert v(t^*) - x_0 \rVert = r$，同时对一切 $s \in [t_0, t^*]$ 均有 $\lVert v(s) - x_0 \rVert \le r$，从而 $(s, v(s)) \in Q$。此时把 [[#^lem-1-2|Lemme 1.2]] 用在 $[t_0, t^*]$ 上：
 > $$
 > r = \lVert v(t^*) - x_0 \rVert = \left\lVert \int_{t_0}^{t^*} f(s, v(s))\,ds \right\rVert \le M (t^* - t_0) \le M \delta \le \frac{r}{2} < r,
 > $$
 > 矛盾！同理 $[t_0 - \delta, t_0]$ 上也不可能越出 $\overline{B(x_0, r)}$。因此任何在 $[t_0 - \delta, t_0 + \delta]$ 上的解都自动满足 $v \in E_\delta$，从而由 $T$ 在 $E_\delta$ 内不动点的唯一性得出 $v = u$！
 >
-> **关于闭区间 $[t_0-\delta, t_0+\delta]$ 与开区间 $]t_0-\delta, t_0+\delta[$ 的衔接说明**：Théorème 1.1 的框中写作“定义在 $[t_0 - \delta, t_0 + \delta]$ 上”，这是因为证明中必须在紧区间上用 $d_\infty$ 构造完备空间；若要严格匹配 §1.1 定义中的开区间要求，只需在最终结论中将 $u$ 限制到 $]t_0 - \delta, t_0 + \delta[$ 即可（且由唯一性，其实在 $[t_0 - \delta, t_0 + \delta]$ 与 $]t_0 - \delta, t_0 + \delta[$ 上的解都唯一，在端点处由连续性唯一确定）。$\blacksquare$
+> **关于闭区间 $[t_0-\delta, t_0+\delta]$ 与开区间 $]t_0-\delta, t_0+\delta[$ 的衔接说明**：Théorème 1.1 的框中写作“定义在 $[t_0 - \delta, t_0 + \delta]$ 上”，这是因为证明中必须在紧区间上用 $d_\infty$ 构造完备空间；若要严格匹配 [[#1.1.1 物理背景与几何直觉：速度场与积分曲线|§1.1]] 定义中的开区间要求，只需在最终结论中将 $u$ 限制到 $]t_0 - \delta, t_0 + \delta[$ 即可（且由唯一性，其实在 $[t_0 - \delta, t_0 + \delta]$ 与 $]t_0 - \delta, t_0 + \delta[$ 上的解都唯一，在端点处由连续性唯一确定）。$\blacksquare$
 
 > [!tip] 证明中尺度 $\delta$ 的物理与数值意义（为什么需要两个限制？）
 > 注意公式 $\delta = \min\!\big(a,\; \frac{r}{2(M+1)},\; \frac{1}{2L}\big)$ 中的两项分水岭：
@@ -445,7 +455,7 @@ last_reviewed:
 > $$
 > 它是三个开集的笛卡尔积，故必为 $\mathbb{R} \times \mathbb{R}^2$ 中的开集，且初值 $(t_0, x_0, v_0) \in U$。（若题目事先约定将 $\frac{\sin t}{t}$ 在 $t=0$ 处解析延拓为 $1$，则开集可扩大至 $\mathbb{R} \times \,]0, +\infty[\, \times \mathbb{R}$。）
 > 2. **验证 Cauchy-Lipschitz 条件**：
-> 在开集 $U$ 上，分量函数 $\tilde{f}_1(t, x_1, x_2) = x_2$ 与 $\tilde{f}_2(t, x_1, x_2) = \mathrm{e}^{-t^2} + \ln(x_1) - \frac{\sin t}{t} x_2$ 均为初等光滑函数的四则运算与复合，因此 $\tilde{f} \in C^1(U, \mathbb{R}^2)$（偏导数 $\partial_{x_1} \tilde{f}_2 = \frac{1}{x_1}$、$\partial_{x_2} \tilde{f}_2 = -\frac{\sin t}{t}$ 均在 $U$ 上连续）。由**性质 1.2（$C^1$ 实用判别法）**，$\tilde{f}$ 在 $U$ 上关于第二变量 $X = (x_1, x_2)$ 局部 Lipschitz。再由 Théorème 1.1，存在 $\delta > 0$ 使一阶系统在 $]t_0 - \delta, t_0 + \delta[$ 上有唯一解 $X(t)$，从而原二阶方程有唯一局部 $C^2$ 解 $x(t) = x_1(t)$。
+> 在开集 $U$ 上，分量函数 $\tilde{f}_1(t, x_1, x_2) = x_2$ 与 $\tilde{f}_2(t, x_1, x_2) = \mathrm{e}^{-t^2} + \ln(x_1) - \frac{\sin t}{t} x_2$ 均为初等光滑函数的四则运算与复合，因此 $\tilde{f} \in C^1(U, \mathbb{R}^2)$（偏导数 $\partial_{x_1} \tilde{f}_2 = \frac{1}{x_1}$、$\partial_{x_2} \tilde{f}_2 = -\frac{\sin t}{t}$ 均在 $U$ 上连续）。由**[[#^pty-1-1|性质 1.2]]（$C^1$ 实用判别法）**，$\tilde{f}$ 在 $U$ 上关于第二变量 $X = (x_1, x_2)$ 局部 Lipschitz。再由 [[#^th-1-1|Théorème 1.1]]（Cauchy-Lipschitz 局部存在唯一），存在 $\delta > 0$ 使一阶系统在 $]t_0 - \delta, t_0 + \delta[$ 上有唯一解 $X(t)$，从而原二阶方程有唯一局部 $C^2$ 解 $x(t) = x_1(t)$。
 
 > [!question]- 例题 1.2：三种典型右端函数在全局/局部 Lipschitz 性质上的精准辨析
 > **题目**：分别在开集 $U = \mathbb{R} \times \mathbb{R}$ 上判断下列三个右端函数 $f(t, x)$ 是否（1）连续；（2）关于 $x$ 局部 Lipschitz；（3）关于 $x$ 全局 Lipschitz：
@@ -484,7 +494,7 @@ last_reviewed:
 > x(0) = 0.
 > \end{cases}
 > $$
-> （1）在安全圆柱 $Q = [-a, a] \times [-r, r]$（取 $a = 1, r = 3$）上按 Théorème 1.1 证明过程计算 $M, L$ 与收缩步长 $\delta$；
+> （1）在安全圆柱 $Q = [-a, a] \times [-r, r]$（取 $a = 1, r = 3$）上按 [[#^th-1-1|Théorème 1.1]] 证明过程计算 $M, L$ 与收缩步长 $\delta$；
 > （2）直接写出前 4 项 Picard 逼近序列 $u_0, u_1, u_2, u_3$，归纳写出 $u_k(t)$ 的通项并求极限 $\lim_{k \to \infty} u_k(t)$。
 >
 > **解答**：
@@ -514,7 +524,7 @@ last_reviewed:
 1. **三句话带走本章**：
    - 高阶显式方程必先写成一阶系统，然后查三要素：**开集 $U$**、**联合连续 $f$**、**关于 $x$ 局部 Lipschitz**（$C^1$ 最常用，紧集刻画最本质）。
    - **Cauchy-Lipschitz = 积分方程 + 完备空间闭球 $E_\delta$ + Banach 不动点**；缺了局部 Lipschitz 只剩 Peano 存在性而失去唯一性（如 $x' = 2\sqrt{\lvert x \rvert}$）。
-2. **下一章解决的悬念**：Théorème 1.1 只保证在某个微小的 $[t_0 - \delta, t_0 + \delta]$ 上有解。如果不断向右向左拼长，解最长能延拓到哪里（生命期 `durée de vie`）？什么时候会有限时间“爆破”？什么时候能活满整个时间轴？若把初值 $(t_0, x_0)$ 稍微拨动一点点，轨迹误差会如何指数膨胀？请继续阅读 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]]。
+2. **下一章解决的悬念**：[[#^th-1-1|Théorème 1.1]] 只保证在某个微小的 $[t_0 - \delta, t_0 + \delta]$ 上有解。如果不断向右向左拼长，解最长能延拓到哪里（生命期 `durée de vie`）？什么时候会有限时间“爆破”？什么时候能活满整个时间轴？若把初值 $(t_0, x_0)$ 稍微拨动一点点，轨迹误差会如何指数膨胀？请继续阅读 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性]]。
 
 ---
 
