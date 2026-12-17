@@ -5,7 +5,7 @@ areas:
   - "[[Math]]"
 course:
   - "[[Harvard Stat 110]]"
-source: "Stat 110 Strategic Practice 11"
+source: "Stat 110 Strategic Practice 11 & Ultimate Homework（Fall 2011）"
 topics:
   - "[[Law of Large Numbers]]"
   - "[[Central Limit Theorem]]"
@@ -28,12 +28,12 @@ last_reviewed:
 # Stat 110 极限定理、多元正态与卡方 t 分布｜错题反思
 
 > [!example] ✍️ 闭卷重做
-> - **图 1 · 第 2 题 (a)**：解释为什么当 $n$ 是较大的正整数时，$\operatorname{Pois}(n)$ 分布近似正态，并给出该近似正态分布的参数 → [[#1｜图 1 · 第 2 题 (a)：Pois(n) 近似正态]]
-> - **图 2、图 3 · 第 4 题**：设 $X_1,X_2,\dots$ 是均值 $2$ 的 i.i.d. 正随机变量，$Y_1,Y_2,\dots$ 是均值 $3$ 的 i.i.d. 正随机变量。证明 $\dfrac{X_1+X_2+\cdots+X_n}{Y_1+Y_2+\cdots+Y_n}\to\dfrac23$ 以概率 $1$ 成立，并说明 $X_i$ 与 $Y_j$ 是否需要相互独立 → [[#2｜图 2、图 3 · 第 4 题：样本和之比以概率 1 收敛到 2/3]]
-> - **图 4 · 第 4 题**：设 $X_1,\dots,X_n$ i.i.d. $\mathcal N(\mu,\sigma^2)$（$n\ge2$），$\bar X_n$ 为样本均值，$S_n^2=\frac{1}{n-1}\sum_{j=1}^n(X_j-\bar X_n)^2$ 为样本方差。证明 $\bar X_n$ 与 $S_n^2$ 独立 → [[#3｜图 4 · 第 4 题：正态样本中样本均值与样本方差独立|核对图 4]]
-> - **图 5 · 第 1 题 (a)**：一只高波动股票每天以各 $1/2$ 的概率上涨 $70\%$ 或下跌 $50\%$（各天相互独立），初始价格 $X_0=100$，$X_n$ 为第 $n$ 天后的价格。解释为什么 $n$ 很大时 $\log X_n$ 近似正态，并给出参数 → [[#4｜图 5 · 第 1 题 (a)：波动股票的对数价格近似正态]]
-> - **图 6 · 第 2 题 (a)**：设 $V_n\sim\chi^2_n$（$n\in\{1,2,3,\dots\}$）。求数列 $a_n$ 与 $b_n$，使 $a_n(V_n-b_n)$ 依分布收敛到 $\mathcal N(0,1)$ → [[#5｜图 6 · 第 2 题 (a)：卡方分布的标准化极限]]
-> - **图 6 · 第 2 题 (b)**：设 $T_n\sim t_n$（$n\in\{1,2,3,\dots\}$）。不用微积分，证明 $T_n^2/(n+T_n^2)$ 服从 Beta 分布并写出参数 → [[#6｜图 6 · 第 2 题 (b)：从 t 分布到 Beta 分布]]
+> - **图 1 · SP11 §1 第 2 题 (a)**：解释为什么当 $n$ 是较大的正整数时，$\operatorname{Pois}(n)$ 分布近似正态，并给出该近似正态分布的参数 → [[#1｜图 1 · SP11 §1 第 2 题 (a)：Pois(n) 近似正态]]
+> - **图 2、图 3 · SP11 §1 第 4 题**：设 $X_1,X_2,\dots$ 是均值 $2$ 的 i.i.d. 正随机变量，$Y_1,Y_2,\dots$ 是均值 $3$ 的 i.i.d. 正随机变量。证明 $\dfrac{X_1+X_2+\cdots+X_n}{Y_1+Y_2+\cdots+Y_n}\to\dfrac23$ 以概率 $1$ 成立，并说明 $X_i$ 与 $Y_j$ 是否需要相互独立 → [[#2｜图 2、图 3 · SP11 §1 第 4 题：样本和之比以概率 1 收敛到 2/3]]
+> - **图 4 · SP11 §2 第 4 题**：设 $X_1,\dots,X_n$ i.i.d. $\mathcal N(\mu,\sigma^2)$（$n\ge2$），$\bar X_n$ 为样本均值，$S_n^2=\frac{1}{n-1}\sum_{j=1}^n(X_j-\bar X_n)^2$ 为样本方差。证明 $\bar X_n$ 与 $S_n^2$ 独立 → [[#3｜图 4 · SP11 §2 第 4 题：正态样本中样本均值与样本方差独立|核对图 4]]
+> - **图 5 · HW11 第 1 题 (a)**：一只高波动股票每天以各 $1/2$ 的概率上涨 $70\%$ 或下跌 $50\%$（各天相互独立），初始价格 $X_0=100$，$X_n$ 为第 $n$ 天后的价格。解释为什么 $n$ 很大时 $\log X_n$ 近似正态，并给出参数 → [[#4｜图 5 · HW11 第 1 题 (a)：波动股票的对数价格近似正态]]
+> - **图 6 · HW11 第 2 题 (a)**：设 $V_n\sim\chi^2_n$（$n\in\{1,2,3,\dots\}$）。求数列 $a_n$ 与 $b_n$，使 $a_n(V_n-b_n)$ 依分布收敛到 $\mathcal N(0,1)$ → [[#5｜图 6 · HW11 第 2 题 (a)：卡方分布的标准化极限]]
+> - **图 6 · HW11 第 2 题 (b)**：设 $T_n\sim t_n$（$n\in\{1,2,3,\dots\}$）。不用微积分，证明 $T_n^2/(n+T_n^2)$ 服从 Beta 分布并写出参数 → [[#6｜图 6 · HW11 第 2 题 (b)：从 t 分布到 Beta 分布]]
 > 
 > 先别往下看，自己做一遍；做完更新 `last_reviewed`，做错就把 `mastery` 调低。
 
@@ -71,9 +71,17 @@ last_reviewed:
 
 你的做法、思路与疑问全部来自下方“自我反思（原话）”。原话没说到的细节统一标“推测”。
 
-关于编号与截断：图 1 只有题目（顶部残留上一题末行）；图 2 是第 4 题题目，图 3 是对应的官方解答（底部截断）；图 4 题号同样是 `4.`，与图 2 并非同一题（具体分组归属标 `[待确认]`），官方解答在 Adam's Law 一步后截断。
+出处与文件结构：六张图均出自 Stat 110 Fall 2011 同一份官方 PDF（24 页）：Strategic Practice 11（下称 SP11）题目 p1–4 → SP11 解答 p5–14 → Ultimate Homework（下称 HW11）题目 p15–17 → HW11 解答 p18–24。图 2 与图 4 题号同为 `4.`，是因为 SP11 每个小节各自从 1 编号，两题均属 SP11 而非 HW11。
 
-图 5 是股票题第 1 题 (a)，官方解答截到均值行；图 6 包含第 2 题 (a)(b) 完整题目与解答。图 5–6 题号重起且紧跟解答，推测可能出自配套 Homework 11（标 `[待确认]`）；截断之后的内容均由编者按数学推导补全（不声称恢复原句），并在正文逐处注明。
+| 图 | 出处 | 题目页 | 解答页 |
+|---|---|---|---|
+| 图 1 | SP11 §1（Law of Large Numbers, Central Limit Theorem）第 2 题 (a) | p1 | p5 |
+| 图 2、图 3 | SP11 §1 第 4 题（图 2 题目，图 3 官方解答） | p1 | p7 |
+| 图 4 | SP11 §2（Multivariate Normal）第 4 题 | p2 | p9 |
+| 图 5 | HW11 第 1 题 (a) | p15 | p18 |
+| 图 6 | HW11 第 2 题 (a)(b) | p15 | p19–20（该解答自己的页码 2–3） |
+
+关于截断：图 1 只有题目（顶部残留 SP11 §1 第 1 题末尾）；图 3 官方解答底部末行截断；图 4 官方解答在 Adam's Law 一步后截断；图 5 官方解答截到均值行；图 6 包含第 2 题 (a)(b) 完整题目与解答。截图里被截断之后的步骤均由编者按数学推导补全，并在正文逐处注明。
 
 正文把 6 个题目单元编为第 1–6 节，练手题编号的第一位就是节号（如 `4.2` 属于第 4 节图 5）。第 6 节之后安排三个专题：大 $n$ 正态近似通用章法、概率 $1$ 证明专题、以及你要求的“Practice 11 考点与思想总览”；末尾是四节跨题总结与折叠待确认清单。
 
@@ -111,12 +119,12 @@ last_reviewed:
 
 ![[stat110-sp11-limit-mvn-chisq-page-01.png]]
 
-### 1｜图 1 · 第 2 题 (a)：Pois(n) 近似正态
+### 1｜图 1 · SP11 §1 第 2 题 (a)：Pois(n) 近似正态
 
 > [!question] 题目
 > **2. (a)** Explain why the $\operatorname{Pois}(n)$ distribution is approximately Normal if $n$ is a large positive integer (specifying what the parameters of the Normal are).
 > 
-> 仅题目，无官方解答。截图顶部边缘残留上一题末行文字（上半部裁切，疑似 `"gence, then briefly explain how the forms of convergence involved are different."`，标 `[待确认]`）。
+> 仅题目（SP11 §1 第 2 题 (a)，官方 PDF p1；解答在 p5），无官方解答。截图顶部边缘残留 SP11 §1 第 1 题末尾文字（上半部裁切，对照官方 PDF p1 确认为 `"... the different forms of convergence; then briefly explain how the forms of convergence involved are different."`）。
 
 #### 我犯的错
 
@@ -231,7 +239,7 @@ $$\operatorname{Pois}(\lambda)\stackrel{d}{=}\operatorname{Pois}(\lfloor\lambda\
 
 ![[stat110-sp11-limit-mvn-chisq-page-03.png]]
 
-### 2｜图 2、图 3 · 第 4 题：样本和之比以概率 1 收敛到 2/3
+### 2｜图 2、图 3 · SP11 §1 第 4 题：样本和之比以概率 1 收敛到 2/3
 
 > [!question] 题目
 > **4.** Let $X_1, X_2, \dots$ be i.i.d. positive random variables with mean $2$. Let $Y_1, Y_2, \dots$ be i.i.d. positive random variables with mean $3$. Show that
@@ -240,7 +248,7 @@ $$\operatorname{Pois}(\lambda)\stackrel{d}{=}\operatorname{Pois}(\lfloor\lambda\
 > 
 > with probability $1$. Does it matter whether the $X_i$ are independent of the $Y_j$?
 > 
-> 图 2 为完整题目；图 3 为官方解答（顶部残留图 2 末行像素；底部末行下半部被裁切，疑似 `"as $n\to\infty$. It was not necessary to assume that the $X_i$ are independent of the"`，其中 $X$ 下标及后文不可确认，标 `[待确认]`）。
+> 图 2 为完整题目（SP11 §1 第 4 题，官方 PDF p1）；图 3 为官方解答（官方 PDF p7；顶部残留图 2 末行像素，底部末行下半部被裁切，对照官方 PDF p7 确认为 `"as n → ∞. It was not necessary to assume that the X_i are independent of the Y_j because of the pointwise with probability 1 convergence."`）。
 
 #### 我犯的错
 
@@ -250,7 +258,7 @@ $$\operatorname{Pois}(\lambda)\stackrel{d}{=}\operatorname{Pois}(\lfloor\lambda\
 > **上下同时除以 $n$、把分子分母都化成样本均值**，这一步是你想到的，和官方解答的变形完全一致。
 
 > [!verify] 🔍 官方解答核对
-> 图 3 官方解答中**可见部分的推理完全正确**。底部末行下半部被裁切（疑似 `"as $n\to\infty$. It was not necessary to assume that the $X_i$ are independent of the"`，其中 $X$ 下标及后文不可确认）；下文对独立性问题的完整回答由编者按数学推导补全，不声称恢复截断原句。
+> 图 3 官方解答中**可见部分的推理完全正确**。截图底部末行下半部被裁切（对照官方 PDF p7 确认为 `"as n → ∞. It was not necessary to assume that the X_i are independent of the Y_j because of the pointwise with probability 1 convergence."`）；下文对独立性问题的完整回答由编者按数学推导补全。
 
 > [!wrong] 错在哪
 > **先正面回答你的疑问：图 3 那种解释完全是对的，一点毛病都没有。**
@@ -358,12 +366,12 @@ $$R_n=\frac{U_1^2+\cdots+U_n^2}{U_1+\cdots+U_n}.$$
 
 ![[stat110-sp11-limit-mvn-chisq-page-04.png]]
 
-### 3｜图 4 · 第 4 题：正态样本中样本均值与样本方差独立
+### 3｜图 4 · SP11 §2 第 4 题：正态样本中样本均值与样本方差独立
 
 > [!question] 题目
 > **4.** Let $X_1, \dots, X_n$ be i.i.d. $\mathcal N(\mu, \sigma^2)$, with $n \ge 2$. Let $\bar X_n$ be the sample mean, and let $S_n^2 = \frac{1}{n-1}\sum_{j=1}^n (X_j - \bar X_n)^2$ (this is called the *sample variance*, and is an unbiased estimator for $\sigma^2$). Show that $\bar X_n$ and $S_n^2$ are independent by applying MVN ideas and results to the vector $(\bar X_n, X_1 - \bar X_n, \dots, X_n - \bar X_n)$.
 > 
-> 题号与图 2 同为 `4.`，但并非同一题（具体所属题组标 `[待确认]`）。官方解答在 Adam's Law 等式处底部截断，后续收尾未拍入。
+> 出自 SP11 §2（Multivariate Normal）第 4 题（题目页 p2，解答页 p9）；因 SP11 每个小节各自从 1 编号，题号与图 2（§1 第 4 题）同为 `4.`。截图中官方解答在 Adam's Law 等式处底部截断，后续收尾未拍入，正文由编者按推导补全。
 
 #### 我犯的错
 
@@ -471,7 +479,7 @@ $$R_n=\frac{U_1^2+\cdots+U_n^2}{U_1+\cdots+U_n}.$$
 
 ![[stat110-sp11-limit-mvn-chisq-page-05.png]]
 
-### 4｜图 5 · 第 1 题 (a)：波动股票的对数价格近似正态
+### 4｜图 5 · HW11 第 1 题 (a)：波动股票的对数价格近似正态
 
 > [!question] 题目
 > **1.** Each day, a very volatile stock rises $70\%$ or drops $50\%$ in price, with equal probabilities (with different days independent). Let $X_n$ be the stock price after $n$ days, starting from an initial value of $X_0 = 100$.
@@ -590,14 +598,14 @@ $$R_n=\frac{U_1^2+\cdots+U_n^2}{U_1+\cdots+U_n}.$$
 
 ![[stat110-sp11-limit-mvn-chisq-page-06.png]]
 
-### 5｜图 6 · 第 2 题 (a)：卡方分布的标准化极限
+### 5｜图 6 · HW11 第 2 题 (a)：卡方分布的标准化极限
 
 > [!question] 题目
 > **2.** Let $V_n \sim \chi_n^2$ and $T_n \sim t_n$ for $n \in \{1, 2, 3, \dots\}$.
 > 
 > **(a)** Find numbers $a_n$ and $b_n$ such that $a_n(V_n - b_n)$ converges in distribution to $\mathcal N(0, 1)$.
 > 
-> 图 6 跨越原 PDF 第 2、3 页，包含 2(a) 与 2(b) 完整题目及官方解答。
+> 图 6 跨越 HW11 解答的第 2–3 页（整份 PDF 的第 19–20 页），包含 2(a) 与 2(b) 完整题目及官方解答。
 
 #### 我犯的错
 
@@ -638,7 +646,7 @@ $$\frac{V_n-n}{\sqrt{2n}}\xrightarrow{d}\mathcal N(0,1).$$
 
 $$\log M_{W_n}(t)=-t\sqrt{\frac n2}-\frac n2\log\left(1-t\sqrt{\frac 2n}\right)=-t\sqrt{\frac n2}-\frac n2\left(-t\sqrt{\frac 2n}-\frac{t^2}{n}+O(n^{-3/2})\right)=\frac{t^2}{2}+O(n^{-1/2})\to\frac{t^2}{2}.$$
 
-与方法一完全一致。回头对照 [[#1｜图 1 · 第 2 题 (a)：Pois(n) 近似正态|图 1 的 Pois(n)]]，你会发现两题的步骤一模一样：先写成 $n$ 块固定积木之和，再算单块均值与方差，最后标准化。
+与方法一完全一致。回头对照 [[#1｜图 1 · SP11 §1 第 2 题 (a)：Pois(n) 近似正态|图 1 的 Pois(n)]]，你会发现两题的步骤一模一样：先写成 $n$ 块固定积木之和，再算单块均值与方差，最后标准化。
 
 > [!verify]- 🔍 验算记录
 > - Python 递推核对 $\chi^2_n$ 至 8 阶累积量 $\kappa_k=n\cdot 2^{k-1}(k-1)!$ 完全吻合；标准正态偶阶矩 $E(Z^2)=1,E(Z^4)=3$。
@@ -690,7 +698,7 @@ $\dfrac{V_n}{n}$；$\dfrac{V_n-n}{n}$；$\dfrac{V_n-n}{\sqrt n}$；$\dfrac{V_n-n
 
 ---
 
-### 6｜图 6 · 第 2 题 (b)：从 t 分布到 Beta 分布
+### 6｜图 6 · HW11 第 2 题 (b)：从 t 分布到 Beta 分布
 
 > [!question] 题目
 > **2. (b)** Show that $T_n^2 / (n + T_n^2)$ has a Beta distribution (without using calculus).
@@ -999,8 +1007,8 @@ for f in [1.0, 0.5, 2 / 7]:
 
 > [!note]- 待确认
 > - **原稿与归属**：6 张原图全部为英文印刷体官方题目与官方解答截图，不含学习者手写解答或 AI 参考答案。图 4 具体完成方式（如是否独立完成、实际采用 Adam + 对称性还是双线性展开）以及图 6 第 2 题 (a) 的完成情况，原话未提，需你确认。
-> - **题目出处与分组**：图 1–4 结构与 Stat 110 Strategic Practice 11 相符，但图 2 与图 4 同标 `4.` 的具体分组归属待确认；图 5–6 题号从 `1.`、`2.` 重起且紧跟官方解答，推测可能出自配套 Homework 11，本机无对应原 PDF 核对，frontmatter `source` 暂记 `"Stat 110 Strategic Practice 11"`。
-> - **截图截断与残行**：图 1 顶部上一题残行（疑似 `"gence, then briefly explain how the forms of convergence involved are different."`）及图 3 底部残行（疑似 `"as n → ∞. It was not necessary to assume that the X_i are independent of the"`，$X$ 下标及后文不可确认）因裁切无法逐字确认；图 3、图 4、图 5 截断后的步骤均由编者按数学推导补全（不声称恢复截断原句）并在正文标注。
+> - **题目出处说明**：依据 Stat 110 Fall 2011 官方 PDF（互联网档案馆存档版，共 24 页，按 Strategic Practice 11 题目 p1–4 → SP11 解答 p5–14 → Ultimate Homework 题目 p15–17 → 解答 p18–24 编排），图 1 为 SP11 §1 第 2 题 (a)，图 2–3 为 SP11 §1 第 4 题，图 4 为 SP11 §2 第 4 题，图 5 为 HW11 第 1 题 (a)，图 6 为 HW11 第 2 题 (a)(b)（页码详见导读表）。
+> - **截图截断说明**：图 1 顶部残行（SP11 §1 第 1 题末尾）与图 3 底部残行均已据上述官方 PDF（互联网档案馆存档版）p1、p7 核对确认；图 3、图 4、图 5 截图里被截断之后的步骤由编者按数学推导补全，并在正文逐处标注。
 > - **附件归档**：6 张题目原图已从源目录原始 PNG 复制为 `Attachments/stat110-sp11-limit-mvn-chisq-page-01.png` … `-06.png` 并嵌入正文。
 > - **新起 topics**：frontmatter 中的 `[[Chi-Square Distribution]]` 与 `[[Student-t Distribution]]` 为本篇新起的英文 topic，vault 此前尚无同名或同义写法。
 > - **小标题说明**：第 1–6 节内部的四个 `####` 小标题按模板固定写法保留（各节同名）；外部引用请链到各节的 `###` 标题。
