@@ -1,12 +1,60 @@
 {
   "recentFiles": [
     {
-      "basename": "Introduction to Probability",
-      "path": "Attachments/Introduction to Probability.pdf"
+      "basename": "11-03-多元函数极值与曲面切平面",
+      "path": "Lectures/11-03-多元函数极值与曲面切平面.md"
+    },
+    {
+      "basename": "11-02-高阶Frechet微分与多元Taylor公式",
+      "path": "Lectures/11-02-高阶Frechet微分与多元Taylor公式.md"
+    },
+    {
+      "basename": "数学分析（多元）",
+      "path": "References/数学分析（多元）.md"
+    },
+    {
+      "basename": "Math",
+      "path": "Areas/Math.md"
+    },
+    {
+      "basename": "12-02-可求积集与Jordan测度及积分性质",
+      "path": "Lectures/12-02-可求积集与Jordan测度及积分性质.md"
+    },
+    {
+      "basename": "EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性",
+      "path": "Lectures/EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性.md"
+    },
+    {
+      "basename": "L2 常微分方程",
+      "path": "References/L2 常微分方程.md"
+    },
+    {
+      "basename": "11-01-多元函数的微分与基本性质",
+      "path": "Lectures/11-01-多元函数的微分与基本性质.md"
+    },
+    {
+      "basename": "Stat110-06-Ch11-马尔可夫链与可逆性",
+      "path": "Lectures/Stat110-06-Ch11-马尔可夫链与可逆性.md"
+    },
+    {
+      "basename": "Stat110-05-Ch10-概率不等式极限定理与抽样分布",
+      "path": "Lectures/Stat110-05-Ch10-概率不等式极限定理与抽样分布.md"
     },
     {
       "basename": "Stat110-03-Ch8-变量替换卷积与次序统计量",
       "path": "Lectures/Stat110-03-Ch8-变量替换卷积与次序统计量.md"
+    },
+    {
+      "basename": "Stat 110 极限定理、多元正态与卡方 t 分布错题反思",
+      "path": "Stat 110 极限定理、多元正态与卡方 t 分布错题反思.md"
+    },
+    {
+      "basename": "stat110-sp11-limit-mvn-chisq-page-04",
+      "path": "Attachments/stat110-sp11-limit-mvn-chisq-page-04.png"
+    },
+    {
+      "basename": "Introduction to Probability",
+      "path": "Attachments/Introduction to Probability.pdf"
     },
     {
       "basename": "Harvard Stat 110",
@@ -17,32 +65,8 @@
       "path": "Lectures/Stat110-04-Ch9-条件期望与Adam-Eve法则.md"
     },
     {
-      "basename": "Math",
-      "path": "Areas/Math.md"
-    },
-    {
-      "basename": "Stat110-05-Ch10-概率不等式极限定理与抽样分布",
-      "path": "Lectures/Stat110-05-Ch10-概率不等式极限定理与抽样分布.md"
-    },
-    {
-      "basename": "Stat110-06-Ch11-马尔可夫链与可逆性",
-      "path": "Lectures/Stat110-06-Ch11-马尔可夫链与可逆性.md"
-    },
-    {
-      "basename": "11-03-多元函数极值与曲面切平面",
-      "path": "Lectures/11-03-多元函数极值与曲面切平面.md"
-    },
-    {
-      "basename": "数学分析（多元）",
-      "path": "References/数学分析（多元）.md"
-    },
-    {
       "basename": "12-01-多元Riemann积分与Lebesgue可积判据",
       "path": "Lectures/12-01-多元Riemann积分与Lebesgue可积判据.md"
-    },
-    {
-      "basename": "11-01-多元函数的微分与基本性质",
-      "path": "Lectures/11-01-多元函数的微分与基本性质.md"
     },
     {
       "basename": "Stat110-02-Ch7-联合分布与多元正态",
@@ -175,30 +199,6 @@
     {
       "basename": "Area Template",
       "path": "Templates/Area Template.md"
-    },
-    {
-      "basename": "2026-11-29",
-      "path": "Daily/2026-11-29.md"
-    },
-    {
-      "basename": "Backlinks",
-      "path": "Templates/Bases/Backlinks.base"
-    },
-    {
-      "basename": "Areas",
-      "path": "Templates/Bases/Areas.base"
-    },
-    {
-      "basename": "Problem Template",
-      "path": "Templates/Problem Template.md"
-    },
-    {
-      "basename": "Paper Template",
-      "path": "Templates/Paper Template.md"
-    },
-    {
-      "basename": "Lecture Template",
-      "path": "Templates/Lecture Template.md"
     }
   ],
   "omittedPaths": [],
