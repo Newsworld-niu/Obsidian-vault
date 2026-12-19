@@ -5,3 +5,19 @@
 .obsidian/cache
 .claudian/sessions/
 *.tmp
+
+# Local plugin state, session IDs, device settings and study history
+/.claudian/claudian-settings.json
+/.claudian/widget-guide/
+/.agents/mcp_config.json
+/.obsidian/plugins/realclaudian/data.json
+/.obsidian/plugins/recent-files-obsidian/data.json
+/.obsidian/plugins/obsidian-spaced-repetition/data.json
+/.obsidian/plugins/study-home/data.json
+/.obsidian/plugins/study-home/local-exercises.json
+/.obsidian/plugins/study-home/*.building
+/.agents/skills/**/__pycache__/
+/.agents/skills/**/*.pyc
+/.agents/skills/qiaomu-learning/reports/creation-handoff.md
+/.agents/skills/qiaomu-learning/assets/
+/.agents/skills/qiaomu-learning/README.md
