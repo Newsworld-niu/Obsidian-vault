@@ -723,12 +723,38 @@ module.exports={Coach,modelKey,allowed}
 
 return module.exports})()
 const VIEW='study-home-dashboard', SR='obsidian-spaced-repetition'
-const labels={lecture:'概念自测',example:'例题实战',problem:'错题重做',blind:'综合盲题',retry:'待巩固'}
+const labels={today:'今日复习',lecture:'概念自测',example:'例题实战',problem:'错题重做',blind:'综合盲题',retry:'待巩固'}
 const modes=['lecture','example','problem','blind']
-const shortLabels={lecture:'概念',example:'例题',problem:'错题',blind:'盲题'}
+const tabModes=['today',...modes]
+const shortLabels={today:'今日',lecture:'概念',example:'例题',problem:'错题',blind:'盲题'}
 const uniq=a=>[...new Set(a)]
 const day=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 function at(d,n){let k=new Date(d); k.setDate(k.getDate()+n);return k}
+const gapDays=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5)
+// Days to wait before a missed question returns. It leaves the list after all three.
+const RETRY_GAPS=[1,3,7]
+const goalOf=p=>Math.min(10,Math.max(1,Number(p.cfg.goal)||3))
+const plainTitle=s=>s.replace(/(?:错题反思|复盘与错题|练习与错题|练习复盘|错题|反思)$/,'').trim()||s
+// Change single frontmatter lines in place so the rest of the note stays byte-for-byte the same.
+function setProps(content,props){
+ const m=content.match(/^---(\r?\n)([\s\S]*?)\r?\n---(?=\r?\n|$)/)
+ if(!m)throw Error('这篇笔记没有属性区。')
+ const eol=m[1],lines=m[2].split(/\r?\n/)
+ for(const [k,v] of Object.entries(props)){
+  const i=lines.findIndex(l=>l.startsWith(k+':'))
+  if(i<0){lines.push(k+': '+v);continue}
+  let end=i+1
+  while(end<lines.length&&/^(?:\s+\S|- )/.test(lines[end]))end++
+  lines.splice(i,end-i,k+': '+v)
+ }
+ return '---'+eol+lines.join(eol)+eol+'---'+content.slice(m[0].length)
+}
+function pips(parent,n){
+ const e=text(parent,'pips',null,'span')
+ for(let i=1;i<=5;i++)text(e,'pip'+(n>=i?' is-on':''),null,'span')
+ e.setAttribute('aria-label',n?'掌握度 '+n+' / 5':'未填掌握度');e.title=n?'掌握度 '+n+' / 5':'未填掌握度'
+ return e
+}
 function links(v){return (Array.isArray(v)?v:[v]).filter(a=>typeof a==='string').map(a=>a.replace(/^\[\[|\]\]$/g,'').split('|')[0].split('/').pop().replace(/\.md$/,'').trim()).filter(Boolean)}
 function short(s){return s.replace(/^(?:[A-Za-z]+\d*-)?\d{2}-(?:Week\d+-|Ch\d+-|MOC-)?/i,'').replace(/^\d{2}-/,'').replace(/^LeetCode [\d、, ]+(.+)错题反思$/,'$1 · 错题复盘')}
 function nameOf(c){return c.replace(/^L2 /,'')}
@@ -796,7 +822,7 @@ async function dataFor(p){
   const isHome=cat.includes('Courses'),problem=cat.includes('Problems'),lecture=cat.includes('Lectures')||f.path.startsWith('Lectures/')
   if(!isHome&&!lecture&&!problem&&!courses.length&&!cat.some(x=>['Books','Papers','Concepts'].includes(x)))continue
   const course=(isHome?f.basename:courses[0])||''
-  const item={f,course,courses,problem,lecture,isHome,review:meta.status==='review',rank:rank.get(f.path)??9999,order:Number(meta.order??999),updated:validDate(meta.updated)||validDate(meta.created)||'',errors:links(meta.error_types)}
+  const item={f,course,courses,problem,lecture,isHome,review:meta.status==='review',rank:rank.get(f.path)??9999,order:Number(meta.order??999),updated:validDate(meta.updated)||validDate(meta.created)||'',last:validDate(meta.last_reviewed),mastery:[1,2,3,4,5].includes(Number(meta.mastery))&&meta.mastery!==null?Number(meta.mastery):null,errors:links(meta.error_types)}
   byPath.set(f.path,item);entries.push(item)
   for(const c of isHome?[course]:courses){
    const g=get(c);g.rank=Math.min(g.rank,item.rank)
@@ -839,8 +865,42 @@ async function dataFor(p){
   }))
   questions.push(...rows.flat())
  }
- return {courses,history,questions,entries,foot,byPath}
+ const model={courses,history,questions,entries,foot,byPath}
+ refreshReview(p,model)
+ return model
 }
+// Same rule as the 待复习错题 view in Templates/Bases/Review.base.
+// Home self-tests count as a review too, so the two never disagree while a note is being saved.
+function refreshReview(p,m){
+ const now=day(new Date()),tried=new Map(),byKey=new Map(m.questions.map(q=>[q.key,q])),doneToday=new Set(),touched=new Set()
+ m.practised=new Set()
+ for(const h of p.cfg.history){
+  const q=byKey.get(h.k);if(h.d===now)doneToday.add(h.k)
+  if(!q)continue
+  m.practised.add(h.k)
+  const path=q.item.f.path
+  if(h.d===now)touched.add(path)
+  if(q.item.problem&&(tried.get(path)||'')<h.d)tried.set(path,h.d)
+ }
+ m.due=[]
+ m.reviewedOn=new Map()
+ let manual=0
+ for(const item of m.entries){
+  const saved=p.fresh.get(item.f.path)||{}
+  const own=saved.last||item.last||'',last=[own,tried.get(item.f.path)||''].sort().pop()
+  const mastery=saved.mastery||item.mastery
+  item.state={last,mastery,days:last?Math.max(0,gapDays(last,now)):null}
+  if(own){if(!m.reviewedOn.has(own))m.reviewedOn.set(own,[]);m.reviewedOn.get(own).push(item)}
+  if(!item.problem)continue
+  if(own===now&&!touched.has(item.f.path))manual++
+  const wait=!mastery?14:mastery<=2?3:mastery===3?7:14
+  if(item.review&&mastery!==5&&(!last||item.state.days>=wait))m.due.push(item)
+ }
+ m.due.sort((a,b)=>(a.state.mastery||9)-(b.state.mastery||9)||a.state.last.localeCompare(b.state.last)||a.f.stat.mtime-b.f.stat.mtime||a.f.basename.localeCompare(b.f.basename,'zh-CN'))
+ m.doneToday=doneToday.size+manual
+}
+const retryDue=(p,key)=>(p.cfg.retry[key]?.due||'')<=day(new Date())
+function sinceText(item){const n=item.state.days;return n===null?'从未复习':n===0?'今天复习过':n+' 天前复习'}
 const noteModes=[
  ['启发式追问','messages-square','先问我一个能暴露理解漏洞的问题。每轮只问一步，等我作答，再根据回答追问。不要提前给出结论。'],
  ['听我讲','audio-lines','请当我的费曼学习搭档。我先用自己的话讲，你等我讲完后指出一个最关键的逻辑缺口，再让我重新讲一遍。'],
@@ -1470,6 +1530,10 @@ function courseSummary(m,g){
  const notes=lectures?lectures+' 篇讲义':g.items.length+' 篇笔记'
  return [notes,questions?questions+' 道自测题':''].filter(Boolean).join(' · ')
 }
+function courseProgress(view,g){
+ const m=view.model,qs=m.questions.filter(q=>q.item.course===g.name)
+ return {total:qs.length,done:qs.filter(q=>m.practised.has(q.key)).length,due:m.due.filter(i=>i.course===g.name).length,lectures:g.items.filter(i=>i.lecture).length}
+}
 function courseLibrary(view,group=null){
  const p=view.p,m=view.model
  panel(p,group?group.name:'全部课程',(el,dlg)=>{
@@ -1516,10 +1580,12 @@ function noteRow(parent,item,p,dlg,tag){
 function preferences(p){
  panel(p,'首页偏好',(el,dlg)=>{
   new Setting(el).setName('启动时打开学习首页').setDesc('保留已有标签页。关闭后，启动时沿用 Obsidian 上次的工作区。').addToggle(t=>t.setValue(!!p.cfg.start).onChange(async on=>{p.cfg.start=on;await p.save()}))
-  new Setting(el).setName('学习足迹').setDesc('统计学习笔记的 created、updated 日期和首页自测。关闭后仅统计自测日期。').addToggle(t=>t.setValue(p.cfg.dates).onChange(async on=>{p.cfg.dates=on;await p.save();p.refresh()}))
+  new Setting(el).setName('每天做几道题').setDesc('今日复习的目标，1 到 10 道。').addSlider(s=>s.setLimits(1,10,1).setValue(goalOf(p)).setDynamicTooltip().onChange(async n=>{p.cfg.goal=n;await p.save();p.refresh()}))
+  new Setting(el).setName('自评后更新错题笔记').setDesc('把错题笔记的 last_reviewed 改成当天，Review.base 会同步更新。只改这一行属性。').addToggle(t=>t.setValue(p.cfg.sync).onChange(async on=>{p.cfg.sync=on;await p.save()}))
+  new Setting(el).setName('足迹显示笔记更新').setDesc('用灰色标出只新建或更新过笔记的日子。自测和复习始终用橙色。').addToggle(t=>t.setValue(p.cfg.dates).onChange(async on=>{p.cfg.dates=on;await p.save();p.refresh()}))
   new Setting(el).setName('固定的课程').setDesc(p.cfg.pins.join('、')||'当前按最近打开顺序排列。').addButton(b=>b.setButtonText('恢复自动顺序').setDisabled(!p.cfg.pins.length).onClick(async()=>{p.cfg.pins=[];await p.save();p.refresh();dlg.close()}))
-  text(el,'info','自测记录保留题目标识、日期和自评结果，作答草稿只在当前标签页保留。确认收录的 AI 题目和来源会随插件保存。标为「再练」的题可随时重做，答对后移出待巩固列表。')
-  text(el,'info','闪卡与复习笔记沿用 Spaced Repetition 的排期。首页不会改动原笔记、自动发送消息或给复习项评分。')
+  text(el,'info','自测记录保留题目标识、日期和自评结果，作答草稿只在当前标签页保留。确认收录的 AI 题目和来源会随插件保存。标为「再练」的题会在 1 天、3 天、7 天后各出现一次，三次都答对后移出。想提前重做也可以，但不会加快进度。')
+  text(el,'info','闪卡与复习笔记沿用 Spaced Repetition 的排期。首页只会改错题笔记的 last_reviewed，以及你点选的 mastery，不动正文，也不会自动发送消息。')
  })
 }
 function queuePanel(view,mode){
@@ -1537,40 +1603,44 @@ function queuePanel(view,mode){
  })
 }
 function heat(view,node){
- const m=view.model,p=view.p,today=new Date(),now=day(today)
+ const m=view.model,p=view.p,today=new Date(),now=day(today),monday=day(at(today,-(today.getDay()+6)%7))
  const entries=p.cfg.history||[],first=at(today,-(today.getDay()+6)%7-7*11)
  const grid=text(node,'heatbox')
- const top=text(grid,'heat-stat'),count=text(top,'stat-val','0');text(top,'sub','天有记录')
- const recent=entries.filter(x=>x.d===now)
- text(top,'stat-caption','今日自测 '+recent.length+' 次')
- const tiles=text(grid,'tiles'),days=[]
+ const top=text(grid,'heat-stat'),count=text(top,'stat-val','0');text(top,'sub','天练习过')
+ const week=entries.filter(x=>x.d>=monday),right=week.filter(x=>x.pass).length
+ text(top,'stat-caption',week.length?'本周 '+week.length+' 题 · 答对 '+Math.round(right/week.length*100)+'%':'本周还没做题')
+ const tiles=text(grid,'tiles');let active=0
  for(let i=0;i<84;i++){
-  const d=at(first,i),k=day(d),items=(p.cfg.dates&&m.foot.get(k))||[],attempts=entries.filter(x=>x.d===k),n=items.length+attempts.length
+  const d=at(first,i),k=day(d)
   if(k>now){text(tiles,'void');continue}
-  if(n>0)days.push(k)
-  const desc=k+' · '+items.length+' 篇学习笔记 · '+attempts.length+' 次自测'
-  const tile=btn(tiles,'tile sh-t'+(n===0?0:n===1?1:n<4?2:n<7?3:4),null,null,()=>panel(p,k+' 的学习记录',(e,dlg)=>{
-   text(e,'info',items.length+' 篇学习笔记　'+attempts.length+' 次自测　'+attempts.filter(x=>x.pass).length+' 次答对')
+  const items=(p.cfg.dates&&m.foot.get(k))||[],attempts=entries.filter(x=>x.d===k)
+  const tested=new Set(attempts.map(a=>m.questions.find(q=>q.key===a.k)?.item.f.path))
+  const reviewed=(m.reviewedOn.get(k)||[]).filter(i=>!tested.has(i.f.path)),n=attempts.length+reviewed.length
+  if(n)active++
+  const desc=k+' · '+attempts.length+' 次自测 · 复习 '+reviewed.length+' 篇'+(p.cfg.dates?' · 更新 '+items.length+' 篇笔记':'')
+  const tile=btn(tiles,'tile sh-t'+(n?n<3?1:n<6?2:n<10?3:4:items.length?'n':0),null,null,()=>panel(p,k+' 的学习记录',(e,dlg)=>{
+   text(e,'info',attempts.length+' 次自测　'+attempts.filter(x=>x.pass).length+' 次答对　复习 '+reviewed.length+' 篇　更新 '+items.length+' 篇笔记')
    for(const a of attempts.slice().reverse()){
      const q=m.questions.find(v=>v.key===a.k)
      if(!q)continue
      const b=btn(e,'note',null,null,()=>{dlg.close();view.choose(q)},'重新练习')
      icon(b,a.pass?'circle-check':'repeat-2');text(b,'row-title',fmtTitle(q.prompt));text(b,'note-tag',a.pass?'答对':'再练')
    }
+   for(const item of reviewed)noteRow(e,item,p,dlg,'已复习')
    for(const item of items)noteRow(e,item,p,dlg,item.course)
   }),desc)
-  tile.disabled=!n
+  tile.disabled=!n&&!items.length
   if(k===now)tile.addClass('is-today')
  }
- count.setText(String(days.length))
+ count.setText(String(active))
  const foot=text(grid,'heat-foot')
- text(foot,'caption',p.cfg.dates?'笔记创建、更新与自测':'首页自测')
- const legend=text(foot,'legend');text(legend,'caption','少')
- for(let i=0;i<5;i++)text(legend,'dot sh-t'+i)
+ if(p.cfg.dates){const only=text(foot,'legend sh-legend-note');text(only,'dot sh-tn');text(only,'caption','只更新了笔记')}
+ const legend=text(foot,'legend');text(legend,'caption','练习 少')
+ for(let i=1;i<5;i++)text(legend,'dot sh-t'+i)
  text(legend,'caption','多')
 }
 class Home extends ItemView{
- constructor(leaf,p){super(leaf);this.p=p;this.kind='lecture';this.filter=undefined;this.onlyPath='';this.scopes=new Map();this.hintSteps=new Map();this.selected='';this.drafts=new Map();this.visited=new Set();this.version=0;this.visible=true}
+ constructor(leaf,p){super(leaf);this.p=p;this.kind='';this.filter=undefined;this.onlyPath='';this.scopes=new Map();this.hintSteps=new Map();this.selected='';this.drafts=new Map();this.visited=new Set();this.version=0;this.visible=true}
  openOrganizer(item){return organize(this,item)}
  getViewType(){return VIEW}
  getDisplayText(){return '学习首页'}
@@ -1592,6 +1662,7 @@ class Home extends ItemView{
    const model=await dataFor(this.p)
    if(gen!==this.version||!this.visible)return
    this.model=model
+   if(!this.kind)this.kind=this.pool('today').length?'today':'lecture'
    if(this.selected&&!model.questions.some(x=>x.key===this.selected))this.selected=''
    this.draw()
   }catch(e){
@@ -1610,9 +1681,20 @@ class Home extends ItemView{
   const actions=text(bar,'actions')
   btn(actions,'small sh-find','全库搜索','search',()=>command(this.app,'global-search:open'),'搜索整个知识库')
   btn(actions,'small sh-organize-btn',organizeLabel(p),'wand-sparkles',()=>this.openOrganizer(),'用 Claudian 整理题目或审核草稿')
-  btn(actions,'primary sh-ai','AI 陪练','sparkles',()=>tutor(p,m,m.history[0]||m.courses[0]?.current),'选择模型并和 Claudian 连续问答')
+  btn(actions,'small sh-ai','AI 陪练','sparkles',()=>tutor(p,m,m.history[0]||m.courses[0]?.current),'选择模型并和 Claudian 连续问答')
+  btn(actions,'primary sh-start',m.doneToday>=goalOf(p)?'再练一道':m.doneToday?'继续复习':'开始复习','play',()=>this.startReview(),'从最该复习的一道题开始')
   btn(actions,'plain sh-prefs',null,'sliders-horizontal',()=>preferences(p),'首页偏好')
-  const section=text(page,'courses'),right=heading(section,'layers','课程总览')
+  const mid=text(page,'two sh-mid')
+  const practice=text(mid,'practice'),rightQuiz=heading(practice,'pen-line','闭卷练习')
+  this.tabs=text(rightQuiz,'tabs')
+  this.practice=text(practice,'box sh-practice-panel')
+  this.drawQuiz()
+  const review=text(mid,'review'),rq=heading(review,'calendar-check','今日复习')
+  const open=btn(rq,'plain','全部待复习 '+m.due.length,null,()=>this.reviewPanel())
+  icon(open,'chevron-right')
+  this.queueBox=text(review,'box sh-queue')
+  this.drawQueue()
+  const section=text(page,'courses'),right=heading(section,'layers','课程')
   const browse=btn(right,'plain','全部课程 '+m.courses.length,null,()=>courseLibrary(this))
   icon(browse,'chevron-right')
   const cards=text(section,'cards')
@@ -1620,20 +1702,13 @@ class Home extends ItemView{
     const c=btn(cards,'course',null,null,()=>openCourse(this,g),g.name+' · 课程总览')
     const pic=text(c,'cover');pic.style.backgroundImage='url("'+covers[index]+'")'
     if(p.cfg.pins.includes(g.name))icon(text(pic,'flag'),'pin')
+    const s=courseProgress(this,g)
     const col=text(c,'details'),head=text(col,'ctitle');text(head,'ellipsis',nameOf(g.name));icon(head,'arrow-up-right')
-    text(col,'ellipsis sh-chapter',courseSummary(m,g))
+    const line=text(col,'cmeta');text(line,'ellipsis sh-chapter',s.total?'已练 '+s.done+' / '+s.total+' 题':s.lectures?s.lectures+' 篇讲义':g.items.length+' 篇笔记')
+    if(s.due)text(line,'due',s.due+' 篇待复习')
+    const bar=text(col,'bar');text(bar,'fill').style.width=(s.total?s.done/s.total*100:0)+'%'
   })
   if(!cards.children.length)text(section,'info','为学习笔记添加 course 属性后，课程会自动显示在这里。')
-  const mid=text(page,'two')
-  const practice=text(mid,'practice'),rightQuiz=heading(practice,'pen-line','闭卷练习')
-  this.tabs=text(rightQuiz,'tabs')
-  this.practice=text(practice,'box sh-practice-panel')
-  this.drawQuiz()
-  const review=text(mid,'review'),rq=heading(review,'calendar-check','今日复习')
-  const open=btn(rq,'plain','查看队列',null,()=>command(this.app,SR+':srs-open-review-queue-view'))
-  icon(open,'chevron-right')
-  this.queueBox=text(review,'box sh-queue')
-  this.drawQueue()
   const lower=text(page,'two sh-lower')
   const rec=text(lower,'recent'),more=heading(rec,'history','最近打开')
   const mb=btn(more,'plain','更多',null,()=>new Choose(this.app,m.history.length?m.history:m.entries,i=>p.openItem(i),'搜索最近打开的学习笔记').open());icon(mb,'chevron-right')
@@ -1646,36 +1721,84 @@ class Home extends ItemView{
   if(focus&&this.field?.isConnected){this.field.focus({preventScroll:true});this.field.setSelectionRange(...caret)}
   this.contentEl.scrollTop=scroll
  }
+ startReview(){
+  this.startScope(this.pool('today').length?'today':'lecture','')
+  this.field?.focus({preventScroll:true})
+ }
+ reviewNote(item){
+  const q=this.pickFor(item)
+  if(q)this.startScope('today','','',q.key)
+  else return this.p.openItem(item)
+ }
  drawQueue(){
   const b=this.queueBox;if(!b)return
   b.empty()
-  const q=queue(this.app),weak=this.pool('retry','').length
+  const m=this.model,p=this.p,q=queue(this.app),goal=goalOf(p),done=m.doneToday
   this.lastQueue=JSON.stringify(q)
-  for(const [mode,label,ic,unit] of [['cards','复习闪卡','layers','张'],['notes','复习笔记','book-open','篇'],['retry','待巩固','rotate-ccw','题']]){
-    const retry=mode==='retry',row=btn(b,'q-row sh-'+mode,null,null,()=>retry?this.retryList():queuePanel(this,mode),label)
-    icon(text(row,'badge'),ic)
-    const block=text(row,'col');text(block,'row-title',label)
-    const [due,fresh]=q[mode]||[0,0],n=retry?weak:due+fresh
-    text(block,'sub',retry?'自测中标记「再练」的题':q.error||(n?due+' 到期 · '+fresh+' 待初习':mode==='cards'?'错题与知识卡片':'章节与概念'))
-    const no=text(row,'num'+(n?' is-full':''),!retry&&q.error?'–':n)
-    text(no,'unit',unit,'span');icon(row,'chevron-right')
+  const top=text(b,'goal'),line=text(top,'goal-line')
+  text(line,'goal-num',done);text(line,'goal-of','/ '+goal+' 题')
+  text(line,'goal-note',done>=goal?'今天的目标完成了':done?'还差 '+(goal-done)+' 题':'今天的目标')
+  const track=text(top,'track')
+  for(let i=0;i<goal;i++)text(track,'step'+(i<done?' is-on':''))
+  const list=text(b,'duelist')
+  for(const item of m.due.slice(0,3))this.dueRow(list,item)
+  if(!m.due.length)text(list,'info','错题都复习过了，到期后会回到这里。')
+  const strip=text(b,'strip'),weak=this.pool('retry',''),ready=weak.filter(x=>retryDue(p,x.key)).length
+  for(const [mode,label,ic,hint] of [['retry','待巩固','rotate-ccw','点过「再练」的题'],['cards','闪卡','layers','Spaced Repetition 闪卡'],['notes','笔记','book-open','Spaced Repetition 笔记']]){
+    const retry=mode==='retry',[due,fresh]=q[mode]||[0,0],n=retry?ready:q.error?'–':due+fresh
+    const tip=retry?hint+' · 今天 '+ready+' 题，共 '+weak.length+' 题':q.error||hint+' · '+due+' 到期，'+fresh+' 待初习'
+    const c=btn(strip,'chip sh-'+mode+(n?' is-full':''),null,ic,()=>retry?this.retryList():queuePanel(this,mode),tip)
+    text(c,'label',label,'span');text(c,'num',n,'span')
   }
  }
+ dueRow(parent,item,dlg){
+  const b=btn(parent,'due-row',null,null,()=>{dlg?.close();return this.reviewNote(item)},item.f.basename)
+  const col=text(b,'col');text(col,'row-title',plainTitle(item.f.basename))
+  const sub=text(col,'due-sub');pips(sub,item.state.mastery);text(sub,'sub',sinceText(item),'span')
+  if(dlg&&!this.pickFor(item))text(sub,'sub','· 没有可直接练的题','span')
+  icon(b,'chevron-right');return b
+ }
+ reviewPanel(){
+  const m=this.model,p=this.p
+  panel(p,'待复习错题',(e,dlg)=>{
+   text(e,'info',m.due.length?'最薄弱、最久没复习的排在前面，规则和 Review.base 一致。点标题做一道题；在别处复习过的，点「已复习」。':'错题都复习过了。掌握度 1–2 隔 3 天、3 隔 7 天、4 隔 14 天会再出现。')
+   for(const item of m.due){
+    const row=text(e,'due-line');this.dueRow(row,item,dlg)
+    const ok=btn(row,'plain sh-mark','已复习','check',async()=>{
+     ok.disabled=true
+     try{await p.writeProps(item,{last_reviewed:day(new Date())})}catch(err){ok.disabled=false;throw err}
+     row.addClass('is-done');ok.querySelector('.sh-label').setText('已记录')
+     refreshReview(p,m);p.refresh()
+    },'把上次复习改成今天')
+   }
+  })
+ }
  retryList(){
-  const qs=this.pool('retry','')
-  panel(this.p,'待巩固',(e,dlg)=>{
-    text(e,'info',qs.length?'选择一道题重新尝试。答对后它会从这里移出。':'自测核对时点「再练」，这道题就会留在这里。')
-    if(!qs.length)btn(e,'primary','开始自测','pen-line',()=>{dlg.close();this.selectQuiz('lecture')})
+  const p=this.p,qs=this.pool('retry',''),now=day(new Date())
+  const due=q=>p.cfg.retry[q.key]?.due||now
+  qs.sort((a,b)=>due(a).localeCompare(due(b)))
+  panel(p,'待巩固',(e,dlg)=>{
+    text(e,'info',qs.length?'每道题会在 1 天、3 天、7 天后各出现一次，三次都答对后移出。提前重做不会加快进度。':'核对答案时点「再练」，这道题就会留在这里，并在 1、3、7 天后提醒你重做。')
+    if(!qs.length)btn(e,'primary','开始自测','pen-line',()=>{dlg.close();this.startReview()})
     for(const q of qs){
      const b=btn(e,'note',null,null,()=>{dlg.close();this.choose(q)},fmtTitle(q.prompt))
-     icon(b,'circle-help');text(b,'row-title',fmtTitle(q.prompt));text(b,'note-tag',nameOf(q.item.course))
+     const n=gapDays(now,due(q))
+     icon(b,n>0?'clock':'circle-help');text(b,'row-title',fmtTitle(q.prompt));text(b,'note-tag',n>0?n+' 天后':'今天')
     }
   })
  }
-
-
-
+ // One question per note: the one practised longest ago.
+ pickFor(item){return this.suggest(this.model.questions.filter(q=>q.item===item&&['problem','blind'].includes(q.kind)))}
+ todayPool(){
+  const m=this.model,list=m.questions.filter(q=>this.p.cfg.weak.includes(q.key)&&retryDue(this.p,q.key)),seen=new Set(list.map(q=>q.item))
+  for(const item of m.due){
+   const q=m.questions.find(q=>q.key===this.selected&&q.item===item&&['problem','blind'].includes(q.kind))||this.pickFor(item)
+   if(q&&!seen.has(item))list.push(q)
+  }
+  return list
+ }
  pool(kind=this.kind,filter=this.filter,path){
+  if(kind==='today')return this.todayPool()
   return this.model.questions.filter(q=>(!filter||q.item.course===filter)&&(!path||q.item.f.path===path)&&(kind==='retry'?this.p.cfg.weak.includes(q.key):q.kind===kind))
  }
  scoped(){return this.pool(this.kind,this.filter,this.onlyPath)}
@@ -1689,7 +1812,8 @@ class Home extends ItemView{
   this.practice.parentElement.scrollIntoView({block:'nearest'})
  }
  selectQuiz(kind,filter){
-  if(!modes.includes(kind))return
+  if(!tabModes.includes(kind))return
+  if(kind==='today')return this.startScope(kind,'')
   if(filter===undefined){
    const prior=this.scopes.get(kind)
    if(prior&&this.pool(kind,prior.filter,prior.path).length){
@@ -1710,7 +1834,7 @@ class Home extends ItemView{
    this.visited.clear();qs=pool
    if(!shuffle)new Notice(pool.length?'这一轮练完了，继续同一范围的新一轮。':'本范围只有这道题。可重做或切换范围。')
   }
-  const next=shuffle?qs[Math.floor(Math.random()*qs.length)]:this.suggest(qs)
+  const next=this.kind==='today'?qs[0]:shuffle?qs[Math.floor(Math.random()*qs.length)]:this.suggest(qs)
   this.selected=next?.key||this.selected
   this.drawQuiz()
   if(this.practice.getBoundingClientRect().top<this.contentEl.getBoundingClientRect().top)this.practice.parentElement.scrollIntoView({block:'start'})
@@ -1740,9 +1864,9 @@ class Home extends ItemView{
   })
  }
  jumpQuestion(){
-  const qs=this.scoped(),blind=this.kind==='blind'
+  const qs=this.scoped(),today=this.kind==='today',blind=this.kind==='blind'
   panel(this.p,labels[this.kind]+' · 本轮选题',(e,dlg)=>{
-   text(e,'info',blind?'核对后才会显示来源和知识点。':'点题面直接练习，仍会保留当前范围。')
+   text(e,'info',today?'每篇待复习的错题先出一道，最薄弱的排在前面。':blind?'核对后才会显示来源和知识点。':'点题面直接练习，仍会保留当前范围。')
    qs.forEach((q,n)=>{
     const b=btn(e,'note',null,null,()=>{dlg.close();this.selected=q.key;this.drawQuiz()})
     icon(b,q.key===this.selected?'circle-dot':this.visited.has(q.key)?'check':'circle')
@@ -1755,18 +1879,24 @@ class Home extends ItemView{
   const p=this.p,m=this.model,tabs=this.tabs,box=this.practice
   tabs.empty();box.empty()
   this.mdComp?.unload();this.mdComp=new Component();this.mdComp.load()
-  for(const key of modes){
+  for(const key of tabModes){
    const t=btn(tabs,'tab'+(this.kind===key?' is-current':''),shortLabels[key],null,()=>{if(this.kind!==key)this.selectQuiz(key)},labels[key]+' · '+this.pool(key,'').length+' 题')
    t.dataset.kind=key;t.setAttribute('aria-pressed',this.kind===key?'true':'false')
   }
+  if(this.kind==='today'){this.filter='';this.onlyPath=''}
   if(this.filter===undefined){
     const near=this.suggest(this.pool(this.kind,''))?.item
     this.filter=this.kind==='blind'?'':near?.course||''
     if(!this.filter&&near&&this.kind!=='blind')this.onlyPath=near.f.path
   }
-  const pool=this.scoped(),q=pool.find(v=>v.key===this.selected)||this.suggest(pool)
+  const pool=this.scoped(),q=pool.find(v=>v.key===this.selected)||(this.kind==='today'?pool[0]:this.suggest(pool))
   this.selected=q?.key||'';this.question=q;this.field=null
   this.scopes.set(this.kind,{filter:this.filter,path:this.onlyPath,key:this.selected,seen:new Set(this.visited)})
+  if(!q&&this.kind==='today'){
+   const done=text(box,'empty');icon(done,'circle-check');text(done,'row-title','今天要复习的都做完了');text(done,'sub','想继续的话，可以练一道讲义里的概念题。')
+   btn(done,'soft','练概念题','arrow-right',()=>this.selectQuiz('lecture',''))
+   return
+  }
   if(!q){
    text(box,'info','这个范围暂时没有完整题目。请选择其他范围，或用 AI 整理现有笔记。')
    if(this.pool(this.kind,'').length)btn(box,'soft','选择范围','list-filter',()=>this.pickScope())
@@ -1774,14 +1904,14 @@ class Home extends ItemView{
    return
   }
   const intro=text(box,'intro')
-  const blind=this.kind==='blind',byNote=!!this.onlyPath
-  const selected=byNote?(blind?'指定笔记':q.item.f.basename):(this.filter?nameOf(this.filter):(blind?'跨章混合':'全部课程混合'))
-  const scope=btn(intro,'scope-btn',null,null,()=>this.pickScope(),'练习范围 · '+selected+' · '+pool.length+' 题')
-  icon(scope,byNote?'file-text':blind?'dices':'book-open');text(scope,'ellipsis',selected);icon(scope,'chevron-down')
-  const tag=blind?'来源已隐藏':q.ai?'AI 整理 · 已确认':q.adapted?'据原笔记改编':labels[this.kind]
+  const today=this.kind==='today',blind=q.kind==='blind',byNote=!!this.onlyPath
+  const selected=today?(blind?'跨章盲题':plainTitle(q.item.f.basename)):byNote?(blind?'指定笔记':q.item.f.basename):(this.filter?nameOf(this.filter):(blind?'跨章混合':'全部课程混合'))
+  const scope=btn(intro,'scope-btn',null,null,()=>today?this.reviewPanel():this.pickScope(),'练习范围 · '+selected+' · '+pool.length+' 题')
+  icon(scope,today?'notebook-pen':byNote?'file-text':blind?'dices':'book-open');text(scope,'ellipsis',selected);icon(scope,'chevron-down')
+  const tag=blind?'来源已隐藏':q.ai?'AI 整理 · 已确认':q.adapted?'据原笔记改编':today?(this.p.cfg.weak.includes(q.key)?'再练':nameOf(q.item.course)||labels[q.kind]):labels[this.kind]
   text(intro,'origin',tag)
   const n=pool.indexOf(q)+1
-  btn(intro,'plain sh-jump',n+' / '+pool.length,'list-ordered',()=>this.jumpQuestion(),'选择题目 · '+pool.length+' 道可练')
+  btn(intro,'plain sh-jump',today?'还有 '+pool.length+' 题':n+' / '+pool.length,'list-ordered',()=>this.jumpQuestion(),'选择题目 · '+pool.length+' 道可练')
   const prompt=text(box,'question markdown-rendered')
   present(p,q,q.prompt,prompt,this.mdComp)
   const field=this.field=text(box,'answer',null,'textarea')
@@ -1812,7 +1942,7 @@ class Home extends ItemView{
    else reveal()
   })
   btn(tools,'plain sh-coach','追问','sparkles',()=>tutor(p,m,q.item,q,field.value),'用 Claudian 追问这道题')
-  if(pool.length>1)btn(tools,'soft sh-next','下一题','arrow-right',()=>this.nextQuestion(true),'下一道'+labels[this.kind]+' · '+selected)
+  if(pool.length>1)btn(tools,'soft sh-next',today?'换一题':'下一题','arrow-right',()=>this.nextQuestion(true),today?'先跳过，做下一篇的题':'下一道'+labels[this.kind]+' · '+selected)
   else btn(tools,'soft sh-next','选范围','list-filter',()=>this.pickScope())
  }
  async check(q,draft){
@@ -1838,6 +1968,17 @@ class Home extends ItemView{
      if(reflection)present(p,q,reflection,text(reminder,'after-body markdown-rendered'),dlg.comp)
      if(q.kind==='problem')text(reminder,'info','这次哪一步最容易出错？下次你会先检查什么？')
     }
+    if(q.item.problem){
+     const rate=text(e,'rate');text(rate,'rate-label','这篇的掌握度')
+     const set=text(rate,'rate-set'),names=['完全不会','很生疏','基本会','比较熟','已掌握，不再提醒']
+     const paint=()=>{set.empty();for(let i=1;i<=5;i++){
+      const on=q.item.state?.mastery===i,b=btn(set,'rate-btn'+(on?' is-current':''),String(i),null,async()=>{
+       if(on)return
+       await p.writeProps(q.item,{mastery:i});q.item.state={...q.item.state,mastery:i};paint()
+      },i+' · '+names[i-1]);b.setAttribute('aria-pressed',on?'true':'false')
+     }}
+     paint();text(rate,'sub','不点就保持不变')
+    }
     const footer=text(e,'toolbar')
     btn(footer,'plain sh-source','查看原文','external-link',()=>{dlg.close();return p.openItem(q.item,q.anchor,q.target)})
     let busy=false
@@ -1845,10 +1986,11 @@ class Home extends ItemView{
      if(busy)return
      busy=true
      try{
-      await p.grade(q,pass);this.drafts.delete(q.key);this.hintSteps.delete(q.key);dlg.close()
-      if(this.question?.key===q.key){this.nextQuestion();this.drawQueue()}
+      const note=await p.grade(q,pass);refreshReview(p,this.model);this.drafts.delete(q.key);this.hintSteps.delete(q.key);dlg.close()
+      if(this.question?.key===q.key){if(this.kind==='today'){this.selected='';this.drawQuiz()}else this.nextQuestion()}
+      this.drawQueue()
       p.refresh()
-      new Notice(pass?'已记录答对。':'已加入「待巩固」。')
+      new Notice(note)
      }finally{busy=false}
     }
     btn(footer,'soft','再练','rotate-ccw',()=>mark(false))
@@ -1860,7 +2002,9 @@ class StudyHome extends Plugin{
  async onload(){
   this.supplement=await readSupplement(this).catch(()=>{new Notice('无法加载本机补充题，仍可使用笔记中的练习。');return null})
   const data=await this.loadData()||{}
-  this.cfg={custom:[],pins:[],history:[],weak:[],dates:true,start:true,...data}
+  this.cfg={custom:[],pins:[],history:[],weak:[],retry:{},goal:3,sync:true,dates:true,start:true,...data}
+  if(!this.cfg.retry||typeof this.cfg.retry!=='object'||Array.isArray(this.cfg.retry))this.cfg.retry={}
+  this.fresh=new Map()
   for(const k of ['pins','weak','history','custom'])if(!Array.isArray(this.cfg[k]))this.cfg[k]=[]
   this.bankRevision=0;this.cache=new Map();this.coach=new Coach(this)
   this.coach.listeners.add((c,partial)=>{
@@ -1885,7 +2029,7 @@ class StudyHome extends Plugin{
   const w=this.app.workspace
   this.registerEvent(w.on('file-open',f=>{if(f?.extension==='md'){this.lastPath=f.path;this.refresh()}}))
   this.registerEvent(w.on('active-leaf-change',l=>{if(l?.view?.getViewType()===VIEW)this.refresh()}))
-  this.registerEvent(this.app.metadataCache.on('changed',f=>{this.cache.delete(f.path);this.refresh()}))
+  this.registerEvent(this.app.metadataCache.on('changed',f=>{this.cache.delete(f.path);this.fresh.delete(f.path);this.refresh()}))
   this.registerEvent(this.app.metadataCache.on('resolved',()=>this.refresh()))
   this.registerEvent(this.app.vault.on('delete',f=>{this.cache.delete(f.path);this.refresh()}))
   this.registerEvent(this.app.vault.on('rename',(f,old)=>{this.cache.delete(old);if(this.lastPath===old)this.lastPath=f.path;this.refresh()}))
@@ -1937,13 +2081,32 @@ class StudyHome extends Plugin{
   try{await this.save()}catch(e){this.cfg.custom=before;throw e}
   this.bankRevision++
  }
+ async writeProps(item,props){
+  await this.app.vault.process(item.f,c=>setProps(c,props))
+  // Used until Obsidian has indexed the saved note again.
+  this.fresh.set(item.f.path,{...this.fresh.get(item.f.path),...(props.last_reviewed?{last:props.last_reviewed}:{}),...(props.mastery?{mastery:props.mastery}:{})})
+ }
  async grade(q,pass){
-  const previous=this.cfg
-  const weak=new Set(previous.weak)
-  if(pass)weak.delete(q.key);else weak.add(q.key)
-  const history=[...previous.history,{d:day(new Date()),k:q.key,pass}].slice(-12000)
-  this.cfg={...previous,history,weak:[...weak]}
+  const previous=this.cfg,today=new Date(),now=day(today)
+  const weak=new Set(previous.weak),retry={...previous.retry}
+  let note='已记录答对。'
+  if(!pass){
+   weak.add(q.key);retry[q.key]={stage:0,due:day(at(today,RETRY_GAPS[0]))}
+   note='已加入「待巩固」，明天再练。'
+  }else if(weak.has(q.key)){
+   const r=retry[q.key]||{stage:0,due:now}
+   if(r.due>now)note='已记录答对。按计划 '+gapDays(now,r.due)+' 天后再练一次。'
+   else if(r.stage+1>=RETRY_GAPS.length){weak.delete(q.key);delete retry[q.key];note='三次都答对了，已移出「待巩固」。'}
+   else{const stage=r.stage+1;retry[q.key]={stage,due:day(at(today,RETRY_GAPS[stage]))};note='已记录答对，'+RETRY_GAPS[stage]+' 天后再练一次。'}
+  }
+  const history=[...previous.history,{d:now,k:q.key,pass}].slice(-12000)
+  this.cfg={...previous,history,retry,weak:[...weak]}
   try{await this.save()}catch(e){this.cfg=previous;throw e}
+  if(q.item.problem&&this.cfg.sync){
+   try{await this.writeProps(q.item,{last_reviewed:now})}
+   catch(e){console.warn('[学习首页]',e);note+='不过没能更新笔记里的复习日期。'}
+  }
+  return note
  }
  async openItem(item,anchor,target){
   const w=this.app.workspace,f=item.f

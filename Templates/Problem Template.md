@@ -8,6 +8,9 @@ topics: []
 status: review
 created: {{date}}
 updated: {{date}}
+error_types: []
+mastery:
+last_reviewed:
 ---
 
 ## Problem Statement

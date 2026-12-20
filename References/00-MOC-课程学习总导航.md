@@ -15,13 +15,41 @@ aliases:
   - "L2 Maths Hub (2025-2026)"
 chapter: "00 - 课程学习总导航与三轮自学总路线"
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-19
 ---
 
-# 🎓 武大中法数学班 L2 核心数学课程学习总导航（2025-2026）
+# 课程学习总导航
 
-> [!abstract]+ 知识库定位与讲义对齐说明
-> 本 Obsidian 知识库完整对接武汉大学中法数学实验班 2025–2026 学年（Quansheng Liu 主讲）两门核心课程讲义：
+> [!info] 怎么用这页
+> - **第一部分**列出全部课程。点课程页可以看到自动更新的讲义列表，有错题的课程也会列出错题。
+> - **第二部分起**是武大中法数学班 L2 两门课（离散概率论、常微分方程）的详细路线和索引。
+> - 复习从 [[Templates/Bases/Review.base|Review.base]] 开始；新增课程时在下表加一行。
+
+## 一、全部课程
+
+| 学科 | 课程页 | 从哪里开始 | 相关资料 |
+| :--- | :--- | :--- | :--- |
+| [[Math]] | [[Harvard Stat 110]] | [[Stat110-00-L1-L15-期中学习笔记\|L1–L15 期中笔记]] → [[Stat110-00-后半段学习导航与官方资源指南\|后半段导航]] | [[Stat 110 跨章概率建模盲题实战集\|跨章盲题]] · [[Introduction to Probability (Blitzstein & Hwang)\|教材]] |
+| [[Math]] | [[L2 离散概率论]] | [[PD-00-MOC-离散概率论导学与全局脉络\|PD-00 导学]] | [[REF-02-离散概率论公式定理与解题套路速查表\|REF-02 速查]] · [[REF-01-中法数学核心术语与符号对照词典\|REF-01 中法词典]] |
+| [[Math]] | [[L2 常微分方程]] | [[EDO-00-MOC-常微分方程导学与全局脉络\|EDO-00 导学]] | [[REF-03-常微分方程公式定理与解题套路速查表\|REF-03 速查]] · [[REF-01-中法数学核心术语与符号对照词典\|REF-01 中法词典]] |
+| [[Math]] | [[数学分析（多元）]] | [[11-01-多元函数的微分与基本性质\|11-01 多元函数的微分]] | — |
+| [[Physics]] | [[热学（李椿第3版）]] | [[01-第一章-温度\|第一章 温度]] | [[00-期末总复习全景导图与公式速查手册\|期末总复习与公式速查]] |
+| [[Algorithm]] | [[MIT 6.006]] | [[MIT6006-00-学习导航与官方资源指南\|学习导航]] | [[MIT6006-07-Week12-全课总复习与算法选型\|全课总复习与算法选型]] |
+| [[Algorithm]] | [[CLRS (Introduction to Algorithms)\|CLRS]] | [[CLRS - Ch02.1 插入排序 (Insertion Sort)\|Ch02.1 插入排序]] | [[CLRS 英文词汇表\|词汇表]] |
+| [[CS]] | [[UCB CS61A]] | [[CS61A - 01 Recursion\|01 Recursion]] | [[CS61A 待完成项目清单\|待完成项目]] |
+| [[CS]] | [[C++ Primer Plus]] | [[C++ Primer Plus - Ch02 知识点\|Ch02]] | [[C++ Primer Plus 英文词汇表\|词汇表]] |
+| [[CS]] | [[CSAPP]] | [[CSAPP - Ch01 Information Is Bits + Context\|Ch01]] | [[CSAPP 英文词汇表\|词汇表]] |
+| [[CS]] | [[MIT Missing Semester]] | [[Missing Semester 2020 - L01 Shell\|2020 L01 Shell]] → [[Missing Semester 2026 - L02 Command-Line Environment\|2026 L02]] | [[MIT Missing Semester 英文词汇表\|词汇表]] |
+| [[CS]] | [[Linux Foundation]] | [[Linux Foundation - 03 Linux Basics and System Startup\|03 Linux Basics]] | [[Linux Foundation - 常用查找命令\|常用查找命令]] |
+| [[CS]] | [[Python 科学计算 (NumPy & Pandas)\|Python 科学计算]] | [[NumPy Slicing 与基础笔记\|NumPy 基础]] | [[panda.ipynb\|Pandas Notebook]] |
+| [[CS]] | [[Google Prompting Essentials]] | [[Google Prompting Essentials - 01 Starting Writing Prompts like a Pro\|01 Writing Prompts]] | [[Google Prompting Essentials Prompt 表\|Prompt 表]] |
+
+---
+
+## 二、L2 两门课：定位与讲义对齐说明
+
+> [!abstract]+ 定位与讲义对齐说明
+> 以下内容对接武汉大学中法数学实验班 2025–2026 学年（Quansheng Liu 主讲）两门核心课程讲义：
 > 1. **《离散概率论》（*Probabilités Discrètes*）**：完整覆盖讲义第 0–3 章共 90 页原文定理、证明、课堂例题、TD 习题与讲义注记的 `Non fait en cours 2025` 拓展板块。
 > 2. **《常微分方程》（*Équations Différentielles Ordinaires*）**：严格精讲讲义第 1 章理论基础（Cauchy-Lipschitz、最大解与逃离紧集、初值连续依赖），并严格按讲义首页 *Contenu* 四大章大纲及指定参考书目（Barilari、Lelong-Ferrand & Arnaudiès、Bronson）补全第 2–4 章全部核心推导与几何直观。
 >
@@ -29,9 +57,9 @@ updated: 2026-11-23
 
 ---
 
-## 一、三轮自学破局总路线（Callout 分层阅读法）
+## 三、L2 三轮自学总路线（Callout 分层阅读法）
 
-本库全部课程笔记均按 **“直觉先行 $\to$ 严密推演 $\to$ 考场速算”** 三级结构设计了原生 Obsidian 折叠 Callout，强烈建议按以下三轮推进：
+这两门课的笔记均按 **“直觉先行 $\to$ 严密推演 $\to$ 考场速算”** 三级结构设计了原生 Obsidian 折叠 Callout，强烈建议按以下三轮推进：
 
 ```mermaid
 flowchart LR
@@ -54,9 +82,9 @@ flowchart LR
 
 ---
 
-## 二、课程笔记完整索引（共 21 篇课程笔记 + 3 篇工具速查）
+## 四、L2 课程笔记完整索引（共 20 篇课程笔记 + 3 篇工具速查）
 
-### 2.1 第一模块：离散概率论（`01-Probabilites-Discretes/`）
+### 4.1 第一模块：离散概率论（`Lectures/PD-*`）
 
 本模块全部 **13 篇** 均严格对照 `proba.pdf`（第 0–90 页）编写，标注 **`[PDF原文精讲]`**，同时完整补全讲义中标为 *Non fait en cours 2025* 与 *Suggestion pour le TD* 的推导细节。
 
@@ -78,7 +106,7 @@ flowchart LR
 
 ---
 
-### 2.2 第二模块：常微分方程（`02-Equations-Differentielles/`）
+### 4.2 第二模块：常微分方程（`Lectures/EDO-*`）
 
 > [!info]+ 关于《常微分方程》讲义原文与大纲补全的区分说明
 > `edo.pdf` 完整给出了全学期四大章的详细教学大纲（第 1 页 *Contenu*），但讲义正文仅排版至 **第 1 章（Chapitre 1，第 3–10 页）**。因此：
@@ -97,16 +125,16 @@ flowchart LR
 
 ---
 
-### 2.3 第三模块：双语词典、速查手册与矢量图库
+### 4.3 第三模块：双语词典、速查手册与矢量图库
 
 | 类型 | 文件名 / 链接 | 核心作用 |
 | :--- | :--- | :--- |
 | 术语词典 | [[REF-01-中法数学核心术语与符号对照词典\|REF-01 中法核心术语与符号对照词典]] | **180+ 中法词汇**、法语缩写、法式记号规范、**两份 PDF 18 处讲义原文勘误总表** |
 | 概率速查 | [[REF-02-离散概率论公式定理与解题套路速查表\|REF-02 离散概率论速查表]] | 六大离散分布对照总表、收敛层级与逼近阈值、期末 **10 大证明与计算套路** |
 | EDO 速查 | [[REF-03-常微分方程公式定理与解题套路速查表\|REF-03 常微分方程速查表]] | 一阶求解速查、局部到全局 **4 步证明模板**、$\exp(tA)$ 选择树、二维相图与稳定性流程图 |
-| 全景画布 | [[L2-Maths-知识全景图谱.canvas\|L2-Maths 知识全景图谱]] | 全库 24 篇笔记与 7 张图表的双科可视化网络（全文本节点，跨目录拖拽零断链） |
+| 全景画布 | [[L2-Maths-知识全景图谱.canvas\|L2-Maths 知识全景图谱]] | 两门课 24 篇笔记（含本页）与 7 张图表的双科可视化网络（全文本节点，跨目录拖拽零断链） |
 
-#### 7 张高清矢量图资产（`assets/`，均自带浅色圆角卡片底板，深浅色主题自适应）
+#### 7 张高清矢量图资产（`Attachments/`，均自带浅色圆角卡片底板，深浅色主题自适应）
 1. **Cantor 三分集反证图解**：![[pd-cantor-ternary.svg]]（详解见 [[PD-03-可数集与无穷基数理论]]）
 2. **右连续阶梯分布函数与跳跃高度**：![[pd-cdf-step-jump.svg]]（详解见 [[PD-10-分布函数与概率母函数精讲]]）
 3. **随机变量收敛层级与经典反例图**：![[pd-convergence-hierarchy.svg]]（详解见 [[PD-11-依概率收敛与强大数定律]]）
@@ -117,16 +145,15 @@ flowchart LR
 
 ---
 
-## 三、macOS 原生 Obsidian 阅读配置与快捷键指南
+## 五、macOS 原生 Obsidian 阅读配置与快捷键指南
 
 > [!tip]+ macOS 高效阅读与 LaTeX 辅助插件兼容建议
-> 1. **导入方式**：直接将整个 `L2-Maths-Liu-2025-2026` 文件夹拖入你现有的 Obsidian Vault 任意路径下即可使用；所有双链（WikiLink）与 `L2-Maths-知识全景图谱.canvas` 均已去除了易断链的硬编码路径，保证零断链跳转。
-> 2. **Mac 核心快捷键**：
+> 1. **Mac 核心快捷键**：
 >    - `Cmd + E`：在 **阅读视图（Reading View）** 与 **实时预览（Live Preview）** 间切换（建议学习时使用阅读视图，Callout 折叠效果最佳）。
 >    - `Cmd + O`：快速打开任意笔记（例如直接输入 `PD-08` 或 `REF-01` 回车）。
 >    - `Cmd + Shift + F`：全库检索法语术语、定理名或勘误编号。
 >    - `Cmd + Click`（或鼠标中键）：在新标签页打开关联笔记或 Canvas 节点，实现“左图右文”对照阅读。
 >    - Canvas 操作：双指捏合 / `Cmd + 滚轮` 缩放，按住 `Space + 拖拽` 平移画布；点击节点内蓝色双链直接跳转对应章节笔记。
-> 3. **与已安装 LaTeX 辅助插件（如 LaTeX Suite / Quick LaTeX）的兼容设置**：
+> 2. **与已安装 LaTeX 辅助插件（如 LaTeX Suite / Quick LaTeX）的兼容设置**：
 >    - 若你开启了 **LaTeX Suite** 在做个人习题批注，建议在笔记底部新建个人练习区时直接使用原生单美元符号行内公式与双美元符号块级公式；全库未依赖任何第三方数学扩展包（如 `bbm` 或 `stmaryrd`），全部采用原生 MathJax 标准宏（`\mathbb`, `\mathcal`, `\mathbf{1}`, `\operatorname`, `\mid`, `\lvert`, `\lVert`）。
 >    - 建议在 Obsidian **设置 $\to$ 外观** 中保持默认的“阅读视图行宽（Readable line length）”开启，以确保宽表格与 7 张矢量 SVG 居中自适应缩放。
