@@ -8,7 +8,7 @@
       "templatePath": "Templates/Idea Template.md",
       "fileNameFormat": {
         "enabled": true,
-        "format": "```js quickadd\nconst t = String(this.variables.value ?? '').split('\\n')[0].replace(/[\\\\/:*?\"<>|#^[\\]]/g, ' ').replace(/\\s+/g, ' ').trim().replace(/^\\.+|[. ]+$/g, '');\nreturn Array.from(t).slice(0, 60).join('').trim() || this.quickAddApi.date.now('YYYY-MM-DD HHmmss');\n```"
+        "format": "{{MACRO:想法标题}}"
       },
       "folder": {
         "enabled": true,
@@ -30,7 +30,8 @@
       "fileExistsBehavior": {
         "kind": "apply",
         "mode": "duplicateSuffix"
-      }
+      },
+      "onePageInput": "always"
     },
     {
       "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a02",
@@ -251,6 +252,26 @@
         }
       ],
       "collapsed": false
+    },
+    {
+      "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a03",
+      "name": "想法标题",
+      "type": "Macro",
+      "command": false,
+      "runOnStartup": false,
+      "macro": {
+        "name": "想法标题",
+        "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a04",
+        "commands": [
+          {
+            "name": "idea-title",
+            "type": "UserScript",
+            "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a05",
+            "path": "Templates/Scripts/idea-title.js",
+            "settings": {}
+          }
+        ]
+      }
     }
   ],
   "inputPrompt": "multi-line",

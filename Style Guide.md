@@ -30,7 +30,7 @@ updated: 2026-12-23
 | `Reviews/` | **对话式复习记录** | `Reviews/<课程页名>/<主题>.md`，记录复习范围和未解决误解，由 `Review.base` 汇总 |
 | `Repos/` | **GitHub 收藏项目** | 每个项目一篇，文件名为 `仓库名 (作者)`，扁平存放，由 `Repos.base` 汇总 |
 | `Ideas/` | **项目想法** | 每个想法一篇，扁平存放，用 QuickAdd「记想法」新建，由 `Ideas.base` 汇总 |
-| `Projects/` | **项目页** | 每个项目一页，自动列出该项目的想法，用 QuickAdd「新建项目」新建 |
+| `Projects/` | **项目页** | 每个项目一页，自动列出该项目的想法，记想法时直接填新项目名就会自动建好，也可用 QuickAdd「新建项目」单独建 |
 | `Daily/` | **每日自动索引** | `YYYY-MM-DD.md`（不写正文，由 `Daily.base` 自动聚合当日动态） |
 | `Attachments/` | **全部附件** | PDF、SVG 矢量图、截图、Canvas |
 | `Templates/` | **模板与 Bases** | 笔记模板及 `Templates/Bases/*.base` |
@@ -64,6 +64,7 @@ GitHub 收藏笔记（`Repos/`）除通用属性外，还用下面这些。完�
 想法笔记（`Ideas/`）除通用属性外，还用下面这些。
 
 - `project`：所属项目页，列表型双链（如 `"[[bots]]"`），项目页靠它列出想法
+- 文件名取想法的第一行，由 `Templates/Scripts/idea-title.js` 去掉不能用的字符；新项目页也由它创建
 - `status`：`idea`（待细想，默认）/ `ready`（可以做）/ `done`（做完）/ `dropped`（不做了）；后两种不再出现在默认列表
 
 ## Review Properties
