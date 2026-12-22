@@ -6,6 +6,7 @@
     "categories": "multitext",
     "areas": "multitext",
     "course": "multitext",
+    "project": "multitext",
     "topics": "multitext",
     "author": "multitext",
     "status": "text",

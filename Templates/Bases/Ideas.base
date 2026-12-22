@@ -1,0 +1,104 @@
+filters:
+  and:
+    - categories.contains(link("Ideas"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Name
+  note.project:
+    displayName: Project
+  note.status:
+    displayName: Status
+  note.created:
+    displayName: Created
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Open Ideas
+    filters:
+      and:
+        - file.inFolder("Ideas")
+        - status != "done"
+        - status != "dropped"
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: kanban
+    name: Board
+    filters:
+      and:
+        - file.inFolder("Ideas")
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - idea
+      - ready
+      - done
+      - dropped
+    order:
+      - file.name
+      - project
+  - type: table
+    name: All Ideas
+    filters:
+      and:
+        - file.inFolder("Ideas")
+    order:
+      - file.name
+      - project
+      - status
+      - created
+      - updated
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By Project
+    filters:
+      and:
+        - file.inFolder("Ideas")
+        - list(project).contains(this)
+        - status != "done"
+        - status != "dropped"
+    order:
+      - file.name
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Closed By Project
+    filters:
+      and:
+        - file.inFolder("Ideas")
+        - list(project).contains(this)
+        - or:
+            - status == "done"
+            - status == "dropped"
+    order:
+      - file.name
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Projects
+    filters:
+      and:
+        - file.inFolder("Projects")
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[References]]"
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Vault Style Guide
@@ -29,13 +29,15 @@ updated: 2026-12-22
 | `Clippings/` | **外部文章与资料** | 网页剪藏、他人文章、可复用提示词 |
 | `Reviews/` | **对话式复习记录** | `Reviews/<课程页名>/<主题>.md`，记录复习范围和未解决误解，由 `Review.base` 汇总 |
 | `Repos/` | **GitHub 收藏项目** | 每个项目一篇，文件名为 `仓库名 (作者)`，扁平存放，由 `Repos.base` 汇总 |
+| `Ideas/` | **项目想法** | 每个想法一篇，扁平存放，用 QuickAdd「记想法」新建，由 `Ideas.base` 汇总 |
+| `Projects/` | **项目页** | 每个项目一页，自动列出该项目的想法，用 QuickAdd「新建项目」新建 |
 | `Daily/` | **每日自动索引** | `YYYY-MM-DD.md`（不写正文，由 `Daily.base` 自动聚合当日动态） |
 | `Attachments/` | **全部附件** | PDF、SVG 矢量图、截图、Canvas |
 | `Templates/` | **模板与 Bases** | 笔记模板及 `Templates/Bases/*.base` |
 
 ## Standard Properties
 
-- `categories`：笔记类型（`"[[Papers]]"`, `"[[Lectures]]"`, `"[[Problems]]"`, `"[[Concepts]]"`, `"[[Courses]]"`, `"[[Books]]"`, `"[[References]]"`, `"[[Clippings]]"`, `"[[Reviews]]"`, `"[[Repos]]"`）
+- `categories`：笔记类型（`"[[Papers]]"`, `"[[Lectures]]"`, `"[[Problems]]"`, `"[[Concepts]]"`, `"[[Courses]]"`, `"[[Books]]"`, `"[[References]]"`, `"[[Clippings]]"`, `"[[Reviews]]"`, `"[[Repos]]"`, `"[[Ideas]]"`）
 - `areas`：所属学科（`"[[Algorithm]]"`, `"[[CS]]"`, `"[[Math]]"`, `"[[Scholar]]"`, `"[[Physics]]"`, `"[[Learning]]"`）
 - `course`：关联课程实体（如 `"[[MIT 6.006]]"`, `"[[Harvard Stat 110]]"`）
 - `topics`：关联核心概念双链（如 `"[[Dynamic Programming]]"`, `"[[Information Theory]]"`）
@@ -56,6 +58,13 @@ GitHub 收藏笔记（`Repos/`）除通用属性外，还用下面这些。完�
 - `summary`：一句话用途
 - `trial`：试用记录（`unrecorded` / `planned` / `tried` / `using` / `passed`）
 - 来自 GitHub 的属性：`repo`、`repo_id`、`url`、`language`、`stars`、`license`、`last_push`、`archived`、`starred`、`is_starred`
+
+## Idea Properties
+
+想法笔记（`Ideas/`）除通用属性外，还用下面这些。
+
+- `project`：所属项目页，列表型双链（如 `"[[bots]]"`），项目页靠它列出想法
+- `status`：`idea`（待细想，默认）/ `ready`（可以做）/ `done`（做完）/ `dropped`（不做了）；后两种不再出现在默认列表
 
 ## Review Properties
 

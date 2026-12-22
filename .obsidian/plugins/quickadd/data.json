@@ -1,6 +1,70 @@
 {
   "choices": [
     {
+      "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a01",
+      "name": "记想法",
+      "type": "Template",
+      "command": true,
+      "templatePath": "Templates/Idea Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "```js quickadd\nconst t = String(this.variables.value ?? '').split('\\n')[0].replace(/[\\\\/:*?\"<>|#^[\\]]/g, ' ').replace(/\\s+/g, ' ').trim().replace(/^\\.+|[. ]+$/g, '');\nreturn Array.from(t).slice(0, 60).join('').trim() || this.quickAddApi.date.now('YYYY-MM-DD HHmmss');\n```"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "Ideas"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": false,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "apply",
+        "mode": "duplicateSuffix"
+      }
+    },
+    {
+      "id": "5d0b7a0e-6f0e-4b5c-9a55-3c1f3b7d2a02",
+      "name": "新建项目",
+      "type": "Template",
+      "command": true,
+      "templatePath": "Templates/Project Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "Projects"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "apply",
+        "mode": "duplicateSuffix"
+      }
+    },
+    {
       "id": "bcd67a85-f24b-4002-891b-9781e3e0a962",
       "name": "Demo",
       "type": "Multi",
