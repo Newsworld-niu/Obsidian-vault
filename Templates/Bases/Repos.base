@@ -128,7 +128,7 @@ views:
     name: "My Repos"
     filters:
       and:
-        - 'repo.startsWith("Newsworld-niu/")'
+        - 'if(repo, repo.startsWith("Newsworld-niu/"), false)'
     order:
       - file.name
       - summary
