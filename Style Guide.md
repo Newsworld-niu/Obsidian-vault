@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[References]]"
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # Vault Style Guide
@@ -23,18 +23,19 @@ updated: 2026-12-19
 | :--- | :--- | :--- |
 | `/`（根目录） | **我的思考与输出** | 原子概念（Concepts）、错题/刷题/Quiz 复盘（Problems）、思考碎片（Unique note） |
 | `Areas/` | **学科工作台** | `[[Algorithm]]`、`[[CS]]`、`[[Math]]`、`[[Scholar]]`、`[[Physics]]`、`[[Learning]]`（学习方法） |
-| `Categories/` | **分类数据库入口** | `[[Courses]]`、`[[Lectures]]`、`[[Papers]]`、`[[Problems]]`、`[[Concepts]]`、`[[Books]]`、`[[References]]`、`[[Clippings]]`、`[[Reviews]]`、`[[Areas]]` |
+| `Categories/` | **分类数据库入口** | `[[Courses]]`、`[[Lectures]]`、`[[Papers]]`、`[[Problems]]`、`[[Concepts]]`、`[[Books]]`、`[[References]]`、`[[Clippings]]`、`[[Reviews]]`、`[[Areas]]`、`[[Repos]]` |
 | `Lectures/` | **成套课程讲义** | 扁平存放各门课的长讲义，靠 `course` + `order` 在 Base 中排序 |
 | `References/` | **外部客观实体** | 课程主页、书籍、论文精读卡、学者、公式速查表与词典 |
 | `Clippings/` | **外部文章与资料** | 网页剪藏、他人文章、可复用提示词 |
 | `Reviews/` | **对话式复习记录** | `Reviews/<课程页名>/<主题>.md`，记录复习范围和未解决误解，由 `Review.base` 汇总 |
+| `Repos/` | **GitHub 收藏项目** | 每个项目一篇，文件名为 `仓库名 (作者)`，扁平存放，由 `Repos.base` 汇总 |
 | `Daily/` | **每日自动索引** | `YYYY-MM-DD.md`（不写正文，由 `Daily.base` 自动聚合当日动态） |
 | `Attachments/` | **全部附件** | PDF、SVG 矢量图、截图、Canvas |
 | `Templates/` | **模板与 Bases** | 笔记模板及 `Templates/Bases/*.base` |
 
 ## Standard Properties
 
-- `categories`：笔记类型（`"[[Papers]]"`, `"[[Lectures]]"`, `"[[Problems]]"`, `"[[Concepts]]"`, `"[[Courses]]"`, `"[[Books]]"`, `"[[References]]"`, `"[[Clippings]]"`, `"[[Reviews]]"`）
+- `categories`：笔记类型（`"[[Papers]]"`, `"[[Lectures]]"`, `"[[Problems]]"`, `"[[Concepts]]"`, `"[[Courses]]"`, `"[[Books]]"`, `"[[References]]"`, `"[[Clippings]]"`, `"[[Reviews]]"`, `"[[Repos]]"`）
 - `areas`：所属学科（`"[[Algorithm]]"`, `"[[CS]]"`, `"[[Math]]"`, `"[[Scholar]]"`, `"[[Physics]]"`, `"[[Learning]]"`）
 - `course`：关联课程实体（如 `"[[MIT 6.006]]"`, `"[[Harvard Stat 110]]"`）
 - `topics`：关联核心概念双链（如 `"[[Dynamic Programming]]"`, `"[[Information Theory]]"`）
@@ -44,6 +45,17 @@ updated: 2026-12-19
 - `source`：题目或错题的来源（文本，如 `"LeetCode 213 House Robber II"`）
 - `created` / `updated`：日期（`YYYY-MM-DD`）
 - 论文/书籍扩展：`author`、`year`、`venue`、`pdf`、`url`、`rating`（1–7）
+
+## Repo Properties
+
+GitHub 收藏笔记（`Repos/`）除通用属性外，还用下面这些。完整词表和填写说明见 `[[Repos]]`。
+
+- `repo_groups`：用途分类，列表，1–3 个，第一项是主分类；只用 `[[Repos]]` 里的 22 个名称，定不下来填 `待分类`
+- `repo_type`：项目类型，只填一种：`app` / `library` / `skill` / `course` / `collection` / `research` / `service`
+- `keywords`：检索用的普通文本，列表，不加双链；首次出现的技术名词放这里，不放 `topics`
+- `summary`：一句话用途
+- `trial`：试用记录（`unrecorded` / `planned` / `tried` / `using` / `passed`）
+- 来自 GitHub 的属性：`repo`、`repo_id`、`url`、`language`、`stars`、`license`、`last_push`、`archived`、`starred`、`is_starred`
 
 ## Review Properties
 

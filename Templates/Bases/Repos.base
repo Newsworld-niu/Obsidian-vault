@@ -1,0 +1,207 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Repos")'
+    - 'list(categories).contains(link("Repos"))'
+formulas:
+  main_group: 'if(list(repo_groups).length > 0 && list(repo_groups)[0], list(repo_groups)[0], "待分类")'
+  type_label: 'if(repo_type, repo_type, "未标类型")'
+properties:
+  file.name:
+    displayName: 项目
+  formula.main_group:
+    displayName: 主分类
+  formula.type_label:
+    displayName: 类型
+  note.repo_groups:
+    displayName: 全部分类
+  note.repo_type:
+    displayName: 项目类型
+  note.keywords:
+    displayName: 关键词
+  note.areas:
+    displayName: 学科
+  note.course:
+    displayName: 课程
+  note.summary:
+    displayName: 用途
+  note.starred:
+    displayName: 收藏日期
+  note.last_push:
+    displayName: 最后推送
+  note.stars:
+    displayName: 星数
+  note.license:
+    displayName: 许可证
+  note.archived:
+    displayName: 已归档
+  note.is_starred:
+    displayName: 仍在收藏
+  note.status:
+    displayName: 学习状态
+  note.trial:
+    displayName: 试用记录
+  note.url:
+    displayName: 仓库
+  note.language:
+    displayName: 主要语言
+views:
+  - type: table
+    name: "All Repos"
+    order:
+      - file.name
+      - summary
+      - repo_groups
+      - repo_type
+      - keywords
+      - starred
+      - trial
+      - status
+      - stars
+      - last_push
+      - license
+      - language
+      - url
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "待分类"
+    filters:
+      or:
+        - 'formula.main_group == "待分类"'
+        - '!repo_type'
+    order:
+      - file.name
+      - formula.main_group
+      - formula.type_label
+      - summary
+      - keywords
+      - starred
+      - url
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "By Type"
+    groupBy:
+      property: formula.type_label
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - repo_groups
+      - trial
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "By Group"
+    groupBy:
+      property: formula.main_group
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - repo_groups
+      - trial
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "Cross Group"
+    filters:
+      and:
+        - 'list(repo_groups).length > 1'
+    order:
+      - file.name
+      - repo_groups
+      - summary
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "My Repos"
+    filters:
+      and:
+        - 'repo.startsWith("Newsworld-niu/")'
+    order:
+      - file.name
+      - summary
+      - repo_groups
+      - last_push
+      - stars
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "To Try"
+    filters:
+      and:
+        - 'trial == "planned"'
+        - 'is_starred == true'
+        - 'archived != true'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - trial
+      - url
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "Activity"
+    order:
+      - file.name
+      - last_push
+      - archived
+      - is_starred
+      - stars
+      - license
+    sort:
+      - property: last_push
+        direction: ASC
+  - type: table
+    name: "By Area"
+    filters:
+      and:
+        - 'list(areas).contains(this)'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - repo_groups
+      - course
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "By Course"
+    filters:
+      and:
+        - 'list(course).contains(this)'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - repo_groups
+      - trial
+    sort:
+      - property: starred
+        direction: DESC
+  - type: cards
+    name: "Cards"
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - repo_groups
+      - trial
+    sort:
+      - property: starred
+        direction: DESC
