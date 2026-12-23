@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 习惯 IntelliJ IDEA 键位又嫌它太重，可以看看这款开源替代品。它内置编辑、调试、Git、终端和数据库客户端，支持数十种语言。作者自测打开中型 Python 项目内存占 169 MB，平时只用轻编辑器就不必折腾。
 
-README 强调 Rust 原生核心，源码里其实是 Tauri 2 前端配 Rust 后端。编辑器基于 CodeMirror 6，目前还在早期阶段，分析深度弱于正版 IDEA。WebAssembly 插件仍是预览版。试用可去 Releases 下载，macOS 也支持 Homebrew。
+README 强调 Rust 原生核心，源码实际是 Tauri 2 前端配 Rust 后端。它内置自动更新检查，中文系统默认走 CNB 镜像，README 也挂了算力赞助广告。目前仍在早期阶段，分析深度弱于 IDEA。试用可去 Releases 下载，macOS 支持 Homebrew。
 
 ## 资料入口
 
