@@ -53,7 +53,9 @@ TradingAgents 是终端里的金融研究助手。输入问题后，主智能体
 
 预编译程序只支持 Linux（需 glibc，不支持 Alpine 这类 musl）和 macOS，没有 Windows 版，不需要本机显卡。模型可接 Tauric AI、主流云端接口、ChatGPT 订阅或 Ollama、vLLM 等本地服务；按 Shift+Tab 可切计划模式，先审步骤再执行。
 
-它的统计和组合优化由本地代码算，不靠模型心算；样本太短时会拒绝计算，比如算贝塔系数至少要 60 个日收益。它还带跨会话记忆，记下上市证券评级后，会在后续 5 个美股交易日用最终收盘价对照标普 500 指数基金 SPY 写复盘教训，但这只是观察记录，算不上策略回测。
+它的统计和组合优化由本地代码算，不靠模型心算；样本太短时会拒绝计算，比如算贝塔系数至少要 60 个日收益。
+
+它还带跨会话记忆：记下上市证券评级后，等你下次再问同一只股票且已满 5 个美股交易日，它会拿评级后 5 个交易日最终收盘价的涨跌对照标普 500 指数基金 SPY 写复盘教训。但这只是观察记录，算不上策略回测。
 
 ## 安装
 
@@ -68,7 +70,7 @@ curl -fsSL https://tauric.ai/tradingagents/install.sh | sh
 
 ## 替代品
 
-OpenBB 适合把公开数据取成 Python 表格自己写回归和因子，TradingAgents 面向对话出研报，且没有命令行执行环境，自定义技能的 `scripts/` 不会运行。claude-trading-skills 是装进已有助手的技能包，TradingAgents 是独立终端，自带本地计算和出处校验。收藏里还有定时推自选股研报的 daily_stock_analysis。
+OpenBB 适合把公开数据取成 Python 表格自己写回归和因子，TradingAgents 面向对话出研报，且没有命令行执行环境，自定义技能的 `scripts/` 不会运行。claude-trading-skills 是装进已有助手的技能包，TradingAgents 是独立终端，自带本地计算和出处编号（代码只查编号是否存在，正文数字仍要自己核对）。收藏里还有定时推自选股研报的 daily_stock_analysis。
 
 ## 局限
 
@@ -83,7 +85,7 @@ OpenBB 适合把公开数据取成 Python 表格自己写回归和因子，Tradi
 ## 相关项目
 
 - [[OpenBB (openbq-org)|OpenBB]]：互补，写代码取表做因子用 OpenBB，终端对话出研报用它。
-- [[claude-trading-skills (tradermonty)|claude-trading-skills]]：同类替代，后者是助手技能包，前者自带计算与出处校验。
+- [[claude-trading-skills (tradermonty)|claude-trading-skills]]：同类替代，后者是助手技能包，前者自带本地计算与出处编号。
 - [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：后者偏教程与模拟交易，TradingAgents 只做研究分析。
 
 ## 资料入口
