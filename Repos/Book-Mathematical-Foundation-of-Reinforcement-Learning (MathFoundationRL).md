@@ -50,45 +50,45 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-如果打算系统打牢强化学习（Reinforcement Learning，RL）的数学底座，S. Zhao 编写、2025 年由 Springer 与清华大学出版社出版的这本开放教材（*Mathematical Foundations of Reinforcement Learning*，源于 2019 年起的研究生课程）是很直接的入口。仓库放出合订本 `Book-all-in-one.pdf`、分章 PDF、附录、Springer 勘误、幻灯片（`Lecture slides/`）以及 Python/MATLAB 两版网格世界环境代码（`Code for grid world/`）。
-
-它适合想弄懂经典算法推导逻辑的读者，不适合只想调深度强化学习框架跑大型工程的人。官方代码只给环境、不附各章算法答案（留作线下作业），README 收录的第三方代码作者声明未验证。GitHub 上没有正式发布；在素材里没有看到项目级许可声明，复用代码或内容前需要问作者。
+这是 S. Zhao 按 2019 年起讲授的研究生课整理的强化学习教材，书名 *Mathematical Foundations of Reinforcement Learning*，清华版 2024 年 10 月前已出版，Springer 英文版为 2025 年。仓库免费放出全书 PDF、勘误、幻灯片和网格世界环境代码，适合想弄懂算法数学推导的读者，不适合只想调框架跑工程的人。官方只给环境、不附算法实现，README 列出的第三方代码未经作者验证。
 
 ## 先修知识
 
-零 RL 基础可读，但要求具备一定概率论与线性代数基础，常用前置收在 `4 - Appendix.pdf`。你现有的概率与多元微积分进度可直接衔接，学到第 2 章矩阵-向量贝尔曼方程时再同步补齐线代即可。
+不需要强化学习基础，书里从基本概念讲起。README 要求先有一定的概率论和线性代数基础，附录 `4 - Appendix.pdf` 收了一部分常用数学。第 2 章就会用矩阵和向量写贝尔曼方程，线性代数最好在开始前就熟悉。
 
 ## 章节
 
-全书十章统一围绕网格世界（grid world）展开，进阶推导放在可跳读的灰底方框内：
+全书共十章，例子都基于网格世界，进阶推导放在灰底方框里可跳读。按 `2 - Overview of this book.pdf` 和结构图分两部分：
 
-- **基础工具（Ch 1–4）**：基本概念与马尔可夫决策过程（MDP）→ 状态值、贝尔曼方程及矩阵-向量求解 → 贝尔曼最优方程 → 值迭代、策略迭代与截断策略迭代。
-- **核心算法（Ch 5–10）**：蒙特卡洛（MC Basic、Exploring Starts、$\varepsilon$-greedy）→ 随机近似（Robbins-Monro）与随机梯度下降（SGD）→ 时序差分（TD、Sarsa、Q-learning）→ 值函数近似与深度 Q 网络（DQN）→ 策略梯度与 REINFORCE → 演员-评论家（Actor-Critic，含优势函数、重要性采样与确定性版本）。
+- **基础工具（Ch 1–3）**：基本概念与 MDP（马尔可夫决策过程）、贝尔曼方程与矩阵求解、贝尔曼最优方程。
+- **算法（Ch 4–10）**：值迭代与策略迭代、蒙特卡洛、随机近似与 SGD、时序差分与 Q-learning、值函数近似与 DQN、策略梯度、Actor-Critic。按书中概览，第 6 章不讲强化学习算法，用来为第 7 章铺垫数学工具。
 
 ## 学习路线
 
-十章前后强依赖，作者建议按顺序结合视频课推进（中文发在 Bilibili/YouTube，英文 YouTube 共 54 讲）。灰底方框可初读跳过；每章学完就在 `Code for grid world/` 的 Python 环境里自己写算法，卡壳再参考第三方代码。
+十章前后关联紧，作者建议按顺序配视频看。视频有中文频道，英文版在 YouTube 共 54 个视频：1 个导览加 10 讲拆成的 53 段。灰底方框初读可跳过，每章学完可在 `Code for grid world/` 里用 Python 或 MATLAB 自己写算法。
 
 ## 相关课程
 
-- **已有课程**：[[Harvard Stat 110]] 与 [[L2 离散概率论]] 覆盖概率前置；[[MIT 6.006]] 的动态规划铺垫 Ch 2–4；[[数学分析（多元）]] 衔接 Ch 6、Ch 8–9 的梯度优化。
-- **收藏同类**：两份斯坦福 CS229 笔记与作业（`stanford-cs229-summer2026`、`Stanford-University-CS229-Machine-Learning`）偏通用机器学习，本书专攻强化学习。
+- **已有课程**：[[Harvard Stat 110]] 和 [[L2 离散概率论]] 覆盖概率前置，[[MIT 6.006]] 的动态规划可与第 4 章对照，[[数学分析（多元）]] 的梯度衔接第 6、8、9 章优化。
+- **收藏同类**：两份斯坦福 CS229 笔记与作业（`stanford-cs229-summer2026`、`Stanford-University-CS229-Machine-Learning`）偏通用机器学习，本书专讲强化学习。
 
 ## 第一次用
 
-先看 YouTube 第 1 讲 30 分钟导览（或 Bilibili 对应中文课），翻完 `2 - Overview of this book.pdf` 与 `3 - Chapter 1 Basic Concepts.pdf`，再浏览 Python 版网格世界接口。
+先看英文 YouTube 第 1 个 30 分钟导览视频，翻完 `2 - Overview of this book.pdf` 和第 1 章，再看看 `Code for grid world/` 的 Python 接口。
 
 ## 和现有笔记怎么连
 
-- [[Stat110-06-Ch11-马尔可夫链与可逆性]]：§2.1 定义离散时间马尔可夫链与转移矩阵 $Q$，§2.6 用一步分析法写出吸收链期望步数 $m_i = 1 + \sum_j q_{ij} m_j$，§2.7 表格直接将其对应到 RL 的 MDP 与类贝尔曼方程。读本书 Ch 1–2 时对照这一讲，能看出贝尔曼方程是在马尔可夫转移上加入动作与奖励回报后的一步递推。
-- [[MIT6006-04-Week09-动态规划上中与SRTBOT]]：§2.1 强调标准动态规划要求子问题依赖为有向无环图（DAG），并单列“概率期望加权求和递推”。本书 Ch 2–4 承接这一边界，展示状态转移带环且按概率加权时如何转用矩阵求解与值/策略迭代。
+- [[Stat110-06-Ch11-马尔可夫链与可逆性]]：§2.1 讲离散时间马尔可夫链与转移矩阵 $Q$，§2.6 用一步分析法列出吸收链期望步数 $m_i = 1 + \sum_j q_{ij} m_j$，§2.7 表格直接把它对应到 MDP 与类贝尔曼方程。这个方程正是策略固定、每步奖励为 1、不打折扣时的贝尔曼方程；读本书第 1–2 章时对照看，能清楚看到动作、奖励和折扣是怎么加上去的。
+- [[MIT6006-04-Week09-动态规划上中与SRTBOT]]：§2.1 把依赖图无环当作 DP 的红线，并单列了「概率期望加权求和 DP」；本书概览则把第 4 章也称为动态规划。两边用词不同：6.006 靠拓扑序一次算完，RL 里状态可以成环，所以要解方程组或反复迭代。
 
 ## 资料入口
 
-- [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：全书与分章 PDF、勘误、幻灯片与网格世界代码
-- [Springer 出版页](https://link.springer.com/book/9789819739431)：正式出版信息
-- [中文视频课（Bilibili）](https://space.bilibili.com/2044042934)：中文课程视频
-- [英文视频课（YouTube 54 讲）](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：分章英文课，含 30 分钟导览
-- [作者课题组主页（Westlake）](https://shiyuzhao.westlake.edu.cn)：作者学术信息（另有 Google Sites 主页 `https://www.shiyuzhao.net`）
+- [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：全书与分章 PDF、勘误、幻灯片和环境代码
+- [Springer 出版页](https://link.springer.com/book/9789819739431)：英文版信息
+- [Bilibili 中文视频课](https://space.bilibili.com/2044042934)：中文课频道
+- [英文视频课（YouTube，54 个视频）](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：1 个导览加 10 讲共 53 段
+- [作者课题组主页](https://shiyuzhao.westlake.edu.cn)：作者信息，另有 `https://www.shiyuzhao.net`
+
+GitHub 上没有正式发布。在素材里没有看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记

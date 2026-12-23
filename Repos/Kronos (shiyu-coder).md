@@ -47,43 +47,43 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这个研究项目针对金融市场的高噪声 K 线序列，预训练了一套开源基础模型，作者称训练数据来自全球超过 45 家交易所。对走量化研究路线的人来说，它适合用来读论文、复现金融时间序列推理，或研究如何在自有行情上微调。它不能直接用于实盘交易：仓库里的回测只是简化示例，未考虑组合优化、因子中性化、交易成本与滑点，预测结果也不能当作投资建议。
-
-代码采用 MIT 许可，GitHub 上没有正式发布。参数最大的 `Kronos-large`（499.2M）未开源，仓库也没有提供预训练数据与预训练脚本。
+Kronos 是一套专门在金融 K 线序列上预训练的开源基础模型，作者称训练数据覆盖全球 45 家以上交易所。它适合用来读论文、体验金融时间序列推理，或在自有行情上试做微调。README 说明仓库里的回测只是简化示例，离实盘还差组合优化和风险因子中性化；源码 `finetune/qlib_test.py` 虽然设了买卖手续费，也还没细致模拟滑点与市场冲击，预测结果不能当作投资建议。
 
 ## 研究问题
 
-通用时间序列基础模型（TSFMs）在金融市场高噪声行情下表现受限。作者试图把多维 K 线序列（OHLCV：开盘价、最高价、最低价、收盘价与成交量）离散化后统一建模，验证单一预训练模型能否服务多种量化预测任务。
+作者认为，金融 K 线噪声高、特点特殊，通用的时间序列基础模型并非为此设计。他们把 K 线的开盘、最高、最低、收盘和成交量（OHLCV）转成离散序列统一建模，验证单一预训练模型能否服务多种量化预测任务。
 
 ## 方法
 
-模型分两阶段：先由专门的分词器（`KronosTokenizer`）将连续 K 线量化为分层离散词元，再在词元序列上预训练仅解码器（decoder-only）的自回归 Transformer（基于注意力机制的序列模型）。
+模型分两步。第一步用专门的分词器把连续的 K 线数值切分成离散词元，便于按序列处理；第二步用自回归 Transformer 在词元序列上预训练，按历史走势生成未来 K 线。
 
-推理封装在 `KronosPredictor` 中，自动处理归一化与反归一化。输入需为含 `open`、`high`、`low`、`close` 列的 Pandas DataFrame（二维数据表，`volume` 与 `amount` 可选）及对应时间戳，支持通过温度 `T`、核采样阈值 `top_p` 和采样条数 `sample_count` 做概率采样，多标的可用 `predict_batch` 并行预测（要求历史窗口和预测长度一致）。`small`、`base` 最大上下文为 512，`mini` 为 2048。
+推理调用 `KronosPredictor`，输入含 `open`、`high`、`low`、`close` 列的 Pandas DataFrame 及历史与预测时间戳即可，归一化会自动处理。`Kronos-small` 和 `Kronos-base` 最多看 512 步历史，`Kronos-mini` 可看 2048 步。
 
 ## 论文
 
-*Kronos: A Foundation Model for the Language of Financial Markets*（Yu Shi、Zongliang Fu 等 7 人），2025-08-02 发于 arXiv（`2508.02739`），README 注明已获 AAAI 2026 录用。
+*Kronos: A Foundation Model for the Language of Financial Markets*（Yu Shi 等 7 人，2025-08-02 发于 arXiv `2508.02739`），README 写明已获 AAAI 2026 录用。
 
 ## 复现条件
 
-- 环境与权重：需 Python 3.10+ 并执行 `pip install -r requirements.txt`。Hugging Face 的 `NeoQuasar` 仓库公开了 `Kronos-mini`（4.1M，配 `Kronos-Tokenizer-2k`）、`Kronos-small`（24.7M）和 `Kronos-base`（102.3M，后两者配 `Kronos-Tokenizer-base`）；`Kronos-large`（499.2M）未开源。
-- 微调与回测：A 股日线示例依赖微软 Qlib（`pip install pyqlib`）和本地 Qlib 数据，修改 `finetune/config.py` 后依次跑数据预处理、多卡 `torchrun` 微调分词器与预测器，最后运行 `python finetune/qlib_test.py --device cuda:0` 做简易 Top-K（按预测排名选前 K 只标的）回测。
-- 限制：README 未写明显存需求和 CPU/Mac 本地运行支持，也未说明根目录 `finetune_csv/` 和 `webui/` 的用法；作者还提醒 `finetune/` 里许多注释由 Gemini 2.5 Pro 生成，可能有误，需以源码为准。
+- **环境与权重**：需要 Python 3.10+ 并安装 `requirements.txt`。Hugging Face 的 `NeoQuasar` 主页公开了 `mini`、`small`、`base` 三个尺寸的权重与分词器；最大的 `Kronos-large`（499.2M）未开源，README 也没给出预训练数据和脚本。
+- **本地试跑**：从目录和源码看，`examples/prediction_example.py` 读取的 CSV 不在仓库里，要自备至少 520 行行情 CSV 再切到 `examples/` 目录运行。无成交量版示例写死了 `cuda:0`，但源码 `model/kronos.py` 不指定设备时会在 `cuda:0`、`mps`、`cpu` 间自动选择，Mac 上的速度 README 没写。
+- **微调与回测**：A 股微调依赖微软 Qlib 和本地数据，需要显卡，README 没写显存要求。`finetune_csv/` 和 `webui/` 各有说明文档，前者带中文版，讲用自有 CSV 微调。`finetune/` 里不少注释是 AI 生成的，看逻辑要以代码为准。
 
 ## 第一次用
 
-先打开在线演示页看 BTC/USDT 未来 24 小时的预测曲线。想本地试跑推理，装好依赖后运行 `examples/prediction_example.py`（无成交量版看 `examples/prediction_wo_vol_example.py`），它会用 `Kronos-small` 输出预测与真实行情的对比图。
+直接打开在线演示页，看模型对 BTC/USDT 未来 24 小时的预测曲线，不用配本地环境。
 
 ## 相关项目
 
-- [[OpenBB (openbq-org)|OpenBB]]：搭配。用 OpenBB 拉取整理好的历史行情表，再按四价列格式喂给 Kronos 做预测实验。
+- [[OpenBB (openbq-org)|OpenBB]]：两边 README 都没提对方，这是按格式推断的搭配。OpenBB 拉出的行情表整理出四价列、另传两段时间戳后，可喂给 Kronos 测试。
 
 ## 资料入口
 
-- [GitHub 仓库](https://github.com/shiyu-coder/Kronos)：推理代码、示例与微调脚本
-- [arXiv 论文](https://arxiv.org/abs/2508.02739)：完整方法与实验评测
-- [Hugging Face 模型库（NeoQuasar）](https://huggingface.co/NeoQuasar)：开源权重与分词器
-- [在线预测演示](https://shiyu-coder.github.io/Kronos-demo/)：BTC/USDT 24 小时预测展示
+- [GitHub 仓库](https://github.com/shiyu-coder/Kronos)：源码、推理示例与微调流程
+- [arXiv 论文](https://arxiv.org/abs/2508.02739)：完整方法与实验结果
+- [Hugging Face 主页（NeoQuasar）](https://huggingface.co/NeoQuasar)：开源权重与分词器
+- [在线预测演示](https://shiyu-coder.github.io/Kronos-demo/)：BTC/USDT 24 小时预测
+
+项目采用 MIT 许可，目前在 GitHub 上没有正式发布。
 
 ## 我的笔记

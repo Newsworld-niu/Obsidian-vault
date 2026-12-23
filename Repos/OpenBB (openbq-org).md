@@ -45,23 +45,21 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-做量化研究时，股票、衍生品、固收和宏观数据常分散在不同供应商那里，OpenBB 的 Open Data Platform（ODP，开放数据平台）把公开、授权和自有数据源接到同一套接口后面，供 Python、研究面板、Excel 或 AI 智能体读取。它适合做量化项目的上游取数层，但不含回测引擎和交易账户，也不保证数据准确，不能代替专业投资意见。
-
-GitHub 接口对许可证返回 `NOASSERTION`（未能自动对应到标准协议），查看仓库 `LICENSE` 与 README 第 3 节，全部文件声明采用 Apache License 2.0。GitHub 最新正式发布是 2026-09-30 的 ODP Desktop v2.0.0（桌面端版本），Python 包的当前版本号 README 没有写出。
+做量化研究时，股票、衍生品和宏观数据常常分散在不同网站和接口里。OpenBB 的开放数据平台把公开、授权和自有数据源接到同一套入口后面，方便在 Python、Excel、研究面板或 AI 智能体里统一取数。它适合做上游取数层，README 只介绍数据接入和输出，没有提到回测或交易账户功能；数据也不保证准确，不能代替投资建议。
 
 ## 架构
 
-根目录包含核心平台 `openbb_platform/`、命令行 `cli/`、桌面端 `desktop/` 与 `examples/`。底层统一接入各数据源，向上同时输出给 Python、本地 REST API（表述性状态转移接口）、OpenBB Workspace（官方分析与智能体工作台）、Excel 以及 MCP（模型上下文协议）服务。具体支持哪些数据源及各自是否需要 API 密钥，README 没有列出，需查官方文档。
+根目录分为核心平台 `openbb_platform/`、命令行 `cli/`、桌面端 `desktop/` 和示例 `examples/` 四块。数据在底层接好后，向上同时输出给 Python、本地 HTTP 接口、OpenBB Workspace、Excel 和 MCP（模型上下文协议）服务。具体支持哪些数据源、哪些要配密钥，README 没列出来，要去官方文档查。
 
 ## 接口
 
-- Python：需要 Python 3.11–3.14，`pip install openbb` 后通过 `obb` 对象取数，结果可转成 Pandas DataFrame（二维数据表）。
-- 本地接口服务：装好 `openbb` 后运行 `openbb-api`，会在 `http://127.0.0.1:6900` 启一个 FastAPI（Python 接口框架）服务，可直接挂进 OpenBB Workspace 的 Apps → Connect backend。
-- 命令行与其余出口：命令行单独运行 `pip install openbb-cli` 安装；Excel 和 MCP 服务的接入方法 README 没有给出步骤，需查文档。
+- Python：需要 Python 3.11–3.14，`pip install openbb` 后导入 `obb` 取数，结果能转成 Pandas DataFrame。
+- 本地接口服务：运行 `openbb-api`，会在 `http://127.0.0.1:6900` 启一个 FastAPI 服务，给其他程序调用，或登录后连进 OpenBB Workspace。
+- 命令行及其他：命令行另外用 `pip install openbb-cli` 安装；Excel 和 MCP 的配置步骤 README 没写，需查文档。
 
 ## 最小示例
 
-安装 `openbb` 后，按 README 示例拉取苹果公司历史股价：
+装好 `openbb` 后，用 README 的三行代码就能拉苹果的历史股价：
 
 ```python
 from openbb import obb
@@ -71,22 +69,24 @@ df = output.to_dataframe()
 
 ## 适用场景
 
-适合在研究脚本里统一拉多资产行情，或搭一个本机金融数据后端给 AI 助手和分析面板调用。若需要带回测引擎与账户体系的框架，收藏里的 QUANTAXIS 更对口，OpenBB 只管更上游的数据接入。
+适合研究脚本要从多个来源拉行情，或想搭一个本地金融数据后端给 AI 助手和图表工具调用的场景。如果想找自带回测和账户体系的量化框架，收藏里的 QUANTAXIS 会更合适，OpenBB 只管更上游的数据接入。
 
 ## 第一次用
 
-在 Python 3.11–3.14 环境装好 `openbb`，先跑上面三行代码看能否拿到 `AAPL` 的历史数据表，再在终端执行 `openbb-api` 访问 `http://127.0.0.1:6900` 确认本地后端可用。README 未说明默认示例是否要填数据源密钥，遇到报错时按安装与参考文档核对默认数据源配置。
+跑一遍上面的三行代码，看能不能拿到 `AAPL` 的历史表格；有需要再跑 `openbb-api`，浏览器打开 `http://127.0.0.1:6900` 确认本地服务启动。README 没说明默认拉 `AAPL` 要不要配数据源密钥，报错的话按安装文档设一下默认数据源。
 
 ## 相关项目
 
-- [[Kronos (shiyu-coder)|Kronos]]：搭配。OpenBB 负责拉取整理行情 DataFrame，Kronos 接收开高低收表格做 K 线预测。
+- [[Kronos (shiyu-coder)|Kronos]]：两边 README 都没提到对方，这是按输入输出格式推断的搭配。官方文档写到 OpenBB 输出默认以日期为索引，整理出开高低收列、并另传历史和未来时间戳后，可以喂给 Kronos 做 K 线预测。
 
 ## 资料入口
 
-- [GitHub 仓库](https://github.com/openbq-org/OpenBB)：源码、`LICENSE` 与问题追踪
-- [OpenBB 官网](https://openbb.co)：项目总览
-- [Python 安装文档](https://docs.openbb.co/python/installation)：环境与安装细节
-- [Python 接口与数据源参考](https://docs.openbb.co/python/reference)：查询全部数据源与参数
-- [OpenBB Workspace](https://pro.openbb.co)：官方研究工作台，可连本地 `openbb-api`
+- [GitHub 仓库](https://github.com/openbq-org/OpenBB)：源码、`LICENSE` 和问题讨论
+- [OpenBB 官网](https://openbb.co)：产品介绍
+- [Python 安装文档](https://docs.openbb.co/python/installation)：各环境安装步骤
+- [Python 接口参考](https://docs.openbb.co/python/reference)：数据源清单和接口参数
+- [OpenBB Workspace](https://pro.openbb.co)：README 给出的研究工作台入口，登录后可连本地 `openbb-api`
+
+许可证在 GitHub 接口返回 `NOASSERTION`，未能自动对应到标准协议；仓库 `LICENSE` 和 README 都写明全部文件采用 Apache License 2.0。GitHub 最新正式发布是 2026-09-30 的 ODP Desktop v2.0.0，这是桌面端版本，Python 包的当前版本号 README 没写。
 
 ## 我的笔记
