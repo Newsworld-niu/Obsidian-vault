@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-想让助手调 Google Stitch 画界面稿再转前端代码，就要用这套技能包。仓库把 16 个技能分成三组。它支持 Claude Code、Codex、Cursor 和 Antigravity 等助手。平时不做界面设计，现在用不上。
+想让助手调 Google Stitch 画界面稿再转前端代码，就要用这套技能包。仓库把 16 个技能分成三组。它支持 Claude Code、Codex、Cursor 和 Antigravity 等助手。要做界面原型时才用得上。
 
 用 `npx skills` 可选全局或项目生效，`npx plugins` 默认装在用户范围。源码不含钩子，也不会自动改全局设置。但使用时会把提示词和上传的网页素材发给 Google Stitch 远端服务。上手需先备好 Node.js，去 Stitch 申请密钥并手动写进助手 MCP 配置，再装插件包。
 
