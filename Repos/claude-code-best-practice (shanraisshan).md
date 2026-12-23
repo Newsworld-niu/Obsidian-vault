@@ -53,33 +53,33 @@ updated: 2026-12-23
 
 - `README.md`：核心与测试期功能总表、84 条官方团队与社区技巧索引，以及主流工作流和技能集横向对比。
 - `best-practice/`：8 篇字段速查手册，覆盖技能、子代理、斜杠命令、设置项、内存层级、MCP（模型上下文协议）和启动参数。
-- `reports/`：12 篇专题报告，重点讨论命令、子代理与技能如何分工、全局与项目配置边界、为什么外壳约束不能靠提示词替代，以及限额与计费规则。
-- `.claude/` 与工作流目录：一套查天气的「命令调用子代理、子代理预载技能」编排示例，加上一份 Claude Code 配 Codex 交叉审查的流程说明。
+- `reports/`：12 篇专题报告，讨论命令、子代理与技能分工、全局与项目配置边界、外壳约束以及限额与计费规则。
+- `.claude/` 与工作流目录：查天气的「命令→子代理→技能」编排示例，外加 Claude Code 配 Codex 交叉审查流程说明。
 
-仓库不讲智能体底层循环怎么写，也不提供拿来就能装进业务项目的通用开发技能。
+仓库不讲智能体底层循环怎么写，也不提供可直接装进业务项目的通用开发技能。
 
 ## 推荐入口
 
 优先读四处最容易直接用到配置里的文档：
 
 - `reports/claude-agent-command-skill.md`：区分命令、子代理和技能各自适合的活，减少上下文互串。
-- `reports/claude-global-vs-project-settings.md` 与 `best-practice/claude-memory.md`：核清只存 `~/.claude/` 的全局状态，以及 `CLAUDE.md` 向上全量加载、子目录懒加载的规则。
-- `best-practice/claude-skills.md` 与 `best-practice/claude-subagents.md`：改本地技能或子代理时，查 `context: fork`、`paths`、`isolation: "worktree"`、`memory` 等字段。
-- `reports/claude-usage-and-rate-limits.md`：查清免费重置、月度 API 赠金（不抵扣交互式 Claude Code）和超额计费的区别。
+- `reports/claude-global-vs-project-settings.md` 与 `best-practice/claude-memory.md`：查全局 `~/.claude/` 与项目级分工，以及 `CLAUDE.md` 向上全量加载、子目录懒加载的规则（注意前一篇把 `~/.claude/settings.local.json` 列作一层，但官方文档的用户级设置里没有这一层）。
+- `best-practice/claude-skills.md` 与 `best-practice/claude-subagents.md`：改本地技能或子代理时，核对 `context: fork`、`paths`、`isolation: "worktree"`、`memory` 等字段。
+- `reports/claude-usage-and-rate-limits.md`：理清免费重置、Max/Ultra/Team 的月度 API 赠金（不抵扣交互式 Claude Code 及套餐登录的 `claude -p`）和超额计费的区别。
 
 查和照抄时有三处容易踩坑：
 
-- 只在网页或编辑器里读 Markdown，别在克隆目录直接跑 `claude`。`.claude/settings.json` 放开了 `Edit(*)`、`Write(*)` 和 `Bash(*)`，自动启用 `.mcp.json` 里 3 个 `npx` 服务，还挂了 30 个钩子脚本播提示音并改状态栏。
-- 写子代理文件照 `best-practice/claude-subagents.md` 抄字段，别照搬 `.claude/agents/weather-agent.md`。示例文件写的是 `allowedTools`，而速查表列出的官方字段是 `tools`。
-- 照搬斜杠命令或设置项前先看文件顶部日期，并用本机 `/help` 或官方文档复核。本批未在实机逐条核实各项功能是否仍有效。
+- 只在网页或编辑器里读 Markdown，别在克隆目录里跑 `claude`。仓库 `.claude/settings.json` 放开了 `Edit(*)`、`Write(*)` 和 `Bash(*)`（仅 22 条 `ask` 规则优先拦 `rm`、`npm` 等高危命令），信任目录后会自动启 `.mcp.json` 里 3 个 `npx` 服务，还在 30 个钩子事件上同挂播音脚本 `hooks.py`。
+- 写子代理文件照 `best-practice/claude-subagents.md` 抄字段，别照搬 `.claude/agents/weather-agent.md`。示例写的是 `allowedTools`，官方子代理字段是 `tools`；不认识的字段会被静默忽略且不报错，结果变成省略 `tools`、继承全部工具。
+- 照搬斜杠命令或设置项前先核对时效。速查手册看顶部日期，`claude-memory.md` 和 `reports/` 没标日期，均以官方文档和本机 `/help` 为准；这里没有逐条实测。
 
 ## 更新情况
 
-GitHub 抓取时 `pushed_at` 为 2026-12-22，核对的本地快照是 2026-12-23 的提交 `dbe0183`。同一提交里各篇新旧不一：技能、命令和子代理速查标着更新到 2026-12-23（对应 Claude Code `v2.1.357`），设置手册停在 2026-11-11（`v2.1.322`），MCP 与启动参数停在 2026-03-02。`README.md` 不同表格对外部项目的星数和技能数也有出入，所有功能和设置说明均以仓库对应日期快照为准。
+仓库内各篇维护进度并不齐：技能、命令、子代理三篇速查最新（2026-12-23），设置手册停在 11 月，MCP 和启动参数停在 3 月。`README.md` 不同表格对外部项目的星数和技能数也有新旧出入，所有功能和设置说明均以官方文档为准。
 
 ## 第一次用
 
-今天不用克隆，直接打开 `best-practice/claude-memory.md` 和 `reports/claude-global-vs-project-settings.md`，对照检查常用项目的 `CLAUDE.md`：把只针对部分目录的规范拆进带 `paths:` 头的 `.claude/rules/` 文件，让它按路径懒加载，再把确定性规则挪进 `settings.json`。
+今天不用克隆，直接读 `README.md` 的「CLAUDE.md + .claude/rules」一节与 `best-practice/claude-memory.md`，对照检查常用项目的 `CLAUDE.md`：把只针对部分目录的规范拆进带 `paths:` 头的 `.claude/rules/` 文件实现按路径懒加载，再把确定性规则挪进 `settings.json`。
 
 ## 相关项目
 
@@ -93,6 +93,6 @@ GitHub 抓取时 `pushed_at` 为 2026-12-22，核对的本地快照是 2026-12-2
 - [Claude Code 官方文档](https://code.claude.com/docs)：各概念与配置字段的上游出处
 - [Claude Code 更新日志](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)：核对字段和命令的版本变动
 
-MIT 许可；GitHub 上没有正式发布，核对提交 `dbe0183`（2026-12-23，主表与三篇速查对应 Claude Code `v2.1.357`）。
+MIT 许可；GitHub 上没有正式发布，核对提交 `dbe0183`（2026-12-23，三篇最新速查对应 Claude Code `v2.1.357`）。
 
 ## 我的笔记
