@@ -1,0 +1,52 @@
+---
+categories:
+  - "[[Repos]]"
+repo_groups:
+  - "音视频与图像创作"
+  - "技能与插件"
+repo_type: skill
+areas: []
+course: []
+topics: []
+keywords:
+  - "产品发布视频"
+  - "动态图形"
+  - "Remotion"
+  - "Claude Code"
+  - "Codex"
+  - "FFmpeg"
+  - "Skia"
+aliases:
+  - "cinetic"
+summary: "指导编程助手用代码创作产品发布短片与动态图形的本地渲染技能。"
+repo: "Leonxlnx/cinetic"
+repo_id: "R_kgDOUxXGPw"
+url: "https://github.com/Leonxlnx/cinetic"
+language: "TypeScript"
+stars: 9287
+license: "MIT"
+last_push: 2026-12-19
+archived: false
+starred: 2026-12-20
+is_starred: true
+status:
+trial: "unrecorded"
+created: 2026-12-23
+updated: 2026-12-23
+---
+
+# Leonxlnx/cinetic
+
+## 用途与边界
+
+给开源项目做发布短片和界面动效时，Cinetic v3 能让助手直接写出可反复修改的影片代码。新版主力 `cinetic-studio` 已脱离旧版 Remotion 套件，平时不做宣传片先存着即可。
+
+技能本身免费无水印，不联网上传素材，也没有遥测。成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。自带配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio` 并配好 Python 依赖与 FFmpeg 即可开做。
+
+## 资料入口
+
+- [GitHub 仓库](https://github.com/Leonxlnx/cinetic)：v3 技能源码、特效参考、示例与旧版套件
+
+README 没有给出独立官网或文档站。最近正式发布为 v3.0.0（2026-12-16），采用 `MIT` 协议。
+
+## 我的笔记

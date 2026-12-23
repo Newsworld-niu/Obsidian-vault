@@ -1,0 +1,54 @@
+---
+categories:
+  - "[[Repos]]"
+repo_groups:
+  - "音视频与图像创作"
+  - "语言学习与翻译"
+repo_type: app
+areas: []
+course: []
+topics: []
+keywords:
+  - "字幕翻译"
+  - "视频翻译"
+  - "配音"
+  - "语音识别"
+  - "yt-dlp"
+  - "Qwen3-ASR"
+  - "声音克隆"
+  - "Streamlit"
+aliases:
+  - "VideoLingo"
+summary: "串联语音识别、大模型字幕翻译对齐与可选配音的视频本地化工具。"
+repo: "Huanshere/VideoLingo"
+repo_id: "R_kgDOMhXC4g"
+url: "https://github.com/Huanshere/VideoLingo"
+language: "Python"
+stars: 19756
+license: "Apache-2.0"
+last_push: 2026-12-17
+archived: false
+starred: 2026-10-23
+is_starred: true
+status:
+trial: "unrecorded"
+created: 2026-12-23
+updated: 2026-12-23
+---
+
+# Huanshere/VideoLingo
+
+## 用途与边界
+
+想给外语公开课或长视频自动做双语字幕，这款工具把识别、对齐、翻译和配音串成了一条流水线。平时没有外语视频本地化需求就用不上。
+
+默认本地跑 Qwen3-ASR 1.7B 加对齐模型，首次需另下数 GB 权重，有独显或 Apple 芯片更快。但翻译必须连外部大模型接口并上传文稿，可选云端配音也按量计费。文档推荐的 OpenLux、硅基流动和 302.ai 带推广返佣链接，实际可换其他接口。它内置抓取视频和克隆原声能力，搬运和克隆涉及版权与声音授权风险，下载的模型也各有独立许可。
+
+## 资料入口
+
+- [GitHub 仓库](https://github.com/Huanshere/VideoLingo)：源码、配置文件与本地 API 说明
+- [官方文档站](https://docs.videolingo.io)：硬件要求、接口说明与报错排查
+
+最近正式发布为 v3.2.0（2026-11-13），采用 `Apache-2.0` 协议。
+
+## 我的笔记
