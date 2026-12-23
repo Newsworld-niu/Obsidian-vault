@@ -43,7 +43,7 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这是一套英文提示工程实操教程，共 22 份可执行 Jupyter Notebook。内容从模板变量、少样本和思维链，一路讲到注入防护与效果评测。日常用 Codex 或 Claude Code 对话不必刷基础节。写 Python 脚本调接口，要找 Jinja2 模板、自一致性投票或评测代码时，单挑一两篇看才划算。
+这是一套英文提示工程实操教程，共 22 份可执行 Jupyter Notebook。内容从模板变量、少样本和思维链，一路讲到注入防护与效果评测。日常用 Codex 或 Claude Code 对话不必刷基础章节。写 Python 脚本调接口，要找 Jinja2 模板、自一致性投票或评测代码时，单挑一两篇看才划算。
 
 示例都调 OpenAI 接口（多数配 LangChain），亲手跑要自备密钥。评测章节依赖 `sentence-transformers` 和 PyTorch，整套环境装起来偏重。另外 README 引言提了思维树，但实际目录里并没有单独这一篇。入门先在 GitHub 读代码和输出，真要复现再按单篇装依赖。
 
