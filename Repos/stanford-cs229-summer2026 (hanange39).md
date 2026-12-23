@@ -97,6 +97,7 @@ updated: 2026-12-23
 - [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]]：搭配，取其 278 页官方春季讲义。
 - [[Book-Mathematical-Foundation-of-Reinforcement-Learning (MathFoundationRL)|Book-Mathematical-Foundation-of-Reinforcement-Learning]]：互补，强化学习推导看那本教材。
 - [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：互补，量化收益、回测与组合指标看那份教程。
+- [[approachingalmost (abhishekkrthakur)|approachingalmost]]：进阶，这套作业练底层公式和 NumPy 实现，想转向 Kaggle 工程实战再看那本书。
 
 ## 资料入口
 

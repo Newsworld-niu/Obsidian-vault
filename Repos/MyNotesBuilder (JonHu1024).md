@@ -46,6 +46,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/JonHu1024/MyNotesBuilder)：遗留 Java 源码、输入样例与 `MyNotes(version 1.3).docx`
 
-README 没有给出单独官网。GitHub 上没有正式发布，在素材里没有看到项目级许可声明，复用代码前需要问作者。
+README 没有给出单独官网。GitHub 上没有正式发布，仓库里没有看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记

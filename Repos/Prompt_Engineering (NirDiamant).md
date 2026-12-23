@@ -47,6 +47,10 @@ updated: 2026-12-23
 
 示例都调 OpenAI 接口（多数配 LangChain），亲手跑要自备密钥。评测章节依赖 `sentence-transformers` 和 PyTorch，整套环境装起来偏重。另外 README 引言提了思维树，但实际目录里并没有单独这一篇。入门先在 GitHub 读代码和输出，真要复现再按单篇装依赖。
 
+## 相关项目
+
+- [[ai-agents-for-beginners (microsoft)|ai-agents-for-beginners]]：进阶，写熟提示词模板和评测脚本后，想学工具调用、记忆与多智能体架构时接那 18 课。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/NirDiamant/Prompt_Engineering)：22 篇提示工程 Notebook、`llms.txt` 目录与依赖清单

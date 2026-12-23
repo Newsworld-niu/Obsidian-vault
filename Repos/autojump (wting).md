@@ -44,6 +44,10 @@ updated: 2026-12-23
 
 目录必须先访问过才能跳，也不支持横杠开头，bash 下覆盖 `PROMPT_COMMAND` 会失效。README 仍写兼容 Python 2.6，但源码脚本头实际已写死调用 `python3`。装完按仓库说明把初始化脚本写进终端配置就能用。
 
+## 相关项目
+
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：前置，2020 L02 讲义提到用它按访问频次跳转目录，补完命令行基础后可配进终端。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/wting/autojump)：源码、各系统安装与 shell 接入说明

@@ -44,6 +44,10 @@ updated: 2026-12-23
 
 模型至少要配一个，Gemini 免费版可用但有速率限制，本地也支持 Ollama。免费行情源容易遇限流或接口变动，长期跑时 README 建议另配 Tushare 这类令牌源。另据仓库文档，美股和 A 股 ETF 等不提供资金流数据。想零服务器试用，Fork 后先到 Actions 页启用工作流。再去 Settings 的 Secrets 填好模型、自选股和通知渠道，手动运行一次。每次运行会把报告和日志传成构建产物，公开 Fork 别人也能下载，介意就改本地跑。
 
+## 相关项目
+
+- [[TradingAgents (TauricResearch)|TradingAgents]]：替代，同为大模型股票分析，想在终端交互深挖美股财报换那边，定时推简报用本工具。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/ZhuLinsen/daily_stock_analysis)：源码、完整部署指南与市场支持边界文档

@@ -43,6 +43,11 @@ updated: 2026-12-23
 
 它只支持 `sh`、`bash`、`dash`、`ksh` 和 `busybox`，遇到 `zsh` 会报 `SC1071`。它只做静态分析，不管代码格式，也替代不了实跑验证。试手直接把脚本贴到官网，本地装完跑 `shellcheck 脚本名` 就行。
 
+## 相关项目
+
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，课程 2026 L01 直接推荐本工具，边做 Shell 练习边拿它扫脚本隐患。
+- [[the-art-of-command-line (jlevy)|the-art-of-command-line]]：搭配，那份单页笔记直接推荐本工具，先学好 Bash 写法再用它静态把关。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/koalaman/shellcheck)：源码、坏代码案例与各平台安装命令

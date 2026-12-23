@@ -88,7 +88,11 @@ Cboe 日线不含最近交易日，循环猛拉可能触发 403 封 IP。数据�
 
 ## 相关项目
 
-[[Kronos (shiyu-coder)|Kronos]]：两边均未提及对方，按格式推断可以搭配。表格默认把日期放在索引里，取出开高低收四列，再分别传入历史日期和要预测的日期，就能给 Kronos 试用。
+- [[Kronos (shiyu-coder)|Kronos]]：两边均未提及对方，按格式推断可以搭配。表格默认把日期放在索引里，取出开高低收四列，再分别传入历史日期和要预测的日期，就能给 Kronos 试用。
+- [[QUANTAXIS (yutiansut)|QUANTAXIS]]：替代，OpenBB 管美股和宏观取数，那边偏国内 A 股和期货，但当前版本问题多暂别用。
+- [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：前置，刚入门量化先跟它学收益指标和基础回测，做正式美股与因子研究再切 OpenBB。
+- [[TradingAgents (TauricResearch)|TradingAgents]]：搭配，写代码拉数据表做因子用 OpenBB，想在终端直接对话出美股研报时切过去。
+- [[awesome-quant (wilsonfreitas)|awesome-quant]]：搭配，目录收录了 OpenBB 等 700 多个量化库，要另找回测引擎或备选数据源去翻它。
 
 ## 资料入口
 

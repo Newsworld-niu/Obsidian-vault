@@ -45,6 +45,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/wpzzz/blocked-sites-in-south-korea)：两份域名清单与检测脚本源码
 
-README 没有给出官网或文档。GitHub 上没有正式发布，在素材里没有看到项目级许可声明，复用代码前需要问作者。
+README 没有给出官网或文档。GitHub 上没有正式发布，仓库里没有看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记

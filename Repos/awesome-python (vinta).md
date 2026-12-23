@@ -42,6 +42,10 @@ updated: 2026-12-23
 
 贡献规则写明每个子类最多只留 5 个项目，主要看 PyPI 下载量和维护活跃度。因此冷门或早期实验库不会被收入，README 顶部也带有赞助广告位。查库不必硬翻长文档，去配套网站按标签和下载量筛选更快。
 
+## 相关项目
+
+- [[awesome (sindresorhus)|awesome]]：搭配，本仓专收 Python 精选库，想跨语言找其他技术方向的专题清单时回这份总目录。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/vinta/awesome-python)：完整分类清单与入选淘汰标准

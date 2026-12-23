@@ -47,6 +47,10 @@ updated: 2026-12-23
 
 别把仓库克隆下来跑网站，里面只有一万多份简短的节点 Markdown 和同步脚本，没有网页前端。仓库授权也并非开源，直接去官网挑对应路线在线看就行。
 
+## 相关项目
+
+- [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：搭配，本仓只列技能节点清单不讲正文，查出工程或学科盲区后去那边挑公开课补齐。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/nilbuild/developer-roadmap)：各路线图节点文本源与同步脚本

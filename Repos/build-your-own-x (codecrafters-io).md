@@ -46,6 +46,12 @@ updated: 2026-12-23
 
 仓库里没有代码和讲义，全是指向外部博客和视频的链接。部分老文章已改链到网页存档，或停留在早期语言版本，深浅也很不统一。用的时候点开 README 选一个想拆解的部件，按熟悉的语言挑一篇仍在维护的教程开工就行。
 
+## 相关项目
+
+- [[project-based-learning (practical-tutorials)|project-based-learning]]：替代，本仓按系统部件归类，那边按编程语言归类且含网页和爬虫项目，按习惯二选一。
+- [[app-ideas (florinpop17)|app-ideas]]：搭配，本仓给分步造轮子教程，想脱离教程自己按需求文档从零实现时换那边。
+- [[free-programming-books (EbookFoundation)|free-programming-books]]：搭配，造轮子碰到原理盲区，去那边按语言或学科搜免费参考书补底子。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/codecrafters-io/build-your-own-x)：按技术主题和语言整理的全部教程目录

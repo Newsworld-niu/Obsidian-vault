@@ -43,10 +43,15 @@ updated: 2026-12-23
 
 你手头已有算法、概率和系统的在学主线，收藏里也有维护更勤的 cs-self-learning。这份旧表平时基本用不上，顶多想淘冷门名校课时来找线索。看中哪门课，记下学校和课号直接去官网搜最新学期，别照 README 里的旧网址学。
 
+## 相关项目
+
+- [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：替代，维护更勤的中英双语 CS 公开课指南，挑课优先看那边，这里只淘冷门旧课。
+- [[computer-science (ossu)|computer-science]]：替代，同样面向英文高校公开课，但按本科培养路线排好了先后顺序，比这份旧表好上手。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/prakhar1989/awesome-courses)：英文课程清单正文与投稿要求（README 没有给出官网或文档站）
 
-素材里没有看到项目级许可声明，复用前需要问作者，GitHub 上没有正式发布。
+仓库里没有看到项目级许可声明，复用前需要问作者，GitHub 上没有正式发布。
 
 ## 我的笔记

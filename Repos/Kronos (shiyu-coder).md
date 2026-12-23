@@ -85,6 +85,7 @@ Kronos 是专为金融 K 线预训练的开源基础模型，作者称语料来�
 
 - [[OpenBB (openbq-org)|OpenBB]]：搭配使用，两边均未提对方。OpenBB 拉美股日线后取四价列、补时间戳，可喂给 Kronos 试跑。
 - [[QUANTAXIS (yutiansut)|QUANTAXIS]]：定位互补，后者覆盖国内行情入库、回测与账户，但当前版本回测和记账问题较多，暂不建议拿来接 Kronos 信号。
+- [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：前置，想先补收益率、波动率和基础回测再看 Kronos 论文与回测脚本时，先读它。
 
 ## 资料入口
 

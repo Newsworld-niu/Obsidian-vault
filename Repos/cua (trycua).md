@@ -43,6 +43,10 @@ updated: 2026-12-23
 
 单独装 `Cua Driver` 免费，接入后助手能直接操控本机桌面和浏览器，默认不逐次确认。macOS 上要先授辅助功能和录屏权限。它也默认发遥测，设 `DO_NOT_TRACK=1` 或跑 `cua-driver telemetry disable` 可关。它的安装脚本会自动接入 Claude Code、Codex 和 Cursor，不想要就加 `--no-connect`。别用仓库的通用安装脚本，它默认装另一个要登录的组件。务必避开有漏洞的废弃包 `cuabot`，官方在 README 也主推收费的 Cua Cloud。模型费用与截图去向由所接助手决定。
 
+## 相关项目
+
+- [[CLI-Anything (HKUDS)|CLI-Anything]]：替代，本套件靠截屏和虚拟键鼠操控界面，目标软件能封装成命令行时换那边更稳。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/trycua/cua)：各组件源码、废弃包安全警告与分目录许可说明

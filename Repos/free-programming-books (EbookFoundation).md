@@ -46,6 +46,12 @@ updated: 2026-12-23
 
 坑在于仓库只放外链不托管原书，也不统一筛版本新旧。中文书单里就能看到已归档的旧网页和过时中文文档，英文学科列表也夹着很老的合集。平时不必从头逛目录，直接去搜索站按书名或作者查，点开前先看出版年份。
 
+## 相关项目
+
+- [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：搭配，它的「好书推荐」直接引用本仓，先去那边定公开课主线，来这里查免费参考书。
+- [[computer-science (ossu)|computer-science]]：搭配，按英文 CS 课表推进时，可来本仓按学科和语言检索免费开源参考教材。
+- [[build-your-own-x (codecrafters-io)|build-your-own-x]]：搭配，英文主题书单收录项，看完参考书想照分步教程手写底层部件时切过去。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/EbookFoundation/free-programming-books)：按语言和学科拆分的所有书单与资源索引

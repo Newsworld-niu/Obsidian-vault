@@ -99,6 +99,8 @@ npm run dev
 
 - [[obsidian-fr-learning-beta (JonHu1024)|obsidian-fr-learning-beta]]：搭配使用，把笔记里零散表达留在 Obsidian 练填空。
 - [[Easydict (tisfeng)|Easydict]]：搭配使用，在 macOS 其他软件划词查法语。
+- [[word-atlas (designfuchen)|word-atlas]]：直接来源，原项目是英语雅思背词网页，本仓沿用其界面结构、插画和音效改为法语体系。
+- [[goldendict-ng (xiaoyifang)|goldendict-ng]]：搭配，跨平台离线多词典查询工具，侧重并排核对本地词库，不做间隔复习与刷题。
 
 ## 资料入口
 

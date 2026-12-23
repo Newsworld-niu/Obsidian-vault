@@ -83,6 +83,7 @@ updated: 2026-12-23
 
 - [[mots-b2 (Newsworld-niu)|mots-b2]]：更完整的独立法语学习站点，通用背词与听写优先用它。
 - [[obsidian-git (Vinzent03)|obsidian-git]]：当前库的同步插件，启用本插件前须先忽略 `data.json` 防密钥进 Git，同时保留 `data/` 同步进度。
+- [[Easydict (tisfeng)|Easydict]]：搭配，在 macOS 读法语资料时先用它划词查义，需要巩固的词句再写进本插件练填空。
 
 ## 资料入口
 
@@ -90,6 +91,6 @@ updated: 2026-12-23
 - [开发文档 Dev.md](https://github.com/JonHu1024/obsidian-fr-learning-beta/blob/main/Dev.md)：架构、数据流与安装文件清单
 - [格式说明 README.md](https://github.com/JonHu1024/obsidian-fr-learning-beta/blob/main/README.md)：卡片语法、分组与挖空规则
 
-README 没有给出官网或在线文档。在素材里没有看到项目级许可声明，复用代码前需要问作者；`Materials/` 六部文本未附授权说明，使用或分发前需自行核实版权。GitHub 上没有正式发布，`manifest.json` 标为 `0.2.0`，核对提交 `def843b`。
+README 没有给出官网或在线文档。仓库里没有看到项目级许可声明，复用代码前需要问作者；`Materials/` 六部文本未附授权说明，使用或分发前需自行核实版权。GitHub 上没有正式发布，`manifest.json` 标为 `0.2.0`，核对提交 `def843b`。
 
 ## 我的笔记

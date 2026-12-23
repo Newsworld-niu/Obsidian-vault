@@ -44,6 +44,10 @@ Mac 空间告急、想清构建缓存或卸掉软件残留时，一条 `mo` 命�
 
 本仓库命令行免费开源，但官网的 Mole for Mac 是作者另出的闭源桌面产品。卸载与磁盘分析删文件默认进废纸篓，而 `clean`、`purge` 和 `installer` 永久删除。`mo clean` 会默认清空废纸篓，且开跑前不列清单逐项确认，只问要不要清系统缓存。动手前务必先跑 `mo clean --dry-run` 预览。想留废纸篓，先跑 `mo clean --whitelist`，勾上 Trash 按回车保存。不要套 `sudo` 运行，它按需提权，下载也要避开仿冒站。Mac 跑 `brew install mole` 就能装好开始用。
 
+## 相关项目
+
+- [[bleachbit (bleachbit)|bleachbit]]：替代，同为开源清理工具，本工具主打 macOS，清理 Windows 或 Linux 换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/tw93/Mole)：CLI 源码、安全边界说明、Windows/Linux 分支及各子命令文档

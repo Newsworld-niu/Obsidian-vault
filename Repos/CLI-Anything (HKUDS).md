@@ -46,6 +46,11 @@ updated: 2026-12-23
 
 多数脚本装在用户目录，OpenCode 可选项目级。源码不装钩子，但 Qodercli 的安装脚本会改全局 `~/.qoder.json`。README 没提 `cli-hub` 默认向 PostHog 发统计并查父进程。关闭须设 `CLI_HUB_NO_ANALYTICS=1`。起步先装 Python 3.10+ 与原软件。装完 `cli-anything-hub` 后，用 `cli-hub install` 装具体工具。目录里没有的软件，再在助手里装生成器插件。想让助手自己找工具，另装 `cli-hub-meta-skill`。
 
+## 相关项目
+
+- [[DeepTutor (HKUDS)|DeepTutor]]：搭配，同实验室出品，DeepTutor 可在执行沙盒里直接挂载本工具封装的软件命令行。
+- [[cua (trycua)|cua]]：替代，那套靠截屏和虚拟键鼠操控图形界面，能封装成命令行时用本工具更稳，否则换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/HKUDS/CLI-Anything)：生成器插件、各软件命令行源码与技能目录

@@ -89,6 +89,7 @@ updated: 2026-12-23
 
 - [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，其 2026 L04 的 `gdb`、AddressSanitizer 与 L05 的 `.gitignore` 可用于查内存错和规范提交。
 - [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：互补，它在「编程入门」下收有 Stanford CS106L 等 C++ 课，适合后续衔接。
+- [[gitignore (github)|gitignore]]：搭配，可取其中 C++ 和系统模板清理编译产物，注意模板会忽略 `Makefile`。
 
 ## 资料入口
 

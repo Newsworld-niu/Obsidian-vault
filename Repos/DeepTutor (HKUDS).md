@@ -47,6 +47,12 @@ updated: 2026-12-23
 
 直接 `pip install deeptutor` 只装核心与命令行。完整网页端要装 `deeptutor[full]`，依赖 Python 3.11–3.14 和 Node.js。聊天要配一个模型。Obsidian 笔记库可以直接挂接；要给教材或笔记建索引做检索，还得另配向量模型。用在线服务要密钥或账号，本地模型可以不填密钥。试用可先下 Release 桌面包或跑 Docker，启动后先配聊天模型，要建索引再配向量模型。
 
+## 相关项目
+
+- [[open-notebook (lfnovo)|open-notebook]]：替代，同为开源资料问答平台，那边偏摘要和播客，本工具多出题与学习规划。
+- [[agent_skills (janestreet)|agent_skills]]：替代，只想要轻量苏格拉底闭卷追问而不另搭整套平台时，直接用这份纯提示词技能更省心。
+- [[CLI-Anything (HKUDS)|CLI-Anything]]：搭配，README 支持在沙盒里挂载其封装的软件命令行，需要调外部工具时配它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/HKUDS/DeepTutor)：源码、模块说明、CLI 技能文档与桌面安装包发布页

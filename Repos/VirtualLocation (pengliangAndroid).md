@@ -43,6 +43,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/pengliangAndroid/VirtualLocation)：源码与项目说明
 
-GitHub 上没有正式发布。素材里没有看到项目级许可声明，复用代码前需问作者；README 第 13 行另写明，所用 VirtualApp 框架受授权限制，框架代码仅供个人研究。
+GitHub 上没有正式发布。仓库里没有看到项目级许可声明，复用代码前需问作者；README 第 13 行另写明，所用 VirtualApp 框架受授权限制，框架代码仅供个人研究。
 
 ## 我的笔记

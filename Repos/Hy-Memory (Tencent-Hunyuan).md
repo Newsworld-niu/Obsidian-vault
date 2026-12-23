@@ -45,6 +45,11 @@ updated: 2026-12-23
 
 数据默认落本机，不采屏幕和剪贴板，但抽记忆时会把授权内容发往所配大模型与嵌入接口。README 安装命令仍写 2.0.4，源码已是 2.0.17，且 MemHub 不支持 Windows。需 Python 3.9 以上，用 `pip` 装好后配齐对话与嵌入接口即可调用。
 
+## 相关项目
+
+- [[hermes-agent (NousResearch)|hermes-agent]]：搭配，本仓自带 Hermes 原生记忆插件，可直接给它接外部长期记忆服务。
+- [[openclaw (openclaw)|openclaw]]：搭配，本仓自带 OpenClaw 记忆插件，可把跨会话检索与归档能力接进它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Tencent-Hunyuan/Hy-Memory)：Python SDK 源码、MemHub 与论文链接

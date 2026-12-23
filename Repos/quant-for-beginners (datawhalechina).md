@@ -94,6 +94,8 @@ updated: 2026-12-23
 - [[OpenBB (openbq-org)|OpenBB]]：进阶取数工具，做正式美股或因子研究可切过去。
 - [[QUANTAXIS (yutiansut)|QUANTAXIS]]：更重的国内量化框架，覆盖行情入库、回测与账户，但当前版本问题较多，暂不建议直接用。
 - [[Kronos (shiyu-coder)|Kronos]]：预训练 K 线模型，学完回测基础再看深度模型怎么评信号。
+- [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：替代，同为量化入门，那边是英文美股策略卡片和回测陷阱清单，适合补策略思路。
+- [[awesome-quant (wilsonfreitas)|awesome-quant]]：进阶，学完基础指标后，想按语言和场景挑正式回测框架或数据源时去翻这份目录。
 
 ## 资料入口
 

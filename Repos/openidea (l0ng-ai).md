@@ -44,6 +44,10 @@ updated: 2026-12-23
 
 README 强调 Rust 原生核心，源码实际是 Tauri 2 前端配 Rust 后端。它内置自动更新检查，中文系统默认走 CNB 镜像，README 也挂了算力赞助广告。版本还在 0.1，插件接口仍是预览版，分析深度也弱于 IDEA。试用可去 Releases 下载，macOS 支持 Homebrew。
 
+## 相关项目
+
+- [[rscode (rokartur)|rscode]]：替代，同为轻量开源编辑器，习惯 IDEA 键位用本工具，想沿用 VS Code 扩展换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/l0ng-ai/openidea)：源码、基准测试脚本与三端安装包

@@ -45,6 +45,12 @@ updated: 2026-12-23
 
 命令默认直接在本机执行，而且不逐条询问，配套客户端还能调用相机和屏幕。上手先把 `tools.exec.mode` 改成 `ask` 或 `auto`，接多人或公网前另配沙盒。对话发往所配模型与聊天平台。每日更新检查默认开启，会向基金会报送版本、平台和大致位置。`DO_NOT_TRACK=1` 关不掉，须设 `update.checkOnStart: false`。上手跑官网安装脚本，会自动进引导向导配模型。
 
+## 相关项目
+
+- [[pi (earendil-works)|pi]]：直接来源，本仓部分底层代码改自 Pi，只想用极简编程终端或自写扩展时直接看上游。
+- [[openclaw101 (mengjian-github)|openclaw101]]：搭配，社区维护的中文导航与 7 天上手教程站，查部署与聊天平台接入案例时翻它。
+- [[hermes-agent (NousResearch)|hermes-agent]]：替代，同为接聊天软件的个人智能体，那边主打跨会话记忆与沉淀技能，支持导入本工具配置。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/openclaw/openclaw)：网关源码、安全策略与各平台客户端

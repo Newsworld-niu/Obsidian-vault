@@ -88,6 +88,7 @@ Matt Pocock 公开的个人工程技能集，仓库共 39 项，插件版正式�
 - [[obsidian-skills (obsidianmd)|obsidian-skills]] 与 [[agent_skills (janestreet)|agent_skills]]：同为技能包但领域正交（分别是 Obsidian 语法与苏格拉底导师），搭配使用不会抢触发。
 - [[claude-code-best-practice (shanraisshan)|claude-code-best-practice]]：在其工作流与技能集榜单中重点收录了本仓，可对照看用法定位。
 - [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：搭配，跨多个编程助手管理已安装的本地技能副本。
+- [[agentic-awesome-skills (sickn33)|agentic-awesome-skills]]：衍生收录，那份技能大库收入了本仓 17 项技能，单用这套流程直接从本仓装免版本滞后。
 
 ## 资料入口
 

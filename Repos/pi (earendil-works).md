@@ -45,6 +45,12 @@ Pi 既是极简终端编程助手，也是 TypeScript 智能体套件，OpenClaw
 
 它没有内置权限隔离，读写文件和执行 Shell 前都不逐条询问，高风险任务应放进容器。对话发往所配模型方，运行时会从 `pi.dev` 同步模型目录，也可改配本地模型。需 Node 22.19+，跑官网脚本装完在项目目录启动 `pi`，再用 `/login` 绑定密钥或订阅。
 
+## 相关项目
+
+- [[openclaw (openclaw)|openclaw]]：衍生项目，OpenClaw 部分代码改自本仓，想要常驻网关并接二十多款聊天软件时选那边。
+- [[magpie (yetone)|magpie]]：搭配，magpie 原生适配本工具及扩展，想把多订阅和密钥聚合到本地网关调用时可配它。
+- [[deepseek-harness (deepseek-ai)|deepseek-harness]]：替代，同为可扩展智能体外壳，本工具偏极简终端套件，要自带网页界面和桌面操控看那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/earendil-works/pi)：各子包源码、隔离文档与扩展开发说明

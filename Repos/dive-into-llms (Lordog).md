@@ -99,6 +99,6 @@ updated: 2026-12-23
 - [昇腾《大模型开发全流程》学习专区](https://www.hiascend.com/edu/growth/lm-development#classification-floor-1)：README 给的国产化公益延伸课
 - [主讲教师张倬胜主页](https://bcmi.sjtu.edu.cn/home/zhangzs/)：作者主页
 
-在素材里没有看到项目级许可声明，复用代码前需要问作者。最新正式发布为 2025-06-12 的 `v1`，核对提交 `f84c042`。
+仓库里没有看到项目级许可声明，复用代码前需要问作者。最新正式发布为 2025-06-12 的 `v1`，核对提交 `f84c042`。
 
 ## 我的笔记

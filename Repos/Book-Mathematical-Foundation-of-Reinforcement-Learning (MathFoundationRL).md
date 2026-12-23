@@ -85,6 +85,14 @@ updated: 2026-12-23
 - [[Stat110-06-Ch11-马尔可夫链与可逆性]]：2.6 节算吸收链期望步数的方程，就是固定策略、每步奖励 1、不打折扣且吸收态值为 0 时的贝尔曼方程。
 - [[MIT6006-04-Week09-动态规划上中与SRTBOT]]：2.1 节要求依赖无环；本书第四章的值迭代和策略迭代也叫动态规划，但机器人能走回原格，排不出先后顺序，只能解方程或反复迭代。
 
+## 相关项目
+
+- [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]]：搭配，那份是通用机器学习讲义，强化学习只占末尾三章，要系统补证明时接本书。
+- [[stanford-cs229-summer2026 (hanange39)|stanford-cs229-summer2026]]：搭配，配上面那份 CS229 讲义刷通用机器学习习题，本书专攻强化学习数学推导。
+- [[dive-into-llms (Lordog)|dive-into-llms]]：进阶，本书只讲原理不给 PPO 代码，看完策略梯度去那边第 11 章练 `trl` 实操。
+- [[CV (AccumulateMore)|CV]]：搭配，本书专攻强化学习数学推导，想补深度学习网络结构与 PyTorch 写法看那边。
+- [[awesome-math (rossant)|awesome-math]]：前置，本书大量用矩阵方程而笔记库缺独立线代课，卡壳时去那份目录查开源线代讲义。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：PDF、勘误、幻灯片与代码
@@ -93,6 +101,6 @@ updated: 2026-12-23
 - [YouTube 英文课](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：54 个视频，1 导览加 10 讲
 - [作者主页](https://shiyuzhao.westlake.edu.cn)：课题组主页
 
-GitHub 上没有正式发布。在素材与仓库文件里均未看到项目级许可声明，复用代码前需要问作者。
+GitHub 上没有正式发布。仓库里没有看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记

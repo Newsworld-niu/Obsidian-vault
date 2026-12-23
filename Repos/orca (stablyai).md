@@ -44,6 +44,12 @@ updated: 2026-12-23
 
 从 Orca 启动的 Claude Code 和 Codex 默认免确认，先在 Settings → Agents 把权限改成 `Manual`。它默认会往助手配置里写状态钩子，可用 `orca agent hooks off` 关闭。在 macOS 和 Linux 上还会空闲自动升级 Claude Code，也可在设置里关。它不自带模型额度，代码发往所选模型商。机器人联动经官方 Orca Cloud，手机可走中继也可局域网直连。打包版默认向 PostHog 发遥测，设 `DO_NOT_TRACK=1` 可关。上手须先装好并登录终端助手，再去官网下包（Homebrew 写 `stablyai/orca/orca`）。
 
+## 相关项目
+
+- [[openrig (mvschwarz)|openrig]]：替代，两者都编排多线编程助手，本工具用桌面管独立工作树，那边靠 tmux 跑常驻团队。
+- [[LoopForge (Tencent)|LoopForge]]：替代，个人本机并行改代码用本工具，团队要 Docker 自托管审批和脚本流水线时换那边。
+- [[magpie (yetone)|magpie]]：搭配，本工具不自带模型额度，想把多家密钥或订阅聚成本地网关统一转发时可配它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/stablyai/orca)：源码、桌面与移动端发布包及安全隐私文档

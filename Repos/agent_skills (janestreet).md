@@ -79,6 +79,12 @@ Jane Street 从内部导出的轻量纯提示词技能包，目前只有 `socrat
 - [[Stat 110 指示变量、协方差与概率方法错题反思]]：「图 5 · 第 1 题：110 人的不同生日数」记录了把 $E(N_j)=\frac{110}{365}$ 误作概率、忽略天与天负协方差两处错因，正好配本技能「追问暴露矛盾 + 极端值反例」的闭卷复测方式。
 - [[Style Guide]]：「Review Properties」规定错题 `mastery` 按整篇评 1–5 分，本技能按子技能评 0–5 级（0 为未听说、4 为独立完成）；别把技能分数直接抄进 `mastery`，仍按闭卷重做结果更新。
 
+## 相关项目
+
+- [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：搭配，可把本技能纳入本机技能库，跨多个编程助手按需开关和同步。
+- [[DeepTutor (HKUDS)|DeepTutor]]：替代，本技能是轻量纯提示词导师，想给整本 PDF 或笔记库建检索索引并出题时换那套平台。
+- [[obsidian-skills (obsidianmd)|obsidian-skills]]：搭配，同为技能包，本技能管闭卷追问，那边管按官方格式把复盘写回 Obsidian。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/janestreet/agent_skills)：技能目录、安装与贡献说明

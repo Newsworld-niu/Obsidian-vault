@@ -46,6 +46,11 @@ OpenRig 架在 Claude Code 和 Codex 之上，用本地守护进程把它们编�
 
 它会改写 `~/.tmux.conf`、`~/.claude.json` 和 `~/.codex/config.toml` 且不保证回滚，首次使用前先备份。启动团队还会改项目里的 `AGENTS.md` 或 `CLAUDE.md`。内置 kernel 角色默认权限可越出项目目录，内容走原账号外发，本地看板默认不设登录。起步需 Node 22/24 和 tmux，自带 `starter` 团队要求 Claude Code 与 Codex 都已登录。装 `@openrig/cli`，跑 `rig setup`，再到项目目录跑 `rig up starter --cwd .`。
 
+## 相关项目
+
+- [[orca (stablyai)|orca]]：替代，个人只想用桌面界面并行开几个独立工作树会话，选那边比搭常驻 tmux 团队更轻。
+- [[LoopForge (Tencent)|LoopForge]]：替代，同为多助手编排，本工具跑在本机终端，团队需要 Docker 自托管和审批流时换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/mvschwarz/openrig)：源码、权限说明与团队模板

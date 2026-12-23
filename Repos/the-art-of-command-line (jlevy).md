@@ -46,6 +46,12 @@ updated: 2026-12-23
 
 正文默认基于 Linux 和 Bash，macOS 的 BSD 差异单独列在文末。仓库最后推送停在 2024 年 6 月，夹杂少量旧写法，中文译本也略滞后于英文。直接从首页或中文版前两节读起即可。
 
+## 相关项目
+
+- [[shellcheck (koalaman)|shellcheck]]：搭配，README 直接推荐，写完单行或 Bash 脚本后拿它静态排查引号与拆参隐患。
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：前置，零散技巧不够系统时，先看它的 Shell 与命令行环境两讲搭起框架再读本页。
+- [[tldr (tldr-pages)|tldr]]：搭配，本页通读补命令行思维，日常临时忘某个命令的常用参数时直接用 `tldr` 速查。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/jlevy/the-art-of-command-line)：英文原文与多语言译本（含 `README-zh.md`）

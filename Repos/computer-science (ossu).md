@@ -47,6 +47,12 @@ updated: 2026-12-23
 
 要留意 README 仍写课程几乎全免费，也挂着不少 Coursera 链接。但 `FAQ.md` 已注明，Coursera 在 2025 年 7 月取消了多数课程的免费旁听，这些条目目前没法免费学。借用时直接跳过 Coursera 项，优先看带免费替代的课和 `extras/` 补充书单。
 
+## 相关项目
+
+- [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：替代，中文公开课指南，按单课评难度和学时，不想照完整课表从头跟时看那边。
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，课表 CS Tools 环节直接要求本课，用中文站补 Shell、Git 与调试。
+- [[free-programming-books (EbookFoundation)|free-programming-books]]：搭配，跟课表推进时想合法免费找教材，或替换失效课程资料，来这里按学科搜。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/ossu/computer-science)：完整课表、`coursepages/` 单课指南、`FAQ.md` 与补充书单

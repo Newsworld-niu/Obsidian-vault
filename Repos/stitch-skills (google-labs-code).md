@@ -45,6 +45,11 @@ updated: 2026-12-23
 
 用 `npx skills` 可选全局或项目生效，`npx plugins` 默认装在用户范围。源码不含钩子，也不会自动改全局设置。但使用时会把提示词和上传的网页素材发给 Google Stitch 远端服务。上手需先备好 Node.js，去 Stitch 申请密钥并手动写进助手 MCP 配置，再装插件包。
 
+## 相关项目
+
+- [[awesome-design-md (VoltAgent)|awesome-design-md]]：搭配，那 134 份品牌规范按 Stitch 格式编写，放进项目可配本技能定界面风格。
+- [[hallmark (Nutlope)|hallmark]]：替代，同样帮助手生成网页，那边用本地 50 套主题出页，不用申请 Stitch 密钥。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/google-labs-code/stitch-skills)：三组插件清单、各助手 MCP 配置与安装命令

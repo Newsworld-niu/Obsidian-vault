@@ -98,6 +98,8 @@ python3 s16_workflow_runtime/code.py resume
 
 - [[claude-code-best-practice (shanraisshan)|claude-code-best-practice]]：搭配，那边查 Claude Code 的用法与配置项，本仓看这些机制的 Python 实现。
 - [[skills (mattpocock)|skills]] 与 [[agent-skills (addyosmani)|agent-skills]]：读完 `s07` 技能目录与按需加载后再看这两套真实技能包，更容易判断触发开销。
+- [[ai-agents-for-beginners (microsoft)|ai-agents-for-beginners]]：前置，那 18 课先搭智能体通用概念，本仓再用 17 个 Python 脚本拆解外壳。
+- [[openclaw (openclaw)|openclaw]]：进阶，README 以它为例说明常驻心跳和多渠道网关如何扩展同一套智能体循环。
 
 ## 资料入口
 

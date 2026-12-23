@@ -44,10 +44,14 @@ updated: 2026-12-23
 
 令牌只做 base64 编码，没有加密。存在 `.obsidian/plugins/easy-gitless-sync/data.json`。本库会用 Git 提交插件配置，装前须先把这个文件加进 `.gitignore`。`repo` 权限覆盖名下全部私有库，令牌要设有效期。起步先在 GitHub 新建私有仓库。把发布页的 `main.js` 和 `manifest.json` 放进上面那个文件夹。重启并在设置里启用插件，再填 `用户名/仓库名` 与令牌。
 
+## 相关项目
+
+- [[obsidian-git (Vinzent03)|obsidian-git]]：替代，电脑端优先用它，直接调系统 Git 并带历史视图和冲突高亮，移动端再看本插件。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/JonHu1024/obsidian-easy-gitless-sync)：源码、发布页 `main.js`/`manifest.json` 与同步模式说明
 
-README 没有给出单独官网。最近正式发布为 v1.3.1（`v1.3.1-beta`，2026-11-02）。在素材里没有看到项目级许可声明，复用代码前需要问作者。
+README 没有给出单独官网。最近正式发布为 v1.3.1（`v1.3.1-beta`，2026-11-02）。仓库里没有看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记

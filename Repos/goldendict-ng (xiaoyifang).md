@@ -44,6 +44,11 @@ updated: 2026-12-23
 
 软件只做查词壳子，不自带任何离线词典，词库和词形库都得自己准备。安装文档写明，官方预编译的 macOS 安装包要求 macOS 14.4 及以上。按文档站装好后，在设置里添加本地词典目录就能开查。
 
+## 相关项目
+
+- [[Easydict (tisfeng)|Easydict]]：替代，仅支持 macOS，主打划词、截图 OCR 与机翻；跨平台挂大离线词库用本工具。
+- [[mots-b2 (Newsworld-niu)|mots-b2]]：搭配，本工具只管离线查词，查到的法语生词若要做 FSRS 间隔复习和听写练习可交给它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/xiaoyifang/goldendict-ng)：源码、发布包与问题追踪

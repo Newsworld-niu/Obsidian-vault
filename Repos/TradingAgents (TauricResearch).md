@@ -87,6 +87,7 @@ OpenBB 适合把公开数据取成 Python 表格自己写回归和因子，Tradi
 - [[OpenBB (openbq-org)|OpenBB]]：互补，写代码取表做因子用 OpenBB，终端对话出研报用它。
 - [[claude-trading-skills (tradermonty)|claude-trading-skills]]：同类替代，后者是助手技能包，前者自带本地计算与出处编号。
 - [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：后者偏教程与模拟交易，TradingAgents 只做研究分析。
+- [[daily_stock_analysis (ZhuLinsen)|daily_stock_analysis]]：替代，同为大模型股票分析，那边侧重工作日定时推自选股简报，终端深挖财报用本工具。
 
 ## 资料入口
 

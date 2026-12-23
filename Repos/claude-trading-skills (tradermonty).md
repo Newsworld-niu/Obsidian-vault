@@ -81,6 +81,7 @@ updated: 2026-12-23
 - [[OpenBB (openbq-org)|OpenBB]]：互补，OpenBB 负责拉数据表，本套件把关回测和风控。
 - [[TradingAgents (TauricResearch)|TradingAgents]]：替代，后者是独立研报终端，本套件装进已有助手按需用。
 - [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：后者偏入门和小脚本，本套件偏回测审计与规范。
+- [[hermes-agent (NousResearch)|hermes-agent]]：搭配，README 提供配套的 Hermes 交易研究包，想脱离编码助手跑研究流程可配它。
 
 ## 资料入口
 

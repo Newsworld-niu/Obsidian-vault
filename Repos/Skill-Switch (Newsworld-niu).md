@@ -92,6 +92,7 @@ pnpm tauri dev
 - [[agent_skills (janestreet)|agent_skills]]：苏格拉底教学技能，可纳入本机库按需开关。
 - [[skills (mattpocock)|skills]]：工程工作流技能集，可按项目级别挂载。
 - [[agent-skills (addyosmani)|agent-skills]]：工程规范与审查技能集，可作仓库源接入。
+- [[magpie (yetone)|magpie]]：搭配，magpie 资源库同样会改写各助手的技能和 MCP，混用时避免两边改同一配置。
 
 ## 资料入口
 

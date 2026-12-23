@@ -43,6 +43,10 @@ updated: 2026-12-23
 
 作者主动砍掉了内置 AI、微软账号同步和遥测，也不做 SSH 与容器远程开发。目前仍有 23 个模块留有兼容缺口，Linux 下的 Webview 依赖 X11。macOS 和 Windows 安装版默认自动更新。起步可去官网或 Releases 下载，macOS 也能用 Homebrew 安装。
 
+## 相关项目
+
+- [[openidea (l0ng-ai)|openidea]]：替代，同为轻量开源编辑器，复用 VS Code 扩展用本工具，习惯 IDEA 键位换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/rokartur/rscode)：源码、兼容进度账本与各平台安装命令

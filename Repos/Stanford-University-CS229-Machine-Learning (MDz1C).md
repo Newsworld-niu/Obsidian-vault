@@ -94,6 +94,7 @@ updated: 2026-12-23
 - [[Book-Mathematical-Foundation-of-Reinforcement-Learning (MathFoundationRL)|Book-Mathematical-Foundation-of-Reinforcement-Learning]]：互补，强化学习完整证明看那边。
 - [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：互补，量化指标与回测入门看那份教程。
 - [[dive-into-llms (Lordog)|dive-into-llms]]：进阶，讲义第五编看完接那边的微调与安全实践。
+- [[approachingalmost (abhishekkrthakur)|approachingalmost]]：进阶，本讲义打机器学习理论基础，学完想练 Kaggle 表格与竞赛工程套路看那本书。
 
 ## 资料入口
 
@@ -103,6 +104,6 @@ updated: 2026-12-23
 - [斯坦福 CS229 课程主页](https://cs229.stanford.edu/)：官方主页
 - [2025 夏季作业上游](https://github.com/flawnn/CS229/tree/main)：题面来源
 
-GitHub 上没有正式发布；在素材里没有看到项目级许可声明，复用代码前需要问作者，核对提交 `5316cf6`。
+GitHub 上没有正式发布；仓库里没有看到项目级许可声明，复用代码前需要问作者，核对提交 `5316cf6`。
 
 ## 我的笔记

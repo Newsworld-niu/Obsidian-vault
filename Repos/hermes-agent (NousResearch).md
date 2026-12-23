@@ -45,6 +45,12 @@ Nous Research 做的现成个人智能体，覆盖终端、桌面、手机和 Te
 
 默认终端后端直接在本机跑命令和读写文件，安全文档明言只有换用容器或远程沙盒才算隔离。危险命令默认交辅助模型判断，低风险直接放行、拿不准才问你。要自己确认，须把 `approvals.mode` 设为 `manual`。对话发往所配模型与消息平台，官方同时推广付费订阅 Nous Portal，也能自带密钥。跑官方脚本装完后执行 `hermes setup` 配模型即可对话，接聊天软件另配网关。
 
+## 相关项目
+
+- [[openclaw (openclaw)|openclaw]]：替代，同为接聊天软件的个人智能体，本工具支持导入其配置；要非营利基金会版选那边。
+- [[Hy-Memory (Tencent-Hunyuan)|Hy-Memory]]：搭配，那边自带 Hermes 原生记忆插件，想把长期记忆外挂成独立服务时配它。
+- [[claude-trading-skills (tradermonty)|claude-trading-skills]]：搭配，那套金融技能库提供配套的 Hermes 研究配置包，做量化研究流程时可接入。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/NousResearch/hermes-agent)：源码、安装脚本与安全说明

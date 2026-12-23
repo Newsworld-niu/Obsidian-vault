@@ -43,6 +43,10 @@ GitHub 建库下拉菜单里的忽略规则，就来自这份官方维护的模�
 
 单个语言模板往往不够用，通常要把 Global 里的系统规则拼进去，或者单独设成全局忽略。照抄前最好先看一遍，像 `C++.gitignore` 连 `Makefile` 都会忽略，手写脚本容易踩坑。用的时候进仓库按目录挑文件拼进项目根目录就行。
 
+## 相关项目
+
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，先看其 L05 讲义理清 Git 追踪与忽略机制，再从本仓挑语言和系统模板拼接。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/github/gitignore)：根目录、`Global` 与 `community` 三类模板

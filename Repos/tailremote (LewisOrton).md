@@ -43,6 +43,10 @@ updated: 2026-12-23
 
 默认走 Tailscale 点对点加密，宿主机只监听 `127.0.0.1`。使用前需自备账号并开 HTTPS 证书。访问权限直接交给 tailnet 控制，不再弹窗确认。局域网模式会监听 `0.0.0.0` 且信令走明文 HTTP，只宜在受信任内网用。它会定期连 `updates.tailremote.com` 查更新。Mac 端要授录屏和辅助功能权限。装好 DMG 并配完证书后，在同 tailnet 设备上打开浏览器。访问 `https://<机器名>.ts.net:7443` 即可连。
 
+## 相关项目
+
+- [[TwinDesk (InukaAsith)|TwinDesk]]：替代，出门经 Tailscale 用浏览器远控用本工具，局域网多设备共享键鼠和剪贴板换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/LewisOrton/tailremote)：源码、各平台安装包与安全说明

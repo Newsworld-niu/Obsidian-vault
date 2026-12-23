@@ -42,6 +42,10 @@ updated: 2026-12-23
 
 软件免费无收费版，默认开启在线查更新（可关闭）。删除直接移除文件而不进回收站，勾上浏览器 Cookie 或密码会退登录并丢已存密码。清用户目录免提权，清系统缓存才要 root。Linux 装好后先点预览核对再删。命令行先用 `bleachbit --list-cleaners` 查清理项。再跑 `bleachbit --preview system.cache` 预览，确认后删。
 
+## 相关项目
+
+- [[Mole (tw93)|Mole]]：替代，同为开源清理工具，本工具主打 Windows 和 Linux，Mac 清理优先看那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/bleachbit/bleachbit)：源码、清理规则定义与源码运行方式

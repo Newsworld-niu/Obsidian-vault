@@ -86,6 +86,8 @@ updated: 2026-12-23
 - [[learn-claude-code (shareAI-lab)|learn-claude-code]]：搭配，本仓讲 Claude Code 的配置与用法，后者用 Python 从零实现同类代理外壳。
 - [[skills (mattpocock)|skills]] 与 [[agent-skills (addyosmani)|agent-skills]]：本仓对比表收录的两套工程技能包，需要直接装流程技能时切过去。
 - [[CodexBar (steipete)|CodexBar]]：搭配，本仓讲额度与重置机制，日常在 macOS 菜单栏看余量用它。
+- [[vibe-coding-cn (2025Emma)|vibe-coding-cn]]：替代，那边是中文结对编程旧指南（停在 2025 年底），查新配置与机制看本仓。
+- [[impeccable (pbakaus)|impeccable]]：搭配，本仓对比表收录的界面设计评审技能包，需要给网页做逐块设计打磨时切过去。
 
 ## 资料入口
 

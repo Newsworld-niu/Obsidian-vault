@@ -82,6 +82,7 @@ updated: 2026-12-23
 ## 相关项目
 
 - [[obsidian-skills (obsidianmd)|obsidian-skills]]：搭配使用，本插件管笔记版本与同步，官方技能包管让 AI 助手按 Obsidian 规则读写笔记和视图。
+- [[obsidian-easy-gitless-sync (JonHu1024)|obsidian-easy-gitless-sync]]：替代，免本机 Git、靠令牌手动同步并支持移动端，但无自动同步且未上架官方商店。
 
 ## 资料入口
 

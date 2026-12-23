@@ -46,6 +46,11 @@ updated: 2026-12-23
 
 主线示例已转向微软 Agent Framework 与 Foundry，需 Azure 订阅并把数据发往云端。GitHub Models 已于 2026 年 7 月退役，部分示例支持 MiniMax 或第 17 课的本地模型。仓库因 50 多种翻译约 3 GB，建议在线读讲义，跑示例需 Python 3.12+ 并按 README 稀疏检出。
 
+## 相关项目
+
+- [[learn-claude-code (shareAI-lab)|learn-claude-code]]：进阶，看完概念后，想脱离云框架用纯 Python 从零写出代理外壳时接它。
+- [[Prompt_Engineering (NirDiamant)|Prompt_Engineering]]：前置，搭智能体前想单练提示词模板、防注入与效果评测代码，先翻那 22 份 Notebook。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/microsoft/ai-agents-for-beginners)：18 课讲义、Notebook 代码、`STUDY_GUIDE.md` 与环境配置说明

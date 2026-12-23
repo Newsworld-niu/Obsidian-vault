@@ -42,6 +42,10 @@ DesktopRenamer 免费开源，能在 macOS 13 及以上的菜单栏里给桌面�
 
 它免关 SIP，但作者无苹果开发者账号，发布包未经公证，首次须手动放行。源码显示核心功能同时要辅助功能和屏幕录制权限。它用 Sparkle 更新，是否自动检查可在设置里开关。可用 `brew install --cask gitmichaelqiu/tap/desktoprenamer` 安装。也可从 Releases 下包，首次须在隐私设置放行并授完两项权限。
 
+## 相关项目
+
+- [[Renamer (Newsworld-niu)|Renamer]]：替代，同为 macOS 桌面命名工具，那边只支持 Apple 芯片与 14+，无断屏恢复。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/gitmichaelqiu/DesktopRenamer)：源码、安装包、免公证打开排障与 Raycast 扩展入口

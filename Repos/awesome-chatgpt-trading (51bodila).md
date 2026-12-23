@@ -84,6 +84,7 @@ updated: 2026-12-23
 - [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：同类入门教程，前者是中文 8 章 Notebook 并含 A 股，本仓库偏英文美股卡片并绑定 ChatGPT 与 Codex。
 - [[TradingAgents (TauricResearch)|TradingAgents]]：搭配，`desk/` 会把它装作独立子程序来写策略师研报。
 - [[OpenBB (openbq-org)|OpenBB]]：互补，本仓库脚本只拉雅虎财经日线，要多来源公开数据时用 OpenBB。
+- [[claude-trading-skills (tradermonty)|claude-trading-skills]]：进阶，本仓偏入门卡片和教学脚本，想在助手里做严谨回测审计与风控闸门时切过去。
 
 ## 资料入口
 

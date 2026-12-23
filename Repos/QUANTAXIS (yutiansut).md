@@ -98,6 +98,7 @@ acc.settle()
 - [[OpenBB (openbq-org)|OpenBB]]：侧重不同，它管美股和欧美宏观取数，QUANTAXIS 偏国内 A 股和期货的入库与账户。
 - [[Kronos (shiyu-coder)|Kronos]]：定位互补，Kronos 只提供预测模型，但 QUANTAXIS 当前版本不建议拿来接信号。
 - [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：先用后者或直接用 `baostock` 练轻量回测，目前不用碰 QUANTAXIS。
+- [[awesome-quant (wilsonfreitas)|awesome-quant]]：搭配，清单收录了 QUANTAXIS 等七百多套量化库，想换更稳妥的回测框架时去那挑。
 
 ## 资料入口
 

@@ -98,6 +98,7 @@ CS70、CS61B、普林斯顿算法、CS106B/X 和 Coursera 入门因与在学内�
 - [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：`MIT-Missing-Semester` 页直接推荐的中文站。
 - [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]]：补 CS229 官方讲义（该仓作业未完、别用）。
 - [[stanford-cs229-summer2026 (hanange39)|stanford-cs229-summer2026]]：补 CS229 作业题面与学生解答（未逐题验算）。
+- [[computer-science (ossu)|computer-science]]：替代，英文社区按 CS 2013 排好的本科课表，查漏补缺或看 OSTEP 拆解时用。
 
 ## 资料入口
 

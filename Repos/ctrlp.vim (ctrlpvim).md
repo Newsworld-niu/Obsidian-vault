@@ -42,6 +42,10 @@ updated: 2026-12-23
 
 内置扫描默认上限 10000 个文件，也不会自动读 `.gitignore`，大仓库得换外部命令。配了 `g:ctrlp_user_command` 之后，`wildignore` 和自定义忽略都会失效。Vim 8 及以上直接克隆进原生插件目录就能启用。
 
+## 相关项目
+
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：前置，2020 L03 编辑器讲义提到本插件，先按讲义摸熟 Vim 基础操作再装它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/ctrlpvim/ctrlp.vim)：源码、常用配置与 `doc/ctrlp.txt` 文档

@@ -65,7 +65,7 @@ updated: 2026-12-23
 
 ## 局限
 
-- 条款与账号风险：跨客户端转用订阅、多账号轮换与定时预热可能触及服务商条款，素材无条款原文，合规性须自核。项目界面和文档明示：Anthropic、Google 等可能封禁官方应用外使用的账号（直连登录 Antigravity 已因此下线），风险自负，建议只用丢得起的账号；项目界面也注明 WorkBuddy 国际版和智谱 ZCode Start Plan 已有账号因此被封。
+- 条款与账号风险：跨客户端转用订阅、多账号轮换与定时预热可能触及服务商条款，没有核对条款原文，合规性须自核。项目界面和文档明示：Anthropic、Google 等可能封禁官方应用外使用的账号（直连登录 Antigravity 已因此下线），风险自负，建议只用丢得起的账号；项目界面也注明 WorkBuddy 国际版和智谱 ZCode Start Plan 已有账号因此被封。
 - 不想自动读本机凭据或后台下载客户端，启用前先关「订阅账号」（设置 → 隐私与安全）和「自动下载 Claude Code」，只用 API Key 更稳妥。
 - 默认设置下，退出 magpie 后已接入的助手仍指向本地端口，会连不上；可在「设置 → 常规」打开「退出时还原 Agent 配置」。弃用走内置卸载，已手删可在 macOS/Linux 用安装脚本加 `--uninstall` 还原。
 
@@ -78,6 +78,8 @@ updated: 2026-12-23
 - [[CodexBar (steipete)|CodexBar]]：纯查额度与花费，不转发请求。
 - [[Claude-Cage (Lee-xeo)|Claude-Cage]]：以虚拟机隔离运行 Claude 客户端。
 - [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：magpie 资源库也会写技能和 MCP，避免两边同改同一配置。
+- [[pi (earendil-works)|pi]]：搭配，源码原生适配 Pi 及其扩展，想把多订阅和密钥聚合进本地网关供 Pi 调用时配它。
+- [[orca (stablyai)|orca]]：搭配，Orca 不自带模型额度，源码已原生适配，可用本工具给并行会话统一池化转发。
 
 ## 资料入口
 

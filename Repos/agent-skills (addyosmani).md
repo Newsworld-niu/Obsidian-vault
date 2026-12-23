@@ -86,6 +86,7 @@ Addy Osmani 等人把谷歌软件工程实践写成 26 项技能（1 个路由�
 - [[obsidian-skills (obsidianmd)|obsidian-skills]] 与 [[agent_skills (janestreet)|agent_skills]]：领域正交（Obsidian 语法与苏格拉底导师），搭配使用不抢触发。
 - [[claude-code-best-practice (shanraisshan)|claude-code-best-practice]]：在其工作流与技能集对比表中收录了本仓。
 - [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：搭配，跨多个助手管理按单项装入的技能副本。
+- [[agentic-awesome-skills (sickn33)|agentic-awesome-skills]]：衍生收录，那份技能大库收入了本仓部分技能，要用完整 26 项流程与评审角色直接装本仓。
 
 ## 资料入口
 

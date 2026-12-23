@@ -45,6 +45,10 @@ updated: 2026-12-23
 
 默认免账号、不走云端，但会连 GitHub 查更新（可在 General › Updates 关）。它监听 `0.0.0.0:47800` 建本地 TLS 连接。Mac 安装包未公证，需授录屏、辅助功能和输入监控权限。两台设备装好授权后同网核对配对码，Mac 推荐按 README 用 Homebrew 装。功能默认全关，配对后还要手动打开共享键鼠或剪贴板等开关。
 
+## 相关项目
+
+- [[tailremote (LewisOrton)|tailremote]]：替代，同网段多设备协同用本工具，出门想经 Tailscale 用浏览器连回桌面换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/InukaAsith/TwinDesk)：源码、多平台安装包与安全隐私文档

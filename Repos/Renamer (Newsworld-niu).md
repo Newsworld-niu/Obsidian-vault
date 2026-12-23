@@ -41,6 +41,10 @@ updated: 2026-12-23
 
 桌面名称只存于本机 Renamer 目录的 `names.json`，不会自动上传。程序调用了 macOS 未公开的桌面接口，系统更新后可能需要重新适配。预览版未经 Apple 公证，首次需手动放行并授辅助功能权限。从 Releases 下 DMG 拖进应用程序就能用。要从源码构建，先装 Xcode 命令行工具。再依次运行 `app/setup-signing.sh` 和 `app/build.sh`。
 
+## 相关项目
+
+- [[DesktopRenamer (gitmichaelqiu)|DesktopRenamer]]：替代，同为 macOS 桌面命名工具，那边支持系统 13+，多了断屏恢复和 SpaceAPI。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Newsworld-niu/Renamer)：Swift 源码、构建脚本、预览版说明与 Raycast 扩展目录

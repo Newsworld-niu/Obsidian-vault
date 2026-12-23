@@ -43,6 +43,10 @@ updated: 2026-12-23
 
 文件只在浏览器里运算，不上传服务器。源码默认每 24 小时连 GitHub 查更新，连不上会回退两个第三方代理（自建可关）。工作流编排仍在早期测试，转文档也会加载较大 WASM 包。打开在线站拖入 PDF 就能试，需要自托管再按仓库说明跑 Docker 镜像。
 
+## 相关项目
+
+- [[Filee (KnifeLemon)|Filee]]：替代，除了 PDF 还要批量离线转文档、图片和音视频格式时，用那款桌面工具覆盖更广。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/PDFCraftTool/pdfcraft)：源码、工具清单、Docker 与静态部署说明

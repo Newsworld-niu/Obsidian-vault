@@ -94,6 +94,7 @@ Linux 服务器上的两处副本状态不同：
 
 - [[agent_skills (janestreet)|agent_skills]]：同为 `SKILL.md` 技能包，搭配用于苏格拉底式闭卷追问。
 - [[obsidian-git (Vinzent03)|obsidian-git]]：搭配使用，管理笔记库改动历史与同步，更新本地技能前也便于比对差异。
+- [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：搭配，用于跨 Claude Code、Codex 等多个助手集中管理和同步这套技能目录。
 
 ## 资料入口
 

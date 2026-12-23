@@ -43,6 +43,11 @@ updated: 2026-12-23
 
 清单偏英文学术资源，少数经典条目指向付费教材（条目有注明），部分高校主页链接也可能失效。目录里的线代、概率与 Mathematical Finance 最对口。后两栏收了 Harvard Stat 110 和 MIT 18.642，按需切入就行。
 
+## 相关项目
+
+- [[Book-Mathematical-Foundation-of-Reinforcement-Learning (MathFoundationRL)|Book-Mathematical-Foundation-of-Reinforcement-Learning]]：搭配，读那本强化学习教材遇线代或概率证明卡壳时，来本目录找开源讲义补底子。
+- [[awesome (sindresorhus)|awesome]]：搭配，本仓只收数学资源，找计算机、编程语言等其他学科的精选清单时回这份总目录。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/rossant/awesome-math)：完整分类清单与收录审核规范

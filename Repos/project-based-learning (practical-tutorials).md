@@ -45,6 +45,11 @@ updated: 2026-12-23
 
 仓库有每周自动查死链并提修改的工作流，但投稿指南注明 Medium、Udemy 这类反爬站点没法自动核验。清单里也留着不少早期框架教程，C/C++ 部分和 build-your-own-x 重合度较高。用时点开 README 直奔 C/C++ 或 Python 栏目，挑篇技术栈不过时的连载开工就行。
 
+## 相关项目
+
+- [[build-your-own-x (codecrafters-io)|build-your-own-x]]：替代，两者 C/C++ 重合多，那边按数据库、Shell 等底层部件归类，啃原理选它。
+- [[app-ideas (florinpop17)|app-ideas]]：搭配，本仓收现成连载教程，不想照步骤跟写、只想拿需求题自己发挥时换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/practical-tutorials/project-based-learning)：按语言整理的全部教程外链与链接巡检脚本（README 没有给出官网或文档站）

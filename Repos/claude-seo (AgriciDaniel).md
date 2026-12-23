@@ -45,6 +45,10 @@ updated: 2026-12-23
 
 装上后，所有项目里每次读写文件都会先过它的钩子，且依赖 `node` 运行。完整审计最多并发 18 个子代理，会多耗 Claude 额度。审计数据发给 Claude，作者也在仓库推广自家付费社群。主安装不改全局设置。装付费扩展会写 `~/.claude.json`，卸载插件不会清掉。起步需备好 Node.js 和 Python 3.11–3.14。添加市场装完插件后跑 `/seo setup`。
 
+## 相关项目
+
+- [[agentic-awesome-skills (sickn33)|agentic-awesome-skills]]：替代，那份技能大库收入了本仓部分 SEO 技能，不想装全局文件钩子时可去那边单取。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/AgriciDaniel/claude-seo)：子技能、子代理、钩子脚本与各扩展安装说明

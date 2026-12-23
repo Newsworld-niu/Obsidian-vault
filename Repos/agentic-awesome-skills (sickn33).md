@@ -45,6 +45,12 @@ updated: 2026-12-23
 
 直接装技能或插件包不装钩子、也不改全局设置，但个别技能自带钩子或接第三方付费接口。远程 AAS Core 会把查询发到 Cloudflare。本地版确认后会改 Codex 或 Claude 全局配置。README 含多项赞助推广。起步先在官网选好，再配齐并登录 `gh` 命令行锁版本单装。
 
+## 相关项目
+
+- [[skills (mattpocock)|skills]]：直接来源，本仓收入其 17 项工程工作流技能，只想精简装核心流程直接去上游更稳。
+- [[agent-skills (addyosmani)|agent-skills]]：直接来源，本仓收入其部分工程与评审技能，需要完整流程命令和角色时直接装上游。
+- [[claude-seo (AgriciDaniel)|claude-seo]]：直接来源，本仓收入其 SEO 审计技能，要跑完整子代理和钩子流程仍需装上游插件。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/sickn33/agentic-awesome-skills)：技能源码、精选插件包与 AAS Core 文档

@@ -42,6 +42,10 @@ updated: 2026-12-23
 
 这份复刻的最近推送停在 2020 年，构建依赖陈旧，README 里的发布页和克隆地址仍指向上游。它只管交换图，不能画函数图像或一般几何图。想用不必本地编译，直接打开原作者托管的在线版就行。
 
+## 相关项目
+
+- [[obsidian-tikz-editor-beta (JonHu1024)|obsidian-tikz-editor-beta]]：替代，内嵌本工具的交换图网格引擎，在 Obsidian 记笔记时直接用它免切网页。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/JonHu1024/tikzcd-editor)：复刻源码与构建说明

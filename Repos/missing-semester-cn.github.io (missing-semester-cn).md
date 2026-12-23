@@ -96,6 +96,10 @@ MIT 公开课 *The Missing Semester of Your CS Education* 的简体中文站源�
 ## 相关项目
 
 - [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：互补，它在「编程入门」和「必学工具」里推荐本课，并补充了偏零基础的 Linux DeCal。
+- [[shellcheck (koalaman)|shellcheck]]：搭配，2026 L01 直接推荐，写完 Shell 脚本顺手拿它静态排查引号与拆参隐患。
+- [[tldr (tldr-pages)|tldr]]：搭配，2026 L01 直接推荐，练命令时用简明常用示例替代通读长篇 `man` 手册。
+- [[the-art-of-command-line (jlevy)|the-art-of-command-line]]：进阶，学完前两讲 Shell 基础后，拿这份单页中文速查一次补齐命令行实战技巧。
+- [[computer-science (ossu)|computer-science]]：搭配，OSSU 课表 CS Tools 环节直接收了本课，想看英文完整 CS 路线接过去。
 
 ## 资料入口
 

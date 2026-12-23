@@ -90,6 +90,8 @@ updated: 2026-12-23
 
 - [[mots-b2 (Newsworld-niu)|mots-b2]]：搭配使用，即时查到的法语生词可收进 `mots-b2` 做 FSRS 复习与听写。
 - [[obsidian-fr-learning-beta (JonHu1024)|obsidian-fr-learning-beta]]：搭配使用，查到的词句若想留在 Obsidian 刷填空卡，可交给该插件。
+- [[goldendict-ng (xiaoyifang)|goldendict-ng]]：替代，跨平台桌面词典，适合挂多部大型离线词库并排查词与全文检索，不带划词机翻。
+- [[CopyTranslator (CopyTranslator)|CopyTranslator]]：替代，跨平台剪贴板翻译，擅长合并外文 PDF 断行，在 Windows 或 Linux 用它。
 
 ## 资料入口
 

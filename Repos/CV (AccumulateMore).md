@@ -106,6 +106,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/AccumulateMore/CV)：157 份 `.ipynb` 笔记、课程视频链接与百度网盘数据集入口
 
-README 没有给出独立官网或在线文档。在素材里没有看到项目级许可声明，复用代码前需要问作者。GitHub 上没有正式发布，核对提交 `cdff03a`。
+README 没有给出独立官网或在线文档。仓库里没有看到项目级许可声明，复用代码前需要问作者。GitHub 上没有正式发布，核对提交 `cdff03a`。
 
 ## 我的笔记

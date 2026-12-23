@@ -44,6 +44,12 @@ updated: 2026-12-23
 
 它不讲完整参数细节，排查冷门选项还得回看 `man`，且中文页数量远少于英文。部分客户端首次查询要先联网拉缓存。日常装官方 Rust 客户端 `tlrc` 后敲 `tldr` 命令即可，也能用网页端直接查。
 
+## 相关项目
+
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，课程 2026 L01 直接推荐，学命令行时拿它替代长篇 `man` 手册查常见参数。
+- [[the-art-of-command-line (jlevy)|the-art-of-command-line]]：搭配，`tldr` 管单个命令速查，想一次补齐管道、文本处理与排障技巧看那页笔记。
+- [[the-book-of-secret-knowledge (trimstray)|the-book-of-secret-knowledge]]：搭配，其清单收录了 `tldr`，查运维和网络排查单行脚本时可对照翻看。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/tldr-pages/tldr)：多平台、多语言命令示例 Markdown 源码
