@@ -49,9 +49,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-学生 Angela Han 在斯坦福 CS229 2026 夏季完成的三套作业，含题面模板、带解答 PDF、全部 14 个 NumPy 脚本以及数据集和图。仓库没有讲义，也不含 PyTorch 框架或金融数据。
+这是学生 Angela Han 在斯坦福 CS229 2026 夏季做完的三套完整个人作业，含官方题面模板、三份带解答的 PDF、全部 14 个 NumPy 脚本以及数据集和产出图。仓库没有讲义，也不涉及 PyTorch 框架或金融数据。
 
-补机器学习推导与手写实现，这份仓库值得用来做题和对代码。它和 [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]] 的 15 题题号与顺序一致；那边有 278 页官方讲义但作业未写完，这边无讲义却三套全齐，自学宜那边读讲义、这边做题。
+想靠 CS229 练公式推导和底层实现，拿这份仓库做题、对答案最省事。它和 [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]] 的 15 题题号与顺序一致，自学用那边读 278 页官方讲义，来这边刷题核对代码。
 
 ## 先修知识
 
@@ -59,22 +59,22 @@ updated: 2026-12-23
 
 ## 章节
 
-书面答案只保存在 `ps1/ps1.pdf`（28 页）、`ps2/ps2.pdf`（29 页）和 `ps3/ps3.pdf`（20 页）；`tex/*-sol.tex` 全空，`ps3/tex/ps3.pdf` 为 10 页空白原题。
+书面答案只保存在顶层 `ps1/ps1.pdf`、`ps2/ps2.pdf` 和 `ps3/ps3.pdf`，`tex/*-sol.tex` 全是空模板。
 
-PS1 五题涵盖梯度下降（GD）收敛、局部加权回归（LWR）、特征映射与过拟合、隐式正则化和双下降。PS2 六题涵盖泊松回归、广义线性模型（GLM）凸性、逻辑回归线性可分退化与 L2 正则、不平衡分类重加权、手写单隐层神经网络跑 MNIST（作者测试准确率无正则 `0.9287`、加正则 `0.9676`）和手构权重。PS3 四题涵盖决策树基尼损失与装袋法（Bagging）方差、主成分分析（PCA）、K-means 16 色压缩和半监督高斯混合模型（GMM）的期望最大化算法（EM）。
+PS1 练梯度下降（GD）收敛、局部加权回归（LWR）、隐式正则化和双下降；PS2 练泊松回归、广义线性模型（GLM）凸性、逻辑回归线性可分退化和不平衡分类重加权（另含手写单隐层网络跑 MNIST）；PS3 练决策树基尼损失与装袋法（Bagging）方差、主成分分析（PCA）、K-means 压缩和半监督高斯混合模型（GMM）的期望最大化算法（EM）。
 
 ## 学习路线
 
-面向高维噪声建模，优先做 PS1 题 1、4、5，PS2 题 1–4 和 PS3 题 1、2、4；PS2 题 6 与 PS3 题 3 可跳过，PS2 题 5 可只手推梯度。
+面向高维噪声建模，优先做 PS1 题 1、4、5，PS2 题 1–4 和 PS3 题 1、2、4；PS2 题 6 与 PS3 题 3 偏演示可跳过，PS2 题 5 可只手推梯度。
 
-重推了 PS2 题 2、PS3 题 1(d) 与 4(a)–(c)，并读过 `gmm.py`、`nn.py`、`poisson.py`，推导与实现均成立；其余未逐题验算，个人答案勿照抄。抽查发现四处明确错误：
+这是个人作业，对答案不能全信。只重推了 PS2 题 2、PS3 题 1(d) 与 4(a)–(c)，并细读了 `gmm.py`、`nn.py` 与 `poisson.py`，仅这几处确认推导和核心代码无误；其余题目未逐一验算，不保证全对。抽查出四处明确错误：
 
-- PS1 题 2(a)(ii) 加权正规方程闭式解乘序写反为 $X^T W y(X^T W X)^{-1}$，应为 $(X^T W X)^{-1} X^T W y$（`lwr.py` 求解无误）。
-- PS1 题 4(a) 跳过充要证明；4(e) 在 $\beta_k<0$ 时漏负号写成 $\phi_k=\sqrt{\beta_k}$（应为 $\sqrt{-\beta_k}$）；3(a) 展开式也有抄错。
-- PS2 题 3(c)(v) 称加高斯噪声以概率 1 破坏线性可分，但有限样本下可分点集是非空开集，连续高斯分布下仍有正概率保持可分。
-- PS3 题 1(c) 把误分类损失不变的条件写成恒成立的 $\max_k N_{pk}\le\max_k N_{1k}+\max_k N_{2k}$，应为等号。
+- PS1 题 2(a)(ii)：加权正规方程闭式解把矩阵乘序写反，原文写成 $X^T W y(X^T W X)^{-1}$，应为 $(X^T W X)^{-1} X^T W y$（对应 `lwr.py` 求解无误）。
+- PS1 题 4(a) 与 4(e)：4(a) 跳过充要证明直接写出结论，未证双向等价；4(e) 在 $\beta_k<0$ 时原文写成 $\phi_k=\sqrt{\beta_k}$，漏了负号，应为 $\phi_k=\sqrt{-\beta_k}$。
+- PS2 题 3(c)(v)：原文断定给特征加高斯噪声会以概率 1 破坏线性可分；有限样本下线性可分构型是非空开集，加连续高斯噪声后仍有正概率保持可分，并非几乎必然。
+- PS3 题 1(c)：原文把误分类损失不变的条件写成恒成立的不等式 $\max_k N_{pk}\le\max_k N_{1k}+\max_k N_{2k}$，应为等号 $\max_k N_{pk}=\max_k N_{1k}+\max_k N_{2k}$。
 
-代码有三处坑。README 写用 Jupyter 启动并装 `pandas`，实际全是 `.py` 脚本且未导入 `pandas`，反而 `k_means.py` 读 `.tiff` 需 `pillow`；`environment.yml` 锁死 Python 3.9 与 NumPy 1.23.3，建议新环境装 `numpy scipy matplotlib pillow`。脚本写死 `./train.csv`，须进入各题目录运行。`gmm.py` 第 287 行只设一次随机种子，无监督与半监督初值未配对，应横向比三轮整体稳定性。
+跑代码别照抄 README（里面写用 Jupyter 并装 `pandas`，实际全是 `.py` 脚本且未用 `pandas`）。自建虚拟环境安装 `numpy`、`scipy`、`matplotlib`、`pillow` 四个包，再进入具体题目目录运行对应脚本即可（代码按当前目录读数据文件）。
 
 ## 相关课程
 
@@ -86,15 +86,15 @@ PS1 五题涵盖梯度下降（GD）收敛、局部加权回归（LWR）、特�
 
 ## 和现有笔记怎么连
 
-- [[Stat110-02-Ch7-联合分布与多元正态]]：2.1 节混合型贝叶斯是参数连续、观测离散（分母积分）；PS3 题 4 `gmm.py` 第 192–202 行互换连续与离散角色，观测 $x$ 写高斯密度、类别 $z$ 写先验 $\phi_j$，分母改为对各类别求和算权重 `w`。2.4 节一般和方差（同 [[PD-09-概率不等式与协方差相关系数]] 2.3 节）直接推出 PS3 题 1(d) 相关树方差。
-- [[Stat110-05-Ch10-概率不等式极限定理与抽样分布]]：2.1 节凹函数 Jensen 不等式与取等条件，是 PS3 题 4(a) 半监督 EM 收敛证明的核心。
-- [[11-03-多元函数极值与曲面切平面]]：§2.1–2.2 的 Hessian 与谱定理用于 PS1 题 1(d) 控制泰勒余项，给出步长上界 $1/\beta_{\max}$。
+- [[Stat110-02-Ch7-联合分布与多元正态]]：对照 2.1 节混合型贝叶斯（互换连续与离散角色，分母改为对类别求和），能看懂 PS3 题 4 怎样算高斯混合权重 `w`；2.4 节一般和方差（同 [[PD-09-概率不等式与协方差相关系数]] 2.3 节）直接推出 PS3 题 1(d) 相关树方差。
+- [[Stat110-05-Ch10-概率不等式极限定理与抽样分布]]：2.1 节凹函数 Jensen 不等式与取等条件，帮你看懂 PS3 题 4(a) 半监督 EM 似然为何单调不减。
+- [[11-03-多元函数极值与曲面切平面]]：§2.1–2.2 的 Hessian 矩阵与谱定理，对应 PS1 题 1(d) 控制泰勒余项、推出步长上界 $1/\beta_{\max}$。
 
 ## 相关项目
 
-- [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]]：搭配使用，取其 278 页官方春季讲义。
-- [[Book-Mathematical-Foundation-of-Reinforcement-Learning (MathFoundationRL)|Book-Mathematical-Foundation-of-Reinforcement-Learning]]：分工互补，强化学习推导看那本教材。
-- [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：分工互补，量化收益、回测与组合指标看那份教程。
+- [[Stanford-University-CS229-Machine-Learning (MDz1C)|Stanford-University-CS229-Machine-Learning]]：搭配，取其 278 页官方春季讲义。
+- [[Book-Mathematical-Foundation-of-Reinforcement-Learning (MathFoundationRL)|Book-Mathematical-Foundation-of-Reinforcement-Learning]]：互补，强化学习推导看那本教材。
+- [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：互补，量化收益、回测与组合指标看那份教程。
 
 ## 资料入口
 
