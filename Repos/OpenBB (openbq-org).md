@@ -76,7 +76,7 @@ ff = obb.famafrench.factors(frequency="daily", start_date="2024-01-01").to_dataf
 
 用这套因子数据做回归时，最容易踩的坑是单位。Fama-French 返回的因子数值单位是百分数，直接拿去和股票的小数收益率回归会差 100 倍，计算前要先把收益率乘 100。
 
-做美股和因子研究，先装 `openbb-cboe` 和 `openbb-famafrench`。加装 `openbb-quantitative` 可以做多因子回归和收益归因，加装 `openbb-econometrics` 可以做平稳性检验和 GARCH 波动率模型，要宏观数据再装 `openbb-fred`。做回归前要自己把收盘价算成收益率。需要回测和账户管理可以看收藏里的 QUANTAXIS，要 A 股或雅虎行情则要另找工具。
+做美股和因子研究，先装 `openbb-cboe` 和 `openbb-famafrench`。加装 `openbb-quantitative` 可以做多因子回归和收益归因，加装 `openbb-econometrics` 可以做平稳性检验和 GARCH 波动率模型，要宏观数据再装 `openbb-fred`。做回归前要自己把收盘价算成收益率。收藏里的 QUANTAXIS 覆盖回测和账户，但当前版本问题较多，不建议直接用；要 A 股或雅虎行情也需另找工具。
 
 另外还有几处常见坑。自带的 17 个示例 notebook 用的都是 V4 写法或已删的源，照跑会报错；网上 V4 时期的教程也一样不能照抄。补装分析包时直接写包名，别用 `openbb[routers]`，它会装回按资产分类的命令，`obb.cboe`、`obb.fred` 下的对应命令就不再出现。
 
