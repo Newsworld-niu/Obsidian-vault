@@ -48,37 +48,39 @@ updated: 2026-12-23
 
 这是一套给 Claude Code、Codex 和网页端 Claude 用的 87 个金融技能包，分主观投资选股与量化策略研究两条线。它只做研究流程、风险闸门和回测复核，绝不自动下单，也不能代替专业投资建议。仓库未报实盘收益，审计器最高档结论也只允许人类复核后再做模拟观察。
 
-主攻量化研究时不必装全套。美股波段选股和股息类技能大多依赖付费接口，可先跳过；真正值得抽出来用的是离线量化审计与风控模块，83 个技能自带 Python 脚本与单元测试，远不只几段提示词。
+主攻量化研究时不必装全套。美股波段选股和股息类技能不少要接 FMP，选股器等端点还得付费，可先跳过；真正值得抽出来用的是离线量化审计与风控模块，83 个技能自带 Python 脚本与单元测试，远不只几段提示词。
 
 ## 支持的助手
 
-仓库通过 `.agents/plugins/marketplace.json` 支持 Claude Code、Codex 及兼容智能体，把全部技能拆成分析、选股、回测、组合四个主题插件。网页端 Claude 可在商店装精简版 TraderMonty Research，或从 `skill-packages/` 上传单个 `.skill` 文件。共享环境要求 Python 3.11.5 到 3.13。
+支持 Claude Code、Codex 及兼容插件市场的智能体，把全部技能拆成分析、选股、回测、组合四个主题插件，在 Claude Code 里用 `claude plugin marketplace add tradermonty/claude-trading-skills` 即可添加。网页端 Claude 可在商店装精简版 TraderMonty Research，或从 `skill-packages/` 上传单个 `.skill` 文件。共享环境要求 Python 3.11.5 到 3.13。
 
 ## 触发方式
 
-在 Claude Code 或 Codex 安装插件（或把单个技能目录复制到 `~/.claude/skills/`）后，用自然语言按 `SKILL.md` 描述触发，例如问回测稳健性、算仓位或审计净值序列。仓库另附两条斜杠命令，也可直接在终端运行各技能 `scripts/` 里的脚本。注意装插件不会自动装 Python 依赖。
+装好插件或把单个技能复制到 `~/.claude/skills/` 后，用自然语言即可按描述触发，例如问回测稳健性或算仓位；仓库另附两条斜杠命令，也可直接跑各技能 `scripts/` 下的脚本。注意装插件不会自动装 Python 依赖。
 
 ## 能力
 
 87 个技能涵盖市场状态、选股、交易计划、组合与股息、交易复盘和策略研究等九类，绝大部分自带 Python 脚本。其中 20 个硬性要求 Financial Modeling Prep 密钥，免费版每日限 250 次且不含选股器和 13F 持仓接口；其余 67 个不需付费接口，但免密钥入门里的市场广度和上升趋势仍要联网拉作者托管在 GitHub 上的公开 CSV。
 
-做量化研究最值得用的是 `backtest-expert` 和 `trading-strategy-auditor`，两者只靠 Python 标准库就能离线跑。`backtest-expert` 给汇总指标打分，但真正管用的是硬门槛：交易不足 30 笔、没测滑点、回测短于 5 年，或者回撤达 50%、胜率高得反常（超 90% 且回撤低于 5%），都会直接拦下。`trading-strategy-auditor` 负责复核整条日度净值或净收益序列：它会重算指标，用平稳自助法（按随机块重采样来保留时间相关性）检验策略是否真跑赢暴露匹配的基准，并在已知试错次数时算缩水夏普比率（扣除反复调参碰运气的虚高）；缺证据、对不上原数或跑不过基准时都会直接截停。
+做量化研究最值得用的是 `backtest-expert` 和 `trading-strategy-auditor`，两者只靠 Python 标准库就能离线跑。`backtest-expert` 给汇总指标打分，但真正管用的是硬门槛：交易不足 30 笔、没测滑点、回测短于 5 年，或者回撤达 50%、胜率高得反常（超 90% 且回撤低于 5%），都会直接拦下。
+
+`trading-strategy-auditor` 目前仍是 beta，负责复核整条日度净值或净收益序列。它会重算指标，用平稳自助法（按随机块重采样来保留时间相关性）检验策略是否真跑赢暴露匹配的基准，并在已知试错次数时算缩水夏普比率（扣除反复调参碰运气的虚高）；缺证据、对不上原数或跑不过基准时都会截停。作者在文档开头就说明，多数真实回测会得到「证据不足」或「暂缓」，第一次跑出这类结论多半不是你操作错了。
 
 有两处断点容易让人白忙一场：`manifoldbt-backtester` 依赖另装的 Rust 引擎，只支持单标的做多，且只输出汇总 JSON，送进审计器只能走快速复核、必然得出证据不足；研究日志 `strategy-research-journal` 1.0 也还不能直接导出试错记录给审计器，多轮试错账本目前仍要自己整理。
 
 ## 使用案例
 
-跑完一条 Python 策略回测后，把策略与暴露匹配基准的日度净值 CSV 写进清单，运行 `trading-strategy-auditor` 的 `audit.py`，就能离线拿到含阻断原因和下一步最小验证实验的审计报告。
+跑完一条 Python 策略回测后，按 `assets/manifest-template.json` 填好清单并填入策略与暴露匹配基准的日度净值 CSV，运行 `trading-strategy-auditor` 的 `audit.py`，即可离线拿到含阻断原因和下一步最小验证实验的审计报告。
 
 ## 第一次用
 
-无需行情密钥：克隆后运行 `uv sync --locked --extra dev` 和 `python scripts/run_market_regime_daily.py --run-dir reports/quickstart-demo`，用虚构样本走一遍带人工暂停闸门的离线演示；若只想试量化工具，直接用 Python 标准库跑 `position-sizer` 或 `backtest-expert` 里的脚本。
+无需行情密钥：先装好 `uv`，克隆后运行 `uv sync --locked --extra dev` 和 `.venv/bin/python scripts/run_market_regime_daily.py --run-dir reports/quickstart-demo`，用虚构样本走一遍离线演示（停在人工决策闸门时退出码 3 属正常等待）。只想试量化工具的话，直接用 Python 标准库跑 `position-sizer` 或 `backtest-expert` 里的脚本。
 
 ## 相关项目
 
-- [[OpenBB (openbq-org)|OpenBB]]：互补，OpenBB 拉公开数据表，本套件里的审计、记账与仓位技能把关回测和风控。
-- [[TradingAgents (TauricResearch)|TradingAgents]]：同类替代，后者是自带计算工具的独立研报终端，本套件装进已有助手按需选用。
-- [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：后者偏零基础路线与小脚本，本套件偏工程化审计与工作流规范。
+- [[OpenBB (openbq-org)|OpenBB]]：互补，OpenBB 负责拉数据表，本套件把关回测和风控。
+- [[TradingAgents (TauricResearch)|TradingAgents]]：替代，后者是独立研报终端，本套件装进已有助手按需用。
+- [[awesome-chatgpt-trading (51bodila)|awesome-chatgpt-trading]]：后者偏入门和小脚本，本套件偏回测审计与规范。
 
 ## 资料入口
 
