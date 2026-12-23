@@ -44,6 +44,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/Abd-007/Switch-Emulators-Guide)：项目主页
 
-GitHub 上没有正式发布。在素材里没有看到项目级许可声明，复用前需要问作者。
+GitHub 上没有正式发布。仓库里没有看到项目级许可声明，复用前需要问作者。
 
 ## 我的笔记

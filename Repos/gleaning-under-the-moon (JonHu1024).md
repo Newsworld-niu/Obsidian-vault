@@ -45,6 +45,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/JonHu1024/gleaning-under-the-moon)：根目录说明、《月下鹄鸣》电子书与目录占位页
 
-README 没有给出独立官网或文档。GitHub 上没有正式发布；在素材里没有看到项目级许可声明，转载或复用前需要问作者。
+README 没有给出独立官网或文档。GitHub 上没有正式发布；仓库里没有看到项目级许可声明，转载或复用前需要问作者。
 
 ## 我的笔记
