@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 不想在简历网站遇到导出收费墙，可以试试这款免费开源的简历和求职信编辑器。它自带 18 套模板、实时 PDF 预览、ATS 检查和投递看板，支持网页、手机端和自托管，不限国家与岗位。
 
-README 带有 Hostinger 和 Vultr 的主机商返佣链接。用官方托管版须注册账号，简历和附件存在对方服务器。AI 改写、Word 导入和搜岗都要自备模型或检索密钥，密钥经 `ENCRYPTION_SECRET` 加密存库。启用后会把简历发给所选服务商，但不自动投递。轻度使用直接去官网注册，不登录也能先用公开 ATS 检查器。自托管需克隆仓库并把 `.env.example` 复制为 `.env`，填好 `AUTH_SECRET` 和 `ENCRYPTION_SECRET`。接着跑 `docker compose up -d --build`，再访问 `http://localhost:3000`。
+README 带有 Hostinger 和 Vultr 的主机商返佣链接。用官方托管版须注册账号，简历和附件存在对方服务器。AI 改写、Word 导入和搜岗都要自备模型或检索密钥，密钥经 `ENCRYPTION_SECRET` 加密存库。用 AI 时会把简历发给所选模型服务商，搜岗只把搜索词和岗位网址发给检索服务商。它不自动投递。轻度使用直接去官网注册，不登录也能先用公开 ATS 检查器。自托管需克隆仓库并把 `.env.example` 复制为 `.env`，填好 `AUTH_SECRET` 和 `ENCRYPTION_SECRET`。接着跑 `docker compose up -d --build`，再访问 `http://localhost:3000`。
 
 ## 资料入口
 
