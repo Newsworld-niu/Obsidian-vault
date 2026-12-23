@@ -17,7 +17,7 @@ keywords:
   - "SpaceAPI"
 aliases:
   - "DesktopRenamer"
-summary: "免费开源的 macOS 桌面空间命名工具，免关 SIP，支持脚本与 Raycast 联动。"
+summary: "免关 SIP 的免费 macOS 桌面空间命名工具，支持断屏恢复顺序与脚本接口。"
 repo: "gitmichaelqiu/DesktopRenamer"
 repo_id: "R_kgDOPP6Y6Q"
 url: "https://github.com/gitmichaelqiu/DesktopRenamer"
@@ -38,9 +38,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-DesktopRenamer 免费开源，能在 macOS 13 及以上的菜单栏里给各个桌面空间命名。它和 Renamer 用途相同，多出断屏后恢复桌面顺序、AppleScript 和本地 `SpaceAPI`。已在用 Renamer 的话，只有需要脚本联动或 Raycast 扩展时才用得上。
+DesktopRenamer 免费开源，能在 macOS 13 及以上的菜单栏里给桌面空间命名。它和 Renamer 用途相同，多了断屏恢复顺序、AppleScript 和本地 `SpaceAPI`。平时需要这几样功能时再考虑。
 
-它免关 SIP 也不删文件，但作者无苹果开发者账号，安装包未经公证，首次要手动放行。源码显示核心功能同时要辅助功能和屏幕录制权限，程序也会用 Sparkle 查更新。从 Releases 下包拖进应用程序，到隐私设置放行并授完两项权限就能用。
+它免关 SIP，但作者无苹果开发者账号，发布包未经公证，首次须手动放行。源码显示核心功能同时要辅助功能和屏幕录制权限，启动时还会经 Sparkle 查更新。可用 `brew install --cask gitmichaelqiu/tap/desktoprenamer` 安装。也可从 Releases 下包，首次须在隐私设置放行并授完两项权限。
 
 ## 资料入口
 

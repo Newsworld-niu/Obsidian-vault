@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 出门想用 iPad 或浏览器连回 Mac，TailRemote 是个不到 1 MB 的原生远程桌面宿主。被控端支持 macOS 13+（Apple 芯片）、Windows 和 Wayland 桌面 Linux。它不支持 X11，也管不了无图形界面的 Linux 服务器。
 
-默认走 Tailscale 点对点加密，宿主机仅监听 `127.0.0.1`，需自备账号并开 HTTPS 证书。访问权限直接交给 tailnet 控制，不再弹窗确认。局域网模式会监听 `0.0.0.0` 且信令走明文 HTTP，只宜在受信任内网用。Mac 端要授录屏和辅助功能权限。装好 DMG 并配完证书后，用同 tailnet 设备的浏览器打开宿主的 `ts.net:7443` 链接就能连。
+默认走 Tailscale 点对点加密，宿主机只监听 `127.0.0.1`。使用前需自备账号并开 HTTPS 证书。访问权限直接交给 tailnet 控制，不再弹窗确认。局域网模式会监听 `0.0.0.0` 且信令走明文 HTTP，只宜在受信任内网用。它会定期连 `updates.tailremote.com` 查更新。Mac 端要授录屏和辅助功能权限。装好 DMG 配完证书后，同 tailnet 浏览器打开 `ts.net:7443` 即可连。
 
 ## 资料入口
 

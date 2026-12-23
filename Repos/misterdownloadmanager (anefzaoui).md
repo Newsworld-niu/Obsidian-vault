@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 Mister Download Manager 是纯 Rust 写的开源下载器，界面和习惯对标收费的 IDM。它支持 macOS 11+、Windows、Linux、Android 和 Docker 无界面模式。想给 Mac 找多线程下载工具，或在 Linux 服务器上挂远程下载时，可以留作备选。
 
-macOS 版目前未做苹果公证，作者在 README 写明还没在真机测过 Mac 构建。首次打开要到系统隐私与安全里手动放行。它免账号、不改系统代理，但启动会默认连 GitHub 查更新，远程和 aria2 接口默认关着。Mac 上装完 DMG 放行后，再配浏览器扩展就能接管下载。
+macOS 版未公证，作者在 README 写明还没在真机测过，首次打开要到隐私与安全手动放行。它默认连 GitHub 查更新，桌面版的远程和 aria2 接口默认关闭。Docker 无界面版默认开启远程页面，须用配对码配对，文档提醒勿把端口开到公网。Mac 装完 DMG 放行并配好浏览器扩展就能接管下载。
 
 ## 资料入口
 
