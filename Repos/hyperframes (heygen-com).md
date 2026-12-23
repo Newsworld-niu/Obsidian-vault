@@ -43,7 +43,7 @@ updated: 2026-12-23
 
 不用为了程序化视频搭整套 React 工程，HyperFrames 能直接把 HTML 渲染成 MP4。它适合拿前端代码批量产出产品演示或数据动图视频。
 
-本地渲染靠无头 Chrome 和 FFmpeg，不挑独显，外加字体和影音沿用各自许可。在欧洲以外，CLI 与 Studio 默认向 PostHog 发遥测（不传视频）。CLI 可跑 `npx hyperframes telemetry disable` 或设 `HYPERFRAMES_NO_TELEMETRY=1` 关掉。Studio 要另在浏览器里关。云端渲染和网页版 Studio 须登 HeyGen 账号并上传工程，Pro 每月 25 美元。先装 Node.js 22.19+ 和 FFmpeg，再跑 `npx hyperframes init my-video` 建工程。进目录执行 `npx hyperframes render` 即可出片。`init` 默认还会给本机编程助手装全局技能，终端里会先问，助手代跑时直接装。不想要就加 `--skip-skills`。
+本地渲染靠无头 Chrome 和 FFmpeg，不挑独显，外加字体和影音沿用各自许可。在欧洲以外，CLI 与 Studio 默认向 PostHog 发遥测（不传视频）。CLI 可跑 `npx hyperframes telemetry disable` 或设 `HYPERFRAMES_NO_TELEMETRY=1` 关掉。用它打开的本地编辑器也会一起关。云端渲染要登 HeyGen 账号并上传工程。网页版和桌面版 Studio 也要登账号，有免费档，Pro 每月 25 美元。先装 Node.js 22.19+ 和 FFmpeg，再跑 `npx hyperframes init my-video` 建工程。进目录执行 `npx hyperframes render` 即可出片。`init` 默认还会给本机编程助手装全局技能，终端里会先问，助手代跑时直接装。不想要就加 `--skip-skills`。
 
 ## 资料入口
 
