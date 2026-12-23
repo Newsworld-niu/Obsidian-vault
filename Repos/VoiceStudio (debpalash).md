@@ -40,9 +40,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-VoiceStudio 把语音合成、声音克隆、视频配音和有声书制作搬到了本机，覆盖多平台桌面端与 Docker。需要离线做多语种配音或语音转写时才用得上。
+想离线搞定多语种配音、声音克隆或有声书制作，VoiceStudio 提供了覆盖多平台桌面端与 Docker 的本机方案。
 
-音频默认全在本机跑，后端和 Electron 端的 Supermetry 统计均默认关闭（桌面端仍会查 GitHub 更新），无独显也可由 CPU 慢跑。首次使用须从 Hugging Face 另下数 GB 权重（默认 OmniVoice 约 2.4 GB）。应用按 AGPL-3.0 开源并另售闭源 Pro 版，但模型单独授权，默认 OmniVoice 仅限非商用（CC-BY-NC）。声音克隆须获本人授权，擅自仿冒有侵权与欺诈风险。
+音频默认全在本机处理，但桌面端会联网查 GitHub 更新，无独显只能靠 CPU 慢跑。首次使用须从 Hugging Face 另下数 GB 权重，默认 OmniVoice 约 2.4 GB。应用按 AGPL-3.0 开源并另售闭源 Pro 版。但模型权重单独授权，默认 OmniVoice 仅限非商用（CC-BY-NC）。声音克隆须获本人授权，擅自仿冒有侵权与欺诈风险。
 
 ## 资料入口
 

@@ -41,9 +41,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-要给已有前端界面逐块做设计评审和打磨时，Impeccable 才用得上。它给编程助手提供 24 条设计指令与 63 条检测规则，并附带独立 CLI 和 Chrome 扩展。
+页面搭好之后想逐块做设计评审和打磨，Impeccable 为编程助手补齐了 24 条设计指令与 63 条检测规则。仓库同时附带独立 CLI 和 Chrome 扩展。
 
-本地核心免账号免密钥，源码另含可选账号登录。安装器会检测多个助手目录并询问安装范围与编辑钩子（Claude Code 下钩子绕过模型审批，首次编辑可能自动下引擎）。新建设计的目录遥测须明示同意，但每日更新检查单独运行（设 `IMPECCABLE_OFFLINE=1` 可全禁）。项目根目录跑 `npx impeccable install`，重载助手后先跑 `/impeccable init`（Codex 用 `$impeccable`）写配置，再跑 `critique` 评审页面。
+本地核心免登录，源码另含可选账号模块。安装器会检测多个助手目录，并询问安装范围与编辑钩子。Claude Code 下命令钩子绕过模型审批，首次编辑可能自动下载引擎到 `~/.impeccable/bin/`。目录遥测须明示同意，但每日更新检查单独运行，设 `IMPECCABLE_OFFLINE=1` 可全禁。先在项目根目录跑 `npx impeccable install`，装完重载助手。接着跑 `/impeccable init`（Codex 用 `$impeccable`）写入配置。最后运行 `critique` 即可评审页面。
 
 ## 资料入口
 

@@ -41,9 +41,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-想让 Claude Code、Codex、Cursor 或 OpenCode 从零做网页并避开 AI 模板感时，Together AI 做的 Hallmark 才用得上，它内置 50 套主题与审查脚本。
+AI 从零生成的网页常带着浓重模板味，Together AI 做的 Hallmark 正是用来改善这个问题的设计技能。它内置 50 套主题与审查脚本，供 Claude Code、Codex、Cursor 和 OpenCode 调用。
 
-核心建页免账号免密钥、脚本未见遥测，但可选生图脚本需配 `TOGETHER_API_KEY`。安装器会自动写入本机检测到的助手目录（如 `~/.claude/skills/`、`~/.agents/skills/`）。默认不装钩子，只有另跑 `install-hook.mjs` 才改写 Claude Code 钩子。备好 Node 18+ 后跑 `npx skills add nutlope/hallmark -g`，再在助手用 `/hallmark`（Codex 用 `$hallmark`）提需求，做浏览器截图审查须另装 `puppeteer-core` 和 Chrome。
+核心建页不用配密钥，但调用可选生图脚本须配 `TOGETHER_API_KEY`。安装器会自动写入本机检测到的助手目录（如 `~/.claude/skills/`、`~/.agents/skills/`）。钩子只在另跑 `install-hook.mjs` 时才改写 Claude Code 配置。备好 Node 18+ 后，跑 `npx skills add nutlope/hallmark -g` 安装。随后在助手里用 `/hallmark`（Codex 用 `$hallmark`）提需求即可建页。要做浏览器截图审查，还须另装 `puppeteer-core` 和 Chrome。
 
 ## 资料入口
 
