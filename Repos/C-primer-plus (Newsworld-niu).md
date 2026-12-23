@@ -59,17 +59,17 @@ updated: 2026-12-23
 
 ## 学习路线
 
-先按下面清单修掉已确认的错误，再按原书目录继续往继承、STL 容器与现代 C++ 章节推进。注意 `Chapter 12/formal/12.1–12.3` 的 `StringBad` 是书里故意写坏的反面例子，运行会因重复释放崩溃，别当成自己的错去查。以下七项改法在本机用 `g++` 编译验证过：
+先按下面清单修掉已确认的错误，再按原书目录继续往继承、STL 容器与现代 C++ 章节推进。注意 `Chapter 12/formal/12.1–12.3` 的 `StringBad` 是书里故意写坏的反面例子，运行会因重复释放崩溃，别当成自己的错去查。以下七项改法在 Linux 的 g++ 14.2 上编译验证过（未在 macOS 的 clang 上试过）：
 
 - `Chapter 9/9.2file1.cpp`：L10 `>120 >` 导致编译不过，改 `std::cin >> rplace.x >> rplace.y`；L16 `"Bye!/n"` 改 `"Bye!\n"`。
 - `Chapter 9/exercise/ex2.cpp`：L14 `input == " "` 令空行退不出、Ctrl-D 死循环，改 `while (std::cin && !input.empty())`。
-- `Chapter 11/11.{2,5,8,11}mytime{0..3}.cpp`：`AddHr` 错写成覆盖赋值 `hours = h;`，只把四个 `AddHr` 改为 `hours += h;`（构造和 `Reset` 保持不变）。
+- `Chapter 11` 的 `11.2mytime0.cpp`（L25）、`11.5mytime1.cpp`（L25）、`11.8mytime2.cpp`（L25）、`11.11mytime3.cpp`（L24）：`AddHr` 错写成覆盖赋值 `hours = h;`，只把这四处改为 `hours += h;`（构造和 `Reset` 保持不变）。
 - `Chapter 11/ex/ex2.2.cpp`：L37–38、62–63 极坐标未将角度换弧度（连带影响 `ex1.cpp`、`ex3.cpp`），四处改成 `n2 / Rad_to_deg`。
-- `Chapter 12/ex/exercise/ex1.2.cpp`：开头补 `#include <cstring>`（否则 `g++` 编译失败）；L13 `strcpy(name, nm)` 会溢出 20 字节，改 `strncpy(name, nm, 19); name[19] = '\0';`；L29 改 `delete [] hobby;`；`operator=` 补自赋值检查并先 `delete [] hobby;`；默认构造把 `hobby` 改分配空串（`new char[1]{'\0'}`）或在拷贝、赋值、打印前判空。
-- `Chapter 12/ex/exercise/ex2.2.cpp`（及 `formal/12.5string1.cpp`）：L28 默认构造写 `len = 4; str = new char[1];`，`stringlow()` 等按 `len` 循环会堆越界，改 `len = 0;`。
+- `Chapter 12/ex/exercise/ex1.2.cpp`：开头补 `#include <cstring>`（否则 `g++` 编译失败）；L13 `strcpy(name, nm)` 在名字达到 20 个字符就会越界，改 `strncpy(name, nm, 19); name[19] = '\0';`；L29 改 `delete [] hobby;`；`operator=` 补自赋值检查并先 `delete [] hobby;`；默认构造把 `hobby` 改分配空串（`new char[1]{'\0'}`）或在拷贝、赋值、打印前判空。
+- `Chapter 12/ex/exercise/ex2.2.cpp`：L28 默认构造写 `len = 4; str = new char[1];`，`stringlow()` 等按 `len` 循环会堆越界，改 `len = 0;`。
 - `Chapter 12/ex/exercise/ex3.3.cpp`：L26 `std::cout << top;` 打印的是地址，改 `std::cout << *top;`。
 
-另两处顺手可补：`Chapter 9/exercise/ex4.2.cpp` 第 51 行 `max = 0` 在全负数时错报为 0（应以 `s.sales[0]` 为初值）；`Chapter 11/ex/ex3.cpp` 第 19–20 行读入 `trials` 后未写循环，该题尚未完成。
+另三处顺手可补：`Chapter 12/formal/12.5string1.cpp` 第 28 行同样写了 `len = 4`，很可能是照抄书上清单（未能核对原书），那里不会越界，只会让空串的 `length()` 返回 4，可一并改 `len = 0;`；`Chapter 9/exercise/ex4.2.cpp` 第 51 行 `max = 0` 在全负数时错报为 0，把第 61 行条件改成 `if (i == 0 || s.sales[i] > max)`；`Chapter 11/ex/ex3.cpp` 第 19–20 行读入 `trials` 后未写循环，该题尚未完成。
 
 ## 相关课程
 
