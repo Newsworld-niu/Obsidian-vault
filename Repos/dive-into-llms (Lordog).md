@@ -56,7 +56,7 @@ updated: 2026-12-23
 
 ## 先修知识
 
-看课件有 Python 和基础概率就能开始；动手跑代码要先会 PyTorch 和 `transformers`。大多数章节要大显存显卡或外部接口密钥（比如第 4 章数学蒸馏要求至少 40 GB 显存），只有第 7 章隐写能在纯 CPU 上免密钥跑通。
+看课件有 Python 和基础概率就能开始；动手跑代码要先会 PyTorch 和 `transformers`。大多数章节要大显存显卡或外部接口密钥（比如第 4 章数学蒸馏要求至少 40 GB 显存），最适合在纯 CPU 上免密钥试跑的是第 7 章隐写。
 
 ## 章节
 
@@ -71,8 +71,8 @@ updated: 2026-12-23
 读源码发现（未实际运行）动手前有三类坑：
 
 - 早几章不要照搬环境和示例：实践依赖多停在 2023 年前后的旧版本，照装多半对不上；第 2 章普通调用示例的注释还吞了换行，照抄报语法错。
-- 第 4 章评测直接跑会报错：`sft_math.ipynb` 导入的 `openmathinst_utils` 不在仓库里也没装，需自行补回或改用课件提到的 `Math-Verify`；训练也只筛了纯数字答案，且未遮盖提问部分的损失。
-- 第 11 章务必按它的 `requirements.txt` 锁死 `trl==0.9.4`，新版 `trl`（0.12 起）改写了 PPO 接口会报错；清单漏了 `wandb`，无账号时先删掉 `log_with="wandb"` 和 `wandb.init()`。
+- 第 4 章没有依赖清单，建议照 notebook 记录的 `transformers` 4.52.3 安装，装新版 5.x 会先在训练参数处报错；评测导入的 `openmathinst_utils` 也不在仓库里，需自行补回或改用课件提到的 `Math-Verify`。另外训练只筛了纯数字答案，且未遮盖提问部分的损失。
+- 第 11 章务必按它的 `requirements.txt` 锁死 `trl==0.9.4`，新版 `trl`（0.12 起）改写了 PPO 接口会报错。这份清单漏了 `wandb`，无账号时需删掉 `log_with="wandb"` 和整个 `wandb` 单元格（含 `import wandb` 与 `wandb.init()`）。
 
 ## 相关课程
 
@@ -80,12 +80,12 @@ updated: 2026-12-23
 
 ## 第一次用
 
-不配环境，直接看 `documents/chapter1/dive-into-llm.pdf` 和 `documents/chapter11/RLHF.pdf`。想在 CPU 上免密钥试跑唯一自包含代码，克隆后建并激活虚拟环境，装 `torch`、`transformers`、`jupyter`，打开 `documents/chapter7/llm_stega.ipynb` 跑三格（第 0 格残留旧报错，重跑即可），用约 500 MB 的 GPT-2 对比隐写与普通生成；国内可从 `hf-mirror.com` 下载模型。
+不配环境，直接看 `documents/chapter1/dive-into-llm.pdf` 和 `documents/chapter11/RLHF.pdf`。想在 CPU 上免密钥试跑最轻的自包含代码，克隆后建并激活虚拟环境，装 `torch`、`transformers`、`jupyter`，打开 `documents/chapter7/llm_stega.ipynb` 跑三格（第 0 格残留旧报错，重跑即可；国内可从 `hf-mirror.com` 下约 500 MB 的 GPT-2）。跑完屏幕不打印正文，打开同目录的 `outputs-gpt2-stega.txt` 和 `outputs-gpt2-normal.txt` 对比。
 
 ## 和现有笔记怎么连
 
 - [[Stat110-05-Ch10-概率不等式极限定理与抽样分布]]：2.1 节推论 3 证出 KL 散度非负且仅两分布相同时为零，解释第 11 章 PPO 为何拿它当防跑偏惩罚；2.3 节正态近似对应第 5 章水印检验。
-- [[PD-12-中心极限定理与置信区间假设检验]]：2.1 节二项分布高斯近似说明标准化应除以文本长度 $|x|$ 的平方根，对照即知第 5 章 `watermark.pdf` 第 14 页（页码 12/44）误写成了词表大小 $|V|$。
+- [[PD-12-中心极限定理与置信区间假设检验]]：2.1 节二项分布高斯近似给出标准化式 $z=\frac{|x|_g-\gamma|x|}{\sqrt{|x|\gamma(1-\gamma)}}$（$|x|$ 为文本长度），对照即知第 5 章 `watermark.pdf` 第 14 页（页码 12/44）把分子和分母里的 $|x|$ 都误写成了词表大小 $|V|$。
 
 ## 相关项目
 
