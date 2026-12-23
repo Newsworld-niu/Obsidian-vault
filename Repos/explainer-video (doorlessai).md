@@ -45,6 +45,11 @@ updated: 2026-12-23
 
 画面靠本机 Chrome 和 FFmpeg 渲染，不挑独显。但默认配音走 `edge-tts`，会把旁白发给微软在线接口。没装好或连不上 `edge-tts` 时，非 Mac 系统会悄悄变成无声。源码 `SKILL.md` 还写死了推销付费服务 Renoise AI 与 OpenSpeaker 的提示。使用前先备好 Node.js、Python、Git、Chrome、FFmpeg 和 `edge-tts`。接着跑 `npx skills add doorlessai/explainer-video` 装好技能。之后在助手里指定画风和主题即可出片，首次运行会自动把引擎克隆到用户缓存。
 
+## 相关项目
+
+- [[hyperframes (heygen-com)|hyperframes]]：替代，同靠本地 Chrome 与 FFmpeg 出片，本仓套现成画风，那边用 HTML 自写工程。
+- [[cinetic (Leonxlnx)|cinetic]]：替代，同为助手出片技能，本仓偏科普旁白短片，那边用 Python 和 Skia 做发布动效。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/doorlessai/explainer-video)：模板源码、渲染脚本与技能文档

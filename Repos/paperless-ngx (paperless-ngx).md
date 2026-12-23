@@ -44,6 +44,10 @@ updated: 2026-12-23
 
 README 警告文件全明文存放，切勿装在不可信主机。管理文档要求升级前先备份，用 PostgreSQL 时别漏了 `pgdata` 卷。文档未给最低内存要求，服务默认映射 8000 端口。试手先看演示站。自建推荐用安装脚本，它会在终端里让你设管理员账号并自动生成密钥。问到 OCR language 时填 `chi_sim+eng`，才能识别中文。装好后打开 8000 端口登录，把文件拖进网页就会识别入库。手动用 Compose 时，`PAPERLESS_SECRET_KEY` 和两个 OCR 语言变量要自己改。
 
+## 相关项目
+
+- [[awesome-selfhosted (awesome-selfhosted)|awesome-selfhosted]]：搭配，清单收录项，除文档归档外还要挑其他自托管服务时回总表筛选。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/paperless-ngx/paperless-ngx)：源码、Docker Compose 模板与安装脚本

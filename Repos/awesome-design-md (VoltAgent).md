@@ -43,6 +43,10 @@ updated: 2026-12-23
 
 README 称每站附带 `preview.html`，但目录树里实际只有 `DESIGN.md` 和跳往 `getdesign.md` 的说明。仓库主页与置顶横幅也在推作者的付费 Pro 和定制服务。从 `design-md/` 挑一个网站，把里面的 `DESIGN.md` 复制到项目根目录。之后让助手照这份规范写界面即可。
 
+## 相关项目
+
+- [[stitch-skills (google-labs-code)|stitch-skills]]：搭配，本仓 134 份规范遵循 Stitch 格式，配那套技能可直接按品牌风格出界面稿。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/VoltAgent/awesome-design-md)：134 份 `DESIGN.md` 原文与目录索引

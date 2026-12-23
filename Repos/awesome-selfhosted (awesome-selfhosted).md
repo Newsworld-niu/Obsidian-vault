@@ -41,6 +41,12 @@ updated: 2026-12-23
 
 主表只收自由软件，会用警告标出依赖外部闭源服务的项目，并配有死链与停更巡检。清单随数据仓持续自动更新。查软件直接去官方网页版按分类筛选，比翻超长 Markdown 快得多。
 
+## 相关项目
+
+- [[awesome (sindresorhus)|awesome]]：搭配，总目录收录的自托管子清单，找非自托管方向专题清单时回总表。
+- [[immich (immich-app)|immich]]：搭配，清单收录的自托管云相册方案，要备份手机照片和本地搜图直接看它。
+- [[paperless-ngx (paperless-ngx)|paperless-ngx]]：搭配，清单收录的文档 OCR 与 PDF/A 归档方案，管扫描合同讲义直接看它。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/awesome-selfhosted/awesome-selfhosted)：Markdown 总表与非自由软件子表

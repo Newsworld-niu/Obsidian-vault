@@ -45,6 +45,11 @@ AI 从零生成的网页常带着浓重模板味，Together AI 做的 Hallmark �
 
 核心建页不用配密钥，但调用可选生图脚本须配 `TOGETHER_API_KEY`。安装器会自动写入本机检测到的助手目录（如 `~/.claude/skills/`、`~/.agents/skills/`）。钩子只在另跑 `install-hook.mjs` 时才改写 Claude Code 配置。备好 Node 18+ 后，跑 `npx skills add nutlope/hallmark -g` 安装。随后在助手里用 `/hallmark`（Codex 用 `$hallmark`）提需求即可建页。要做浏览器截图审查，还须另装 `puppeteer-core` 和 Chrome。
 
+## 相关项目
+
+- [[stitch-skills (google-labs-code)|stitch-skills]]：替代，同为助手网页设计技能，本技能靠本地主题出页，要调 Google Stitch 换那边。
+- [[impeccable (pbakaus)|impeccable]]：搭配，本技能主打从零建页去模板味，页面搭好后要做逐块设计评审与打磨接那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Nutlope/hallmark)：技能说明、50 套主题文件与 `sloplint` 审查脚本

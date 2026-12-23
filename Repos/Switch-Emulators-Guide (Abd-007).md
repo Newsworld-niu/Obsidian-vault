@@ -40,6 +40,10 @@ updated: 2026-12-23
 
 仓库清单附有第三方游戏、固件和密钥的外部索引，README 也记录过任天堂发出的 DMCA 投诉。从外部站点获取受版权保护的文件存在侵权风险。清单自己也提醒，下到 `.exe` 不要运行，很可能是恶意跳转或弹窗带来的病毒。
 
+## 相关项目
+
+- [[road-to-yuzu-without-switch (HerXayah)|road-to-yuzu-without-switch]]：同类已过时指南，那边专写 Windows 无主机 Yuzu 教程，原教程对象已关停，仅作说明。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Abd-007/Switch-Emulators-Guide)：项目主页

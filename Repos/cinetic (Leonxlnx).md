@@ -43,6 +43,11 @@ updated: 2026-12-23
 
 成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。内置配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。先跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio` 装技能。系统里需装好带 libx264 的 FFmpeg。再到影片项目的 Python 环境里执行 `python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless`。最后在助手里调用 `$cinetic-studio` 提需求即可出片。
 
+## 相关项目
+
+- [[explainer-video (doorlessai)|explainer-video]]：替代，同为助手视频技能，本仓偏软件发布与界面动效，做带旁白科普短片看那边。
+- [[hyperframes (heygen-com)|hyperframes]]：替代，同为免独显代码视频工具，习惯直接写 HTML 工程并批量渲染 MP4 时换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Leonxlnx/cinetic)：v3 技能源码、特效参考、示例与旧版套件

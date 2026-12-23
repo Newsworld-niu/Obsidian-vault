@@ -42,6 +42,10 @@ updated: 2026-12-23
 
 全库只有一份 README 和许可证，正文虽声称反对盗版，却仍列出获取外部密钥、游戏与补丁的指引。下载或使用这类未授权文件存在版权风险。
 
+## 相关项目
+
+- [[Switch-Emulators-Guide (Abd-007)|Switch-Emulators-Guide]]：同类已过时指南，那边原整理 Yuzu 与 Ryujinx 选型，两款对象均已关停，仅作说明。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/HerXayah/road-to-yuzu-without-switch)：项目主页与许可证

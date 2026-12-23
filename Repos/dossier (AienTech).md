@@ -44,6 +44,11 @@ updated: 2026-12-23
 
 接本地 Ollama 时档案留在自己机器上，换云端 API、开 MCP 或接 Gmail 就会外发履历，导入旧简历还会带联系方式。它只出草稿、不自动投递，但内置的德国联邦劳动局职位源违反对方条款，默认不开，别去启用。每日用量上报默认关闭，但会联网查更新和公告。自托管时把 `compose.production.yml` 另存为独立文件夹里的 `compose.yml`，在 `.env` 填好 `POSTGRES_PASSWORD`、`DOSSIER_SECRET` 和 `DOSSIER_PASSWORD`。`DOSSIER_PASSWORD` 不能填明文，须填 `docker run --rm -it ghcr.io/aientech/dossier hash-password` 生成的哈希，登录时仍用原密码。跑完 `docker compose up -d` 登录 `http://localhost:3000`，再去 `Settings → AI provider` 配好模型。
 
+## 相关项目
+
+- [[ai-job-search (ai-job-search-dev)|ai-job-search]]：替代，本工具是独立自托管求职应用，习惯在 Claude Code 里用命令行和 LaTeX 换那边。
+- [[reactive-resume (reactive-resume)|reactive-resume]]：替代，本工具按岗位改简历并跟踪投递，只想可视化挑模板手调简历排版换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/AienTech/dossier)：源码、Docker Compose 配置、隐私说明（`PRIVACY.md`）与安全文档

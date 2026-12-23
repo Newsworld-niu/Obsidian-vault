@@ -44,6 +44,11 @@ updated: 2026-12-23
 
 别直接点公开 Fork，因为 `/setup` 会把姓名、联系方式和经历写进 Git 跟踪文件，必须按说明建私有库。它强依赖付费 Claude Code（无免费档），履历会发给 Claude，用 `/gmail-sync` 时相关邮件也会。`/notion-sync` 则把投递记录单向发到你的 Notion。想直接搜某个招聘网站，得自己另装抓取脚本并看过代码，同时遵守目标站条款。先备好 Claude Code、Python 3.10+ 和按 `SETUP.md` 配好的 LaTeX 环境。建好私有克隆后跑 `claude`，先 `/setup` 建档再 `/apply` 生成材料。
 
+## 相关项目
+
+- [[dossier (AienTech)|dossier]]：替代，本仓绑定 Claude Code 与 LaTeX，想用独立自托管网页端且接本地模型换那边。
+- [[reactive-resume (reactive-resume)|reactive-resume]]：替代，本仓用命令行跑求职流程，只想在线或自托管可视化排简历、测 ATS 换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/ai-job-search-dev/ai-job-search)：15 条斜杠命令、LaTeX 模板、安全策略（`SECURITY.md`）与 `SETUP.md` 环境指南

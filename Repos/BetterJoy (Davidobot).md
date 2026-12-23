@@ -45,6 +45,10 @@ updated: 2026-12-23
 
 使用前须装虚拟手柄驱动 ViGEmBus 并重启电脑，它的上游仓库已于 2023 年底归档。README 写的旧版 `.exe` 与源码不符，仓库 `Drivers` 目录实际是 `ViGEmBusSetup_x64/x86.msi`。附带的 `HIDGuardian` 默认不安装也不启用，常规使用不必装。从 Releases 解压，装完驱动重启后打开 `BetterJoyForCemu.exe`。接着用 USB 连接手柄，或长按手柄顶部 sync 键 5 秒在系统蓝牙里配对。若键鼠映射不生效，改用管理员身份运行。
 
+## 相关项目
+
+- [[RetroArch (libretro)|RetroArch]]：搭配，在 Windows 用 Switch 手柄玩其复古核心时，靠本工具映射成 XInput。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/Davidobot/BetterJoy)：源码、驱动安装包与发布页

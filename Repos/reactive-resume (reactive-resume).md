@@ -44,6 +44,11 @@ updated: 2026-12-23
 
 README 带有 Hostinger 和 Vultr 的主机商返佣链接。用官方托管版须注册账号，简历和附件存在对方服务器。AI 改写、Word 导入和搜岗都要自备模型或检索密钥，密钥经 `ENCRYPTION_SECRET` 加密存库。用 AI 时会把简历发给所选模型服务商，搜岗只把搜索词和岗位网址发给检索服务商。它不自动投递。轻度使用直接去官网注册，不登录也能先用公开 ATS 检查器。自托管需克隆仓库并把 `.env.example` 复制为 `.env`，填好 `AUTH_SECRET` 和 `ENCRYPTION_SECRET`。接着跑 `docker compose up -d --build`，再访问 `http://localhost:3000`。
 
+## 相关项目
+
+- [[dossier (AienTech)|dossier]]：替代，本工具偏模板排版与 ATS 检查，想按岗位自动定制简历并跟踪进度换那边。
+- [[ai-job-search (ai-job-search-dev)|ai-job-search]]：替代，习惯在 Claude Code 用斜杠命令完成筛岗、LaTeX 改简历和面试演练换那边。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/reactive-resume/reactive-resume)：网页、服务端与移动端源码及 Docker 部署配置

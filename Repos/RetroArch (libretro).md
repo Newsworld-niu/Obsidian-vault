@@ -41,6 +41,10 @@ updated: 2026-12-23
 
 它只是开源前端外壳，不含游戏内容，也不自带全部核心，运行自备内容需遵守版权法规。界面偏向手柄与触屏交互。上手可从官网或官方 Steam 页安装客户端。打开后在 `Online Updater` 的 `Core Downloader` 里下载核心，再从 `Load Content` 打开自备内容。用系统包管理器装的版本可能看不到 `Core Downloader`，Steam 版的核心以 DLC 形式提供。
 
+## 相关项目
+
+- [[BetterJoy (Davidobot)|BetterJoy]]：搭配，在 Windows 玩本前端并想接 Switch 手柄时，配它做 XInput 映射。
+
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/libretro/RetroArch)：前端源码、默认配置与构建说明
