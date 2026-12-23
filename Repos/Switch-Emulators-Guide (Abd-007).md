@@ -3,7 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "游戏与媒体"
-repo_type: course
+repo_type: collection
 areas: []
 course: []
 topics: []

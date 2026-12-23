@@ -4,7 +4,7 @@ categories:
 repo_groups:
   - "金融数据与量化"
   - "智能体框架与应用"
-repo_type: course
+repo_type: collection
 areas:
   - "[[CS]]"
 course: []

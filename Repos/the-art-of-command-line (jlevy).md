@@ -4,7 +4,7 @@ categories:
 repo_groups:
   - "命令行与版本控制"
   - "编程自学与课程"
-repo_type: course
+repo_type: collection
 areas:
   - "[[CS]]"
 course: []

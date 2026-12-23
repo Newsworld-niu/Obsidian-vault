@@ -2,7 +2,7 @@
 categories:
   - "[[Repos]]"
 repo_groups:
-  - "桌面与系统工具"
+  - "求职与生活服务"
 repo_type: app
 areas: []
 course: []

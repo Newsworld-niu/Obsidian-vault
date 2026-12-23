@@ -3,6 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "智能体框架与应用"
+  - "自托管与数据归档"
 repo_type: app
 areas:
   - "[[CS]]"

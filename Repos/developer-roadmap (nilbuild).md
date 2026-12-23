@@ -3,7 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "编程自学与课程"
-repo_type: course
+repo_type: collection
 areas:
   - "[[CS]]"
 course: []

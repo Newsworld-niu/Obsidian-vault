@@ -2,8 +2,8 @@
 categories:
   - "[[Repos]]"
 repo_groups:
-  - "模型运行与评估"
   - "AI 编程实践"
+  - "模型运行与评估"
 repo_type: app
 areas:
   - "[[CS]]"

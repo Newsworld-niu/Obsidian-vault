@@ -3,6 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "安全与逆向分析"
+  - "技能与插件"
 repo_type: app
 areas:
   - "[[CS]]"

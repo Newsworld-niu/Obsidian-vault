@@ -2,8 +2,8 @@
 categories:
   - "[[Repos]]"
 repo_groups:
-  - "数学与机器学习"
   - "笔记与知识管理"
+  - "数学与机器学习"
 repo_type: app
 areas:
   - "[[Math]]"

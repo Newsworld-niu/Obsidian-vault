@@ -3,6 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "金融数据与量化"
+  - "技能与插件"
 repo_type: app
 areas: []
 course: []

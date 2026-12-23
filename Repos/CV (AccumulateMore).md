@@ -3,7 +3,6 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "数学与机器学习"
-  - "智能体框架与应用"
 repo_type: course
 areas:
   - "[[CS]]"

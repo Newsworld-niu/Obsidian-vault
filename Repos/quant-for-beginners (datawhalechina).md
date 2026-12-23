@@ -3,7 +3,6 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "金融数据与量化"
-  - "编程自学与课程"
 repo_type: course
 areas:
   - "[[Math]]"

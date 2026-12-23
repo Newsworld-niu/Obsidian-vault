@@ -3,6 +3,7 @@ categories:
   - "[[Repos]]"
 repo_groups:
   - "智能体框架与应用"
+  - "电脑操作自动化"
 repo_type: app
 areas:
   - "[[CS]]"
