@@ -77,7 +77,7 @@ updated: 2026-12-23
 
 ## 第一次用
 
-克隆仓库并装好 `code/requirements.txt` 后，先离线运行 `python code/strategies/time_series_momentum.py --synthetic`，再对照读 `code/qtlib.py` 里次日成交、换手成本和样本外切分的写法。
+克隆仓库，先建并激活虚拟环境，装好 `code/requirements.txt` 后离线运行 `python code/strategies/time_series_momentum.py --synthetic`，再对照读 `code/qtlib.py` 里次日成交、换手成本和样本外切分的写法。
 
 ## 相关项目
 
