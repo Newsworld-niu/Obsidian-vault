@@ -50,7 +50,7 @@ updated: 2026-12-23
 
 MIT 公开课 *The Missing Semester of Your CS Education* 的简体中文站源码，专讲常规计算机课不教的工程工具：Shell、编辑器、Git、调试、打包和 AI 编程工作流。它只搭工具框架，不替代系统课，也不会把单个工具讲到手册深度。
 
-做算法、C++ 和量化研究都离不开这套基本功，值得花几个周末收尾。你已学完 2020 前四讲和 2026 L02，Shell、Vim 与正则基础不必重看，2019 旧版和 2020 的大杂烩、问答可直接跳过。
+学算法、C++ 和后续做量化研究都离不开这套基本功，值得花几个周末推进。你已有 2020 前四讲和 2026 L02 的笔记，但都还标着 `learning`、还没复习过，先闭卷自测，过关的再跳过；2019 旧版和 2020 的大杂烩、问答可略过。
 
 ## 先修知识
 
@@ -58,33 +58,40 @@ MIT 公开课 *The Missing Semester of Your CS Education* 的简体中文站源�
 
 ## 章节
 
-仓库收录了三个年份的讲义，定位和译完程度差异很大。2019 版（前身 Hacker Tools）拆成 17 个短专题，全是英文原稿。2020 版整理为 11 讲，已全部译完，覆盖 Shell、Vim、数据整理、命令行环境、Git、调试性能、元编程、安全密码学、大杂烩和问答。
+仓库收录三个年份：2019 版（前身 Hacker Tools）17 篇短专题，全英文；2020 版 11 讲，全部译完，含安全密码学和独立数据整理。2026 版删去这两块，重构为 9 讲（译完 6 讲，L04–L06 仍为英文）：
 
-2026 版重构为 9 讲：L01–L02 合并了 Shell 与命令行环境；L03 把 Vim 放进 IDE、语言服务器和 AI 补全里讲；L04 调试性能加入 `rr` 逆向调试和内存消毒器；L05 Git 补进 `git worktree`；L06 转向 Python 依赖锁、容器与打包发布；L07《智能体编程》、L08《不止于代码》和 L09《代码质量》（含测试、CI 与正则）是新主线，删去 2020 的安全密码学和独立数据整理。2026 目前实际译完 6 讲（L01–L03、L07–L09），L04–L06 仍是英文。
+- L01–L02：合并 Shell 入门与命令行环境（已译）
+- L03《开发环境与工具》：Vim、IDE、语言服务器与 AI 补全（已译）
+- L04《Debugging and Profiling》：AddressSanitizer、`rr`（仅 Linux 且需硬件性能计数器）与 AI 排错（英文）
+- L05《Version Control and Git》：Git 数据模型、命令与 `git worktree`（英文）
+- L06《Packaging and Shipping Code》：Python 依赖锁、容器与打包发布（英文）
+- L07《智能体编程》：上下文压缩、`AGENTS.md`、Skills 与子智能体（已译）
+- L08《不止于代码》：注释、提交信息、代码评审与 AI 礼仪（已译）
+- L09《代码质量》：格式化、Lint、测试、CI 与正则（已译）
 
 ## 学习路线
 
-顺着现有进度走 2026 线：先补完 L02 末尾「Shell 中的 AI」和未做习题，快扫 L03 中文稿的语言服务器与 AI 开发两节，再消化 L04–L06——L04 的 `gdb`、内存消毒器和性能分析最配 C++ 排错，L06 的环境隔离与依赖锁直接管研究代码复现。最后读 L07 与 L09，L08 挑提交信息和代码评审即可；想补密码学和 SSH 原理再回查 2020 L09。
+先闭卷自测已有笔记的 2020 L01–L04 和 2026 L02，补完 L02 末尾「Shell 中的 AI」与剩余练习，再读 L03 中文稿的语言服务器与 AI 开发两节。接着消化库里已存的 L04–L06：L04 优先练 `gdb`、AddressSanitizer 和性能分析（`rr` 在 macOS 和无计数器的虚拟机里跑不了，先略过），L06 的环境隔离与依赖锁直接管研究代码复现。最后读 L07、L09，L08 挑提交信息和代码评审即可；想补密码学再查 2020 L09。
 
-使用这个仓库有三处容易踩坑：
+用这个仓库有三处容易踩坑：
 
-- 查 2026 翻译状态别只看 README：状态表把 L04 `debugging-profiling.md` 标为「完成」，打开源码仍是英文，加上标待译的 L05 和 L06，中间三讲都要读英文。L05 Git 基础可暂借 2020 L06 中文稿，L04 和 L06 改动太大，别拿旧版替代。
-- 找 AI 专题直接看目录，别信首页导语：首页仍写着「没有独立的 AI 讲座」，实际 2026 已独立拆出并译完 L07《智能体编程》，涵盖上下文压缩、`AGENTS.md`、Skills 与子智能体。
+- 查 2026 翻译状态别只信 README：状态表把 L04 `debugging-profiling.md` 标为「完成」，打开源码仍是英文，加上标待译的 L05 和 L06，中间三讲都要读英文。L05 Git 基础可暂借 2020 L06 中文稿，L04 和 L06 改动太大，别用旧版替代。
+- 找 AI 专题直接看目录，别信首页导语：首页仍写着「没有独立的 AI 讲座」，实际 2026 已独立拆出并译完 L07《智能体编程》。
 - 做 2026 练习别找官方题解：课程声明不给标准答案（仅 L02 源码注释藏了少量参考解，网页不渲染）。想对答案可看 2020 各讲外链，2026 题做完后和助手核验。
 
 ## 相关课程
 
-直接配套 [[MIT Missing Semester]]；系统与命令基础衔接 [[Linux Foundation]]，L04 调试可配 [[C++ Primer Plus]] 排错，L06 打包与 L09 代码检查衔接 [[Python 科学计算 (NumPy & Pandas)]]。
+直接配套 [[MIT Missing Semester]]；系统与命令基础衔接 [[Linux Foundation]]，L04 调试可配 [[C++ Primer Plus]] 排错，L06 打包与 L09 检查衔接 [[Python 科学计算 (NumPy & Pandas)]]。
 
 ## 第一次用
 
-按 2026 L02《命令行环境》「返回码」练习，写脚本循环运行随机失败示例直到报错，保存输出并统计次数；做完打开 `_2026/command-line-environment.md` 源码，对照题下注释里的参考写法。
+按 2026 L02《命令行环境》「返回码」练习，写脚本循环运行随机失败示例直到报错，把 `stdout` 和 `stderr` 分别保存并统计次数；做完打开 `_2026/command-line-environment.md` 源码对照注释，注意参考写法用了 `&> out.txt` 合并两路输出，与题干「分别保存」不同。
 
 ## 和现有笔记怎么连
 
-- [[Missing Semester 2026 - L02 Exercise]] 与 [[Missing Semester 2026 - L02 Command-Line Environment]]：练习里的 `--`、`./-myfile` 和 `marco`/`polo` 对应 L02「参数与 Globs」「环境变量」两节；讲义笔记停在「AI in the Shell」，可在中文站补齐并练返回码与信号。
-- [[Missing Semester 2026 - L03 Development Environment]] 与 [[Missing Semester 2026 - L04 Debugging and Profiling]]：库里 L03–L06 存的是英文原文，L03 在本仓库已有中文稿；L04「Debuggers」下留着 `gdb` 的未解标记，可先借 2020 L07 中文稿入门，再回 2026 L04 学 `rr` 和 AddressSanitizer。
-- [[Missing Semester 2020 - L04 Data Wrangling]]：2026 把正则缩并进 L09 末尾，查 `sed`/`awk` 管道仍看这篇笔记更全。
+- [[Missing Semester 2026 - L02 Exercise]] 与 [[Missing Semester 2026 - L02 Command-Line Environment]]：练习里的 `--`、`./-myfile` 和 `marco`/`polo` 对应 L02「参数与 Globs」「环境变量」两节；讲义停在「AI in the Shell」且未复习，补齐后可继续练返回码与信号。
+- [[Missing Semester 2026 - L03 Development Environment]] 与 [[Missing Semester 2026 - L04 Debugging and Profiling]]：库里 L03–L06 存的是英文原文，L03 在本仓库已有中文稿；L04「Debuggers」下留着 `gdb` 的未解标记，2020 L07 只教 Python 的 `pdb` 帮不上忙，直接读 2026 L04 的 `gdb` 命令表和 AddressSanitizer 练习。
+- [[Missing Semester 2020 - L04 Data Wrangling]]：2026 把正则缩并进 L09 末尾，复盘 `sed`/`awk` 管道仍看这篇笔记更全。
 
 ## 相关项目
 
