@@ -47,39 +47,39 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-Kronos 是专为金融 K 线预训练的开源基础模型，作者称语料来自全球 45 家以上交易所的 120 多亿条记录。它在量化研究里只承担信号预测和合成 K 线这一环，不管取数、风控或交易，预测不能当作投资建议。
+Kronos 是专为金融 K 线预训练的开源基础模型，作者称语料来自全球 45 家以上交易所。它在量化研究里只做信号预测和合成 K 线，不管取数、风控或交易，预测不能当作投资建议。
 
-对刚入门量化研究的人，论文和轻量推理值得看，能了解高噪声序列怎么建模，也适合当成拆解量化论文回测的案例。仓库里的 Qlib 多卡微调和回测可以先跳过：既依赖英伟达显卡和本地 A 股库，论文里效果最好的大模型也未开源。它补在 [[OpenBB (openbq-org)|OpenBB]] 取数层和 [[QUANTAXIS (yutiansut)|QUANTAXIS]] 回测层之间。
+刚入门量化研究，论文和轻量推理值得看，既能了解高噪声序列怎么建模，也适合当成拆解量化回测的案例。Qlib 多卡微调和回测可以先跳过：既要英伟达显卡和本地 A 股库，论文里效果最好的大模型也没开源。它补在 [[OpenBB (openbq-org)|OpenBB]] 取数层和 [[QUANTAXIS (yutiansut)|QUANTAXIS]] 回测层之间。
 
 ## 研究问题
 
-作者认为通用时间序列模型里的金融数据通常不到 2%，面对低信噪比和肥尾的 K 线往往不如从头训练的模型。他们尝试把 K 线的价格和量额离散化成词元，用同一个自回归模型统一处理价格预测、收益排序、波动率估计和合成 K 线。
+作者认为通用时间序列模型的金融语料通常不到 2%，在低信噪比、肥尾的 K 线上常不如从头训练的模型。他们把 K 线价格和量额转成离散词元，用单一自回归模型统一做预测、波动率估计和合成行情。
 
 ## 方法
 
-模型分两步。先用二值球面量化（BSQ）自编码器把每根 K 线压成粗、细两个词元，粗词元抓主体形态，细词元补细节，把百万级词表拆小；再由因果 Transformer 逐根预测未来词元，每步先出粗词元，再以此为条件预测细词元。
+模型分两步。先用量化自编码器把每根 K 线拆成粗、细两个词元，粗词元抓主体形态，细词元补细节；再用自回归 Transformer 逐根预测未来词元，每步先出粗词元，再以此为条件预测细词元。
 
-推理通过 `KronosPredictor` 完成，传入含开高低收列的表格和两段时间戳，内部会自动做窗口标准化。论文附录显示，做预测时把采样温度调低到 `T=0.6` 并采样 10 条路径取平均会更稳；README 默认示例给的是 `T=1.0` 和单次采样，照抄容易波动偏大。
+推理调用 `KronosPredictor`，传含开高低收列的表格和两段时间戳，内部自动做标准化。论文附录显示，预测用 `T=0.6` 并采样 10 条路径取平均更稳；README 示例默认 `T=1.0`、单次采样，照抄随机性会大不少。
 
 ## 论文
 
-*Kronos: A Foundation Model for the Language of Financial Markets*（清华大学 Yu Shi 等，2025 年 8 月 arXiv `2508.02739`），README 称获 AAAI 2026 录用；开源表里的 `Kronos-mini`（4.1M）未出现在论文实验中。
+*Kronos: A Foundation Model for the Language of Financial Markets*（清华大学 Yu Shi 等，2025 年 8 月 arXiv `2508.02739`），README 称获 AAAI 2026 录用；另出的 `Kronos-mini` 未在论文实验中出现。
 
-论文称预训练数据截止 2024 年 6 月，全部评测从 2024 年 7 月起。作者测得未开源的 `Kronos-large` 跨市场价格和收益预测平均指标领先，但在纳斯达克已实现波动率上，三个尺寸都不如经典的 GARCH 模型。
+论文称预训练截止 2024 年 6 月，评测从 2024 年 7 月起。作者测得未开源的 `Kronos-large` 跨市场预测平均指标领先，但在纳斯达克已实现波动率上，三个尺寸都不如经典 GARCH。
 
-作者在 Qlib 做的 A 股多头回测，图 9 显示窗口只有 2024 年 7 月到 2025 年 6 月约 11 个月，报告开源的 `small` 和 `base` 在沪深 300 上年化超额收益为 18.05% 和 19.11%。看这组数字要防几处误导：虽然论文和代码都计了手续费，但都没建滑点、市场冲击和风险因子中性化，论文也没交代成分股幸存者偏差。而且仓库的回测脚本没把预测值反归一化就拿去给股票排序，相当于把不同波动率股票的标准化差值直接比高低，和论文写明的按预期涨幅排序对不上。
+作者在 Qlib 的 A 股多头回测，图 9 显示只覆盖 2024 年 7 月到 2025 年 6 月约 11 个月，报告开源的 `small`、`base` 在沪深 300 年化超额收益 18.05% 和 19.11%。看这组数字要留神：论文和代码虽计了手续费，但都没建滑点、市场冲击和风险中性化，论文也没交代成分股幸存者偏差。此外仓库回测脚本没反归一化就给股票排序，等于拿不同波动率股票的标准化差值直接比高低，和论文写的按预期涨幅排序对不上。
 
 ## 复现条件
 
-推理需 Python 3.10 及以上和 `requirements.txt`，免密钥从 Hugging Face 拉开源的 `mini`、`small`（24.7M）或 `base`（102.3M）权重。预训练数据和脚本未公开，论文用了 24 张 RTX 4090D，个人无法从头复现。
+推理需 Python 3.10+ 和 `requirements.txt`，免密钥从 Hugging Face 拉 `mini`、`small` 或 `base` 权重。预训练数据和脚本未公开，论文用了 24 张 RTX 4090D，个人无法从头复现。
 
-本地试跑有几处坑。README 推荐的 `examples/prediction_example.py` 读取的行情文件不在仓库里，直接运行会报错，需要改指向仓库自带的 `tests/data/regression_input.csv` 并进入 `examples/` 目录执行。无成交量示例和批量示例写死了 `cuda:0` 或作者本机路径，别直接照搬；不传设备参数时，`KronosPredictor` 会自动在 CUDA、Apple MPS 和 CPU 间切换，Mac 能跑推理，但速度未见说明。
+本地试跑有两处坑。README 推荐的 `examples/prediction_example.py` 读的行情文件不在仓库里，需改指自带的 `tests/data/regression_input.csv` 再进 `examples/` 运行。无成交量和批量示例写死了 `cuda:0` 或作者本机路径，别照搬；不传设备时 `KronosPredictor` 会自动选 CUDA、Apple MPS 或 CPU，Mac 可试跑，速度未见说明。
 
-主 README 没提仓库里还有带中文说明的 `finetune_csv/`，支持用单份 CSV 微调。但如果要用它，得先改掉里面的标准化逻辑：它把预测段也算进了均值和标准差，会把未来价格尺度泄露进训练和验证。Qlib 微调脚本需要英伟达显卡，还硬导入了未列进依赖表的 `comet_ml`，新手不用碰。
+主 README 没提带中文说明的 `finetune_csv/`，它支持单 CSV 微调，但里面的标准化把预测段也算进均值和标准差，会把未来价格尺度泄露进训练，要用得先改掉。Qlib 微调依赖英伟达显卡和未进依赖表的 `comet_ml`，新手可跳过。
 
 ## 第一次用
 
-先看在线演示页的 BTC/USDT 24 小时预测。想在本地试 `Kronos-small`，装好依赖后把 `examples/prediction_example.py` 的数据路径改为 `../tests/data/regression_input.csv`，进入 `examples/` 目录运行。
+先打开在线演示页看 BTC/USDT 24 小时预测。想本地试 `Kronos-small`，装好依赖后把 `examples/prediction_example.py` 的数据路径改为 `../tests/data/regression_input.csv`，进 `examples/` 运行。
 
 ## 相关项目
 
@@ -88,7 +88,7 @@ Kronos 是专为金融 K 线预训练的开源基础模型，作者称语料来�
 
 ## 资料入口
 
-- [GitHub 仓库](https://github.com/shiyu-coder/Kronos)：模型源码、示例、WebUI 与微调流程
+- [GitHub 仓库](https://github.com/shiyu-coder/Kronos)：模型源码、示例、WebUI 与微调脚本
 - [arXiv 论文](https://arxiv.org/abs/2508.02739)：架构、语料与实验结果
 - [Hugging Face 主页（NeoQuasar）](https://huggingface.co/NeoQuasar)：开源权重与分词器
 - [在线预测演示](https://shiyu-coder.github.io/Kronos-demo/)：BTC/USDT 24 小时预测
