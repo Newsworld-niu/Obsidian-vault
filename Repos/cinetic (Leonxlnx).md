@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 给软件或开源项目做发布短片和界面动效，Cinetic v3 能让编程助手直接产出可改代码的成片。新版主力 `cinetic-studio` 已脱离旧版 Remotion 套件。
 
-成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。内置配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。先跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio` 装技能。再到影片目录配齐 FFmpeg 与 Python 依赖。最后在助手里调用 `$cinetic-studio` 提需求即可出片。
+成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。内置配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。先跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio` 装技能。在影片目录备好带 libx264 的 FFmpeg，并执行 `python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless`。最后在助手里调用 `$cinetic-studio` 提需求即可出片。
 
 ## 资料入口
 

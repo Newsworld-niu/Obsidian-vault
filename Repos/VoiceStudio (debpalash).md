@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 想离线搞定多语种配音、声音克隆或有声书制作，VoiceStudio 提供了覆盖多平台桌面端与 Docker 的本机方案。
 
-音频默认全在本机处理，但桌面端会联网查 GitHub 更新，无独显只能靠 CPU 慢跑。首次使用须从 Hugging Face 另下数 GB 权重，默认 OmniVoice 约 2.4 GB。应用按 AGPL-3.0 开源并另售闭源 Pro 版。但模型权重单独授权，默认 OmniVoice 仅限非商用（CC-BY-NC）。声音克隆须获本人授权，擅自仿冒有侵权与欺诈风险。
+音频默认全在本机处理。Apple 芯片能用 Metal 加速，没有可用显卡时也能靠 CPU 跑，只是更慢。桌面端会定时查 GitHub 更新并默认自动下载，可在设置里关。首次使用须从 Hugging Face 另下数 GB 权重，默认 OmniVoice 约 2.4 GB。应用按 AGPL-3.0 开源并另售闭源 Pro 版。但模型权重单独授权，默认 OmniVoice 仅限非商用（CC-BY-NC）。声音克隆须获本人授权，擅自仿冒有侵权与欺诈风险。
 
 ## 资料入口
 

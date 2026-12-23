@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 这里没有可执行的工具或技能，只有 134 份按知名网站拆解的 `DESIGN.md` 纯文本规范。让编程助手或 Google Stitch 照成熟品牌风格写网页时，直接拿一份放进项目就行。
 
-README 称每站附带 `preview.html`，但目录树里实际只有 `DESIGN.md` 和跳往 `getdesign.md` 的说明。仓库主页与置顶横幅也在推作者的付费 Pro 和定制服务。从 `design-md/` 挑一份复制到项目根目录，改名为 `DESIGN.md`。之后让助手照这份规范写界面即可。
+README 称每站附带 `preview.html`，但目录树里实际只有 `DESIGN.md` 和跳往 `getdesign.md` 的说明。仓库主页与置顶横幅也在推作者的付费 Pro 和定制服务。从 `design-md/` 挑一个网站，把里面的 `DESIGN.md` 复制到项目根目录。之后让助手照这份规范写界面即可。
 
 ## 资料入口
 

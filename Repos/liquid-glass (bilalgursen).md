@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 用常规 CSS 很难做出逼真的玻璃折射和弹簧阻尼，这套 React 源码组件库改用 WebGL2 补上了这类质感控件。它主体是前端代码组件，另附可选 AI 技能。
 
-组件直接写进项目代码，但要求 React 19、Tailwind CSS v4 和 `@/` 别名。多数交互组件还依赖处于 beta 版的 UI SDK。备好前端环境后，按仓库命令跑 `npx shadcn@4.24.1 add` 拉取组件，切记别改成 `@latest`。拉进本地后再从组件目录 `import` 即可渲染。
+组件直接写进项目代码，但要求 React 19、Tailwind CSS v4 和 `@/` 别名。多数交互组件还依赖处于 beta 版的 UI SDK。备好前端环境后，跑 `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json`，切记别改成 `@latest`。拉进本地后再从组件目录 `import` 即可渲染。
 
 ## 资料入口
 
