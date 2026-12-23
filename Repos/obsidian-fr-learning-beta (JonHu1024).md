@@ -59,15 +59,15 @@ updated: 2026-12-23
 
 仓库未上架官方商店也无正式发布，但根目录带编译成品，可直接装进当前库：把 `main.js`、`manifest.json`、`styles.css`、`versions.json` 复制到 `.obsidian/plugins/fr-learning/`，重启 Obsidian 后启用。
 
-要用名著语料库时，桌面端把 `Materials/` 放库外再填绝对路径，避免 13 MB 文本进 Git 库；手机端才须放库内。库里已装 [[obsidian-git (Vinzent03)|obsidian-git]]，`data.json` 会明文存 DeepSeek 密钥，启用前先把它和 `scan-cache.json` 加入 `.gitignore`；逐卡进度在 `data/` 里，想跨设备同步就保留它。
+要用名著语料库时，桌面端把 `Materials/` 放库外再填绝对路径，避免 13 MB 文本进 Git 库；手机端才须放库内。库里已装 [[obsidian-git (Vinzent03)|obsidian-git]]，`data.json` 会明文存 DeepSeek 密钥，启用前先把 `.obsidian/plugins/fr-learning/data.json` 和同目录的 `scan-cache.json` 加入 `.gitignore`；逐卡进度在 `data/` 里，想跨设备同步就保留它，拉取后先重启 Obsidian 再复习，否则旧进度会覆盖新的。
 
 ## 替代品
 
-与 [[mots-b2 (Newsworld-niu)|mots-b2]] 重合在 FSRS 复习、自定义卡、拼写变位检验和法语助手查词；差别在 `mots-b2` 自带词库、音频、离线词典和考场，本插件只做笔记内卡片。库里已装 `obsidian-spaced-repetition`，只需基础问答卡时不必再添一套语法。
+与 [[mots-b2 (Newsworld-niu)|mots-b2]] 重合在 FSRS 复习、自建卡、拼写变位与法语助手查词；差别在 `mots-b2` 自带词库、音频与考场，本插件只做笔记内卡片。库里已装 `obsidian-spaced-repetition`，只做普通问答卡不必再添语法。
 
 ## 局限
 
-- 直接用根目录成品，别照 `Dev.md` 编译：仓库缺 `package.json` 和构建脚本，且 `main.js` 比 `src/` 新（已强制停用 TTS 并补了移动端库内语料读取）。`README.md` 的解析验证只依赖库内已有源码，首次运行需联网取 `tsx`（未实测）。
+- 直接用根目录成品，别照 `Dev.md` 编译：仓库缺 `package.json` 和构建脚本，且 `main.js` 比 `src/` 新（已强制停用 TTS 并补了移动端库内语料读取）。`README.md` 的解析验证只依赖仓库里的源码，要先克隆仓库，首次运行需联网取 `tsx`（未实测）。
 - 阅读模式默认不渲染卡片，且漏了分组块：卡片渲染默认关闭，开启后需重启 Obsidian；处理器只注册了 `fr-word` 等四种块，没注册 `fr-group`，分组词族只能在复习页看。
 - 词组填空只取首条 `e.` 例句，词面发生变形时须用 `{…}` 显式标出。笔记头写 `fr-learning: true` 会即时加载，不写也能靠后台扫描找到但稍慢，省略 `lang` 时默认按法语处理。
 
@@ -82,7 +82,7 @@ updated: 2026-12-23
 ## 相关项目
 
 - [[mots-b2 (Newsworld-niu)|mots-b2]]：更完整的独立法语学习站点，通用背词与听写优先用它。
-- [[obsidian-git (Vinzent03)|obsidian-git]]：当前库的同步插件，启用本插件前须先忽略 `data.json` 防密钥入库，同时保留 `data/` 同步进度。
+- [[obsidian-git (Vinzent03)|obsidian-git]]：当前库的同步插件，启用本插件前须先忽略 `data.json` 防密钥进 Git，同时保留 `data/` 同步进度。
 
 ## 资料入口
 
