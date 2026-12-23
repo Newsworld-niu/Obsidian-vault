@@ -49,7 +49,7 @@ Jane Street 从内部导出的轻量纯提示词技能包，目前只有 `socrat
 
 ## 支持的助手
 
-支持任何兼容 `SKILL.md` 的编程智能体（如 Claude Code、Codex）和普通聊天机器人。当前笔记库 `.agents/skills/` 已有一份与上游 `45a7e47` 一致的副本。Claude Code 不会自动加载这个目录，要先在终端把 `socratic-tutor/` 复制到 `~/.claude/skills/` 或库内 `.claude/skills/`；Codex 能否直接加载 `.agents/skills/` 尚未核实。普通聊天窗口只需把 `SKILL.md` 正文贴进对话或系统提示，再写明要学的主题。
+支持任何兼容 `SKILL.md` 的编程智能体（如 Claude Code、Codex）和普通聊天机器人。当前笔记库 `.agents/skills/` 已有一份与上游 `45a7e47` 一致的副本。Claude Code 不会自动加载这个目录，在笔记库根目录终端运行 `mkdir -p ~/.claude/skills && cp -r .agents/skills/socratic-tutor ~/.claude/skills/` 安装（只想在库内用，把两处 `~/.claude/skills` 换成 `.claude/skills`），未出现时运行 `/reload-skills` 或重开会话。Codex 按官方文档会读取库内 `.agents/skills`，本机未实测。普通聊天窗口只需把 `SKILL.md` 正文贴进对话或系统提示，再写明要学的主题。
 
 ## 触发方式
 
