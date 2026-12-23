@@ -55,7 +55,12 @@ updated: 2026-12-23
 
 查法语时，第一、二语言设简体中文和英语，法语会自动译成简体中文。查词可在系统「词典」App 勾法语词典交给 Apple Dictionary，或直接导入离线 `.mdx`/`.mdd` MDict；默认开启的有道词典也支持法中双向词条与朗读。长句可用 DeepL、Apple 离线翻译，或复用终端已登录的 Codex、Claude Code（免买 API Key）。读扫描版 PDF 按 `Option + S` 截图翻译，默认走本地 Apple Vision OCR（支持法语）；含数学公式时，将 OCR 切到 Codex 或 OpenAI 图片模型可保留 LaTeX。
 
-服务按凭据分四档：Apple Dictionary、MDict、Apple 翻译、本机 Ollama 及联网的有道、DeepL（默认匿名网页接口）、Google、Bing 无需密钥；内置 AI（源码默认调智谱 GLM 免费模型）及润色/总结/解释、小牛、彩云用项目内置密钥，上游限流时可能失效；Claude Code、Codex、GitHub Copilot、Antigravity 复用 CLI 登录态；OpenAI、Claude、DeepSeek 等大模型与国内云翻译须自备 API Key。
+服务按凭据分四档：
+
+- 无需密钥：Apple Dictionary、MDict、DeepL（默认匿名网页接口）等本地词典或免密钥服务。
+- 项目内置：内置 AI（源码默认调智谱 GLM 免费模型）、小牛翻译、彩云小译等，上游限流时可能失效。
+- 本地 CLI：Claude Code、Codex、GitHub Copilot 等，直接复用终端已有登录态。
+- 用户密钥：OpenAI、Claude、DeepSeek 等大模型及国内云翻译接口，须自备 API Key。
 
 ## 安装
 
@@ -67,7 +72,7 @@ updated: 2026-12-23
 
 ## 局限
 
-- 查敏感文本前先停用不用的在线服务。新装默认启有道、DeepL 和内置 AI（智谱 GLM），Apple Dictionary 与 MDict 需手动添加，每次查询会把原文同时发给已启用的在线服务；若开启 Google 或百度语种检测优化，法语这类非中英首选文本翻译前还会先发往这两家识别语种。
+- 查敏感文本前先停用不用的在线服务：新装默认启用有道、DeepL 和内置 AI（智谱 GLM），Apple Dictionary 与 MDict 需手动添加，每次查询都会把原文同时发给已启用的在线服务。另外，若手动开启语种检测优化，法语这类非中英首选文本在翻译前还会先发往 Google 或百度识别语种。
 - 分享日志前先查隐私设置。默认开 Firebase 统计（仅传服务名、语言对和字数区间，不含原文）与 Sentry 崩溃上报，可在设置关闭；查询历史默认关闭，但截图翻译仍会在日志目录留最近 10 张诊断截图。MDict 只记原路径，移动或改名词典会失效。
 - 仅限 macOS，划词、截图与快捷指令依赖系统权限，重装或换签名后可能须重新授权；禁止复制的软件改用截图翻译。
 
