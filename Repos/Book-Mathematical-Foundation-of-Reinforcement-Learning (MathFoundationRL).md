@@ -50,45 +50,49 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这是 S. Zhao 按 2019 年起讲授的研究生课整理的强化学习教材，书名 *Mathematical Foundations of Reinforcement Learning*，清华版 2024 年 10 月前已出版，Springer 版为 2025 年。仓库免费放出全书 PDF、勘误、幻灯片和网格世界环境代码，适合想弄懂算法数学推导的读者，不适合只想调框架跑工程的人。官方只给环境、不附算法实现，README 列出的第三方代码未经作者验证。
+西湖大学赵世钰按 2019 年起研究生课整理的强化学习教材，免费放出全书 PDF、勘误、幻灯片与网格世界环境；清华版 2024 年 10 月前已出，Springer 版 2025 年 1 月出版（仓库 PDF 已并入 2025 年 7 月勘误）。它专讲推导与收敛，不教调包也不附算法代码（留作作业，README 里的第三方实现未经作者核验）。书里例子都基于离散网格世界，Ch 10 末（pp. 235–236）明说不含 PPO、TRPO、SAC、TD3、模型学习与多智能体 RL。
 
 ## 先修知识
 
-不需要强化学习基础，书里从基本概念讲起。README 要求先有一定的概率论和线性代数基础，附录 `4 - Appendix.pdf` 收了一部分常用数学。第 2 章就会用矩阵和向量写贝尔曼方程，线性代数最好在开始前就熟悉。
+前言要求概率论与线性代数基础，不需 RL 背景。按你现有的概率、常微分方程和多元微积分底子，附录 A、D 可跳过，看 §6.3 Dvoretzky 证明时再查附录 B–C 的几乎必然收敛与拟鞅。
 
 ## 章节
 
-全书共十章，例子都基于网格世界，进阶推导放在灰底方框里可跳读。按 `2 - Overview of this book.pdf` 和结构图分两部分：
+按 `2 - Overview of this book.pdf`（p. x），十章分为基础工具（Ch 1–3）和算法（Ch 4–10）。Ch 1 建 MDP；Ch 2 把贝尔曼方程写成 $v_\pi = r_\pi + \gamma P_\pi v_\pi$，用 Gershgorin 圆盘定理证 $I - \gamma P_\pi$ 可逆（p. 27）；Ch 3 证贝尔曼最优方程 $v = \max_\pi(r_\pi + \gamma P_\pi v)$ 在 $\|\cdot\|_\infty$ 下压缩，得唯一 $v^*$ 与贪心 $\pi^*$；Ch 4 推出值迭代、策略迭代，并用截断策略迭代统一为评估步数 $j_{\text{truncate}}=1$ 与 $\infty$（p. 71）。
 
-- **基础工具（Ch 1–3）**：基本概念与 MDP（马尔可夫决策过程）、贝尔曼方程与矩阵求解、贝尔曼最优方程。
-- **算法（Ch 4–10）**：值迭代与策略迭代、蒙特卡洛、随机近似与 SGD、时序差分与 Q-learning、值函数近似与 DQN、策略梯度、Actor-Critic。按书中概览，第 6 章不讲强化学习算法，用来为第 7 章铺垫数学工具。
+Ch 5 起去掉模型，用蒙特卡洛回报做评估。Ch 6 暂停讲 RL，专讲随机近似（增量均值 $\to$ Robbins-Monro $\to$ Dvoretzky $\to$ SGD），铺出 Ch 7 的 TD 统一视角（Table 7.2，p. 148）：Sarsa 解贝尔曼方程所以 on-policy，Q-learning 直接解贝尔曼最优方程所以 off-policy。Ch 8–10 切到函数逼近：Ch 8 用平稳分布加权导出 DQN 的目标网络与经验回放（1,000 步即收敛，表格 Q-learning 需 10 万步；但 100 步时 loss 归零而值误差仍约 4，Fig. 8.11–8.12）；Ch 9 推策略梯度定理与 REINFORCE；Ch 10 改用 TD 估值得 QAC，减基线 $v_\pi(s)$ 得优势 Actor-Critic（A2C），再扩到重要性采样 off-policy 与确定性策略梯度（DPG）。
+
+Ch 3 §3.5（Fig. 3.4，pp. 49–50）用数字拆穿常见直觉：$5\times 5$ 网格设 $r_{\text{boundary}}=r_{\text{forbidden}}=-1$、$r_{\text{target}}=1$、$r_{\text{other}}=0$：$\gamma=0.9$ 时，$(4,1)$ 最优策略敢穿过禁区 $(4,2)$ 直奔目标 $(4,3)$（该格值 $8.0$，目标 $10.0$）；$\gamma$ 降到 $0.5$ 或 $r_{\text{forbidden}}$ 改到 $-10$（该格降为 $2.5$）才绕行。Theorem 3.6（p. 51）接着证出奖励仿射变换 $\alpha r+\beta$ 不改最优策略，破除“每步不扣分就会绕远路”的误解。
 
 ## 学习路线
 
-十章前后关联紧，作者建议按顺序配视频看。视频有中文频道，英文版在 YouTube 共 54 个视频：1 个导览加 10 讲拆成的 53 段。灰底方框初读可跳过，每章学完可在 `Code for grid world/` 里用 Python 或 MATLAB 自己写算法。
+做量化研究值得花时间，把值迭代、随机近似、TD 和策略梯度推透后，看最优执行或做市 RL 论文会踏实得多，但书里没有金融案例。按你的基础，可配视频课推进：Ch 1 扫读、Ch 2–4 快过，精力放 Ch 6–10；灰底证明框（§6.3、§8.2.5、§9.3 Kronecker 积）初读可跳。
+
+写作业留意 Python 代码的坑：`Code for grid world/python_version/src/grid_world.py`（83–85 行）碰禁区会弹回原格（`x, y = state`），与 Ch 1 §1.3 和 Fig. 3.4a 的“可进入但受罚”相反；`examples/arguments.py` 默认奖励改为 $10/-5/-1$；该文件还写死了 `sys.path.append("..")` 和 `from examples.arguments import args`（须在 `examples/` 下运行），其 README 的 `np.random.choice(env.action_space)` 对元组列表也会报错（示例脚本用 `random.choice`）。
 
 ## 相关课程
 
-- **已有课程**：[[Harvard Stat 110]] 和 [[L2 离散概率论]] 覆盖概率前置，[[MIT 6.006]] 的动态规划可与第 4 章对照，[[数学分析（多元）]] 的梯度衔接第 6、8、9 章优化。
-- **收藏同类**：两份斯坦福 CS229 笔记与作业（`stanford-cs229-summer2026`、`Stanford-University-CS229-Machine-Learning`）偏通用机器学习，本书专讲强化学习。
+[[Harvard Stat 110]]、[[L2 离散概率论]]、[[L2 常微分方程]]、[[MIT 6.006]] 与 [[数学分析（多元）]] 覆盖前置；收藏里的两份 CS229 偏通用机器学习，本书专讲强化学习。
 
 ## 第一次用
 
-先看英文 YouTube 第 1 个 30 分钟导览视频，翻完 `2 - Overview of this book.pdf` 和第 1 章，再看看 `Code for grid world/` 的 Python 接口。
+先看英文导览和 `2 - Overview of this book.pdf`，再读 160 行的 `grid_world.py` 核对环境差异后动手。
 
 ## 和现有笔记怎么连
 
-- [[Stat110-06-Ch11-马尔可夫链与可逆性]]：§2.1 讲离散时间马尔可夫链与转移矩阵 $Q$，§2.6 用一步分析法列出吸收链期望步数 $m_i = 1 + \sum_j q_{ij} m_j$，§2.7 表格直接把它对应到 MDP 与类贝尔曼方程。这个方程正是策略固定、每步奖励为 1、不打折扣时的贝尔曼方程；读本书第 1–2 章时对照看，能清楚看到动作、奖励和折扣是怎么加上去的。
-- [[MIT6006-04-Week09-动态规划上中与SRTBOT]]：§2.1 把依赖图无环当作 DP 的红线，并单列了「概率期望加权求和 DP」；本书概览则把第 4 章也称为动态规划。两边用词不同：6.006 靠拓扑序一次算完，RL 里状态可以成环，所以要解方程组或反复迭代。
+- [[Stat110-06-Ch11-马尔可夫链与可逆性]]：§2.1–2.5 的 $Q$ 与 $\mathbf{s}Q=\mathbf{s}$ 对应 Ch 2 的 $P_\pi$ 与 Ch 8–9 的 $d_\pi^T P_\pi = d_\pi^T$；§2.6 吸收链期望步数 $m_i = 1 + \sum_j q_{ij} m_j$ 即固定策略、每步奖励 $1$、$\gamma=1$ 且吸收态值为 $0$ 的贝尔曼方程。
+- [[MIT6006-04-Week09-动态规划上中与SRTBOT]]：§2.1 把无环依赖当作 DP 红线，本书 Ch 4 却也称动态规划。对照 Ch 2 §2.2 环形网格可见分歧：6.006 按拓扑序一次算完，RL 状态成环，须解方程或迭代。
+- [[EDO-01-微分方程基本概念与Cauchy-Lipschitz局部存在唯一性]]：§1.2.2 的 Banach 不动点定理（`Théorème 1.3`）即 Ch 3 §3.3.3 的压缩映射定理（Theorem 3.1），作用在贝尔曼最优算子上得值迭代指数收敛。
+- [[PD-11-依概率收敛与强大数定律]]：3.2 节几乎必然收敛与第四节强大数定律对应 Ch 5 Box 5.1、Ch 6–7 收敛定理及附录 B（pp. 248–249）。
 
 ## 资料入口
 
-- [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：全书与分章 PDF、勘误、幻灯片和环境代码
+- [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：全书与分章 PDF、勘误、幻灯片与环境代码
 - [Springer 出版页](https://link.springer.com/book/9789819739431)：出版信息
 - [Bilibili 中文视频课](https://space.bilibili.com/2044042934)：中文课频道
-- [英文视频课（YouTube，54 个视频）](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：1 个导览加 10 讲共 53 段
+- [英文视频课（YouTube，54 个视频）](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：1 个导览加 10 讲 53 段
 - [作者课题组主页](https://shiyuzhao.westlake.edu.cn)：作者信息，另有 `https://www.shiyuzhao.net`
 
-GitHub 上没有正式发布。在素材里没有看到项目级许可声明，复用代码前需要问作者。
+GitHub 上没有正式发布。在素材与仓库文件里均未看到项目级许可声明，复用代码前需要问作者。
 
 ## 我的笔记
