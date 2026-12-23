@@ -52,7 +52,7 @@ updated: 2026-12-23
 
 ## 支持的助手
 
-支持 Claude Code、Codex 及兼容插件市场的智能体，把全部技能拆成分析、选股、回测、组合四个主题插件，在 Claude Code 里用 `claude plugin marketplace add tradermonty/claude-trading-skills` 即可添加。网页端 Claude 可在商店装精简版 TraderMonty Research，或从 `skill-packages/` 上传单个 `.skill` 文件。共享环境要求 Python 3.11.5 到 3.13。
+支持 Claude Code、Codex 及兼容插件市场的智能体，把全部技能拆成分析、选股、回测、组合四个主题插件；在终端先运行 `claude plugin marketplace add tradermonty/claude-trading-skills`，再运行 `claude plugin install trading-skills-backtesting@claude-trading-skills`（下文两个量化技能都在这个插件里）。网页端 Claude 可在商店装精简版 TraderMonty Research，或从 `skill-packages/` 上传单个 `.skill` 文件。共享环境要求 Python 3.11.5 到 3.13。
 
 ## 触发方式
 
@@ -64,13 +64,13 @@ updated: 2026-12-23
 
 做量化研究最值得用的是 `backtest-expert` 和 `trading-strategy-auditor`，两者只靠 Python 标准库就能离线跑。`backtest-expert` 给汇总指标打分，但真正管用的是硬门槛：交易不足 30 笔、没测滑点、回测短于 5 年，或者回撤达 50%、胜率高得反常（超 90% 且回撤低于 5%），都会直接拦下。
 
-`trading-strategy-auditor` 目前仍是 beta，负责复核整条日度净值或净收益序列。它会重算指标，用平稳自助法（按随机块重采样来保留时间相关性）检验策略是否真跑赢暴露匹配的基准，并在已知试错次数时算缩水夏普比率（扣除反复调参碰运气的虚高）；缺证据、对不上原数或跑不过基准时都会截停。作者在文档开头就说明，多数真实回测会得到「证据不足」或「暂缓」，第一次跑出这类结论多半不是你操作错了。
+`trading-strategy-auditor` 目前仍是 beta，负责复核整条日度净值或净收益序列。它会重算指标，用平稳自助法（按随机块重采样来保留时间相关性）检验策略是否真跑赢暴露匹配的基准，并在已知试错次数时算缩水夏普比率（扣除反复调参碰运气的虚高）；缺证据、对不上原数或跑不过基准时都会截停。作者在文档开头就说明，多数真实回测会得到「证据不足」或「暂缓」；这是常见结果，先看报告列出的阻断原因，可能是证据本来就不够，也可能是清单填错了。
 
 有两处断点容易让人白忙一场：`manifoldbt-backtester` 依赖另装的 Rust 引擎，只支持单标的做多，且只输出汇总 JSON，送进审计器只能走快速复核、必然得出证据不足；研究日志 `strategy-research-journal` 1.0 也还不能直接导出试错记录给审计器，多轮试错账本目前仍要自己整理。
 
 ## 使用案例
 
-跑完一条 Python 策略回测后，按 `assets/manifest-template.json` 填好清单并填入策略与暴露匹配基准的日度净值 CSV，运行 `trading-strategy-auditor` 的 `audit.py`，即可离线拿到含阻断原因和下一步最小验证实验的审计报告。
+跑完一条 Python 策略回测后，按 `skills/trading-strategy-auditor/assets/manifest-template.json` 填好清单，填入策略与对比基准的日度净值 CSV 及各自 SHA-256，对比序列角色填 `exposure_matched_control`，运行 `audit.py` 即可离线拿到含阻断原因和最小验证实验的审计报告。
 
 ## 第一次用
 
