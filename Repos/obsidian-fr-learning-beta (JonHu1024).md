@@ -57,7 +57,7 @@ updated: 2026-12-23
 
 仓库未上架官方商店也没有正式发布，但根目录带了编译成品，可直接装进当前笔记库：把 `main.js`、`manifest.json`、`styles.css`、`versions.json` 复制到 `.obsidian/plugins/fr-learning/`，重启 Obsidian 后启用。
 
-要用名著语料库时，桌面端把 `Materials/` 放库外再填绝对路径，避免 13 MB 文本进 Git 库；手机端才须放库内目录。库里已装 [[obsidian-git (Vinzent03)|obsidian-git]]，启用后建议把插件目录下 `data.json`、`data/` 与 `scan-cache.json` 加入 `.gitignore`。
+要用名著语料库时，桌面端把 `Materials/` 放库外再填绝对路径，避免 13 MB 文本进 Git 库；手机端才须放库内目录。库里已装 [[obsidian-git (Vinzent03)|obsidian-git]]，启用后可把插件目录下 `data.json`、`data/` 与 `scan-cache.json` 加入 `.gitignore`，但代价是复习进度不会随 Git 同步到其他设备。
 
 ## 替代品
 
@@ -67,7 +67,7 @@ updated: 2026-12-23
 
 - 直接用根目录成品，别照文档编译或跑验证脚本：仓库缺 `package.json` 和构建脚本，`Dev.md` 的编译命令和 `README.md` 的解析验证都跑不起来；而且 `main.js` 比 `src/` 新，已强制停用 TTS 发音并补了移动端库内语料读取。
 - 阅读模式默认不渲染卡片，且漏了分组块：卡片渲染默认关闭，开启后需重启 Obsidian；处理器只注册了 `fr-word` 等四种块，没注册 `fr-group`，分组词族只能在复习页看。
-- 词组填空只取首条 `e.` 例句，词面变形时须用 `{…}` 显式标出；笔记头写 `fr-learning: true` 才会即时加载，不写也会等后台扫描找到但稍慢，`lang: fr` 省略时默认按法语处理。
+- 词组填空只取首条 `e.` 例句，词面发生变形时须用 `{…}` 显式标出。笔记头写 `fr-learning: true` 会即时加载，不写也能靠后台扫描找到但稍慢，省略 `lang` 时默认按法语处理。
 
 ## 第一次用
 
