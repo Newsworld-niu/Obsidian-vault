@@ -44,7 +44,7 @@ updated: 2026-12-23
 
 不想让助手截屏点鼠标操控软件，CLI-Anything 能把软件封装成命令行。生成器支持 Claude Code、Codex、Cursor 等助手。仓内还附带一批现成软件的技能，不做本地软件自动化暂时用不上。
 
-多数助手脚本默认装到用户全局目录，OpenCode 也支持项目级目录。核对源码确认它不装钩子，Claude Code 和 Codex 也不改全局设置。但 Cursor 会写路径指针，Qodercli 会改全局 `.qoder.json`。安装生成的工具也会进入 `PATH`。调用桌面后端仍需装好原软件，建议先翻 CLI-Hub 现成目录。
+多数脚本装在用户全局目录，OpenCode 支持项目级，核对源码确认不装钩子。Cursor 会写路径指针，Qodercli 会改全局 `.qoder.json`。注意 README 没提，`cli-hub` 默认向 PostHog 发统计，还会探测父进程助手。不希望外发须设 `CLI_HUB_NO_ANALYTICS=1`。起步需先装 Python 3.10+ 和原软件，再装 `cli-anything-hub`。
 
 ## 资料入口
 

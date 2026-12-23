@@ -43,7 +43,7 @@ updated: 2026-12-23
 
 这套插件专门跑网站 SEO 和 AI 搜索优化审计，不做网站引流目前用不上。它面向 Claude Code 用户全局安装，打包了 30 个子技能和多角色子代理。仓内虽有 Codex 插件清单，但未经测试，子代理与钩子都会失效。
 
-在 Claude Code 插件模式下，它会装工具前后守卫钩子，负责凭据隔离、控费和结构化校验。主安装不改全局设置，初始化会建独立 Python 与 Chromium 环境。装 DataForSEO 等扩展会改全局 `~/.claude.json`，且卸载不会清理。上手在 Claude Code 装完插件后跑 `/seo setup`。
+在 Claude Code 插件模式下，它会装工具前后守卫钩子，且需 `node` 才能运行。主安装不改全局设置。装 DataForSEO 等付费扩展会写 `~/.claude.json`，且卸载不清理。审计内容会发给 Claude，作者也在仓库推广自家付费社群。起步需备好 Node.js 和 Python 3.11–3.14。加市场装完插件后跑 `/seo setup`。
 
 ## 资料入口
 
