@@ -39,9 +39,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-如果你只想在浏览器里改配置就挂起极简静态博客，Jekyll Now 是套专供复刻到 GitHub Pages 的老牌模板。它是给人用的网站底稿，不涉及 AI 助手，也不碰本地助手目录。
+只想在浏览器改几个配置就挂起 GitHub Pages 极简博客时，这套老牌 Jekyll 模板才用得上。它是给人直接复刻的网站底稿，不涉及 AI 助手，也不碰本地助手目录。
 
-托管只需免费 GitHub 账号，配置里的 Google Analytics 和 Disqus 默认留空，因此默认无遥测。但它已很久未大改，最近正式版停在 2016 年的 v1.2.0。`_config.yml` 仍沿用旧版 `gems:` 写法，统计模板也是已停服的 `analytics.js`。Fork 并改名为 `<用户名>.github.io`，改完 `_config.yml` 和示例文章就能上线。
+托管只需免费 GitHub 账号，配置里的 Google Analytics 和 Disqus 默认留空，因此默认无遥测。但它已很久未大改，最近正式版停在 2016 年的 v1.2.0。`_config.yml` 仍沿用旧版 `gems:` 写法，统计模板也是已停服的 `analytics.js`。Fork 并改名为 `<用户名>.github.io`，改完 `_config.yml` 默认信息和 `_posts/` 示例文即可访问上线页面。
 
 ## 资料入口
 
