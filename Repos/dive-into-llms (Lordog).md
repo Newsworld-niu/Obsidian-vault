@@ -71,7 +71,7 @@ updated: 2026-12-23
 读源码发现（未实际运行）动手前有三类坑：
 
 - 早几章不要照搬环境和示例：实践依赖多停在 2023 年前后的旧版本，照装多半对不上；第 2 章普通调用示例的注释还吞了换行，照抄报语法错。
-- 第 4 章没有依赖清单，建议照 notebook 记录的 `transformers` 4.52.3 安装，装新版 5.x 会先在训练参数处报错；评测导入的 `openmathinst_utils` 也不在仓库里，需自行补回或改用课件提到的 `Math-Verify`。另外训练只筛了纯数字答案，且未遮盖提问部分的损失。
+- 第 4 章没有依赖清单，建议照 notebook 记录装 `transformers` 4.52.3 和 `torch` 2.7.0，别之后单独装最新 `vllm`（会把 `transformers` 升回 5.x 导致训练参数报错；按依赖条件推算 `vllm` 0.9.0 可配，未实测）；评测导入的 `openmathinst_utils` 也不在仓库里，需自行补回或改用课件提到的 `Math-Verify`。另外训练只筛了纯数字答案，且未遮盖提问部分的损失。
 - 第 11 章务必按它的 `requirements.txt` 锁死 `trl==0.9.4`，新版 `trl`（0.12 起）改写了 PPO 接口会报错。这份清单漏了 `wandb`，无账号时需删掉 `log_with="wandb"` 和整个 `wandb` 单元格（含 `import wandb` 与 `wandb.init()`）。
 
 ## 相关课程
