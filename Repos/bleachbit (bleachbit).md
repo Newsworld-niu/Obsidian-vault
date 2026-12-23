@@ -38,14 +38,14 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-清理浏览器缓存、系统日志和包管理器残留时，BleachBit 是老牌免费开源工具，带图形界面和命令行。它主打 Windows 和 Linux，官网提供实验性 Mac 版，但 README 未写安装法。Mac 清理优先看 Mole，清理 Linux 机器时再用它。
+清理浏览器缓存、系统日志和包管理器残留时，BleachBit 是老牌免费开源工具，带图形界面和命令行。它主打 Windows 和 Linux，Mac 版还在实验阶段。官网没有 Mac 安装包，要自己从源码运行。Mac 清理优先看 Mole，清理 Linux 机器时再用它。
 
-软件免费无收费版，默认开启在线查更新（可关闭）。删除直接移除文件而不进回收站，勾上浏览器 Cookie 或密码会退登录并丢已存密码。清用户目录免提权，清系统缓存才要 root。Linux 装好后先点预览（或命令行加 `--preview`）核对，确认无误再删。
+软件免费无收费版，默认开启在线查更新（可关闭）。删除直接移除文件而不进回收站，勾上浏览器 Cookie 或密码会退登录并丢已存密码。清用户目录免提权，清系统缓存才要 root。Linux 装好后先点预览核对再删。命令行先用 `bleachbit --list-cleaners` 查清理项。再跑 `bleachbit --preview system.cache` 预览，确认后删。
 
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/bleachbit/bleachbit)：源码、清理规则定义与源码运行方式
-- [官方网站](https://www.bleachbit.org)：Windows、Linux 安装包与实验性 Mac 版下载
+- [官方网站](https://www.bleachbit.org)：Windows、Linux 安装包，以及 Mac 实验版的源码运行说明
 - [官方文档](https://docs.bleachbit.org)：命令行参数、隐私清理项与源码构建说明
 
 最近正式发布为 v6.0.6（2026-10-22），采用 `GPL-3.0` 协议（README 注明 `GPL-3.0-or-later`，内置 `markovify` 为 `MIT`）。

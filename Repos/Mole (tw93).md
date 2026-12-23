@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 Mac 空间告急、想清构建缓存或卸掉软件残留时，一条 `mo` 命令就能处理。它主打 macOS 12 及以上，仓库另设分支提供 Windows 和 Linux 命令行版。
 
-本仓库命令行免费开源，但官网的 Mole for Mac 是作者另出的闭源桌面产品。卸载与磁盘分析删文件默认进废纸篓，而 `clean`、`purge` 和 `installer` 永久删除。`mo clean` 会默认清空废纸篓，且开跑前不列清单逐项确认，只问要不要清系统缓存。动手前务必先跑 `mo clean --dry-run` 预览。想留住废纸篓，先跑 `mo clean --whitelist`，在菜单里勾上 Trash。不要套 `sudo` 运行，它按需提权，下载也要避开仿冒站。Mac 跑 `brew install mole` 就能装好开始用。
+本仓库命令行免费开源，但官网的 Mole for Mac 是作者另出的闭源桌面产品。卸载与磁盘分析删文件默认进废纸篓，而 `clean`、`purge` 和 `installer` 永久删除。`mo clean` 会默认清空废纸篓，且开跑前不列清单逐项确认，只问要不要清系统缓存。动手前务必先跑 `mo clean --dry-run` 预览。想留废纸篓，先跑 `mo clean --whitelist`，勾上 Trash 按回车保存。不要套 `sudo` 运行，它按需提权，下载也要避开仿冒站。Mac 跑 `brew install mole` 就能装好开始用。
 
 ## 资料入口
 

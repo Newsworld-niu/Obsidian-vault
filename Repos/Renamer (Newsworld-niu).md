@@ -45,6 +45,6 @@ updated: 2026-12-23
 
 - [GitHub 仓库](https://github.com/Newsworld-niu/Renamer)：Swift 源码、构建脚本、预览版说明与 Raycast 扩展目录
 
-README 没有给出独立官网。Releases 里目前只有 0.1.1 预览版，GitHub 上没有正式发布；仓库根目录未看到项目级许可声明，仅 `raycast/` 子目录附带 `MIT` 协议。
+README 没有给出独立官网。README 写的当前公开版本是 0.1.1 预览版，GitHub 上没有正式发布；仓库根目录未看到项目级许可声明，仅 `raycast/` 子目录附带 `MIT` 协议。
 
 ## 我的笔记
