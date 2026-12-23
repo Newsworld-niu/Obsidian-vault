@@ -20,7 +20,7 @@ keywords:
   - "N64 手柄"
 aliases:
   - "BetterJoy"
-summary: "将 Switch 手柄在 Windows 映射为 XInput 并支持陀螺仪的工具。"
+summary: "将 Switch 手柄在 Windows 映射为 XInput 手柄的桌面工具。"
 repo: "Davidobot/BetterJoy"
 repo_id: "MDEwOlJlcG9zaXRvcnkxMjMxOTUxNzA="
 url: "https://github.com/Davidobot/BetterJoy"
@@ -41,9 +41,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-在 Windows 上用 Switch 手柄模拟 XInput，或拿陀螺仪控鼠标，可以用 BetterJoy。它仅支持 Windows，兼容 Joy-Con、Pro、SNES 和源码里的 N64 手柄。作者坦言无暇常更，正式版停在 2021 年，仓库未归档，最近推送在 2024-07-19。
+在 Windows 上把 Switch 手柄映射为 XInput 手柄，可以用 BetterJoy。它仅支持 Windows，兼容 Joy-Con、Pro、SNES 和源码里的 N64 手柄。作者坦言无暇常更，正式版停在 2021 年，仓库未归档，最近推送在 2024-07-19。
 
-使用前必须安装虚拟手柄驱动 ViGEmBus 并重启电脑。README 写的旧版 `.exe` 与源码不符，仓库 `Drivers` 目录实际是 `ViGEmBusSetup_x64/x86.msi`。附带的 `HIDGuardian` 驱动易引起冲突且默认关闭，常规使用不必装。从 Releases 解压，装完对应驱动并重启，再开 `BetterJoyForCemu.exe` 并用蓝牙或 USB 连上手柄。若键鼠映射不生效，改用管理员身份运行。
+使用前须装虚拟手柄驱动 ViGEmBus 并重启电脑，它的上游仓库已于 2023 年底归档。README 写的旧版 `.exe` 与源码不符，仓库 `Drivers` 目录实际是 `ViGEmBusSetup_x64/x86.msi`。附带的 `HIDGuardian` 默认不安装也不启用，常规使用不必装。从 Releases 解压，装完驱动重启后打开 `BetterJoyForCemu.exe`。接着用 USB 连接手柄，或长按手柄顶部 sync 键 5 秒在系统蓝牙里配对。若键鼠映射不生效，改用管理员身份运行。
 
 ## 资料入口
 

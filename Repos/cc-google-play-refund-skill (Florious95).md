@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 在 Google Play 订阅 Claude 后若账号被封，这份技能能帮助手整理时间线、处理截图并起草英文申诉信。网页端或 iOS 购买不适用，没遇到这种封号扣款平时用不上。
 
-它要求给助手开通付款账号的 Gmail 权限和截屏能力，邮件与截图会发给当前使用的模型。流程规定草稿和脱敏附件等你确认才发，但退款由 Google 个案审核，不保证成功。动手前先给助手接好 Gmail 与截屏工具，并装好 Python 的 `Pillow`。再跑 `npx skills add Florious95/cc-google-play-refund-skill`（Claude Code 加 `-a claude-code`），重载后直接说明退款需求。
+它最好在 Anthropic 已经书面拒绝退款之后用，还没问过的话，会先帮你去问。使用它需要给助手开通付款账号的 Gmail 权限和截屏能力，邮件与截图会发给当前使用的模型。流程规定草稿和脱敏附件等你确认才发，但退款由 Google 个案审核，不保证成功。
 
 ## 资料入口
 

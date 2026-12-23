@@ -40,9 +40,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-集中投递多个岗位、每份简历都要微调时，Dossier 能从个人档案里按岗位生成简历和求职信，并跟踪进度。内置搜岗偏欧美和远程职位，只改一两份简历显得重了。
+集中投递多个岗位、每份简历都要微调时，Dossier 能从个人档案里按岗位生成简历和求职信，并跟踪进度。内置搜岗偏欧美和远程职位，英文界面，桌面包只编了 Windows 和 Linux，Mac 需用 Docker。
 
-界面只有英文，桌面安装包只编了 Windows 和 Linux，Mac 需要用 Docker 跑。接本地 Ollama 时档案留在自己机器上，换云端 API、开 MCP 或接 Gmail 就会外发履历。它只出草稿、不自动投递，但内置的德国联邦劳动局职位源违反对方条款，别随意勾选启用。每日用量上报默认关闭，但会联网查更新和公告。自托管按 `compose.production.yml` 配好 `DOSSIER_PASSWORD` 与 `DOSSIER_SECRET` 后跑 `docker compose up -d`。打开 `http://localhost:3000` 登录，在 `Settings → AI provider` 配好模型即可出稿。
+接本地 Ollama 时档案留在自己机器上，换云端 API、开 MCP 或接 Gmail 就会外发履历，导入旧简历还会带联系方式。它只出草稿、不自动投递，但内置的德国联邦劳动局职位源违反对方条款。每日用量上报默认关闭，但会联网查更新和公告。自托管时把 `compose.production.yml` 另存为独立文件夹里的 `compose.yml`，在 `.env` 填好 `POSTGRES_PASSWORD`、`DOSSIER_SECRET` 和 `DOSSIER_PASSWORD`。密码不能填明文，须填 `docker run --rm -it ghcr.io/aientech/dossier hash-password` 生成的哈希。跑完 `docker compose up -d` 登录 `http://localhost:3000`，再去 `Settings → AI provider` 配好模型。
 
 ## 资料入口
 

@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 这是一套跑在 Claude Code 里的本机求职工作流，用 15 条斜杠命令串起建档、筛岗、改简历和面试演练。核心流程不限国家、语言和岗位，更新至 2026 年底，只出文档不自动投递。
 
-别直接点公开 Fork，因为 `/setup` 会把姓名、联系方式和经历写进 Git 跟踪文件，必须按说明建私有库。它强依赖付费 Claude Code（无免费档），履历和可选同步的 Gmail、Notion 数据都会发给 Claude。招聘网站抓取脚本得自己另装并审代码，同时要遵守目标站条款。先备好 Claude Code、Python 3.10+ 和按 `SETUP.md` 装好宏包的 LaTeX（`lualatex`/`xelatex`）。建好私有克隆后跑 `claude`，先 `/setup` 建档再 `/apply` 生成材料。
+别直接点公开 Fork，因为 `/setup` 会把姓名、联系方式和经历写进 Git 跟踪文件，必须按说明建私有库。它强依赖付费 Claude Code（无免费档），履历会发给 Claude，用 `/gmail-sync` 时相关邮件也会。`/notion-sync` 则把投递记录单向发到你的 Notion。想直接搜某个招聘网站，得自己另装抓取脚本并看过代码，同时遵守目标站条款。先备好 Claude Code、Python 3.10+ 和按 `SETUP.md` 配好的 LaTeX 环境。建好私有克隆后跑 `claude`，先 `/setup` 建档再 `/apply` 生成材料。
 
 ## 资料入口
 
