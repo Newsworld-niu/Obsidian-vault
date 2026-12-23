@@ -91,7 +91,7 @@ updated: 2026-12-23
 - [[stanford-cs229-summer2026 (hanange39)|stanford-cs229-summer2026]]：搭配，配上面那份 CS229 讲义刷通用机器学习习题，本书专攻强化学习数学推导。
 - [[dive-into-llms (Lordog)|dive-into-llms]]：进阶，本书只讲原理不给 PPO 代码，看完策略梯度去那边第 11 章练 `trl` 实操。
 - [[CV (AccumulateMore)|CV]]：搭配，本书专攻强化学习数学推导，想补深度学习网络结构与 PyTorch 写法看那边。
-- [[awesome-math (rossant)|awesome-math]]：前置，本书大量用矩阵方程而笔记库缺独立线代课，卡壳时去那份目录查开源线代讲义。
+- [[awesome-math (rossant)|awesome-math]]：搭配，本书大量用矩阵方程而笔记库缺独立线代课，卡壳时去那份目录查开源线代讲义。
 
 ## 资料入口
 

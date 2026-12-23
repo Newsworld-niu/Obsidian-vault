@@ -48,7 +48,7 @@ updated: 2026-12-23
 
 - [[openrig (mvschwarz)|openrig]]：替代，两者都编排多线编程助手，本工具用桌面管独立工作树，那边靠 tmux 跑常驻团队。
 - [[LoopForge (Tencent)|LoopForge]]：替代，个人本机并行改代码用本工具，团队要 Docker 自托管审批和脚本流水线时换那边。
-- [[magpie (yetone)|magpie]]：搭配，本工具不自带模型额度，想把多家密钥或订阅聚成本地网关统一转发时可配它。
+- [[magpie (yetone)|magpie]]：搭配，本工具不带模型额度，可用它把多家 API 密钥聚成本地网关；转用订阅有封号风险。
 
 ## 资料入口
 

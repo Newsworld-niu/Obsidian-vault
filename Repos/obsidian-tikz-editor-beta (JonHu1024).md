@@ -46,7 +46,7 @@ README 只给了手动安装，需拷入 `main.js`、`manifest.json` 和 `styles
 
 ## 相关项目
 
-- [[tikzcd-editor (JonHu1024)|tikzcd-editor]]：直接来源，本插件的交换图模式内嵌它的网格引擎，偶尔在浏览器画一张图用它更轻。
+- [[tikzcd-editor (JonHu1024)|tikzcd-editor]]：同源，本插件的交换图模式移植自 `yishn/tikzcd-editor`，该仓是上游复刻网页版。
 
 ## 资料入口
 

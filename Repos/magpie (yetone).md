@@ -78,8 +78,8 @@ updated: 2026-12-23
 - [[CodexBar (steipete)|CodexBar]]：纯查额度与花费，不转发请求。
 - [[Claude-Cage (Lee-xeo)|Claude-Cage]]：以虚拟机隔离运行 Claude 客户端。
 - [[Skill-Switch (Newsworld-niu)|Skill-Switch]]：magpie 资源库也会写技能和 MCP，避免两边同改同一配置。
-- [[pi (earendil-works)|pi]]：搭配，源码原生适配 Pi 及其扩展，想把多订阅和密钥聚合进本地网关供 Pi 调用时配它。
-- [[orca (stablyai)|orca]]：搭配，Orca 不自带模型额度，源码已原生适配，可用本工具给并行会话统一池化转发。
+- [[pi (earendil-works)|pi]]：搭配，源码已适配 Pi 及其扩展，可让 Pi 经本地网关用多家 API 密钥；转用订阅有封号风险。
+- [[orca (stablyai)|orca]]：搭配，已适配 Orca，会改它调用的 Claude Code 和 Codex 配置，建议只接密钥。
 
 ## 资料入口
 

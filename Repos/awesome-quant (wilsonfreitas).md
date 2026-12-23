@@ -47,7 +47,7 @@ updated: 2026-12-23
 ## 相关项目
 
 - [[OpenBB (openbq-org)|OpenBB]]：搭配，目录收录的公开金融数据层，做美股和宏观取数可以直接从它起步。
-- [[QUANTAXIS (yutiansut)|QUANTAXIS]]：搭配，目录收录的国内 A 股期货框架，但当前版本回测和记账问题较多，暂不建议用。
+- [[QUANTAXIS (yutiansut)|QUANTAXIS]]：目录收录的国内 A 股期货框架，当前版本回测和记账问题较多，暂不建议用。
 - [[quant-for-beginners (datawhalechina)|quant-for-beginners]]：前置，本仓只做库索引不教概念，刚入门量化先跟那份中文教程补收益指标与基础回测。
 
 ## 资料入口

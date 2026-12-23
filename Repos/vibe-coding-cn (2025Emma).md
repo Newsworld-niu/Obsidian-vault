@@ -44,7 +44,7 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[claude-code-best-practice (shanraisshan)|claude-code-best-practice]]：进阶，本仓停在 2025 年底，查最新 Claude Code 配置字段与专题机制看那边。
+- [[claude-code-best-practice (shanraisshan)|claude-code-best-practice]]：替代，本仓停在 2025 年底，查最新 Claude Code 配置字段与专题机制看它。
 
 ## 资料入口
 

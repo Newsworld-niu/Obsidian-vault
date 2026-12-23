@@ -45,7 +45,7 @@ GitHub 建库下拉菜单里的忽略规则，就来自这份官方维护的模�
 
 ## 相关项目
 
-- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，先看其 L05 讲义理清 Git 追踪与忽略机制，再从本仓挑语言和系统模板拼接。
+- [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，先看 2026 L05（英文）弄懂 Git 追踪，再从本仓挑语言和系统模板拼接。
 
 ## 资料入口
 

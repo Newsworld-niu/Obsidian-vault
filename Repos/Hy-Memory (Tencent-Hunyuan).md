@@ -47,8 +47,8 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[hermes-agent (NousResearch)|hermes-agent]]：搭配，本仓自带 Hermes 原生记忆插件，可直接给它接外部长期记忆服务。
-- [[openclaw (openclaw)|openclaw]]：搭配，本仓自带 OpenClaw 记忆插件，可把跨会话检索与归档能力接进它。
+- [[hermes-agent (NousResearch)|hermes-agent]]：搭配，本仓自带 Hermes 记忆插件，主要经 MemHub 接入，会替换其现用的记忆来源。
+- [[openclaw (openclaw)|openclaw]]：搭配，本仓自带 OpenClaw 记忆插件，能自动记录和召回；安装时须手动放行安全拦截。
 
 ## 资料入口
 

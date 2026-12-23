@@ -45,7 +45,7 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[CLI-Anything (HKUDS)|CLI-Anything]]：替代，本套件靠截屏和虚拟键鼠操控界面，目标软件能封装成命令行时换那边更稳。
+- [[CLI-Anything (HKUDS)|CLI-Anything]]：替代，本套件靠界面元素树加截图操控界面；目标软件能封装成命令行时换 CLI-Anything。
 
 ## 资料入口
 

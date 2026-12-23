@@ -46,7 +46,7 @@ README 带有 Hostinger 和 Vultr 的主机商返佣链接。用官方托管版�
 
 ## 相关项目
 
-- [[dossier (AienTech)|dossier]]：替代，本工具偏模板排版与 ATS 检查，想按岗位自动定制简历并跟踪进度换那边。
+- [[dossier (AienTech)|dossier]]：替代，两边都能按岗位改简历、跟踪投递；想用单份档案管经历、每天自动搜岗换 dossier。
 - [[ai-job-search (ai-job-search-dev)|ai-job-search]]：替代，习惯在 Claude Code 用斜杠命令完成筛岗、LaTeX 改简历和面试演练换那边。
 
 ## 资料入口

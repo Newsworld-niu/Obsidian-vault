@@ -44,7 +44,7 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[obsidian-tikz-editor-beta (JonHu1024)|obsidian-tikz-editor-beta]]：替代，内嵌本工具的交换图网格引擎，在 Obsidian 记笔记时直接用它免切网页。
+- [[obsidian-tikz-editor-beta (JonHu1024)|obsidian-tikz-editor-beta]]：同源，它的交换图模式移植自本仓上游，在 Obsidian 记笔记时用它免切网页。
 
 ## 资料入口
 

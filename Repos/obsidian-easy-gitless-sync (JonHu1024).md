@@ -46,7 +46,7 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[obsidian-git (Vinzent03)|obsidian-git]]：替代，电脑端优先用它，直接调系统 Git 并带历史视图和冲突高亮，移动端再看本插件。
+- [[obsidian-git (Vinzent03)|obsidian-git]]：替代，电脑端优先用它；移动端可看本插件，但同步会强制覆盖另一侧，确认前看清文件树。
 
 ## 资料入口
 

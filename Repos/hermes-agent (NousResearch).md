@@ -47,8 +47,8 @@ Nous Research 做的现成个人智能体，覆盖终端、桌面、手机和 Te
 
 ## 相关项目
 
-- [[openclaw (openclaw)|openclaw]]：替代，同为接聊天软件的个人智能体，本工具支持导入其配置；要非营利基金会版选那边。
-- [[Hy-Memory (Tencent-Hunyuan)|Hy-Memory]]：搭配，那边自带 Hermes 原生记忆插件，想把长期记忆外挂成独立服务时配它。
+- [[openclaw (openclaw)|openclaw]]：替代，同为接聊天软件的个人智能体，能导入其配置；想用非营利基金会维护的选 OpenClaw。
+- [[Hy-Memory (Tencent-Hunyuan)|Hy-Memory]]：搭配，带 Hermes 记忆插件，主要经 MemHub 接入，启用后会替换现有记忆来源。
 - [[claude-trading-skills (tradermonty)|claude-trading-skills]]：搭配，那套金融技能库提供配套的 Hermes 研究配置包，做量化研究流程时可接入。
 
 ## 资料入口

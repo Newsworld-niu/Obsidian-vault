@@ -47,7 +47,7 @@ updated: 2026-12-23
 ## 相关项目
 
 - [[ai-job-search (ai-job-search-dev)|ai-job-search]]：替代，本工具是独立自托管求职应用，习惯在 Claude Code 里用命令行和 LaTeX 换那边。
-- [[reactive-resume (reactive-resume)|reactive-resume]]：替代，本工具按岗位改简历并跟踪投递，只想可视化挑模板手调简历排版换那边。
+- [[reactive-resume (reactive-resume)|reactive-resume]]：替代，两边都能改简历、跟踪投递；想多模板可视化排版、测 ATS 或用托管版换它。
 
 ## 资料入口
 

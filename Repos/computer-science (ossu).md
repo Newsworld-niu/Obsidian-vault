@@ -51,7 +51,7 @@ updated: 2026-12-23
 
 - [[cs-self-learning (PKUFlyingPig)|cs-self-learning]]：替代，中文公开课指南，按单课评难度和学时，不想照完整课表从头跟时看那边。
 - [[missing-semester-cn.github.io (missing-semester-cn)|missing-semester-cn.github.io]]：搭配，课表 CS Tools 环节直接要求本课，用中文站补 Shell、Git 与调试。
-- [[free-programming-books (EbookFoundation)|free-programming-books]]：搭配，跟课表推进时想合法免费找教材，或替换失效课程资料，来这里按学科搜。
+- [[free-programming-books (EbookFoundation)|free-programming-books]]：搭配，跟课表时想找合法免费的教材，或替换失效资料，去这个书单按学科搜。
 
 ## 资料入口
 

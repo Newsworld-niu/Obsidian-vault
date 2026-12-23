@@ -47,7 +47,7 @@ updated: 2026-12-23
 
 ## 相关项目
 
-- [[agentic-awesome-skills (sickn33)|agentic-awesome-skills]]：替代，那份技能大库收入了本仓部分 SEO 技能，不想装全局文件钩子时可去那边单取。
+- [[agentic-awesome-skills (sickn33)|agentic-awesome-skills]]：衍生收录，那份大库收了本仓 14 项 SEO 技能，不带钩子，也没附子代理和配套脚本。
 
 ## 资料入口
 
