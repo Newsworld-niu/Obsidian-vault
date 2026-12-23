@@ -40,7 +40,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-想在 Obsidian 里画数学示意图又不想手敲坐标，可以试试这个带类 Vim 快捷键的插件，它同时包了自由画布的 `tikzpicture` 和嵌入 `tikzcd-editor` 引擎的交换图网格。如果笔记里很少插 TikZ 图，眼下不必折腾。它还没上架社区商店，得把仓库根目录的 `main.js`、`manifest.json` 和 `styles.css` 手动拷进插件目录，而且交换图模式的按键写死不能重绑。另外弹窗里的实时预览只是 SVG 加 KaTeX 的近似绘制，从 `src/main.ts` 看它不负责在阅读视图里渲染 `tikz` 代码块。装好后从命令面板运行 `Open TikZ Editor` 即可开始。
+想在 Obsidian 里画数学图又不想手敲坐标，可以试试这个带类 Vim 快捷键的插件。它同时支持自由画布的 `tikzpicture` 和嵌入 `tikzcd-editor` 的交换图网格。笔记里很少插 TikZ 图的话，眼下不必折腾。
+
+README 只给了手动安装，需把三个构建文件拷进 `.obsidian/plugins/tikz-editor/`。拷完到社区插件里启用，再从命令面板运行 `Open TikZ Editor`。弹窗里只是 SVG 加 KaTeX 近似预览，它只管生成代码。想在笔记里看到成图，还得另装 TikZJax 插件。另外按 Esc 关闭会自动写回改动，交换图模式的按键也写死不能重绑。
 
 ## 资料入口
 

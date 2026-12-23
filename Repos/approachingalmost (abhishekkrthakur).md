@@ -38,7 +38,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-Kaggle 实战书《Approaching (Almost) Any Machine Learning Problem》的配套仓库，README 写明不放出书中源码，只给购书入口、环境清单和 Kaggle 数据集链接，鼓励读者边看边手敲。不过和 README 只提购书的说法不同，仓库根目录实际附着一份 `AAAMLP.pdf`（大文件未打开核验具体内容）。目前重心如果在概率与机器学习数学基础，这本偏表格竞赛套路的旧书可以先搁着。真要跟着练手，别直接套仓库里的 `environment.yml` 或 `requirements.txt`，里面锁死的是 Python 3.7 时代的旧包，现代环境很难直接装通，自己建新版环境配合 Kaggle 数据集更稳妥。
+Abhishek Thakur 的实战书配套仓库，README 明确不提供书中代码，鼓励边读边手敲。仓库主要给购书链接、环境清单和 Kaggle 数据集入口。不过和 README 只提购书不同，根目录实际放着 `AAAMLP.pdf`（大文件未打开核验内容）。
+
+目前重心如果在概率和机器学习数学基础，这本 Kaggle 实战书可以先搁着。真要练手也别直接套仓库的 `environment.yml` 或 `requirements.txt`。里面锁死的是 Python 3.7 时代的旧包，自己建新版环境配合 Kaggle 数据集更稳妥。
 
 ## 资料入口
 
