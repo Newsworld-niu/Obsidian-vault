@@ -54,10 +54,10 @@ Obsidian 官方维护的 7 项 Agent Skills 套件，让 AI 助手读懂 Obsidia
 
 遵循 Agent Skills 规范，支持 Claude Code、ChatGPT/Codex、Antigravity、Cursor、GitHub Copilot、OpenCode 等十几种助手。Claude Code 在终端依次运行 `claude plugin marketplace add obsidianmd/obsidian-skills` 与 `claude plugin install obsidian@obsidian-skills`（会话内把 `claude plugin` 换成 `/plugin`）；Codex 在终端先运行 `codex plugin marketplace add obsidianmd/obsidian-skills`，再到插件目录安装；其他助手可用 `npx skills add https://github.com/obsidianmd/obsidian-skills` 或复制 `plugins/obsidian/skills/` 下目录。
 
-本机两处已有副本状态不同：
+Linux 服务器上的两处副本状态不同：
 
 - 笔记库 `.agents/skills/` 里已有 5 项上游技能（缺 `obsidian-headless` 和 `knap`），内容和参考文件与上游一致；库内另加了 `obsidian-vault-linker`、`qmd` 等自用技能，且 `obsidian-markdown/scripts/review_writer.py` 是放进上游目录里的闪卡脚本。
-- 这台 Linux 服务器上的 Claude Code 读的是 `~/.claude/skills/` 那份 11 月底旧版（7 项都在，5 项落后于 `1.2.4`，3 项缺 `references/`）；用户 Mac 上的情况没有核对。若想改用官方插件维护，先确认里面没有自己改过的内容，再替换并用 `claude plugin update obsidian@obsidian-skills` 更新。
+- 这台 Linux 服务器上的 Claude Code 读的是 `~/.claude/skills/` 那份 11 月底旧版（7 项都在，5 项落后于 `1.2.4`，3 项缺 `references/`）；你 Mac 上的情况没有核对。若想改用官方插件维护，先确认里面没有自己改过的内容，再替换并用 `claude plugin update obsidian@obsidian-skills` 更新。
 
 ## 触发方式
 
