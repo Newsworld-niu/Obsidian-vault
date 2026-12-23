@@ -42,9 +42,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-接手陌生大项目时靠全文搜索很容易迷路。Graphify 用 tree-sitter 把代码解析成可查询图谱，方便顺着调用链摸清模块边界。配合 Claude Code 或 Codex 读中大型源码很实用。
+接手陌生大项目时靠全文搜索很容易迷路。Graphify 用 tree-sitter 把代码解析成可查询图谱，方便顺着调用链理清模块边界。配 Claude Code 或 Codex 读中大型源码很实用。
 
-纯代码模式完全在本地离线运行，不要密钥也不外传源码，只会在目录下生成 `graphify-out/`。解析文档或图片时才会调用模型接口，默认无遥测、不监听端口，也不控制电脑。查询记录默认写进 `~/.cache/graphify-queries.log`，可用环境变量关掉。需要 Python 3.11.5–3.14，官方 PyPI 包名带两个 `y`（`graphifyy`），装完跑 `graphify install` 即可。
+工具本身免费开源，纯代码加 `--code-only` 可离线跑、免密钥不外传，只写 `graphify-out/` 和查询日志。解析文档图片才调模型，默认无遥测不控电脑，但安装时会给助手写提示或钩子。README 多次推广自家云服务和付费电子书，本地 MCP 须另装 `graphifyy[mcp]`。前提是 Python 3.11.5–3.14 和 `uv`/`pipx`，装 `graphifyy` 后跑 `graphify install`。
 
 ## 资料入口
 
