@@ -68,7 +68,7 @@ updated: 2026-12-23
 ## 局限
 
 - 解冲突时，点完 Source Control 里的 Mark resolved 后还要再执行一次 Commit。它只负责暂存文件，不提交就不会清掉合并状态，后续自动提交与推送都会被拦；删除或二进制文件冲突需在外部 Git 客户端处理。
-- 以后若开自动同步，别以为改动一定传上去了。未完成的 merge 或 rebase 会跳过自动提交；推往 GitHub 时只要含达到 100 MB 且未走 Git LFS 的文件，提交会直接中止；桌面端 Git 命令无输出超 120 秒也会超时。
+- 以后若开自动同步，隔几天看一眼历史，确认真的传上去了。例如未完成的 merge 或 rebase 会跳过自动提交；推往 GitHub 时若混入达到 100 MB 且未走 Git LFS 的文件，整次提交会直接中止。
 - 手机端不要当主力同步。README 标明移动端「highly unstable」：它改用 JavaScript 实现的 isomorphic-git，不支持 SSH、rebase、子模块和分块暂存，差异视图强制单栏；库稍大就易内存崩溃或卡死，且工作区或暂存区有未提交改动时会拒绝拉取。
 
 ## 第一次用
@@ -77,7 +77,7 @@ updated: 2026-12-23
 
 ## 和现有笔记怎么连
 
-- [[Missing Semester 2026 - L05 Version Control and Git]]：「Staging area」与「Remotes」两节讲清暂存区和 `git pull` 先抓后合，对应这里 `Commit` 与 `Commit all changes` 的区别及解完冲突仍须提交合并快照。若 [[CS61A 03 Trees 错题]] 这类 `status` 为 `review` 的笔记消失，可用历史与差异视图对照 [[Review.base]] 排查：从未复习且 `mastery` 非 5 的会显示，复习过且掌握度 3 的要满 7 天当天才重现。
+- [[Missing Semester 2026 - L05 Version Control and Git]]：「Staging area」与「Remotes」两节讲清暂存区和 `git pull` 先抓后合，对应这里 `Commit` 与 `Commit all changes` 的区别，以及解完冲突后仍须提交合并快照。
 
 ## 相关项目
 
