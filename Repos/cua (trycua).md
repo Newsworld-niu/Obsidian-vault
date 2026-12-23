@@ -41,7 +41,7 @@ updated: 2026-12-23
 
 这是桌面智能体的开源基础套件，包含跨系统驱动 `Cua Driver`、容器与 macOS 虚拟机沙盒及评测基准。不做桌面智能体开发或评测的话，平时用不上。
 
-单独装 `Cua Driver` 免费，接入后默认不逐次确认。它也默认发遥测，设 `DO_NOT_TRACK=1` 或跑 `cua-driver telemetry disable` 可关。安装脚本会自动接入 Claude Code、Codex 和 Cursor，不想要就加 `--no-connect`。别用仓库的通用安装脚本，它默认装另一个要登录的组件。务必避开有漏洞的废弃包 `cuabot`，官方在 README 也主推收费的 Cua Cloud。模型费用与截图去向由所接助手决定，上手只装 `Cua Driver` 即可。
+单独装 `Cua Driver` 免费，接入后助手能直接操控本机桌面和浏览器，默认不逐次确认。macOS 上要先授辅助功能和录屏权限。它也默认发遥测，设 `DO_NOT_TRACK=1` 或跑 `cua-driver telemetry disable` 可关。它的安装脚本会自动接入 Claude Code、Codex 和 Cursor，不想要就加 `--no-connect`。别用仓库的通用安装脚本，它默认装另一个要登录的组件。务必避开有漏洞的废弃包 `cuabot`，官方在 README 也主推收费的 Cua Cloud。模型费用与截图去向由所接助手决定。
 
 ## 资料入口
 

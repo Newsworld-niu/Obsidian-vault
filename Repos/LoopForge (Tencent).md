@@ -43,7 +43,7 @@ updated: 2026-12-23
 
 LoopForge 是腾讯开源的免费自托管研发平台，能把 Codex、Claude Code 等助手串成带脚本检查和人工审批的流程。它面向团队交付，需通过 Docker 跑整套服务，个人写作业或小项目用不上。
 
-默认 Compose 监听全网卡 8090 端口、开放注册且挂载 `docker.sock`，官方写明只适用受信任团队。首个注册账号即为管理员，启动后应马上注册。内置脚本演示免密钥。让助手改代码默认须填模型密钥，接入本机执行机后可复用已有的 Codex 或 Claude Code 登录。镜像默认预装腾讯 CodeBuddy。试平台需先装 Git、Docker 和 Python 3，克隆跑 `./start.sh` 会自动起 MySQL 和平台。对外开放前务必关注册并加 HTTPS。
+默认 Compose 监听全网卡 8090 端口、开放注册且挂载 `docker.sock`，官方写明只适用受信任团队。首个注册账号即为管理员，启动后应马上注册。内置脚本演示免密钥。让助手改代码默认须填模型密钥，接入本机执行机后可复用已有的 Codex 或 Claude Code 登录。代码会发给所选模型商。试平台需先装 Git、Docker 和 Python 3，克隆跑 `./start.sh` 会自动起 MySQL 和平台。对外开放前务必关注册并加 HTTPS。
 
 ## 资料入口
 

@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 同时开几个终端助手写代码容易切乱，Orca 提供免费的跨平台桌面界面，用独立 Git 工作树并行管理它们。需要多线改代码、审差异或手机远程接管会话时可以试试。
 
-从 Orca 启动的 Claude Code 和 Codex 默认免确认，先在 Settings → Agents 把权限改成 `Manual`。它默认会往助手配置里写状态钩子，可用 `orca agent hooks off` 关闭。在 macOS 和 Linux 上还会空闲自动升级 Claude Code，也可在设置里关。它不自带模型额度，代码发往所选模型商。机器人联动经官方 Orca Cloud，手机可走中继也可局域网直连。打包版默认向 PostHog 发遥测，设 `DO_NOT_TRACK=1` 可关。上手须先装好终端助手，再去官网下包（Homebrew 写 `stablyai/orca/orca`）。
+从 Orca 启动的 Claude Code 和 Codex 默认免确认，先在 Settings → Agents 把权限改成 `Manual`。它默认会往助手配置里写状态钩子，可用 `orca agent hooks off` 关闭。在 macOS 和 Linux 上还会空闲自动升级 Claude Code，也可在设置里关。它不自带模型额度，代码发往所选模型商。机器人联动经官方 Orca Cloud，手机可走中继也可局域网直连。打包版默认向 PostHog 发遥测，设 `DO_NOT_TRACK=1` 可关。上手须先装好并登录终端助手，再去官网下包（Homebrew 写 `stablyai/orca/orca`）。
 
 ## 资料入口
 

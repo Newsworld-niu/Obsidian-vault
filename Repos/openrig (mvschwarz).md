@@ -44,7 +44,7 @@ updated: 2026-12-23
 
 OpenRig 架在 Claude Code 和 Codex 之上，用本地守护进程把它们编成常驻团队。它靠 tmux 和本机看板协同多角色，单人做小任务太重，且不支持原生 Windows。
 
-它会改写 `~/.tmux.conf`、`~/.claude.json` 和 `~/.codex/config.toml` 且不保证回滚，首次使用前先备份。内置 kernel 角色默认权限可越出项目目录，内容走原账号外发，本地看板默认不设登录。起步需 Node 22/24 和 tmux，自带 `starter` 团队要求 Claude Code 与 Codex 都已登录。装 `@openrig/cli`，跑 `rig setup`，再到项目目录跑 `rig up starter --cwd .`。
+它会改写 `~/.tmux.conf`、`~/.claude.json` 和 `~/.codex/config.toml` 且不保证回滚，首次使用前先备份。启动团队还会改项目里的 `AGENTS.md` 或 `CLAUDE.md`。内置 kernel 角色默认权限可越出项目目录，内容走原账号外发，本地看板默认不设登录。起步需 Node 22/24 和 tmux，自带 `starter` 团队要求 Claude Code 与 Codex 都已登录。装 `@openrig/cli`，跑 `rig setup`，再到项目目录跑 `rig up starter --cwd .`。
 
 ## 资料入口
 
