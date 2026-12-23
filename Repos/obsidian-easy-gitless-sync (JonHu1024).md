@@ -42,7 +42,7 @@ updated: 2026-12-23
 
 不依赖本地 Git、用 GitHub 令牌就能手动同步 Obsidian 库，支持移动端。上传和拉取会把另一侧强制改成一致，多出来的文件会被删掉，确认前须看清文件树。
 
-令牌只做 base64 编码并未加密，存在插件目录的 `data.json`。本库会用 Git 提交插件配置，装前须先将其加入 `.gitignore`。`repo` 权限覆盖名下全部私有库，令牌要设有效期。起步在插件目录建 `easy-gitless-sync`，放入发布页文件。重启并在设置里启用，再填 `用户名/仓库名` 与令牌。
+令牌只做 base64 编码，没有加密。存在 `.obsidian/plugins/easy-gitless-sync/data.json`。本库会用 Git 提交插件配置，装前须先把这个文件加进 `.gitignore`。`repo` 权限覆盖名下全部私有库，令牌要设有效期。起步先在 GitHub 新建私有仓库。把发布页的 `main.js` 和 `manifest.json` 放进上面那个文件夹。重启并在设置里启用插件，再填 `用户名/仓库名` 与令牌。
 
 ## 资料入口
 
