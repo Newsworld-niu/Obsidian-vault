@@ -52,11 +52,11 @@ updated: 2026-12-23
 - **其余服务**：README 列了 119 家服务商，常用的 Gemini、OpenAI 等都在里面，也支持故障提醒和合并图标。
 - **命令行**：附带 `codexbar` 命令，支持 macOS 和 Linux，可以在终端跑 `codexbar cost --provider both` 看本地花费，或开关服务、写入密钥。
 - **Linux 桌面端**：提供 Qt 6 桌面应用，支持 Wayland 和 X11，需 glibc 2.39+、Qt 6.4+ 和命令行版。
-- **隐私方式**：作者说明默认本机读取登录态、不存密码。有一种刷新模式会查运行中的进程，启用前会先询问，拒绝则照常刷新。
+- **隐私方式**：作者说明默认在本机解析数据、不存密码，浏览器 Cookie 要用户主动启用才会读取。有一种刷新模式会查运行中的进程，启用前会先询问，拒绝则照常刷新。
 
 ## 安装
 
-- **macOS 应用**：运行 `brew install --cask codexbar` 或去 Releases 下载。按 Homebrew 定义，装好应用一般会附带 `codexbar` 命令，不用另装。从源码构建 macOS 应用需 macOS 14+ 和 Swift 6.2+。
+- **macOS 应用**：按 Homebrew 定义，运行 `brew install --cask codexbar` 会一并装好 `codexbar` 命令；也可以去 Releases 下载，按官方文档 `docs/cli.md` 到 Settings → Advanced → Install CLI 安装命令。从源码构建 macOS 应用需 macOS 14+ 和 Swift 6.2+。
 - **命令行与 Linux**：README 给 Linux 写的是 `brew install steipete/tap/codexbar`，如今也支持 macOS，也可走 AUR 或 Releases 压缩包。Linux 桌面端按 `Integrations/Linux/README.md` 安装。
 
 ## 替代品

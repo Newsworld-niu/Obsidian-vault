@@ -53,17 +53,17 @@ updated: 2026-12-23
 
 ## 接口
 
-- Python：需要 Python 3.11–3.14，`pip install openbb` 后导入 `obb` 取数，结果能转成 Pandas DataFrame。
+- Python：README 写需要 Python 3.11–3.14。`pip install openbb` 现在装的是 V5（5.0.0，2026-09-29 发布），取数命令按数据源分组，例如 `obb.cboe`，结果能转成 Pandas DataFrame。
 - 本地接口服务：运行 `openbb-api`，会在 `http://127.0.0.1:6900` 启一个 FastAPI 服务，给其他程序调用，或登录后连进 OpenBB Workspace。
-- 命令行及其他：命令行另外用 `pip install openbb-cli` 安装；Excel 和 MCP 的配置步骤 README 没写，需查文档。
+- 命令行及其他：V5 的 `openbb` 已带上命令行和 MCP 服务；Excel 和 MCP 的配置步骤 README 没写，需查文档。
 
 ## 最小示例
 
-装好 `openbb` 后，用 README 的三行代码就能拉苹果的历史股价：
+README 的示例 `obb.equity.price.historical("AAPL")` 是旧版 V4 的写法，V5 默认安装不带 `obb.equity`。按官方迁移文档，现在对应的写法是：
 
 ```python
 from openbb import obb
-output = obb.equity.price.historical("AAPL")
+output = obb.cboe.equity.historical(symbol="AAPL")
 df = output.to_dataframe()
 ```
 
@@ -73,7 +73,7 @@ df = output.to_dataframe()
 
 ## 第一次用
 
-跑一遍上面的三行代码，看能不能拿到 `AAPL` 的历史表格；有需要再跑 `openbb-api`，浏览器打开 `http://127.0.0.1:6900` 确认本地服务启动。README 没说明默认拉 `AAPL` 要不要配数据源密钥，报错的话按安装文档设一下默认数据源。
+跑一遍上面的三行代码，看能不能拿到 `AAPL` 的历史表格；数据来自 Cboe，官方说明不需要密钥。有需要再跑 `openbb-api`，浏览器打开 `http://127.0.0.1:6900` 确认本地服务启动。
 
 ## 相关项目
 
@@ -87,6 +87,6 @@ df = output.to_dataframe()
 - [Python 接口参考](https://docs.openbb.co/python/reference)：数据源清单和接口参数
 - [OpenBB Workspace](https://pro.openbb.co)：README 给出的研究工作台入口，登录后可连本地 `openbb-api`
 
-许可证在 GitHub 接口返回 `NOASSERTION`，未能自动对应到标准协议；仓库 `LICENSE` 和 README 都写明全部文件采用 Apache License 2.0。GitHub 最新正式发布是 2026-09-30 的 ODP Desktop v2.0.0，这是桌面端版本，Python 包的当前版本号 README 没写。
+许可证在 GitHub 接口返回 `NOASSERTION`，未能自动对应到标准协议；仓库 `LICENSE` 和 README 都写明全部文件采用 Apache License 2.0。GitHub 最新正式发布是 2026-09-30 的 ODP Desktop v2.0.0，这是桌面端版本；PyPI 上 `openbb` 是 5.0.0（2026-09-29 发布）。
 
 ## 我的笔记

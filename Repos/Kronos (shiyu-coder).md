@@ -66,7 +66,7 @@ Kronos 是一套专门在金融 K 线序列上预训练的开源基础模型，�
 ## 复现条件
 
 - **环境与权重**：需要 Python 3.10+ 并安装 `requirements.txt`。Hugging Face 的 `NeoQuasar` 主页公开了 `mini`、`small`、`base` 三个尺寸的权重与分词器；最大的 `Kronos-large`（499.2M）未开源，README 也没给出预训练数据和脚本。
-- **本地试跑**：从目录和源码看，`examples/prediction_example.py` 读取的 CSV 不在仓库里，要自备至少 520 行行情 CSV 再切到 `examples/` 目录运行。无成交量版示例写死了 `cuda:0`，但源码 `model/kronos.py` 不指定设备时会在 `cuda:0`、`mps`、`cpu` 间自动选择，Mac 上的速度 README 没写。
+- **本地试跑**：从目录和源码看，`examples/prediction_example.py` 要读的行情文件不在仓库里，需要自备一份至少 520 行的 CSV，含 `timestamps`、`open`、`high`、`low`、`close`、`volume`、`amount` 列，存为 `examples/data/XSHG_5min_600977.csv`，再进入 `examples/` 目录运行。无成交量版示例写死了 `cuda:0`，在 Mac 上要先去掉这个参数；源码 `model/kronos.py` 不指定设备时会在 `cuda:0`、`mps`、`cpu` 间自动选择，Mac 上的速度 README 没写。
 - **微调与回测**：A 股微调依赖微软 Qlib 和本地数据，需要显卡，README 没写显存要求。`finetune_csv/` 和 `webui/` 各有说明文档，前者带中文版，讲用自有 CSV 微调。`finetune/` 里不少注释是 AI 生成的，看逻辑要以代码为准。
 
 ## 第一次用

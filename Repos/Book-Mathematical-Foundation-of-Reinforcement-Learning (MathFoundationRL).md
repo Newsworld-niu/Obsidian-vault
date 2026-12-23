@@ -50,7 +50,7 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这是 S. Zhao 按 2019 年起讲授的研究生课整理的强化学习教材，书名 *Mathematical Foundations of Reinforcement Learning*，清华版 2024 年 10 月前已出版，Springer 英文版为 2025 年。仓库免费放出全书 PDF、勘误、幻灯片和网格世界环境代码，适合想弄懂算法数学推导的读者，不适合只想调框架跑工程的人。官方只给环境、不附算法实现，README 列出的第三方代码未经作者验证。
+这是 S. Zhao 按 2019 年起讲授的研究生课整理的强化学习教材，书名 *Mathematical Foundations of Reinforcement Learning*，清华版 2024 年 10 月前已出版，Springer 版为 2025 年。仓库免费放出全书 PDF、勘误、幻灯片和网格世界环境代码，适合想弄懂算法数学推导的读者，不适合只想调框架跑工程的人。官方只给环境、不附算法实现，README 列出的第三方代码未经作者验证。
 
 ## 先修知识
 
@@ -84,7 +84,7 @@ updated: 2026-12-23
 ## 资料入口
 
 - [GitHub 仓库](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)：全书与分章 PDF、勘误、幻灯片和环境代码
-- [Springer 出版页](https://link.springer.com/book/9789819739431)：英文版信息
+- [Springer 出版页](https://link.springer.com/book/9789819739431)：出版信息
 - [Bilibili 中文视频课](https://space.bilibili.com/2044042934)：中文课频道
 - [英文视频课（YouTube，54 个视频）](https://youtube.com/playlist?list=PLEhdbSEZZbDaFWPX4gehhwB9vJZJ1DNm8&si=D1T4pcyHsMxj6CzB)：1 个导览加 10 讲共 53 段
 - [作者课题组主页](https://shiyuzhao.westlake.edu.cn)：作者信息，另有 `https://www.shiyuzhao.net`
