@@ -41,9 +41,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-不想为了做条程序化视频去搭 React 工程，HyperFrames 能直接把 HTML 渲染成 MP4。它支持编程助手调用，适合做演示短片或数据动图，没视频需求时用不上。
+不想为了程序化视频搭整套 React 工程，HyperFrames 能直接把 HTML 渲染成 MP4。要做产品演示或数据动图视频时才用得上。
 
-本地渲染靠无头 Chrome 和 FFmpeg，不要独显且免费，但额外素材沿用各自许可。在欧洲以外，CLI 和 Studio 默认向 PostHog 发遥测（不传视频），可按隐私文档关闭。云端渲染和 Studio Pro 订阅（每月 25 美元）需登 HeyGen 账号并上传工程。装好 Node.js 22.19+ 与 FFmpeg 后，用 `npx hyperframes init` 建项目，再 `render` 出片或给助手装技能。
+本地渲染靠无头 Chrome 和 FFmpeg，不要独显且免费，外加素材沿用各自许可。在欧洲以外，CLI 与 Studio 默认向 PostHog 发遥测（不传视频），CLI 可跑 `npx hyperframes telemetry disable` 或设 `HYPERFRAMES_NO_TELEMETRY=1` 关闭。云端渲染和 Studio Pro（每月 25 美元）须登 HeyGen 账号并上传工程。装好 Node.js 22.19+ 与 FFmpeg 后，跑 `npx hyperframes init my-video`，进目录执行 `npx hyperframes render` 即可出片（也可装助手技能）。
 
 ## 资料入口
 

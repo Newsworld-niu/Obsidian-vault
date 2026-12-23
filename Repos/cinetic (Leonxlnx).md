@@ -39,9 +39,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-给开源项目做发布短片和界面动效时，Cinetic v3 能让助手直接写出可反复修改的影片代码。新版主力 `cinetic-studio` 已脱离旧版 Remotion 套件，平时不做宣传片先存着即可。
+要给软件或开源项目做发布短片与界面动效时，Cinetic v3 才用得上，它让助手直接产出可改代码的成片。新版主力 `cinetic-studio` 已脱离旧版 Remotion 套件。
 
-技能本身免费无水印，不联网上传素材，也没有遥测。成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。自带配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio` 并配好 Python 依赖与 FFmpeg 即可开做。
+技能免费无水印，不上传素材，源码未见遥测。成片靠本机 Python 3.10+、Skia、OpenCV 和 FFmpeg 渲染，不挑独显。配乐目录只索引第三方音频链接，商用前要逐条核对 CC 协议并署名。跑 `npx skills add Leonxlnx/cinetic --skill cinetic-studio`，在影片目录配齐 FFmpeg 与 Python 依赖后，在助手里调用 `$cinetic-studio` 提需求即可出片。
 
 ## 资料入口
 

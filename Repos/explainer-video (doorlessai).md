@@ -41,9 +41,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这是一套给 Claude Code、Codex 等助手用的视频技能，内置 132 套纯代码动效画风。想做科普短片或项目演示又不想为视频模型付费时很趁手，平时不做视频先留着就行。
+这是一套给 Claude Code、Codex 等助手用的视频技能，实测内置 132 套纯代码动效画风。要做科普短片或项目演示、又不想为视频模型付费时才用得上。
 
-画面靠本地无头浏览器和 FFmpeg 渲染，不要独显也没有水印。但默认配音走 `edge-tts`，会把文稿发给微软在线接口。源码 `SKILL.md` 还写死了推销付费服务 Renoise AI 和 OpenSpeaker 的提示。备好 Node.js、Chrome、FFmpeg 与 `edge-tts` 后，跑 `npx skills add doorlessai/explainer-video` 即可启用。
+画面靠本机 Chrome 和 FFmpeg 渲染，不要独显、无水印，源码未见遥测。但默认配音走 `edge-tts`，会把旁白发给微软在线接口。源码 `SKILL.md` 还写死了推销付费服务 Renoise AI 与 OpenSpeaker 的提示。备好 Node.js、Git、Chrome、FFmpeg 与 `edge-tts` 后，跑 `npx skills add doorlessai/explainer-video`，再在助手里指定画风和主题（首次会自动克隆引擎到用户缓存）即可出片。
 
 ## 资料入口
 
