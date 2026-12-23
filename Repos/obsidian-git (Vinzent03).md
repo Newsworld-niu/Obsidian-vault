@@ -53,7 +53,7 @@ updated: 2026-12-23
 
 桌面端（Windows、macOS、Linux）调用系统 `git`，提供侧边栏 Source Control（暂存、提交、撤回）、History View、双栏或单栏 Diff View 和编辑器内冲突高亮。
 
-按库内现有配置对照源码，当前只会做一件事：启动 Obsidian 时自动拉取一次（`autoPullOnBoot` 开启，`merge` 合并、冲突策略 `none`）。自动提交、推送和定时拉取间隔全是 `0`，改后备份也关着，不手动执行命令就不会提交或上传。手动点 `Commit-and-sync` 时，它会按「提交全部改动 → 拉取合并 → 有未推送提交再推送」的顺序执行。
+按库内现有配置对照源码，当前只会做一件事：启动 Obsidian 时自动拉取一次（`autoPullOnBoot` 开启，`merge` 合并、冲突策略 `none`）。自动提交、推送和定时拉取间隔全是 `0`，改后备份也关着，不手动执行命令就不会主动提交或上传；但两边都有新提交时，启动拉取可能生成一个本地合并提交，或直接报冲突。手动点 `Commit-and-sync` 时，它会按「提交全部改动 → 拉取合并 → 有未推送提交再推送」的顺序执行。
 
 拉取遇冲突会在推送前中止并报错，冲突文件进入 Source Control 的 Conflicts 分组。打开笔记后，实时预览和源码模式都会高亮冲突块，提供 Keep ours、Keep theirs、Keep both 按钮（配置 `diff3` 时附带 Keep base）。
 
@@ -69,11 +69,11 @@ updated: 2026-12-23
 
 - 解冲突时，点完 Source Control 里的 Mark resolved 后还要再执行一次 Commit。它只负责暂存文件，不提交就不会清掉合并状态，后续自动提交与推送都会被拦；删除或二进制文件冲突需在外部 Git 客户端处理。
 - 以后若开自动同步，隔几天看一眼历史，确认真的传上去了。例如未完成的 merge 或 rebase 会跳过自动提交；推往 GitHub 时若混入达到 100 MB 且未走 Git LFS 的文件，整次提交会直接中止。
-- 手机端不要当主力同步。README 标明移动端「highly unstable」：它改用 JavaScript 实现的 isomorphic-git，不支持 SSH、rebase、子模块和分块暂存，差异视图强制单栏；库稍大就易内存崩溃或卡死，且工作区或暂存区有未提交改动时会拒绝拉取。
+- 手机端不要当主力同步。README 标明移动端「highly unstable」：它改用 JavaScript 实现的 isomorphic-git，不支持 SSH、rebase、子模块和分块暂存，差异视图强制单栏；库稍大就易内存崩溃或卡死，且未提交改动与远端更新碰到同一文件，或拉取会产生冲突时，会拒绝拉取。
 
 ## 第一次用
 
-在现有库从命令面板跑 `Open history view`，点开一条改过错题的提交，再对改过的笔记跑 `Open diff view` 核对改动行。只查不传时别误点 `Commit-and-sync`，它会把所有未提交改动一并推上去。
+在现有库从命令面板跑 `Open history view`，展开一条改过错题的提交，点里面的笔记名就能看到那次改了哪几行。`Open diff view` 只看当前笔记还没暂存的改动；只查历史时别误点 `Commit-and-sync`，它会把所有未提交改动一并推上去。
 
 ## 和现有笔记怎么连
 
@@ -89,6 +89,6 @@ updated: 2026-12-23
 - [完整文档](https://publish.obsidian.md/git-doc)：安装、认证与[冲突处理指南](https://publish.obsidian.md/git-doc/Conflict+resolution)
 - [GitHub Releases](https://github.com/Vinzent03/obsidian-git/releases)：安装包与更新日志
 
-MIT 许可；最新正式发布为 `2.45.0`（2026-12-18）。笔记库已装 `2.44.0`，本文按上游 `2.45.0` 源码（提交 `71599f0`）核对，文中涉及的配置、同步、冲突与移动端行为在两版间一致（`2.45.0` 新增桌面端导入 Shell 环境等改动）。
+MIT 许可；最新正式发布为 `2.45.0`（2026-12-18）。笔记库已装 `2.45.0`，本文按同版本源码（提交 `71599f0`）核对。
 
 ## 我的笔记
