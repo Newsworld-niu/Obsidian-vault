@@ -39,9 +39,9 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-这是桌面智能体的开源基础套件，收了跨系统驱动 `Cua Driver`、容器与 macOS 虚拟机沙盒、多语言 SDK 和评测基准。不做桌面智能体开发或评测的话，平时用不上。
+这是桌面智能体的开源基础套件，包含跨系统驱动 `Cua Driver`、容器与 macOS 虚拟机沙盒及评测基准。不做桌面智能体开发或评测的话，平时用不上。
 
-核心驱动与本地沙盒免费，但官方在 README 主推收费的 Cua Cloud 托管服务。通用安装脚本默认选装 `Cua Spaces` 并要求登录，远程中继经 `cua.ai`。`Cua Driver` 直接操控本机桌面和浏览器，模型费用与截图去向由所接助手决定。务必避开有已知漏洞的废弃包 `cuabot`。另注意 `Cua Spaces` 采用 `FSL-1.1-MIT`，可选视觉扩展含 `AGPL-3.0`。上手建议只装独立的 `Cua Driver`，授系统权限后接入 MCP 助手。
+单独装 `Cua Driver` 免费，接入后默认不逐次确认。它也默认发遥测，设 `DO_NOT_TRACK=1` 或跑 `cua-driver telemetry disable` 可关。安装脚本会自动接入 Claude Code、Codex 和 Cursor，不想要就加 `--no-connect`。别用仓库的通用安装脚本，它默认装另一个要登录的组件。务必避开有漏洞的废弃包 `cuabot`，官方在 README 也主推收费的 Cua Cloud。模型费用与截图去向由所接助手决定，上手只装 `Cua Driver` 即可。
 
 ## 资料入口
 
