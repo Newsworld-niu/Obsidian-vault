@@ -27,7 +27,7 @@ keywords:
   - "T3 Code"
 aliases:
   - "Skill-Switch"
-summary: "自建跨平台桌面应用，用软链接和 Git/SSH 统一管理多助手的技能、命令、MCP 与插件。"
+summary: "自建跨平台桌面应用，通过软链接、配置改写与 Git/SSH 管理多助手扩展。"
 repo: "Newsworld-niu/Skill-Switch"
 repo_id: "R_kgDOV5mEOg"
 url: "https://github.com/Newsworld-niu/Skill-Switch"
@@ -48,7 +48,7 @@ updated: 2026-12-23
 
 ## 用途与边界
 
-自建的跨平台桌面应用，用来集中管理多个 AI 编程助手的 Skill、斜杠命令、MCP 服务器和插件，按全局或项目范围通过软链接分发，并支持 Git 备份与 SSH 远端同步。日常同时维护多套助手配置时用得上；它只管扩展文件和配置分发，不运行助手本体，不管额度或代理。
+自建的跨平台桌面应用，集中管理多个 AI 编程助手的 Skill、斜杠命令、MCP 服务器和插件，按全局或项目分发，并支持 Git 备份与 SSH 远端同步。日常同时维护多套配置时用得上；它只管扩展文件和配置，不运行助手本体，不管额度或代理。
 
 ## 功能与平台
 
@@ -56,10 +56,10 @@ updated: 2026-12-23
 
 当前代码已实现的能力如下：
 
-- 资源管理与分发：覆盖 Skill、斜杠命令、MCP 和插件四类资源，支持可视化创建、扫描导入外部目录、ZIP 整库导入导出与分组。本机启用走目录软链接（Windows 缺权限时回退目录联接，原路径有实目录先移走保留），MCP 敏感凭据单独留在本地，不进 Git 备份库。
-- 多源发现：内置本地市场清单，支持在线搜索 `skills.sh`，并默认接入 `anthropics/skills`、`ComposioHQ/awesome-claude-skills` 和 `openai/skills` 三个 Git 仓库源。
-- 备份与远端同步：绑定私有 Git 仓库后，变更会自动提交并在后台推送；同时支持读取本机 SSH 配置发现主机，把已启用资源同步到远端。
-- 代码组织：前端视图与状态在 `src/`，后端逻辑在 `src-tauri/src/`，回头翻结构先看前端路由 `src/App.tsx` 和 Rust 命令入口 `src-tauri/src/lib.rs` 就够。
+- 资源管理与分发：Skill、斜杠命令和插件在本机按目录软链接分发（Windows 缺权限回退目录联接，原路径实目录先移至系统数据目录 `com.skill-switch.app/replaced/<时间戳>/` 保留）。MCP 直接改写各助手配置文件、改前留 `.skill-switch.bak`，密钥不进 Git 备份库，但本机全局启用时默认明文写入（SSH 目标默认写占位符，手动开注入才写远端）。
+- 多源发现：内置本地市场清单，支持搜 `skills.sh`，并默认接入 `anthropics/skills`、`ComposioHQ/awesome-claude-skills` 和 `openai/skills`。
+- 备份与远端同步：绑定私有 Git 仓库后变更自动提交并后台推送；也支持读本机 SSH 配置发现主机，以复制目录方式同步已启用资源。
+- 代码组织：前端在 `src/`、后端在 `src-tauri/src/`，翻结构先看前端路由 `src/App.tsx` 和 Rust 命令入口 `src-tauri/src/lib.rs`。
 
 ## 安装
 
@@ -70,7 +70,7 @@ pnpm install
 pnpm tauri dev
 ```
 
-打包安装包运行 `pnpm tauri build`，前端静态检查用 `pnpm check`。仓库已配好打 `v*.*.*` 标签自动构建三端草稿发布的流程；README 注明未签名的 macOS 应用首次打开若被拦截，可在终端运行 `xattr -d com.apple.quarantine /Applications/skill-switch.app`。
+打包安装包运行 `pnpm tauri build`，前端静态检查用 `pnpm check`。打 `v*.*.*` 标签会自动构建三端安装包，全部成功后直接转为正式发布；README 注明未签名的 macOS 应用首次打开若被拦截，可在终端运行 `xattr -d com.apple.quarantine /Applications/skill-switch.app`。
 
 ## 替代品
 
@@ -78,20 +78,20 @@ pnpm tauri dev
 
 ## 局限
 
-- 手动快照、随时回滚和卸载回收站后端尚未实现：卸载只移除目标目录里的软链接（源文件留在库里），删除资源则会直接删掉源文件。
-- README 里的助手数量和界面字段已过时：文档仍只写了 5 个助手和基础 Skill，同时已安装列表不含文档写的 Stars 和下载量，新建页也不含 `agents/` 子目录。
-- GitHub 上还没有正式发布，README 里的下载链接仍是占位地址，内置自动更新也暂时拉不到发布包。
+- 同步到 SSH 远端前，先确认远端同名目录里没有自己的改动：SSH 同步会直接删掉远端同名目录再写入且不留备份（更新资源后也会自动重推），远端卸载也是删掉整个目录；只有本机才是软链接和移走保留。
+- 手动快照、随时回滚和卸载回收站后端尚未实现：本机卸载只移除目标目录里的软链接（源文件留在库里），删除资源则会直接删掉库里的源文件。
+- README 里的助手数量和界面字段已过时，且仓库尚无正式发布：文档只写了 5 个助手和基础 Skill，已安装列表无文档写的 Stars 和下载量，新建页无 `agents/` 子目录；README 下载链接仍是占位地址。
 
 ## 第一次用
 
-本地运行 `pnpm tauri dev` 启动后，先在引导弹窗跳过备份仓库，进「我的库」切到外部扫描标签，核对本机 Claude Code、Codex 等目录里已装的技能和入口文件，确认识别路径无误后再决定是否绑定 Git 备份源。
+本地运行 `pnpm tauri dev` 启动后，先在引导弹窗点「暂不连接，仅本地使用」，再到侧栏 Skills 下点「外部」，展开后逐个助手核对本机已装的技能和入口文件，确认识别路径无误后再决定是否绑定 Git 备份源。
 
 ## 相关项目
 
-- [[obsidian-skills (obsidianmd)|obsidian-skills]]：搭配使用，官方 Obsidian 技能集可导入本工具分发给不同助手。
-- [[agent_skills (janestreet)|agent_skills]]：搭配使用，苏格拉底教学技能可纳入本机库按需开关。
-- [[skills (mattpocock)|skills]]：搭配使用，工程工作流技能集可按项目级别挂载。
-- [[agent-skills (addyosmani)|agent-skills]]：搭配使用，工程规范与审查技能集可作为仓库源接入。
+- [[obsidian-skills (obsidianmd)|obsidian-skills]]：官方 Obsidian 技能集，可导入本工具分发。
+- [[agent_skills (janestreet)|agent_skills]]：苏格拉底教学技能，可纳入本机库按需开关。
+- [[skills (mattpocock)|skills]]：工程工作流技能集，可按项目级别挂载。
+- [[agent-skills (addyosmani)|agent-skills]]：工程规范与审查技能集，可作仓库源接入。
 
 ## 资料入口
 
