@@ -39,7 +39,7 @@ updated: 2026-12-25
 
 ## 用途与边界
 
-这是 OpenAI 官方的 Codex 插件示例库，目前已接替废弃的 `openai/skills`，在 `plugins/` 下收录 65 个打包插件，涵盖 Figma、Notion、Cloudflare、GitHub、CodeRabbit、iOS/macOS/Web 开发及数据分析等，每个插件把 `.codex-plugin/plugin.json`、技能、MCP 配置、命令或钩子打包在一起，并区分普通登录与 API Key 两套市场清单。
+这是 OpenAI 官方的 Codex 插件示例库（推文里的 `openai/skills` 已停用，内容迁到这里），在 `plugins/` 下收录 65 个打包插件，涵盖 Figma、Notion、Cloudflare、GitHub、CodeRabbit、iOS/macOS/Web 开发及数据分析等，每个插件把 `.codex-plugin/plugin.json`、技能、MCP 配置、命令或钩子打包在一起，并区分普通登录与 API Key 两套市场清单。
 
 平时用 Codex 开发小项目或接第三方服务时，可以按需挑单个插件装，也可以拿来参考官方插件目录规范。但它不是「零成本替代整支团队」：多数插件只是外部 SaaS 的入口，接 Figma、Notion、Datadog、Stripe 或云部署仍需你自己的对应账号与付费额度；且仓库根部没有统一许可证，复用单个插件前要看其内部说明。
 
@@ -53,6 +53,6 @@ updated: 2026-12-25
 
 ## 原推文哪里不准
 
-- 原推文把 `openai/plugins` 和 `openai/skills` 合并算成「刚放出的 110 个免费官方插件和技能、0 美元替代月薪 46,200 美元团队」；实查本仓含 65 个插件、`openai/skills` 已废弃，且外部服务插件仍需自备对应平台的账号与费用。
+- 原推文把 `openai/plugins` 和 `openai/skills` 合并算成「刚放出的 110 个免费官方插件和技能、0 美元替代月薪 46,200 美元团队」；实查推文里的 `openai/skills` 已停用并迁至本仓，本仓实际含 65 个插件，且外部服务插件仍需自备对应平台的账号与费用。
 
 ## 我的笔记
