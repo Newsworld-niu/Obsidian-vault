@@ -42,11 +42,11 @@ updated: 2026-12-25
 
 ## 用途与边界
 
-这是 Google 官方用 Go 写的无状态单二进制命令行工具（命令名 `gemini-api`），专门给 Shell 脚本、CI 或 Claude Code、Codex、Antigravity 等助手在终端里直接调 Gemini 接口：可做文本推理、`analyze` 读 PDF/音视频/公开 YouTube 链接、`transcribe` 转字幕、`image`/`video`/`music`/`tts` 生成素材，并把媒体直接落盘、标准输出只印路径，免写 SDK 代码。需要把多模态能力接进自动化脚本或助手时非常顺手。
+这是 Google 官方用 Go 写的无状态单二进制命令行工具（命令名 `gemini-api`），专门给 Shell 脚本、CI 或 Claude Code、Codex、Antigravity 等助手在终端里直接调 Gemini 多模态接口：免写 SDK 代码即可做文本推理、读 PDF/音视频与公开 YouTube 链接、转字幕以及生成图片/视频/音乐/语音（对应 `generate`、`analyze`、`transcribe`、`image`、`video`、`music`、`tts` 等子命令），媒体直接落盘、标准输出只印路径。需要把多模态能力接进自动化脚本或助手时非常顺手。
 
-两个边界要分清：一是它不是交互式编程助手（README 顺带注明 `@google/gemini-cli` 已废弃）；二是**并不免费**，官方文档明写文本、分析、图像、视频与音乐的默认模型都要求付费 Gemini API 密钥（免费层仅限部分选项，须另看 workflows 文档）。支持 `--dry-run` 离线预检请求并自动脱敏凭据。
+两个边界要分清：一是它不是交互式编程助手（README 顺带注明 `@google/gemini-cli` 已废弃）；二是**并不免费**，官方文档明写文本、分析、图像、视频与音乐的默认模型都要求付费 Gemini API 密钥（免费层做文本需加 `-m gemini-4-hydrogen`）。
 
-从 Releases 下二进制或跑官方安装脚本，执行 `gemini-api auth login`（存系统钥匙串）或设 `GEMINI_API_KEY`，再用 `gemini-api --dry-run` 试通即可。
+从 Releases 下二进制或跑官方安装脚本，执行 `gemini-api auth login`（存系统钥匙串，不可用时存 `~/.config/gemini-api/config.yaml`）或设 `GEMINI_API_KEY`，再跑一句 `gemini-api generate "你好" -m gemini-4-hydrogen` 看有没有回答（`--dry-run` 只离线预览请求，不联网也不读钥匙串，不能检验密钥）。
 
 ## 资料入口
 
@@ -57,6 +57,6 @@ Apache-2.0 许可。最新正式发布 v0.8.0（2026-12-17），核对提交 `f1
 
 ## 原推文哪里不准
 
-- 原推文反复宣称「把视频理解、OCR 和音视频生成全部白嫖光」「免费全能军火库」；官方 README 明确写着文本、分析、图像、视频和音乐的默认模型均须付费 API 密钥。
+- 原推文反复宣称「全部白嫖光」「免费全能军火库」；官方 README 明确写着文本、分析、图像、视频和音乐的默认模型均须付费 API 密钥（免费层做文本须显式指定 `-m gemini-4-hydrogen`）。
 
 ## 我的笔记

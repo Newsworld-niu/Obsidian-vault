@@ -47,9 +47,9 @@ updated: 2026-12-25
 
 Qlib 是微软亚洲研究院开源的机器学习量化研究平台，包含二进制行情与表达式因子引擎、Alpha158 等基准特征、LightGBM/神经网络/强化学习模型库以及多频率组合回测模块，可与同团队的 `microsoft/RD-Agent` 配合做因子和模型探索。它偏截面机器学习研究，不带实盘下单终端，也不构成投资建议。
 
-上手前要踩清三个坑：一是官方因数据安全政策暂时停供免费数据集，README 指向社区维护的雅虎财经数据镜像（精度有限，严肃研究仍须自备数据）；二是依赖链重，含 Cython 编译、MLflow（须低于 3.13）及可选 Redis/MongoDB，正式支持至 Python 3.12；三是主分支近期收紧了反序列化加载，复用旧模型或本地脚本配置须显式设 `trusted=True`。
+上手前要踩清三个坑：一是官方免费数据集（原基于雅虎财经）因数据安全政策暂时停供，README 推荐暂用社区维护的 `chenditc/investment_data`（A 股日线，合并校验了 Wind、Tushare、Akshare 等多个来源）；二是依赖链重，含 Cython 编译、MLflow（须低于 3.13）及可选 Redis/MongoDB，正式支持至 Python 3.12；三是从源码安装 `main` 分支近期收紧了反序列化加载（暂未进 PyPI 正式版），复用旧模型或本地脚本配置须显式设 `trusted=True`。
 
-等学完基础概率与机器学习、想动手复现经典股票截面因子实验时最值得装。起步按文档装 `pyqlib`，下载社区数据到 `~/.qlib/qlib_data/cn_data`，用 `qrun` 跑 `examples/benchmarks/LightGBM` 基准配置即可。
+等学完基础概率与机器学习、想动手复现经典股票截面因子实验时最值得装。起步需先克隆仓库（`pip install pyqlib` 不含 `examples/`），下载社区数据到 `~/.qlib/qlib_data/cn_data`，用 `qrun` 跑 `examples/benchmarks/LightGBM` 基准配置即可。
 
 ## 资料入口
 
@@ -60,6 +60,6 @@ MIT 许可。最新正式发布 v0.9.8（2026-10-08），核对提交 `8a16503`�
 
 ## 原推文哪里不准
 
-- 原推文声称不懂数学和代码也能靠 Codex 配 Qlib 全自动炒比特币，并顺带推广商业模拟盘 Moss；实际 Qlib 是研究型 Python 框架，不含实盘或加密交易执行终端，官方托管数据集目前也已暂停提供。
+- 原推文称「你可以完全不懂代码了」，实为作者用 Codex 串 Qlib 信号并在 Moss 模拟盘运行的个人玩法，未给出收益或样本外检验结果，且文中含 Moss 推广链接。
 
 ## 我的笔记

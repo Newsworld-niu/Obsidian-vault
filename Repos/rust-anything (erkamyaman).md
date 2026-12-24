@@ -46,7 +46,7 @@ Rust Anything 是本地运行的 Rust 迁移验证命令行工具（免账号、
 
 别误以为它能一键自动翻译代码：README 明确说明 Rust 代码仍须你自己或你的编程助手写，本工具只负责评估、录制与对照验证，且每个函数的代理迁移开销不低（作者示例估算单函数约 0.3M–3.9M Token）。另留意商业分层：命令行开源免费，作者还配套卖 Rust Anything Pro（含 52 项迁移技能与更细成本估算）和 Mac 端 Rustify。
 
-装好 Rust 工具链后运行 `cargo install rust-anything`，先在项目里跑 `rust-anything doctor` 和 `rust-anything worth-it . -- <运行命令>` 看值不值得迁。
+装好 Rust 工具链后运行 `cargo install rust-anything`，先在项目里跑 `rust-anything doctor` 和 `rust-anything worth-it . -- <运行命令>` 看值不值得迁；确定值得迁再按 `docs/how-it-works.md` 走录制、回放和 `gate` 验收。
 
 ## 资料入口
 
@@ -57,6 +57,6 @@ MIT 许可。最新正式发布 v6.4.0（2026-12-23），核对提交 `54160af`�
 
 ## 原推文哪里不准
 
-- 原推文渲染「一行命令直接提速 32 倍」；实际本工具不自动翻译代码，改写仍靠人或 AI 代理完成，且 Prettier、Fuse.js、json-server 跑分属作者自测案例（其中 Prettier 为 17,224 次录制中 15,861 次走 Rust 路径，并非全部）。
+- 原推文标题写「一行命令直接给程序提速 32 倍」有夸大：实际代码改写仍靠 AI 或人完成（推文后文也写了），32 倍是 Fuse.js 在 5 万条字符串上用满多核的结果（单核为 5.3 倍），且 README 里也有改写后反而变慢的例子（Maskito 的两个函数）。
 
 ## 我的笔记
