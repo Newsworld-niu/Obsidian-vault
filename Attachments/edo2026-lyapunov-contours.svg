@@ -16,7 +16,7 @@
   <rect x="24" y="84" width="444" height="414" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
   <rect x="492" y="84" width="444" height="414" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
   <text x="42" y="112" class="panel-h" fill="#0f766e">严格下降：x′ = −y − x³, y′ = x − y³</text>
-  <text x="42" y="135" class="txt" fill="#475569">L(x, y) = ½(x² + y²)，沿解 dL/dt = −x⁴ − y⁴ &lt; 0</text>
+  <text x="42" y="135" class="txt" fill="#475569">L(x, y) = ½(x² + y²)，除原点外沿解 dL/dt = −x⁴ − y⁴ &lt; 0</text>
   <text x="510" y="112" class="panel-h" fill="#b45309">非严格（dL/dt ≡ 0）：无阻尼单摆 x′ = y, y′ = −sin x</text>
   <text x="510" y="135" class="txt" fill="#475569">能量 L(x, y) = ½y² + 1 − cos x 沿轨线保持常数</text>
   <rect x="54.0" y="148.0" width="386.0" height="336.0" fill="#fafcff" stroke="#cbd5e1" stroke-width="1.2"/>

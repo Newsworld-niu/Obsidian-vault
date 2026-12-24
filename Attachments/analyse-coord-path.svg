@@ -82,8 +82,9 @@
   <path d="M 642 296 Q 594 276, 544 294" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
   <path d="M 744 248 Q 666 276, 546 296" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
 
-  <!-- Continuity label sitting cleanly in wide open space between diagonal and curves -->
-  <text x="676" y="242" text-anchor="middle" class="txt-bold" fill="#6d28d9">h → 0 时 η₁, η₂ → x</text>
+  <!-- Continuity label sitting cleanly in open space inside triangle -->
+  <text x="706" y="222" text-anchor="middle" class="txt-bold" fill="#6d28d9">h → 0 时</text>
+  <text x="694" y="242" text-anchor="middle" class="txt-bold" fill="#6d28d9">η₁, η₂ → x</text>
 
   <!-- Vertices & MVT points -->
   <circle cx="534" cy="302" r="6" fill="#0f172a"/>

@@ -137,5 +137,5 @@
 
   <!-- Bottom summary pill (right) -->
   <rect x="488" y="374" width="392" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
-  <text x="684" y="401" text-anchor="middle" class="txt-bold" fill="#065f46">换序竖穿后内层积出因子 x，凑成 x² 的导数</text>
+  <text x="684" y="401" text-anchor="middle" class="txt-bold" style="font-size: 13.5px;" fill="#065f46">换序竖穿后内层积出因子 x，凑成 x² 的导数（差系数 1/2）</text>
 </svg>

@@ -825,7 +825,7 @@ $$
 > 设 $f(x)=\lVert x\rVert_2^4$（$x\in\mathbb{R}^m$）。按定义直接求 $D^2f(x)$，再用 [[#^th-11-3-15|Th 11.3.15]] 说明 $f\in C^2(\mathbb{R}^m)$ 并读出全部 $\partial_i\partial_j f(x)$。
 
 > [!success]- 提示与答案
-> **结论与思路**：$f\in C^2(\mathbb{R}^m)$，且 $\partial_i\partial_j f(x)=8x_ix_j+4\lVert x\rVert_2^2\delta_{ij}$。先展开 $\lVert x+h\rVert_2^4$ 读出 $Df(x)$，再对 $Df$ 做一次展开直接拿到连续的 $D^2f(x)$，最后用 [[#^th-11-3-15|Th 11.3.15]] 读出全部二阶偏导。
+> **答案速览**：$f\in C^2(\mathbb{R}^m)$，且 $\partial_i\partial_j f(x)=8x_ix_j+4\lVert x\rVert_2^2\delta_{ij}$。先展开 $\lVert x+h\rVert_2^4$ 读出 $Df(x)$，再对 $Df$ 做一次展开直接拿到连续的 $D^2f(x)$，最后用 [[#^th-11-3-15|Th 11.3.15]] 读出全部二阶偏导。
 >
 > 先把 $\lVert x+h\rVert_2^4=(\lVert x\rVert^2+2\langle x,h\rangle+\lVert h\rVert^2)^2$ 按 $h$ 的阶数展开，一次项为 $4\lVert x\rVert^2\langle x,h\rangle$，其余项是 $O(\lVert h\rVert^2)$，所以
 >
@@ -1063,7 +1063,7 @@ $$
 > 2. 在正方形 $S=[-0.1,0.1]^2$ 上用线性函数 $1+x$ 近似 $g(x,y)=e^x\cos y$，用 Lagrange 余项给出严格的误差上界。
 
 > [!success]- 提示与答案
-> **结论与思路**：第 1 问极限存在且为 $0$（去掉 $-xy$ 后沿不同路径极限不同，故不存在）；第 2 问误差上界为 $0.0111$。两问分别对应 Peano 局部定性与 Lagrange 整体定界，第 2 问用 Cauchy–Schwarz 合并三角项能把误差界收紧一半。
+> **答案速览**：第 1 问极限存在且为 $0$（去掉 $-xy$ 后沿不同路径极限不同，故不存在）；第 2 问误差上界为 $0.0111$。两问分别对应 Peano 局部定性与 Lagrange 整体定界，第 2 问用 Cauchy–Schwarz 合并三角项能把误差界收紧一半。
 >
 > **第 1 问（用 Peano 余项）**：$f(x,y)=e^x\sin y\in C^\infty(\mathbb{R}^2)$，在原点处 $f=0$、$f_x=0$、$f_y=1$、$f_{xx}=0$、$f_{xy}=f_{yx}=1$、$f_{yy}=0$。由 [[#^rq-11-3-17|Rq 11.3.17]]（Peano，$n=2$），
 >
@@ -1214,7 +1214,7 @@ $$
 > 3. 在正方形 $S=[-0.1,0.1]^2$ 上用二阶 Taylor 多项式近似 $f$，用 Lagrange 余项给出严格的误差上界。
 
 > [!success]- 提示与答案
-> **结论与思路**：$f\in C^\infty(G)$；$d^1f(0;h)=h_2$、$d^2f(0;h)=2h_1h_2-h_2^2$、$d^3f(0;h)=3h_1^2h_2-3h_1h_2^2+2h_2^3$，$H_f(0)=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$；在 $S$ 上误差不超过 $1.821\times 10^{-3}$。先由各阶偏导连续得 $C^\infty$，再沿直线把一元级数乘开读出 $d^j f$ 并极化，最后对三阶偏导在 $S$ 上取上确界套 Lagrange 余项。
+> **答案速览**：$f\in C^\infty(G)$；$d^1f(0;h)=h_2$、$d^2f(0;h)=2h_1h_2-h_2^2$、$d^3f(0;h)=3h_1^2h_2-3h_1h_2^2+2h_2^3$，$H_f(0)=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$；在 $S$ 上误差不超过 $1.821\times 10^{-3}$。先由各阶偏导连续得 $C^\infty$，再沿直线把一元级数乘开读出 $d^j f$ 并极化，最后对三阶偏导在 $S$ 上取上确界套 Lagrange 余项。
 >
 > **第 1 问（$C^\infty$ 与 $D^k f$ 存在连续）**：$f$ 的各阶偏导形如 $e^x\ln(1+y)$ 或 $\pm c\,e^x(1+y)^{-p}$（$c>0$，$p\ge 1$ 为整数），都在开区域 $G=\{y>-1\}$ 上连续，故 $f\in C^\infty(G)$。由 [[#^th-11-3-15|Th 11.3.15]]（$C^k$ 与 $D^k f$ 连续等价），对每个 $k\ge 1$，$D^k f$ 在 $G$ 上递归存在且连续。
 >
