@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="688" viewBox="0 0 980 688">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="26" y="38" class="title">状态空间三分：稳定 E<tspan dy="-6" font-size="15">s</tspan><tspan dy="6">、不稳定 E</tspan><tspan dy="-6" font-size="15">u</tspan><tspan dy="6"> 与中心 E</tspan><tspan dy="-6" font-size="15">c</tspan><tspan dy="6">（Th 3.9）</tspan></text>
+  <text x="26" y="64" class="subtitle">上排：E<tspan dy="-4" font-size="15">s</tspan><tspan dy="4"> 与 E</tspan><tspan dy="-4" font-size="15">u</tspan><tspan dy="4"> 分别管指数收缩与指数远离；下排：中心子空间 E</tspan><tspan dy="-4" font-size="15">c</tspan><tspan dy="4"> 按有无 Jordan 块分成有界与多项式增长两类</tspan></text>
+
+  <!-- ==================== PANEL 1: 3D E^s plane + E^u line ==================== -->
+  <rect x="24" y="82" width="458" height="284" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="82" width="458" height="38" rx="10" fill="#eff6ff"/>
+  <rect x="24" y="110" width="458" height="10" fill="#eff6ff"/>
+  <line x1="24" y1="120" x2="482" y2="120" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="253" y="107" text-anchor="middle" class="panel-title" fill="#1e3a8a">三维相图：稳定平面 E<tspan dy="-4" font-size="15">s</tspan><tspan dy="4"> 与不稳定直线 E</tspan><tspan dy="-4" font-size="15">u</tspan></text>
+
+  <!-- E^u lower -->
+  <line x1="252.0" y1="260.0" x2="252.0" y2="300.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,4" stroke-opacity="0.55"/>
+  <line x1="252.0" y1="300.0" x2="252.0" y2="342.0" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+
+  <!-- E^s plane -->
+  <polygon points="97.4,270.7 303.5,315.5 406.6,249.3 200.5,204.5" fill="#dbeafe" fill-opacity="0.56" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <line x1="149.0" y1="281.9" x2="252.0" y2="215.7" stroke="#bfdbfe" stroke-width="1"/><line x1="200.5" y1="293.1" x2="303.5" y2="226.9" stroke="#bfdbfe" stroke-width="1"/><line x1="252.0" y1="304.3" x2="355.0" y2="238.1" stroke="#bfdbfe" stroke-width="1"/><line x1="123.2" y1="254.2" x2="329.3" y2="299.0" stroke="#bfdbfe" stroke-width="1"/><line x1="149.0" y1="237.6" x2="355.0" y2="282.4" stroke="#bfdbfe" stroke-width="1"/><line x1="174.7" y1="221.0" x2="380.8" y2="265.8" stroke="#bfdbfe" stroke-width="1"/>
+
+  <!-- Spirals inside E^s -->
+  <path d="M 339.4,272.7 L 340.5,269.9 L 340.9,267.1 L 340.8,264.4 L 340.2,261.7 L 339.1,259.1 L 337.5,256.7 L 335.4,254.3 L 332.9,252.0 L 329.9,249.9 L 326.7,247.9 L 323.0,246.0 L 319.1,244.3 L 314.9,242.7 L 310.4,241.3 L 305.8,240.0 L 300.9,238.9 L 296.0,238.0 L 290.9,237.2 L 285.8,236.6 L 280.6,236.2 L 275.4,235.9 L 270.3,235.8 L 265.2,235.8 L 260.2,236.0 L 255.4,236.3 L 250.6,236.7 L 246.1,237.3 L 241.7,238.0 L 237.5,238.7 L 233.6,239.6 L 229.9,240.6 L 226.5,241.7 L 223.3,242.9 L 220.4,244.1 L 217.8,245.3 L 215.5,246.7" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+  <path d="M 215.5,246.7 L 212.5,248.7 L 210.3,250.9 L 208.7,253.0 L 207.8,255.1 L 207.6,257.2 L 208.0,259.3 L 209.0,261.2 L 210.5,263.0 L 212.6,264.7 L 215.1,266.3 L 218.0,267.6 L 221.2,268.8 L 224.7,269.9 L 228.3,270.7 L 232.2,271.3 L 236.1,271.8 L 240.0,272.0 L 243.9,272.1 L 247.7,272.0 L 251.4,271.8 L 254.9,271.4 L 258.2,270.8 L 261.3,270.1 L 264.0,269.4 L 266.5,268.5 L 268.6,267.6 L 270.4,266.6 L 271.8,265.5 L 272.9,264.5 L 273.7,263.4 L 274.1,262.3 L 274.2,261.3 L 273.9,260.3 L 273.4,259.3 L 272.6,258.4 L 271.6,257.6 L 270.3,256.8 L 268.8,256.1 L 267.2,255.5 L 265.5,255.0 L 263.6,254.6 L 261.7,254.3 L 259.8,254.1 L 257.8,254.0 L 255.9,254.0 L 253.9,254.0 L 252.1,254.1 L 250.4,254.4" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+  <path d="M 164.6,247.3 L 163.5,250.1 L 163.1,252.9 L 163.2,255.6 L 163.8,258.3 L 164.9,260.9 L 166.5,263.3 L 168.6,265.7 L 171.1,268.0 L 174.1,270.1 L 177.3,272.1 L 181.0,274.0 L 184.9,275.7 L 189.1,277.3 L 193.6,278.7 L 198.2,280.0 L 203.1,281.1 L 208.0,282.0 L 213.1,282.8 L 218.2,283.4 L 223.4,283.8 L 228.6,284.1 L 233.7,284.2 L 238.8,284.2 L 243.8,284.0 L 248.6,283.7 L 253.4,283.3 L 257.9,282.7 L 262.3,282.0 L 266.5,281.3 L 270.4,280.4 L 274.1,279.4 L 277.5,278.3 L 280.7,277.1 L 283.6,275.9 L 286.2,274.7 L 288.5,273.3" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+  <path d="M 288.5,273.3 L 291.5,271.3 L 293.7,269.1 L 295.3,267.0 L 296.2,264.9 L 296.4,262.8 L 296.0,260.7 L 295.0,258.8 L 293.5,257.0 L 291.4,255.3 L 288.9,253.7 L 286.0,252.4 L 282.8,251.2 L 279.3,250.1 L 275.7,249.3 L 271.8,248.7 L 267.9,248.2 L 264.0,248.0 L 260.1,247.9 L 256.3,248.0 L 252.6,248.2 L 249.1,248.6 L 245.8,249.2 L 242.7,249.9 L 240.0,250.6 L 237.5,251.5 L 235.4,252.4 L 233.6,253.4 L 232.2,254.5 L 231.1,255.5 L 230.3,256.6 L 229.9,257.7 L 229.8,258.7 L 230.1,259.7 L 230.6,260.7 L 231.4,261.6 L 232.4,262.4 L 233.7,263.2 L 235.2,263.9 L 236.8,264.5 L 238.5,265.0 L 240.4,265.4 L 242.3,265.7 L 244.2,265.9 L 246.2,266.0 L 248.1,266.0 L 250.1,266.0 L 251.9,265.9 L 253.6,265.6" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+
+  <!-- E^u upper -->
+  <line x1="252.0" y1="260.0" x2="252.0" y2="198.0" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+  <line x1="252.0" y1="198.0" x2="252.0" y2="146.0" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+
+  <!-- 3D mixed trajectory -->
+  <path d="M 151.7,266.9 L 156.2,269.2 L 161.1,271.4 L 166.3,273.3 L 171.8,275.0 L 177.5,276.5 L 183.4,277.8 L 189.5,278.8 L 195.6,279.7 L 201.9,280.3 L 208.1,280.7 L 214.3,281.0 L 220.5,281.0 L 226.5,280.8 L 232.4,280.5 L 238.2,280.0 L 243.8,279.3 L 249.2,278.4 L 254.3,277.4 L 259.2,276.3 L 263.8,275.1 L 268.1,273.7 L 272.1,272.2 L 275.8,270.7 L 279.2,269.0 L 282.3,267.3 L 285.0,265.5 L 287.4,263.7 L 289.5,261.9 L 291.2,260.0 L 292.6,258.0 L 293.7,256.1 L 294.5,254.2 L 295.0,252.2 L 295.3,250.3 L 295.2,248.4 L 294.9,246.5 L 294.3,244.6 L 293.5,242.8 L 292.5,241.0 L 291.2,239.2" fill="none" stroke="#d97706" stroke-width="2.9" marker-end="url(#arr-amber)"/>
+  <path d="M 291.2,239.2 L 290.0,237.7 L 288.6,236.2 L 287.1,234.7 L 285.6,233.3 L 283.9,231.9 L 282.1,230.6 L 280.2,229.3 L 278.3,228.0 L 276.4,226.8 L 274.4,225.6 L 272.4,224.4 L 270.4,223.3 L 268.3,222.2 L 266.3,221.1 L 264.3,220.0 L 262.3,219.0 L 260.4,218.0 L 258.5,217.0 L 256.6,216.0 L 254.8,215.0 L 253.0,214.0 L 251.4,213.1 L 249.8,212.1 L 248.2,211.1 L 246.8,210.1 L 245.4,209.1 L 244.2,208.0 L 243.0,207.0 L 241.9,205.9 L 240.9,204.8 L 240.0,203.6 L 239.2,202.4 L 238.5,201.1 L 237.9,199.8 L 237.3,198.5" fill="none" stroke="#d97706" stroke-width="2.9" marker-end="url(#arr-amber)"/>
+  <path d="M 237.3,198.5 L 237.0,197.5 L 236.8,196.6 L 236.6,195.6 L 236.4,194.6 L 236.3,193.5 L 236.2,192.4 L 236.1,191.3 L 236.1,190.1 L 236.1,188.9 L 236.1,187.7 L 236.2,186.4 L 236.3,185.1 L 236.4,183.8 L 236.6,182.4 L 236.8,180.9 L 237.0,179.5 L 237.3,177.9 L 237.5,176.3 L 237.8,174.7 L 238.2,173.1 L 238.5,171.3 L 238.9,169.6 L 239.2,167.7 L 239.6,165.8 L 240.0,163.9" fill="none" stroke="#d97706" stroke-width="2.9" marker-end="url(#arr-amber)"/>
+  <circle cx="151.7" cy="266.9" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Origin O with tiny halo -->
+  <circle cx="252.0" cy="260.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+  <rect x="228.0" y="236.0" width="18" height="20" rx="4" fill="#eff6ff" fill-opacity="0.9"/>
+  <text x="237.0" y="251.0" text-anchor="middle" class="txt-bold" fill="#0f172a">O</text>
+
+  <!-- Tight labels Panel 1 -->
+  <rect x="272" y="132" width="138" height="28" rx="6" fill="#fff1f2" fill-opacity="0.96" stroke="#fecaca"/>
+  <text x="341" y="152" text-anchor="middle" class="txt-bold" fill="#b91c1c">E<tspan dy="-4" font-size="15">u</tspan><tspan dy="4">（指数远离）</tspan></text>
+
+  <rect x="320" y="320" width="144" height="28" rx="6" fill="#eff6ff" fill-opacity="0.96" stroke="#bfdbfe"/>
+  <text x="392" y="340" text-anchor="middle" class="txt-bold" fill="#1d4ed8">E<tspan dy="-4" font-size="15">s</tspan><tspan dy="4">（指数收缩）</tspan></text>
+
+  <rect x="38" y="142" width="128" height="28" rx="6" fill="#fffbeb" fill-opacity="0.96" stroke="#fcd34d"/>
+  <text x="102" y="162" text-anchor="middle" class="txt-bold" fill="#b45309">混合初值轨线</text>
+  <line x1="102" y1="170" x2="147.7" y2="257.9" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== PANEL 2: 2D Saddle ==================== -->
+  <rect x="498" y="82" width="458" height="284" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="498" y="82" width="458" height="38" rx="10" fill="#f0fdf4"/>
+  <rect x="498" y="110" width="458" height="10" fill="#f0fdf4"/>
+  <line x1="498" y1="120" x2="956" y2="120" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="727" y="107" text-anchor="middle" class="panel-title" fill="#065f46">二维鞍点：一般解的「靠近—离开」</text>
+
+  <path d="M 792.0,226.0 L 789.0,225.3 L 786.1,224.6 L 783.3,223.9 L 780.6,223.1 L 777.9,222.3 L 775.3,221.5 L 772.7,220.7 L 770.2,219.8 L 767.8,218.9 L 765.4,217.9 L 763.1,217.0 L 760.8,216.0 L 758.6,215.0 L 756.4,213.9 L 754.3,212.8 L 752.2,211.6 L 750.2,210.5 L 748.3,209.2 L 746.3,208.0 L 744.5,206.7 L 742.6,205.3 L 740.9,203.9 L 739.1,202.5 L 737.4,201.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 737.4,201.0 L 735.8,199.5 L 734.3,197.9 L 732.7,196.3 L 731.2,194.7 L 729.8,193.0 L 728.4,191.2 L 727.0,189.4 L 725.6,187.5 L 724.3,185.6 L 723.0,183.5 L 721.7,181.5 L 720.5,179.3 L 719.3,177.1 L 718.1,174.8 L 716.9,172.5 L 715.8,170.0 L 714.7,167.5 L 713.6,164.9 L 712.6,162.2 L 711.5,159.4 L 710.5,156.5 L 709.6,153.6 L 708.6,150.5 L 707.7,147.3" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 544.0,238.0 L 548.7,237.6 L 553.2,237.1 L 557.5,236.6 L 561.6,236.1 L 565.6,235.5 L 569.5,235.0 L 573.2,234.4 L 576.7,233.7 L 580.2,233.0 L 583.5,232.3 L 586.7,231.6 L 589.7,230.8 L 592.7,229.9 L 595.5,229.0 L 598.2,228.1 L 600.8,227.1 L 603.4,226.1 L 605.8,225.0 L 608.1,223.8 L 610.4,222.6 L 612.6,221.3 L 614.6,219.9 L 616.7,218.5 L 618.6,217.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 618.6,217.0 L 620.3,215.5 L 621.9,214.0 L 623.5,212.4 L 625.0,210.7 L 626.5,208.9 L 627.9,207.1 L 629.3,205.1 L 630.7,203.1 L 631.9,200.9 L 633.2,198.7 L 634.4,196.3 L 635.5,193.8 L 636.6,191.2 L 637.7,188.4 L 638.8,185.5 L 639.8,182.5 L 640.7,179.3 L 641.7,175.9 L 642.6,172.4 L 643.5,168.7 L 644.3,164.8 L 645.1,160.8 L 645.9,156.5 L 646.7,152.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 544.0,226.0 L 547.0,225.3 L 549.9,224.6 L 552.7,223.9 L 555.4,223.1 L 558.1,222.3 L 560.7,221.5 L 563.3,220.7 L 565.8,219.8 L 568.2,218.9 L 570.6,217.9 L 572.9,217.0 L 575.2,216.0 L 577.4,215.0 L 579.6,213.9 L 581.7,212.8 L 583.8,211.6 L 585.8,210.5 L 587.7,209.2 L 589.7,208.0 L 591.5,206.7 L 593.4,205.3 L 595.1,203.9 L 596.9,202.5 L 598.6,201.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 598.6,201.0 L 600.2,199.5 L 601.7,197.9 L 603.3,196.3 L 604.8,194.7 L 606.2,193.0 L 607.6,191.2 L 609.0,189.4 L 610.4,187.5 L 611.7,185.6 L 613.0,183.5 L 614.3,181.5 L 615.5,179.3 L 616.7,177.1 L 617.9,174.8 L 619.1,172.5 L 620.2,170.0 L 621.3,167.5 L 622.4,164.9 L 623.4,162.2 L 624.5,159.4 L 625.5,156.5 L 626.4,153.6 L 627.4,150.5 L 628.3,147.3" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 792.0,254.0 L 787.3,254.4 L 782.8,254.9 L 778.5,255.4 L 774.4,255.9 L 770.4,256.5 L 766.5,257.0 L 762.8,257.6 L 759.3,258.3 L 755.8,259.0 L 752.5,259.7 L 749.3,260.4 L 746.3,261.2 L 743.3,262.1 L 740.5,263.0 L 737.8,263.9 L 735.2,264.9 L 732.6,265.9 L 730.2,267.0 L 727.9,268.2 L 725.6,269.4 L 723.4,270.7 L 721.4,272.1 L 719.3,273.5 L 717.4,275.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 717.4,275.0 L 715.7,276.5 L 714.1,278.0 L 712.5,279.6 L 711.0,281.3 L 709.5,283.1 L 708.1,284.9 L 706.7,286.9 L 705.3,288.9 L 704.1,291.1 L 702.8,293.3 L 701.6,295.7 L 700.5,298.2 L 699.4,300.8 L 698.3,303.6 L 697.2,306.5 L 696.2,309.5 L 695.3,312.7 L 694.3,316.1 L 693.4,319.6 L 692.5,323.3 L 691.7,327.2 L 690.9,331.2 L 690.1,335.5 L 689.3,340.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 792.0,266.0 L 789.0,266.7 L 786.1,267.4 L 783.3,268.1 L 780.6,268.9 L 777.9,269.7 L 775.3,270.5 L 772.7,271.3 L 770.2,272.2 L 767.8,273.1 L 765.4,274.1 L 763.1,275.0 L 760.8,276.0 L 758.6,277.0 L 756.4,278.1 L 754.3,279.2 L 752.2,280.4 L 750.2,281.5 L 748.3,282.8 L 746.3,284.0 L 744.5,285.3 L 742.6,286.7 L 740.9,288.1 L 739.1,289.5 L 737.4,291.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 737.4,291.0 L 735.8,292.5 L 734.3,294.1 L 732.7,295.7 L 731.2,297.3 L 729.8,299.0 L 728.4,300.8 L 727.0,302.6 L 725.6,304.5 L 724.3,306.4 L 723.0,308.5 L 721.7,310.5 L 720.5,312.7 L 719.3,314.9 L 718.1,317.2 L 716.9,319.5 L 715.8,322.0 L 714.7,324.5 L 713.6,327.1 L 712.6,329.8 L 711.5,332.6 L 710.5,335.5 L 709.6,338.4 L 708.6,341.5 L 707.7,344.7" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 544.0,254.0 L 548.7,254.4 L 553.2,254.9 L 557.5,255.4 L 561.6,255.9 L 565.6,256.5 L 569.5,257.0 L 573.2,257.6 L 576.7,258.3 L 580.2,259.0 L 583.5,259.7 L 586.7,260.4 L 589.7,261.2 L 592.7,262.1 L 595.5,263.0 L 598.2,263.9 L 600.8,264.9 L 603.4,265.9 L 605.8,267.0 L 608.1,268.2 L 610.4,269.4 L 612.6,270.7 L 614.6,272.1 L 616.7,273.5 L 618.6,275.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 618.6,275.0 L 620.3,276.5 L 621.9,278.0 L 623.5,279.6 L 625.0,281.3 L 626.5,283.1 L 627.9,284.9 L 629.3,286.9 L 630.7,288.9 L 631.9,291.1 L 633.2,293.3 L 634.4,295.7 L 635.5,298.2 L 636.6,300.8 L 637.7,303.6 L 638.8,306.5 L 639.8,309.5 L 640.7,312.7 L 641.7,316.1 L 642.6,319.6 L 643.5,323.3 L 644.3,327.2 L 645.1,331.2 L 645.9,335.5 L 646.7,340.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/><path d="M 544.0,266.0 L 547.0,266.7 L 549.9,267.4 L 552.7,268.1 L 555.4,268.9 L 558.1,269.7 L 560.7,270.5 L 563.3,271.3 L 565.8,272.2 L 568.2,273.1 L 570.6,274.1 L 572.9,275.0 L 575.2,276.0 L 577.4,277.0 L 579.6,278.1 L 581.7,279.2 L 583.8,280.4 L 585.8,281.5 L 587.7,282.8 L 589.7,284.0 L 591.5,285.3 L 593.4,286.7 L 595.1,288.1 L 596.9,289.5 L 598.6,291.0" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82" marker-end="url(#arr-green)"/><path d="M 598.6,291.0 L 600.2,292.5 L 601.7,294.1 L 603.3,295.7 L 604.8,297.3 L 606.2,299.0 L 607.6,300.8 L 609.0,302.6 L 610.4,304.5 L 611.7,306.4 L 613.0,308.5 L 614.3,310.5 L 615.5,312.7 L 616.7,314.9 L 617.9,317.2 L 619.1,319.5 L 620.2,322.0 L 621.3,324.5 L 622.4,327.1 L 623.4,329.8 L 624.5,332.6 L 625.5,335.5 L 626.4,338.4 L 627.4,341.5 L 628.3,344.7" fill="none" stroke="#10b981" stroke-width="2.1" stroke-opacity="0.82"/>
+  <path d="M 792.0,238.0 L 788.0,237.6 L 784.1,237.2 L 780.4,236.8 L 776.7,236.4 L 773.2,235.9 L 769.8,235.5 L 766.5,235.0 L 763.3,234.4 L 760.3,233.9 L 757.3,233.3 L 754.4,232.7 L 751.6,232.1 L 748.9,231.5 L 746.3,230.8 L 743.7,230.1 L 741.3,229.3 L 738.9,228.5 L 736.6,227.7 L 734.4,226.8 L 732.3,225.9 L 730.2,225.0 L 728.2,224.0 L 726.2,223.0 L 724.4,221.9 L 722.5,220.7 L 720.8,219.5 L 719.1,218.3 L 717.4,217.0" fill="none" stroke="#d97706" stroke-width="3.2" marker-end="url(#arr-amber)"/>
+  <path d="M 717.4,217.0 L 716.0,215.8 L 714.5,214.5 L 713.2,213.1 L 711.8,211.7 L 710.5,210.2 L 709.3,208.7 L 708.1,207.1 L 706.9,205.4 L 705.7,203.7 L 704.6,201.9 L 703.5,200.0 L 702.5,198.0 L 701.5,195.9 L 700.5,193.8 L 699.5,191.5 L 698.6,189.2 L 697.7,186.8 L 696.8,184.2 L 695.9,181.6 L 695.1,178.8 L 694.3,175.9 L 693.5,172.9 L 692.8,169.8 L 692.1,166.5 L 691.3,163.1 L 690.7,159.6 L 690.0,155.9 L 689.3,152.0" fill="none" stroke="#d97706" stroke-width="3.2" marker-end="url(#arr-amber)"/>
+
+  <!-- E^s horizontal axis -->
+  <line x1="518" y1="246.0" x2="594" y2="246.0" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <line x1="594" y1="246.0" x2="668.0" y2="246.0" stroke="#2563eb" stroke-width="3"/>
+  <line x1="818" y1="246.0" x2="742" y2="246.0" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <line x1="742" y1="246.0" x2="668.0" y2="246.0" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- E^u vertical axis -->
+  <line x1="668.0" y1="246.0" x2="668.0" y2="138" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+  <line x1="668.0" y1="246.0" x2="668.0" y2="352" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+  <circle cx="668.0" cy="246.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+
+  <!-- Tight labels Panel 2 (zero overlap!) -->
+  <text x="826" y="252.0" class="txt-bold" fill="#1d4ed8">E<tspan dy="-4" font-size="15">s</tspan></text>
+  <text x="654.0" y="150" text-anchor="end" class="txt-bold" fill="#b91c1c">E<tspan dy="-4" font-size="15">u</tspan></text>
+
+  <rect x="802" y="138" width="142" height="54" rx="6" fill="#fffbeb" fill-opacity="0.96" stroke="#fcd34d"/>
+  <text x="873" y="161" text-anchor="middle" class="txt-bold" fill="#b45309">先沿 E<tspan dy="-4" font-size="15">s</tspan><tspan dy="4"> 靠近</tspan></text>
+  <text x="873" y="182" text-anchor="middle" class="txt-bold" fill="#b45309">再沿 E<tspan dy="-4" font-size="15">u</tspan><tspan dy="4"> 离开</tspan></text>
+  <line x1="802" y1="184" x2="738.4" y2="220.1" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================== PANEL 3: E^c without Jordan block ==================== -->
+  <rect x="24" y="382" width="458" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="382" width="458" height="38" rx="10" fill="#f5f3ff"/>
+  <rect x="24" y="410" width="458" height="10" fill="#f5f3ff"/>
+  <line x1="24" y1="420" x2="482" y2="420" stroke="#ddd6fe" stroke-width="1.5"/>
+  <text x="253" y="407" text-anchor="middle" class="panel-title" fill="#5b21b6">中心子空间 E<tspan dy="-4" font-size="15">c</tspan><tspan dy="4">：无 Jordan 块（λ = ±i）</tspan></text>
+
+  <line x1="86" y1="542.0" x2="322" y2="542.0" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="204.0" y1="646" x2="204.0" y2="438" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+
+  <path d="M 233.0,534.2 A 30.0,30.0 0 0 0 182.8,520.8" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 182.8,520.8 A 30.0,30.0 0 0 0 225.2,563.2" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 225.2,563.2 A 30.0,30.0 0 0 0 233.0,534.2" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M 260.0,527.0 A 58.0,58.0 0 0 0 163.0,501.0" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 163.0,501.0 A 58.0,58.0 0 0 0 245.0,583.0" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 245.0,583.0 A 58.0,58.0 0 0 0 260.0,527.0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><path d="M 287.1,519.7 A 86.0,86.0 0 0 0 143.2,481.2" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 143.2,481.2 A 86.0,86.0 0 0 0 264.8,602.8" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/><path d="M 264.8,602.8 A 86.0,86.0 0 0 0 287.1,519.7" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="204.0" cy="542.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+
+  <rect x="330" y="512" width="136" height="58" rx="6" fill="#f5f3ff" fill-opacity="0.96" stroke="#c4b5fd"/>
+  <text x="398" y="536" text-anchor="middle" class="txt-bold" fill="#5b21b6">同心圆轨线</text>
+  <text x="398" y="558" text-anchor="middle" class="txt" fill="#6d28d9">在 ℝ 上有界</text>
+
+  <!-- ==================== PANEL 4: E^c with Jordan block ==================== -->
+  <rect x="498" y="382" width="458" height="282" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="498" y="382" width="458" height="38" rx="10" fill="#fffbeb"/>
+  <rect x="498" y="410" width="458" height="10" fill="#fffbeb"/>
+  <line x1="498" y1="420" x2="956" y2="420" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="727" y="407" text-anchor="middle" class="panel-title" fill="#92400e">中心子空间 E<tspan dy="-4" font-size="15">c</tspan><tspan dy="4">：有 Jordan 块（λ = 0 二阶块）</tspan></text>
+
+  <line x1="642.0" y1="646" x2="642.0" y2="438" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="518" y1="542.0" x2="770" y2="542.0" stroke="#2563eb" stroke-width="2.8"/>
+
+  <line x1="586.0" y1="514.0" x2="698.0" y2="514.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="554.0" y1="486.0" x2="730.0" y2="486.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="554.0" y1="486.0" x2="642.0" y2="486.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="524.0" y1="458.0" x2="760.0" y2="458.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="524.0" y1="458.0" x2="642.0" y2="458.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="698.0" y1="570.0" x2="586.0" y2="570.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="730.0" y1="598.0" x2="554.0" y2="598.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="730.0" y1="598.0" x2="642.0" y2="598.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="760.0" y1="626.0" x2="524.0" y2="626.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/><line x1="760.0" y1="626.0" x2="642.0" y2="626.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <circle cx="534.0" cy="542.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="588.0" cy="542.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="642.0" cy="542.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="696.0" cy="542.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/><circle cx="750.0" cy="542.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Clean right-side labels (zero overlap with arrows!) -->
+  <rect x="782" y="454" width="160" height="56" rx="6" fill="#fffbeb" fill-opacity="0.96" stroke="#fcd34d"/>
+  <text x="862" y="478" text-anchor="middle" class="txt-bold" fill="#b45309">平行剪切直线</text>
+  <text x="862" y="500" text-anchor="middle" class="txt" fill="#b45309">按 t 线性增长</text>
+
+  <rect x="782" y="534" width="160" height="56" rx="6" fill="#eff6ff" fill-opacity="0.96" stroke="#bfdbfe"/>
+  <text x="862" y="558" text-anchor="middle" class="txt-bold" fill="#1d4ed8">横轴 Π₀</text>
+  <text x="862" y="580" text-anchor="middle" class="txt" fill="#1d4ed8">平衡点（常值）</text>
+  <line x1="782" y1="550" x2="764" y2="544.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+</svg>
