@@ -15,16 +15,16 @@ updated: 2026-12-25
 
 # Tw93 的 24 个 Mac 软件
 
-开源作者 Tw93 分享的 2026 年日常主力 Mac 软件清单（其中前 4 款为作者自研开源软件，整体偏轻量、原生；以下开源仓库与官网入口截至 2026-12-25 核对）。**如果只想先挑几款日常最提效的试**：系统清理看 [[Mole (tw93)|Mole]]、截图用 **Shottr**、按软件自动切中英文用 **Input Source Pro**、快捷键启动与剪贴板历史用 **Raycast**。
+开源作者 Tw93 分享的 2026 年日常主力 Mac 软件清单（前 4 款为作者自研，整体偏轻量、原生；以下仓库与官网收费边界截至 2026-12-25 核对）。**如果只想先挑几款日常最提效的试**：系统清理看 [[Mole (tw93)|Mole]]、截图用 **Shottr**、按软件自动切中英文用 **Input Source Pro**、快捷键启动与剪贴板历史用 **Raycast**。
 
-## 一、作者自研（4 款，均开源）
+## 一、作者自研（4 款）
 
 | 软件 | 做什么 | 注意事项 |
 | :--- | :--- | :--- |
-| [[Mole (tw93)\|Mole]] | Mac 垃圾清理、菜单栏状态监控、卸载、防息屏与风扇小工具 | 库内已有项目卡 |
-| [Kaku](https://github.com/tw93/Kaku) | 轻量默认好看的 AI 友好型 Mac 终端 | 作者用来多 Tab 跑 Claude Code（配 JetBrains Mono 字体） |
-| [妙言（MiaoYan）](https://github.com/tw93/MiaoYan) | 轻快原生 Markdown 笔记（支持 Mac / iPhone） | 你已用 Obsidian，仅作参考 |
-| [Pake](https://github.com/tw93/Pake) | 把任意网页打包成轻量桌面 App | 配合启动器快捷键唤起常用网页 |
+| [[Mole (tw93)\|Mole]] | Mac 垃圾清理、卸载、磁盘与系统监控工具 | 已有项目笔记；**命令行（`mo`）免费开源，菜单栏监控、防息屏、风扇等图形功能在闭源付费的 [Mole for Mac](https://mole.fit/)（19 美元买断，可试用）** |
+| [Kaku](https://github.com/tw93/Kaku) | 轻量默认好看的 AI 友好型 Mac 终端（开源） | 作者用来多 Tab 跑 Claude Code（配 JetBrains Mono 字体） |
+| [妙言（MiaoYan）](https://github.com/tw93/MiaoYan) | 轻快原生 Markdown 笔记（支持 Mac / iPhone） | Homebrew / GitHub 桌面版免费开源，App Store 版免费限 5 篇需买断解锁；你已用 Obsidian，仅作参考 |
+| [Pake](https://github.com/tw93/Pake) | 把任意网页打包成轻量桌面 App | 命令行（`pake-cli`）免费开源；图形桌面 App（[pake.run](https://pake.run/)）另售付费版（免费可打包 2 个应用） |
 
 ## 二、产品与开发（5 款）
 
@@ -34,13 +34,13 @@ updated: 2026-12-25
 | **VS Code** | 代码编辑器 | 作者现主要用来看 diff、整理文件和读 README |
 | **Parallels** | macOS 上的 Windows 虚拟机 | 商业付费；需跑 Windows 专属软件时用 |
 | **Sketch** | Mac 原生界面与 Logo 设计软件 | 商业付费，仅 macOS |
-| **UU 远程** | 跨设备远程控制家中 Mac / Windows | 已逐步转向付费 |
+| **UU 远程** | 跨设备远程控制家中 Mac / Windows | 官网注明基础远控免费（不限次数时长），另有付费档 |
 
 ## 三、上网与信息（6 款）
 
 | 软件 | 做什么 | 注意事项 |
 | :--- | :--- | :--- |
-| [[ego-lite (citrolabs)\|ego lite]] | 给 AI Agent 提供独立窗口的浏览器，不干扰自己操作 | 库内已有项目卡；作者称不用 AI 操控浏览器可选 Helium |
+| [[ego-lite (citrolabs)\|ego lite]] | 给 AI Agent 提供独立窗口的浏览器，不干扰自己操作 | 已有项目笔记；作者称不用 AI 操控浏览器可选 Helium |
 | **Grok Bot** | 个人后台 Agent（答疑、整理笔记、日报） | 需对应订阅 |
 | **NetNewsWire** | 轻量开源免费 RSS 阅读器（Mac / iPhone） | 适合保持无算法干扰的深度阅读 |
 | **AyuGram** | 开源可定制 Telegram 客户端 | 去冗余推广，多自定义项 |

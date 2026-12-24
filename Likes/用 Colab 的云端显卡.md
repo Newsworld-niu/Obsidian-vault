@@ -36,21 +36,23 @@ uv tool install google-colab-cli
 agy plugin install https://github.com/googlecolab/google-colab-cli
 ```
 
-常用命令（`colab run` 跑完自动销毁实例，最防忘关扣费）：
+常用命令（`colab run` 跑完自动关机最省心，但**只回传屏幕输出，不会下载脚本存在云端的文件**）：
 
 | 命令 | 作用 |
 | :--- | :--- |
 | `colab usage` | 查看剩余计算单元（CU）与当前费率 |
-| `colab run [--gpu L4] script.py` | 开临时实例跑本地脚本、回传产出并**自动关机** |
+| `colab run [--gpu L4] [--timeout 0] script.py` | 开临时实例跑本地脚本、回传屏幕输出并**自动关机**；默认 30 秒无任何输出会判超时并销毁（跑长训练要改大 `--timeout` 或设 `0`） |
 | `colab new [--gpu T4\|L4\|A100\|H100] [--high-mem]` | 手动申请常驻 CPU / GPU / TPU 实例 |
-| `colab exec` / `colab ssh` | 在实例执行代码或进交互终端 |
+| `colab exec` / `colab ssh` / `colab download` | 在实例执行代码、进交互终端、或把云端生成的模型/图片拉回本地 |
 | `colab sessions` | 列出后端仍在运行的所有实例 |
 | `colab stop` | 手动停机释放资源 |
 
+- **要保留云端产出文件，别指望 `colab run` 自动拉回**：`colab run` 跑完立刻销毁实例，脚本写入云端磁盘的模型权重或图片会一并消失。需要保存文件时，要么在脚本里直接写入 Google Drive / 远端存储，要么走 `colab new` → `colab exec` → `colab download` → `colab stop`（或给 `colab run` 加 `--keep` 保留实例、拉完文件再 `colab stop`）。
+
 ## 二、费用参考与两条防扣费铁律
 
-- **算力参考**：原推文称 Google AI Pro 每月送 200 CU（可滚动保留 3 个月）、Ultra 送 1,000–2,500 CU；实测截图参考费率约 T4 1.15 CU/小时、L4 1.94 CU/小时（实际配额与费率随 Google 调整，以 `colab usage` 为准）。
-- **跑完必查空会话**：只要实例未停，**挂机发呆也持续扣 CU**，且界面扣费刷新有延迟（`@leaf_sanren` 举例刚停机显示扣 0.03 CU，50 分钟后结算成 0.13 CU）。尽量用 `colab run`，手动开机用完务必确认 `colab sessions` 显示无活跃会话。
+- **算力参考**：官方 Google AI 方案页标注每月配额为 Plus 50 CU、Pro 200 CU、Ultra 5x 1,000 CU、Ultra 20x 2,000 CU（`@0xjackkk` 推文曾写 Ultra 20x 为 2,500 CU，以官方页为准）；参考费率见截图为 L4 1.94 CU/小时，推文文字另提到 T4 约 1.15 CU/小时（实际配额与费率随时变动，以 `colab usage` 实时显示为准）。
+- **跑完必查空会话**：只要实例未停，**挂机发呆也持续扣 CU**，且界面扣费刷新有延迟（`@leaf_sanren` 转述日本作者 `@kodama_aiojisan` 的实测：刚停机显示扣 0.03 CU，50 分钟后结算成 0.13 CU）。用完手动实例或 `--keep` 后，务必确认 `colab sessions` 显示无活跃会话。
 - **给高峰期留降级方案**：Pro 高峰期不一定稳抢到 A100，准备一份 T4 / L4 也能跑通的脚本参数更稳。
 - **其他衍生玩法**：`@jandisufg` 提到可用 Colab 赠额当免费临时 Linux 虚拟机（约 12 GB 内存、8 vCPU，具体步骤见下方原推附带的 X 长文）；`@realchendahuang` 转发的 GeminiDock 是第三方打包复用订阅 Colab GPU 的工具。
 

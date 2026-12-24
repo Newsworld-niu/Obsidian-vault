@@ -19,27 +19,33 @@ updated: 2026-12-25
 
 # Google AI 会员有哪些权益
 
-开了 Google AI Pro 或 Ultra 会员如果只拿来跑 Antigravity 写代码，很容易漏掉真金白银的配套额度。**最优先去领的两项**（权益随地区与档位变动，截至 2026-12-25 核对，以 [Google One AI 方案页](https://one.google.com/about/google-ai-plans/) 及账号后台显示为准）：
+开了 Google AI Pro 或 Ultra 会员如果只拿来跑 Antigravity 写代码，很容易漏掉真金白银的配套额度。**最优先去领的两项**（以下权益随国家/地区与档位变动，截至 2026-12-25 核对 [Google One AI 方案页](https://one.google.com/about/google-ai-plans/)，以账号后台显示为准）：
 
-1. **AI Studio / Google Cloud 每月 API 赠金**：Google AI Pro 每月送 **10 美元**，Ultra 视档位每月送 **40–100 美元**。主号登录 [aistudio.google.com](https://aistudio.google.com/) 点左侧领取月度赠金并绑结算卡激活；领完务必去 [aistudio.google.com/spend](https://aistudio.google.com/spend) 设低支出上限（如 1 美元），防止 Key 泄露被扣实付金额。
-2. **Google Colab 算力单元（CU）**：订阅自带 Colab Pro / Pro+ 月度算力，可用于跑 GPU/TPU 实验，详细 CLI/MCP 用法与防扣费见 [[用 Colab 的云端显卡]]。
+1. **AI Studio / Google Cloud 每月 API 赠金**：
+   - **多少钱**：Google AI Pro 每月送 **10 美元**，Ultra 5x 每月送 **40 美元**，Ultra 20x 每月送 **100 美元**（仅主号可领，家庭组成员没有独立现金赠金）。
+   - **怎么领**：主号登录 [aistudio.google.com](https://aistudio.google.com/) 点左侧领取月度赠金；按推文与配图说明，激活时需绑定结算卡并**最低预存 5 美元**。
+   - **领完做什么**：立刻打开 [aistudio.google.com/spend](https://aistudio.google.com/spend) 把支出上限设为极低数额（如 1 美元，赠金消耗不计入该上限），防止 API Key 泄露被扣实付金额。
+2. **Google Colab 每月算力单元（CU）**：官方配额为 **Plus 50 CU、Pro 200 CU、Ultra 5x 1,000 CU、Ultra 20x 2,000 CU**，可直接用来跑云端 GPU/TPU，CLI/MCP 用法与防扣费见 [[用 Colab 的云端显卡]]。
 
 ## 同一张会员卡里的其他主要权益
 
 | 权益 | 入口 | 怎么用更划算 |
 | :--- | :--- | :--- |
 | **Antigravity / Gemini / Flow 独立额度池** | [antigravity.google](https://antigravity.google/) / [gemini.google.com](https://gemini.google.com/) / [flow.google.com](https://flow.google.com/) | 原推文提醒三者额度分开算：写代码撞限额可切 Gemini；生图/视频去 Flow 用独立月积分，别在 Gemini 里硬烧主额度 |
-| **Gemini Notebook / NotebookLM 高配** | [notebooklm.google.com](https://notebooklm.google.com/) | 更高笔记本与文献源上限、音视频概览与测验 |
+| **YouTube Premium** | 随订阅自动生效（按国家提供） | **Ultra 含 YouTube Premium 家庭版**（含 YouTube Music，可同住家庭共享）；**Pro 含 YouTube Premium Lite 个人版**（仅主号可用、不含 YouTube Music，且若已有原版 YouTube Premium 不会重复生效） |
+| **Gemini Notebook / NotebookLM 高配** | [notebooklm.google.com](https://notebooklm.google.com/) | 更高笔记本与文献源上限（Pro 300 源 / Ultra 500–600 源）、音视频概览与测验 |
 | **Google Workspace AI** | Gmail / Docs / Sheets / Slides / Vids | 同主号生效，原生侧栏直接调用 |
-| **Google One 云存储（最多 5 人共享）** | [one.google.com](https://one.google.com/) | Pro 按地区 2 TB / 5 TB 起，Ultra 达 30 TB；文件彼此不可见 |
-| **Ultra 额外打包权益** | 见账号页（`me.developers.google.com/benefits`） | 官方列表含 YouTube Premium 个人版、Project Genie、Google Flow Music、Chrome 自动浏览与搜索最高权限、Google 财经深度搜索等 |
+| **Google One 云存储（最多 5 人共享）** | [one.google.com](https://one.google.com/) | 官方标准档位为 **Pro 5 TB**（部分方案 10 TB）、**Ultra 5x 20 TB**、**Ultra 20x 30 TB**；共享成员文件彼此不可见 |
+| **生态扩展功能** | 见账号页（`me.developers.google.com/benefits`） | Google Flow Music、Chrome 自动浏览（目前限美国和印度）、Google 财经深度搜索（目前限美国）在 Plus / Pro / Ultra 均有提供，Ultra 只是额度更高；Ultra 另含 Project Genie 等高阶试验功能 |
 
-- **家庭组共享说明**：`@linlin454136` 称 Ultra 家庭组 6 个账号里 Gemini Web / Notebook / AI Studio 免费额度独立、30 TB 存储与 Flow / Antigravity 为共享池；`@leaf_sanren` 提醒 AI Studio 每月 10 美元现金赠金**仅主号可领、家庭组无**。具体以官方账号页实时规则为准。
+- **家庭组共享说明**：`@linlin454136` 称 Ultra 家庭组 6 个账号里 Gemini Web / Notebook / AI Studio 免费额度独立、云存储与 Flow / Antigravity 为共享池；AI Studio 每月现金赠金与 Pro 的 YouTube Premium Lite 均**仅主号可用、不共享**。
+- **风险提示**：`@linlin454136` 提到「拿家庭组小号 OAuth 反代 Antigravity 到第三方工具挡封号」，这属于违反服务条款的高风险操作，可能连带触发风控封号，**不建议尝试**。
 
 ## 原推文哪里不准
 
-- `@leaf_sanren` 标题里的「送 2000 美元权益」是推主自行折算的营销估值，不是官方现金补贴；AI Studio 月度赠金按官方规则仅限主号领取，家庭组成员没有独立现金赠金。
-- `@linlin454136` 推荐「拿家庭组小号 OAuth 反代 Antigravity 挡封号」属于违反服务条款的高风险操作，可能连带触发风控，不建议尝试。
+- `@leaf_sanren` 标题里的「送的是 2000 刀的权益」是推主自行折算的估值，不是官方直接发放的现金补贴。
+- `@linlin454136` 写 Ultra 20x 每月给「2500 个计算单元（CU）」，截至 2026-12-25 官方页面标注为 **2,000 CU/月**。
+- **已过时（截至 2026-12-25）**：`@linlin454136` 2026 年 11 月截图里的 Ultra 包含「YouTube Premium 个人方案」，官方现已调整为 Ultra 含 **YouTube Premium 家庭版**、Pro 含 **YouTube Premium Lite 个人版**。
 
 ## 原推文
 

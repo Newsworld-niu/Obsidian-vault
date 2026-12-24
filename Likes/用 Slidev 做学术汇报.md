@@ -2,7 +2,7 @@
 categories:
   - "[[Likes]]"
 like_group: AI 用法
-summary: "用 Slidev + AI 技能把研究大纲转成可版本管理的学术幻灯片（附原技能仓库查找说明）。"
+summary: "用 Slidev 与斯坦福 SNAP 组 create-presentation 技能做学术幻灯片。"
 author:
   - HaruhI凉宫
 topics: []
@@ -15,15 +15,27 @@ updated: 2026-12-25
 
 # 用 Slidev 做学术汇报
 
-做课程展示、组会或学术报告时，如果不想在 PowerPoint 里手动调排版，可以用开发者向的开源幻灯片框架 **[Slidev](https://sli.dev/)**（基于 Markdown + Vue）：**把整套幻灯片当代码用 Git 管理**，原生支持公式、代码高亮、分步动画与演讲者备注，还能导出 PDF/PPTX/网页。
+做课程展示、组会或学术报告时，如果不想在 PowerPoint 里手动调排版，可以用开发者向的开源幻灯片框架 **[Slidev](https://sli.dev/)**（基于 Markdown + Vue，运行需 **Node.js 18+**）：**把整套幻灯片当代码用 Git 管理**，原生支持公式、代码高亮、分步动画与演讲者备注，还能导出 PDF/PPTX/网页。
 
-原推文介绍了一个名为 `create-presentation` 的 AI Skill（据推文称由斯坦福大学研究组公开），配图里的技能说明明确了它的用途：
+原推文介绍的 `create-presentation` 技能来自斯坦福大学 Leskovec 的 SNAP 研究组公开仓库 **[snap-stanford/snap-skills](https://github.com/snap-stanford/snap-skills)**（技能路径 `skills/create-presentation/SKILL.md`，截至 2026-12-25 核对有效）：
 
 - **输入**：已有大纲、org-mode 笔记、Markdown 文档或零散草稿。
 - **输出**：结构完整、带布局选择、分步动画与演讲者备注的 Slidev 演示文稿（Markdown + Vue 组件）。
 - **边界**：专门生成 Slidev，**不用于 PowerPoint / Keynote 文件**。
 
-**仓库出处说明**：原推文把该 `create-presentation` 技能的 GitHub 仓库与导入步骤发在评论区，公开网页上没查到这个斯坦福研究组的原始仓库，这里不拿其他第三方 Slidev 技能顶替；要找原仓库可直接点下方原推文看评论区。学术图表与论文汇报准备另可看 [[Supervisor-Skills (HKUSTDial)|Supervisor-Skills]]。
+## 安装方式与使用前提
+
+按组织仓库安装插件包（建议优先用 `snap-stanford/snap-skills`；README 里写的 `moritzschaefer/snap-skills` 是作者个人旧库，2026-05-16 后已停更，组织库更新至 2026-07-30；注：下面命令对照仓库 marketplace 配置整理，未实际运行安装）：
+
+```bash
+claude plugin marketplace add snap-stanford/snap-skills
+claude plugin install snap-skills@snap-skills
+```
+
+- **整包安装**：装完会顺带拉进斯坦福集群、邮件、Overleaf 等组内专用技能，只用 `create-presentation` 也可直接复制 `skills/create-presentation/SKILL.md`。
+- **许可证与环境**：仓库未标明开源许可证；本地预览 Slidev 需要 **Node.js 18+**。
+
+学术图表与论文汇报准备另可看 [[Supervisor-Skills (HKUSTDial)|Supervisor-Skills]]。
 
 ## 原推文
 

@@ -95,17 +95,24 @@ updated: 2026-12-25
 }
 ```
 
-- 沙盒由操作系统强制限制子进程读写范围和出站域名（仓库里的 `Read(/.env)` 规则此时也能拦住 `npm test` 里的依赖去读 `.env`），默认还拦写项目外目录和读 SSH 密钥。
-- **注意**：克隆陌生仓库前先看它的 `.claude/settings.json`，仓库配置可能放宽或关掉沙盒；测试运行器不要放进 `excludedCommands`；沙盒只管 shell 命令，不管模型自带文件工具、MCP 和 hooks。
+- 沙盒由操作系统限制子进程读写范围和出站域名（仓库里的 `Read(/.env)` 规则此时也能拦住 `npm test` 里的依赖去读 `.env`），默认还拦写项目外目录和读 SSH 密钥。
+- **重要边界**：原文明确警告**沙盒只是防失误，不是安全边界，挡不住恶意代码**——默认状态下沙盒内命令仍能读取本机大部分文件，Auto mode 下还能连分类器放行的域名；且沙盒只管 shell 命令，不管模型自带文件工具、MCP 和 hooks。跑陌生或不可信仓库时，放云端会话或独立虚拟机更安全；克隆前先检查对方的 `.claude/settings.json`，也别把测试运行器放进 `excludedCommands`。
 
-### 5. 先锁验收测试，再用 Stop Hook 与 CI 强制过关
+### 5. 先锁验收测试，再配检查与审查
 
 - **先写验收测试并锁定**：动工前先让模型写出少量端到端、属性测试（property）或差分测试（differential，迁移类任务尤其好用），人先审过并提交，再临时把 `Edit(/tests/acceptance/**)` 加进 deny 列表，防止模型改测试凑通过。
-- **补一个 `verify` 技能**：在 `.claude/skills/verify/SKILL.md` 写清怎么真实启动并跑通项目，平时改完也可直接敲 `/verify`。
-- **用 Stop Hook 把检查焊死**：写一个快速脚本 `scripts/check.sh`（控制在 2 分钟内，慢检查留给 CI），配到 `.claude/settings.json` 的 `Stop` hook。**关键细节**：退出码 `0` 放行、`2` 打回重修（输出须写到 `stderr`），退出码 `1` 会被当成 hook 自身故障直接放过；同时加最多重试 3 次的上限，并只在云端会话跑（`[ "$CLAUDE_CODE_REMOTE" = "true" ] || exit 0`），避免本地 hook 绕开沙盒。
-- **CI + `CODEOWNERS` + 独立审查**：PR 上用 GitHub Actions 跑全套检查，`CODEOWNERS` 保护 `.github/`、`.claude/`、`scripts/check.sh` 和验收测试目录；分支保护对管理员也生效。日常在本地用 `/code-review` 或 `/ship` 开 PR 并自动修回流问题；仓库放一份短 `REVIEW.md` 写明「什么算严重故障、指控须附文件行号、跳过 CI 已查项、**风格 Nit 最多报 5 条**」（作者团队曾因不限 Nit 导致 PR 夜间自动来回修了 50 多轮）。
+- **补一个 `verify` 技能**：在 `.claude/skills/verify/SKILL.md` 写清怎么真实启动并跑通项目，平时改完直接敲 `/verify`。
+- **检查脚本与 Stop Hook（分清本地和云端）**：写一个 2 分钟内跑完的快速脚本 `scripts/check.sh`（慢检查留给 CI）。**注意**：官方示例在 `.claude/settings.json` 的 `Stop` hook 里加了 `[ "$CLAUDE_CODE_REMOTE" = "true" ] || exit 0`（因为 hooks 运行在沙盒外），所以**这个 Stop Hook 只对云端会话有效，本地会话里每次都会直接放行**。
+  - **在本地干活**：改完直接手动跑 `scripts/check.sh`、`/verify` 和 `/code-review`。
+  - **在云端会话**：由 Stop Hook 自动兜底——退出码 `0` 放行、`2` 打回重修（报错须写到 `stderr`），退出码 `1` 会被当成 hook 自身故障直接放过；同时设最多重试 3 次上限。
+- **一个人写项目也该做**：
+  - 给仓库配 GitHub Actions CI 跑全套检查，日常本地用 `/code-review` 或 `/ship` 开 PR 并自动修回流问题；
+  - 仓库里放一份短 `REVIEW.md`，写明什么算严重故障、指控须附文件行号、跳过 CI 已查项，且**风格建议（Nit）最多报 5 条**（作者团队曾因不限 Nit 导致 PR 夜间自动来回修了 50 多轮）；
+  - 单人仓库若开分支保护，**只要求 PR 和 CI 通过，不要开「必须代码所有者批准」**（GitHub 不允许自己批准自己的 PR，开了会卡死合并）。
+- **多人仓库才需要**：
+  - 用 `CODEOWNERS` 保护 `.github/`、`.claude/`、`scripts/check.sh` 和验收测试目录，并让分支保护对管理员同样生效（注：私有仓库使用分支保护与 `CODEOWNERS` 需要 GitHub 付费套餐）。
 
 ## 三、现阶段用不上的部分
 
-- **云端长会话（`claude --cloud`）与多会话编排（Projects）**：适合跨小时无人值守、合上电脑继续跑的大型多人仓库（需付费套餐且接 GitHub App）；个人 L2 课程和小型脚本项目在本地配合沙盒与 `/code-review` 就够用。若以后用到 Projects，切记**云端 thread 不加载仓库的 `.claude/settings.json` 里的 deny 规则和 hooks**，底线必须靠云端网络白名单、网络密钥代理和 GitHub 分支保护/CI 兜底。
+- **云端长会话（`claude --cloud`）与多会话编排（Projects）**：适合跨小时无人值守、合上电脑继续跑的大型多人仓库（需付费套餐；接了 GitHub App 就直接连远端仓库，没接时 `claude --cloud` 会改为上传本地仓库，包括已跟踪文件的未提交改动）。个人课程和小型脚本项目在本地配合沙盒与 `/code-review` 就够用。若以后用到 Projects，切记**云端 thread 不加载仓库的 `.claude/settings.json` 里的 deny 规则和 hooks**，底线必须靠云端网络白名单、网络密钥代理和 GitHub 分支保护/CI 兜底。
 - **Claude Ship / PR Steward / Claude Approvals / Claude Tag**：面向 Team/Enterprise 团队的全自动 PR 流水线与 Slack 触发工具，个人仓库暂不需要。
