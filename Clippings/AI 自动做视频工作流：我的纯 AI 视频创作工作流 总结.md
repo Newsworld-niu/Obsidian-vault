@@ -56,4 +56,4 @@ updated: 2026-12-25
 
 1. 先装 [[hyperframes (heygen-com)|HyperFrames]] 或 Remotion，给 AI 一个参考视频让它还原，摸清开箱能力边界。
 2. 画面动效按需组合前端库（HyperFrames 已内置时间轴接管）：3D 场景与粒子用 `three.js`，2D 创意几何用 `p5.js`，文字与图形时间轴用 `GSAP`，设计师 AE 导出的动效用 `Lottie`（更多库见 [[前端动效库清单]]）。
-3. 挑模型时重点看分镜与节奏审美而非纯写代码能力（作者实测认为 Claude Opus 5.5 最强，也使用 MiniMax M4、Gemini 4 Neon、GPT-6.3 Astra，后三者原文未排先后，属个人体验）。
+3. 挑模型时重点看分镜与节奏审美而非纯写代码能力（作者实测认为 Claude Opus 5.5 最强，另外点名 MiniMax M4、Gemini 4 Neon、GPT-6.3 Astra 也比较强，三者没排先后，属个人体验）。

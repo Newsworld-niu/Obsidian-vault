@@ -15,7 +15,7 @@ updated: 2026-12-25
 
 # 用 Slidev 做学术汇报
 
-做课程展示、组会或学术报告时，如果不想在 PowerPoint 里手动调排版，可以用开发者向的开源幻灯片框架 **[Slidev](https://sli.dev/)**（基于 Markdown + Vue，运行需 **Node.js 18+**）：**把整套幻灯片当代码用 Git 管理**，原生支持公式、代码高亮、分步动画与演讲者备注，还能导出 PDF/PPTX/网页。
+做课程展示、组会或学术报告时，如果不想在 PowerPoint 里手动调排版，可以用开发者向的开源幻灯片框架 **[Slidev](https://sli.dev/)**（基于 Markdown + Vue，运行需 **Node.js 22.22 或更新版本**）：**把整套幻灯片当代码用 Git 管理**，原生支持公式、代码高亮、分步动画与演讲者备注，还能导出 PDF/PPTX/网页。
 
 原推文介绍的 `create-presentation` 技能来自斯坦福大学 Leskovec 的 SNAP 研究组公开仓库 **[snap-stanford/snap-skills](https://github.com/snap-stanford/snap-skills)**（技能路径 `skills/create-presentation/SKILL.md`，截至 2026-12-25 核对有效）：
 
@@ -33,7 +33,7 @@ claude plugin install snap-skills@snap-skills
 ```
 
 - **整包安装**：装完会顺带拉进斯坦福集群、邮件、Overleaf 等组内专用技能，只用 `create-presentation` 也可直接复制 `skills/create-presentation/SKILL.md`。
-- **许可证与环境**：仓库未标明开源许可证；本地预览 Slidev 需要 **Node.js 18+**。
+- **许可证与环境**：仓库未标明开源许可证；本地预览 Slidev 需要 **Node.js 22.22 或更新版本**（技能文件里写的「>= 18」已过时，以 Slidev 官网为准）。
 
 学术图表与论文汇报准备另可看 [[Supervisor-Skills (HKUSTDial)|Supervisor-Skills]]。
 
