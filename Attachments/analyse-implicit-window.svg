@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15.5px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="470" y="38" text-anchor="middle" class="title">局部窗口夹零点：可解情形与竖直切线反例</text>
+  <text x="470" y="64" text-anchor="middle" class="subtitle">左：F′y(P₀) &gt; 0，每条竖线上 F 从负增到正恰交一次；右：单位圆在 (1, 0) 处 F′y = 0，切线竖直</text>
+
+  <!-- ==================== LEFT PANEL ==================== -->
+  <rect x="24" y="84" width="434" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="241" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">可解：F′y(P₀) &gt; 0（窗口 I × J）</text>
+
+  <!-- Open ball B(P0, 2r) centered at (216, 240), radius 104 (r=52) -->
+  <circle cx="216" cy="240" r="104" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="84" y="152" text-anchor="middle" class="math">B<tspan class="math-up">(</tspan>P<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">, 2</tspan>r<tspan class="math-up">)</tspan></text>
+
+  <!-- Rectangular window I x J: half-width s=48, half-height r=52 -> x in [168, 264], y in [188, 292] -->
+  <rect x="168" y="188" width="96" height="104" fill="#eff6ff" fill-opacity="0.72" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Top edge (y = y0 + r): F > 0 -->
+  <line x1="168" y1="188" x2="264" y2="188" stroke="#dc2626" stroke-width="3.4"/>
+  <text x="216" y="176" text-anchor="middle" class="txt-bold" fill="#dc2626">F &gt; 0</text>
+
+  <!-- Bottom edge (y = y0 - r): F < 0 -->
+  <line x1="168" y1="292" x2="264" y2="292" stroke="#059669" stroke-width="3.4"/>
+  <text x="216" y="314" text-anchor="middle" class="txt-bold" fill="#059669">F &lt; 0</text>
+
+  <!-- Window label inside top-left -->
+  <text x="194" y="210" text-anchor="middle" class="math" fill="#1e40af">I<tspan class="math-up"> × </tspan>J</text>
+
+  <!-- Curve F(x, y) = 0 passing smoothly through P0(216, 240) and (244, 229) -->
+  <path d="M 120 274 C 158 264, 188 251, 216 240 C 244 229, 274 218, 314 206" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="364" y="206" text-anchor="middle" class="math" fill="#1d4ed8">F<tspan class="math-up"> = 0</tspan></text>
+
+  <!-- Vertical line x = 244 from Q1(244, 292) to Q2(244, 188) with upward arrow -->
+  <line x1="244" y1="292" x2="244" y2="194" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <!-- Q1, Q2, and unique intersection (x, f(x)) -->
+  <circle cx="244" cy="292" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="278" y="298" text-anchor="middle" class="math">Q<tspan dy="4" class="sub">1</tspan></text>
+
+  <circle cx="244" cy="188" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="278" y="182" text-anchor="middle" class="math">Q<tspan dy="4" class="sub">2</tspan></text>
+
+  <!-- Center P0 -->
+  <circle cx="216" cy="240" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="198" y="232" text-anchor="end" class="math">P<tspan dy="4" class="sub">0</tspan></text>
+
+  <!-- Unique intersection point (x, f(x)) -->
+  <circle cx="244" cy="229" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="252" y1="229" x2="336" y2="248" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="384" y="256" text-anchor="middle" class="math">(<tspan>x</tspan><tspan class="math-up">, </tspan>f<tspan class="math-up">(</tspan>x<tspan class="math-up">))</tspan></text>
+
+  <!-- Bottom summary badge (left) -->
+  <rect x="44" y="366" width="394" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="241" y="394" text-anchor="middle" class="txt-bold" fill="#1e40af">每条竖线严格递增，异号必有唯一根</text>
+
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <rect x="482" y="84" width="434" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="699" y="114" text-anchor="middle" class="panel-title" fill="#b91c1c">失效：单位圆在 (1, 0) 处 F′y = 0</text>
+
+  <!-- Horizontal x-axis y = 240 -->
+  <line x1="524" y1="240" x2="870" y2="240" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="882" y="245" class="math">x</text>
+
+  <!-- Small window I x J centered at (700, 240), half-width 74, half-height 66 -> [626, 774] x [174, 306] -->
+  <rect x="626" y="174" width="148" height="132" fill="#fef2f2" fill-opacity="0.58" stroke="#f87171" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Vertical tangent line at x = 700 -->
+  <line x1="700" y1="142" x2="700" y2="334" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="758" y="156" text-anchor="middle" class="txt" fill="#b91c1c">竖直切线</text>
+
+  <!-- Right arc of unit circle: center (616, 240), R = 84, angle -74 deg to +74 deg -->
+  <path d="M 639.2 159.3 A 84 84 0 0 1 639.2 320.7" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="590" y="160" text-anchor="middle" class="math" fill="#1d4ed8">x<tspan class="math-up">²+</tspan>y<tspan class="math-up">²=1</tspan></text>
+
+  <!-- Vertical line x = 678 (< 1) inside window: dx=62, dy=56.67 -> y=183.3 and 296.7 -->
+  <line x1="678" y1="174" x2="678" y2="306" stroke="#b91c1c" stroke-width="2"/>
+  <circle cx="678" cy="183.3" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="678" cy="296.7" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+
+  <!-- Callout lines to "同一 x 两根" in clear left interior -->
+  <line x1="622" y1="218" x2="670" y2="187" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="622" y1="230" x2="670" y2="292" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="566" y="226" text-anchor="middle" class="txt-bold" fill="#b91c1c">同一 x 两根</text>
+
+  <!-- Vertical line x = 758 (> 1) inside window: no root (far clear of (1, 0)) -->
+  <line x1="758" y1="174" x2="758" y2="306" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="762" y1="208" x2="794" y2="208" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="844" y="213" text-anchor="middle" class="txt" fill="#475569">x &gt; 1 无根</text>
+
+  <!-- Point (1, 0) clearly between x=700 and x=758 -->
+  <circle cx="700" cy="240" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="728" y="264" text-anchor="middle" class="math-up">(1, 0)</text>
+
+  <!-- Bottom summary badge (right) -->
+  <rect x="502" y="366" width="394" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="699" y="394" text-anchor="middle" class="txt-bold" fill="#b91c1c">怎么缩窗口都不是 y = f(x) 的图像</text>
+</svg>
