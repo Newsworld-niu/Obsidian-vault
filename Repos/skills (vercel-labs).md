@@ -19,7 +19,7 @@ keywords:
   - "遥测"
 aliases:
   - "skills"
-summary: "面向 78 种以上 AI 编程助手的开放技能命令行包管理器，附带 find-skills 搜索技能。"
+summary: "支持 78+ AI 助手的开放技能包管理器，自带 find-skills 搜索技能。"
 repo: "vercel-labs/skills"
 repo_id: "R_kgDOQ5_BBQ"
 url: "https://github.com/vercel-labs/skills"

@@ -17,7 +17,7 @@ keywords:
   - "CC BY-NC"
 aliases:
   - "academic-research-skills"
-summary: "面向 Claude Code 的 5 项学术论文写作、反方审稿、修改核查与系统综述技能套件。"
+summary: "面向 Claude Code 的 5 项学术论文写作、反方审稿与系统综述技能。"
 repo: "Imbad0202/academic-research-skills"
 repo_id: "R_kgDORZOZYw"
 url: "https://github.com/Imbad0202/academic-research-skills"

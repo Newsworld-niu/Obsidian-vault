@@ -19,7 +19,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "ECC"
-summary: "面向 Claude Code、Codex 等七种编程助手的超大型技能、规则、钩子与安全扫描集合。"
+summary: "面向七种 AI 编程助手的技能、规则、钩子与配置安全扫描合集。"
 repo: "affaan-m/ECC"
 repo_id: "R_kgDOQ77-1A"
 url: "https://github.com/affaan-m/ECC"

@@ -15,7 +15,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "skills"
-summary: "已废弃的 OpenAI 早期 Codex 技能目录，官方已引导迁移至 openai/plugins。"
+summary: "已废弃的 OpenAI Codex 技能库，官方已迁至 openai/plugins。"
 repo: "openai/skills"
 repo_id: "R_kgDOQchDtQ"
 url: "https://github.com/openai/skills"

@@ -20,7 +20,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "superpowers"
-summary: "给编程助手加上先讨论规格、写计划、TDD、Git 工作树与子代理审查流程的 15 项技能包。"
+summary: "给编程助手加上规格、计划、TDD、工作树与子代理审查流程的 15 项技能。"
 repo: "obra/superpowers"
 repo_id: "R_kgDOP_gcWw"
 url: "https://github.com/obra/superpowers"

@@ -20,7 +20,7 @@ keywords:
   - "模拟交易"
 aliases:
   - "day-trader-skill"
-summary: "面向美股日内交易的 11 项 Claude 技能包，覆盖扫图、风控、重采样模拟与模拟盘下单票据。"
+summary: "美股日内交易 11 项 Claude 技能包，含扫图、盘内重采样模拟与风控票据。"
 repo: "Jakeschincariol/day-trader-skill"
 repo_id: "R_kgDOVRA2_g"
 url: "https://github.com/Jakeschincariol/day-trader-skill"

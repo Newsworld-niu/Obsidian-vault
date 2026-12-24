@@ -17,7 +17,7 @@ keywords:
   - "版权风险"
 aliases:
   - "libreget"
-summary: "基于 Tauri 与 Rust 的跨平台下载器与媒体工具箱，整合音视频抓取、种子与百项处理工具。"
+summary: "跨平台 Tauri/Rust 媒体下载器与工具箱，含音视频抓取、种子与百项工具。"
 repo: "OpenSelena/libreget"
 repo_id: "R_kgDOTRO6qw"
 url: "https://github.com/OpenSelena/libreget"

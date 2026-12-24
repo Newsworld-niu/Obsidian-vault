@@ -19,7 +19,7 @@ keywords:
   - "Linux"
 aliases:
   - "gpu-unlock"
-summary: "Linux 专用内核模块，启动时解除 GeForce RTX 20/30/40 半速算力限制。"
+summary: "Linux 内核模块，启动时解除 RTX 20/30/40 消费卡半速算力限制。"
 repo: "Zagitta/gpu-unlock"
 repo_id: "R_kgDOVN7flQ"
 url: "https://github.com/Zagitta/gpu-unlock"

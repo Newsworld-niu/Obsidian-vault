@@ -18,7 +18,7 @@ keywords:
   - "Codex"
 aliases:
   - "OfferHunter"
-summary: "用 STAR 法则按岗位改写简历项目经历，附单栏 LaTeX 与 HTML 模板的求职技能。"
+summary: "用 STAR 法则按岗位改写简历经历，附单栏 LaTeX 与 HTML 模板。"
 repo: "LofiSu/OfferHunter"
 repo_id: "R_kgDOVzZCzA"
 url: "https://github.com/LofiSu/OfferHunter"

@@ -18,7 +18,7 @@ keywords:
   - "Resend"
 aliases:
   - "cloud-mail"
-summary: "部署在 Cloudflare Workers 上的自域名多邮箱收发平台，支持附件与验证码识别。"
+summary: "跑在 Cloudflare Workers 上的自域名多邮箱平台，支持附件与验证码识别。"
 repo: "maillab/cloud-mail"
 repo_id: "R_kgDOOe-Hbg"
 url: "https://github.com/maillab/cloud-mail"

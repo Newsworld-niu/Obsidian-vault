@@ -16,7 +16,7 @@ keywords:
   - "版权风险"
 aliases:
   - "zlib"
-summary: "面向 Z-Library 的 Go 命令行、Web 与 MCP 电子书工具，含版权合规风险。"
+summary: "面向 Z-Library 的 Go 命令行与 MCP 电子书工具，含版权合规风险。"
 repo: "heartleo/zlib"
 repo_id: "R_kgDOR-o04w"
 url: "https://github.com/heartleo/zlib"

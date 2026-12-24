@@ -21,7 +21,7 @@ keywords:
   - "ADK"
 aliases:
   - "Gemini-TradingAgents"
-summary: "串联四个 Gemini 4 模型与多套开源交易工具、附 Python 硬风控规则的命令行研报编排器。"
+summary: "串联四个 Gemini 4 模型与多套交易工具、附 Python 硬风控的研报编排器。"
 repo: "51bodila/Gemini-TradingAgents"
 repo_id: "R_kgDOV8NSSw"
 url: "https://github.com/51bodila/Gemini-TradingAgents"

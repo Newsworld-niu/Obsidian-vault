@@ -16,7 +16,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "social-media-research-skills"
-summary: "商业数据商 ScrapeCreators 发布的 13 项社媒爆款、评论与广告库分析技能，须配付费密钥。"
+summary: "商业数据商 ScrapeCreators 的 13 项社媒竞品分析技能，须配付费密钥。"
 repo: "ScrapeCreators/social-media-research-skills"
 repo_id: "R_kgDOSzIPRA"
 url: "https://github.com/ScrapeCreators/social-media-research-skills"

@@ -17,7 +17,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "demolab"
-summary: "Google Gemini 团队发布的 4 项实验性智能体技能，含深度调研、配图与网页视觉设计。"
+summary: "Google Gemini 团队的 4 项实验技能，含深度调研、配图与网页视觉设计。"
 repo: "google-gemini/demolab"
 repo_id: "R_kgDOVQvlIg"
 url: "https://github.com/google-gemini/demolab"

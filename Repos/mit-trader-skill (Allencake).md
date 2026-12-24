@@ -22,7 +22,7 @@ keywords:
   - "模拟交易"
 aliases:
   - "mit-trader-skill"
-summary: "把 MIT 18.S096 统计检验、GARCH 止损、Kelly 仓位与 VaR 写成轻量 Python 模拟交易技能。"
+summary: "把 MIT 18.S096 滚动检验、GARCH、Kelly 与 VaR 写成模拟技能。"
 repo: "Allencake/mit-trader-skill"
 repo_id: "R_kgDOV5gp-A"
 url: "https://github.com/Allencake/mit-trader-skill"

@@ -16,7 +16,7 @@ keywords:
   - "Agent Skills"
 aliases:
   - "plugins"
-summary: "OpenAI 官方维护的 65 个 Codex 插件与技能示例目录，已接替旧版 openai/skills。"
+summary: "OpenAI 官方 65 个 Codex 插件库，已接替 openai/skills。"
 repo: "openai/plugins"
 repo_id: "R_kgDOReoB_w"
 url: "https://github.com/openai/plugins"

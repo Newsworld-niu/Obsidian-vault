@@ -20,7 +20,7 @@ keywords:
   - "Codex"
 aliases:
   - "Skills"
-summary: "DesignCode 作者开源的 310 项视觉设计技能，覆盖网页、3D 渲染、游戏与视频动效。"
+summary: "DesignCode 作者开源的 310 项网页、3D 渲染与游戏设计技能包。"
 repo: "MengTo/Skills"
 repo_id: "R_kgDORHhxQA"
 url: "https://github.com/MengTo/Skills"

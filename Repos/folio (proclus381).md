@@ -16,7 +16,7 @@ keywords:
   - "离线阅读"
 aliases:
   - "folio"
-summary: "纯前端离线 PWA 阅读器，把本地 PDF、EPUB 和文本渲染成 3D 书架与可翻页立体书。"
+summary: "离线前端 PWA 阅读器，把本地 PDF/EPUB 渲染成 3D 书架与可翻页立体书。"
 repo: "proclus381/folio"
 repo_id: "R_kgDOV16LkA"
 url: "https://github.com/proclus381/folio"

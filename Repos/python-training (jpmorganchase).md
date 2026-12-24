@@ -21,7 +21,7 @@ keywords:
   - "金融入门"
 aliases:
   - "python-training"
-summary: "摩根大通面向业务分析师与交易员的 10 份零基础 Python 科学计算与画图 Jupyter 讲义。"
+summary: "摩根大通面向业务分析师与交易员的 10 份零基础 Python 与画图讲义。"
 repo: "jpmorganchase/python-training"
 repo_id: "MDEwOlJlcG9zaXRvcnkxOTg4MzI0MDA="
 url: "https://github.com/jpmorganchase/python-training"

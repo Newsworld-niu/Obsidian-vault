@@ -20,7 +20,7 @@ keywords:
   - "NautilusTrader"
 aliases:
   - "nautilus_trader"
-summary: "Rust 内核配 Python 控制层的事件驱动交易引擎，支持纳秒级多市场回测与实盘复用同一套策略代码。"
+summary: "Rust 内核配 Python 层的事件驱动交易引擎，支持纳秒级回测与实盘复用代码。"
 repo: "nautechsystems/nautilus_trader"
 repo_id: "MDEwOlJlcG9zaXRvcnkxMzg1NTIxOTY="
 url: "https://github.com/nautechsystems/nautilus_trader"

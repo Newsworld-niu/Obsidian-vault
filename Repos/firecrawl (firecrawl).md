@@ -19,7 +19,7 @@ keywords:
   - "Firecrawl"
 aliases:
   - "firecrawl"
-summary: "把动态网页转成干净 Markdown 或 JSON 的抓取引擎，提供本地、自部署与云端三模式。"
+summary: "把动态网页转成干净 Markdown 或 JSON 的抓取引擎，支持本地、自建与云端。"
 repo: "firecrawl/firecrawl"
 repo_id: "R_kgDOLunVBg"
 url: "https://github.com/firecrawl/firecrawl"

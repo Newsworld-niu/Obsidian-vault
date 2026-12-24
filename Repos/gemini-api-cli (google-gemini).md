@@ -19,7 +19,7 @@ keywords:
   - "命令行"
 aliases:
   - "gemini-api-cli"
-summary: "Google 官方单二进制 Go 命令行工具，供脚本或编程助手无状态调用 Gemini 多模态接口。"
+summary: "Google 官方单二进制 Go 命令行，供脚本或助手调用 Gemini 多模态接口。"
 repo: "google-gemini/gemini-api-cli"
 repo_id: "R_kgDOSP-rBQ"
 url: "https://github.com/google-gemini/gemini-api-cli"
