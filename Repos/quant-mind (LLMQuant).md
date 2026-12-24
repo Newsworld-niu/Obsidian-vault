@@ -46,7 +46,7 @@ updated: 2026-12-25
 
 QuantMind 是 NeurIPS 2025 金融生成式 AI 研讨会论文（arXiv:2509.21507）对应的开源 Python 框架。它把 PDF 论文和新闻清洗后，用大模型抽取成带出处页码和 `as_of` 时间戳的结构化卡片，存进本地 SQLite 再配 BM25 与向量检索，不带行情界面或回测引擎。
 
-项目还很早期（v0.2.0），README 明确写着目前真正交付的只有 `PaperFlow`（抓 arXiv 或本地 PDF）和 `collect_news`（PR Newswire 与 RSS），源码里尚未实现 SEC 财报抓取。运行抽取流程需要自备 OpenAI 或 LiteLLM 付费接口，且 `pyproject.toml` 默认把 `uv` 源指到了清华镜像。
+项目还很早期（v0.2.0），README 明确写着目前真正交付的只有 `PaperFlow`（抓 arXiv 或本地 PDF）和 `collect_news`（仅公开 PR Newswire 源），源码里尚未实现 SEC 文件抓取。运行抽取流程需要自备 OpenAI 或 LiteLLM 付费接口，`pyproject.toml` 默认把 `uv` 源指到了清华镜像；另留意作者基于本库运营托管产品 LLMQuant Data。
 
 现在读教材和打数学底子用不上它；等以后攒了几十篇量化论文需要按时间戳做批量结构化检索时，再按 `uv venv`、`uv pip install -e .` 安装并配好模型密钥试跑 `examples/flows/paper.py`。
 
@@ -58,6 +58,6 @@ MIT 许可，README 徽章标 Python 3.8+，实际 `pyproject.toml` 要求 Pytho
 
 ## 原推文哪里不准
 
-- 两条原推文把它比作免费版彭博终端，称能自动读取全部财报、金融博客和 SEC 公告；实际它是早期 Python 知识抽取库，无终端行情界面，源码里也没有 SEC 公告采集器，且抽取步骤需自付模型接口费。
+- 两条原推文把它比作免费版彭博终端，称能读取全部量化论文、金融博客、SEC 文件与 arXiv 预印本；实际它是早期 Python 知识抽取库，无终端行情界面，源码里尚未实现 SEC 采集器，且抽取步骤需自付模型接口费。
 
 ## 我的笔记

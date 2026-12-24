@@ -43,9 +43,9 @@ updated: 2026-12-25
 
 PhoneLink 把插着国内或海外 SIM/eSIM 卡的备用 Android 手机通过自建服务端和 WebRTC 接到主力机，不仅收发验证码短信，还能双向接打真实语音电话和经 STK 菜单远程切换 eSIM，不依赖第三方推送。需要长期保留另一张手机卡收验证码、接打电话又不想随身带两部手机时，这套方案非常对口。
 
-部署和维护门槛不低：需要自备公网服务器、域名、受信任 HTTPS 证书以及宿主机运行的 `coturn` 中继；备用机须为 `arm64-v8a` Android 12+，要靠 USB 运行 ADB 脚本激活特权进程，且**每次重启备用机都得重新连线激活**，远程切 eSIM 还建议关闭锁屏密码；锁屏来电保活客户端仅支持 Android 主力机（iOS 只能用网页 PWA 并保持连接）。服务端经手全部短信与通话音频，务必只部署在自己掌控的可信主机上。
+部署和维护门槛不低：需要自备公网服务器、域名、受信任 HTTPS 证书以及宿主机运行的 `coturn` 中继；备用机须为 `arm64-v8a` Android 12+，要靠 USB 运行 ADB 脚本激活特权进程，且**每次重启备用机都得重新连线激活**，远程切 eSIM 还建议关闭锁屏密码（目前远程切 eSIM 仅在 Redmi K40 + BeeSIM 实测过，通话也依赖机型与系统）；锁屏来电保活客户端仅支持 Android 主力机（iOS 只能用网页 PWA 并保持连接）。服务端经手全部短信与通话音频，务必只部署在自己掌控的可信主机上。
 
-先备好服务器与备用机，按 README 的 Docker Compose 模板起服务端、配好 Nginx HTTPS 反代和 `coturn`，再给备用机装 `phonelink-host` APK 并用 `activate-host.sh` 激活测试。
+先备好服务器与备用机，按 README 的 Docker Compose 模板起服务端、配好 Nginx HTTPS 反代和 `coturn`，给备用机装 `phonelink-host` APK 并用 `activate-host.sh` 激活，最后在主力机装 `phonelink-client` APK（或打开网页版）并按引导做好后台保活即可。
 
 ## 资料入口
 
