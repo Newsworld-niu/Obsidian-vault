@@ -5,7 +5,7 @@ const { Plugin, MarkdownRenderChild, TFile, normalizePath } = require('obsidian'
 const WIDGET_ROOT_PREFIX = 'Attachments/widgets/';
 const MAX_IFRAME_HEIGHT = 1200;
 const MIN_IFRAME_HEIGHT = 120;
-const INITIAL_IFRAME_HEIGHT = 440;
+const INITIAL_IFRAME_HEIGHT = 380;
 const IMAGE_EXTENSIONS = ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif'];
 const CSP_POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:";
 
@@ -105,8 +105,9 @@ function isVaultFile(abstractFile) {
   return typeof abstractFile.path === 'string' && !('children' in abstractFile);
 }
 
-function readObsidianTheme() {
-  const body = document.body;
+function readObsidianTheme(ownerDoc) {
+  const body = ownerDoc ? ownerDoc.body : null;
+  const view = ownerDoc ? ownerDoc.defaultView : null;
   const isDark = body ? body.classList.contains('theme-dark') : false;
   const defaults = isDark
     ? {
@@ -136,23 +137,23 @@ function readObsidianTheme() {
         accentText: '#ffffff',
       };
 
-  const bodyStyle = body ? window.getComputedStyle(body) : null;
+  const bodyStyle = body && view ? view.getComputedStyle(body) : null;
   let probe = null;
-  if (body) {
-    probe = document.createElement('span');
+  if (ownerDoc && body && view) {
+    probe = ownerDoc.createElement('span');
     probe.style.cssText =
       'position:absolute;left:-9999px;top:-9999px;width:0;height:0;overflow:hidden;pointer-events:none;visibility:hidden;';
     body.appendChild(probe);
   }
 
   function resolveColor(varNames, fallback) {
-    if (!bodyStyle || !probe) return fallback;
+    if (!bodyStyle || !probe || !view) return fallback;
     for (const varName of varNames) {
       const raw = bodyStyle.getPropertyValue(varName).trim();
       if (!raw) continue;
       probe.style.color = '';
       probe.style.color = 'var(' + varName + ')';
-      const resolved = window.getComputedStyle(probe).color;
+      const resolved = view.getComputedStyle(probe).color;
       if (resolved && resolved !== 'rgba(0, 0, 0, 0)') {
         return resolved;
       }
@@ -231,14 +232,25 @@ function buildThemeCss(theme) {
   ].join('\n');
 }
 
-function buildBridgeSnippet(theme, title) {
+function generateToken(win) {
+  if (win && win.crypto && typeof win.crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(16);
+    win.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+}
+
+function buildBridgeSnippet(theme, title, token) {
   const cspMeta = '<meta http-equiv="Content-Security-Policy" content="' + CSP_POLICY + '">';
   const styleTag = '<style id="nw-host-theme">\n' + buildThemeCss(theme) + '\n</style>';
   const payload = escapeJsonForScript({ theme, title: title || '' });
+  const tokenJson = escapeJsonForScript(token || '');
   const scriptTag = [
     '<script>',
     '(function(){',
     '  var init = ' + payload + ';',
+    '  var token = ' + tokenJson + ';',
     '  window.__NW_CONFIG__ = init;',
     '  function applyTheme(t){',
     '    if (!t || typeof t !== "object") return;',
@@ -263,11 +275,9 @@ function buildBridgeSnippet(theme, title) {
     '  }',
     '  applyTheme(init.theme);',
     '  window.addEventListener("message", function(ev){',
-    '    if (ev.source !== window.parent) return;',
     '    var d = ev.data;',
-    '    if (d && d.type === "note-widget:theme" && d.theme) {',
-    '      applyTheme(d.theme);',
-    '    }',
+    '    if (!d || d.type !== "note-widget:theme" || d.token !== token || !d.theme) return;',
+    '    applyTheme(d.theme);',
     '  });',
     '})();',
     '</script>',
@@ -275,9 +285,9 @@ function buildBridgeSnippet(theme, title) {
   return '\n' + cspMeta + '\n' + styleTag + '\n' + scriptTag + '\n';
 }
 
-function buildSrcdoc(rawHtml, theme, title) {
+function buildSrcdoc(rawHtml, theme, title, token) {
   const html = String(rawHtml || '');
-  const bridge = buildBridgeSnippet(theme, title);
+  const bridge = buildBridgeSnippet(theme, title, token);
   if (/<head\b[^>]*>/i.test(html)) {
     return html.replace(/<head\b[^>]*>/i, (match) => match + bridge);
   }
@@ -294,22 +304,52 @@ class WidgetRenderChild extends MarkdownRenderChild {
     this.app = plugin.app;
     this.config = config;
     this.cardEl = null;
+    this.screenEl = null;
+    this.printStaticEl = null;
     this.iframe = null;
     this.intersectionObserver = null;
     this.themeObserver = null;
     this.themeRafId = null;
+    this.themeRafWin = null;
+    this.themeToken = '';
     this.lastThemeJson = '';
     this.hasMounted = false;
     this.unloaded = false;
   }
 
+  getOwnerDoc() {
+    return this.containerEl ? this.containerEl.ownerDocument : null;
+  }
+
+  getOwnerWin() {
+    const doc = this.getOwnerDoc();
+    return doc ? doc.defaultView : null;
+  }
+
+  resolveStaticResource() {
+    const staticCheck = validateStaticPath(this.config.staticPath);
+    if (!staticCheck.ok) return null;
+    const staticFile = this.app.vault.getAbstractFileByPath(staticCheck.path);
+    if (!isVaultFile(staticFile)) return null;
+    const url = this.app.vault.getResourcePath(staticFile);
+    if (!url) return null;
+    return { path: staticCheck.path, url };
+  }
+
   onload() {
     this.containerEl.empty();
     this.cardEl = this.containerEl.createDiv({ cls: 'note-widget-card' });
+    this.screenEl = this.cardEl.createDiv({ cls: 'note-widget-screen' });
+    this.attachPrintStatic();
     this.renderPlaceholder();
 
-    if (typeof IntersectionObserver === 'function') {
-      this.intersectionObserver = new IntersectionObserver(
+    const win = this.getOwnerWin();
+    const IntersectionObs = win && typeof win.IntersectionObserver === 'function'
+      ? win.IntersectionObserver
+      : null;
+
+    if (IntersectionObs) {
+      this.intersectionObserver = new IntersectionObs(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
@@ -327,6 +367,31 @@ class WidgetRenderChild extends MarkdownRenderChild {
     }
   }
 
+  attachPrintStatic() {
+    if (!this.cardEl) return;
+    const staticRes = this.resolveStaticResource();
+    if (!staticRes) return;
+
+    this.cardEl.addClass('has-print-static');
+    const wrap = this.cardEl.createDiv({ cls: 'note-widget-print-static' });
+    if (this.config.title) {
+      wrap.createDiv({ cls: 'note-widget-print-title', text: this.config.title });
+    }
+    const img = wrap.createEl('img', {
+      cls: 'note-widget-print-img',
+      attr: {
+        src: staticRes.url,
+        alt: this.config.title || staticRes.path,
+      },
+    });
+    this.registerDomEvent(img, 'error', () => {
+      if (this.cardEl) this.cardEl.removeClass('has-print-static');
+      wrap.remove();
+      this.printStaticEl = null;
+    });
+    this.printStaticEl = wrap;
+  }
+
   disconnectIntersectionObserver() {
     if (this.intersectionObserver) {
       this.intersectionObserver.disconnect();
@@ -335,9 +400,9 @@ class WidgetRenderChild extends MarkdownRenderChild {
   }
 
   renderPlaceholder() {
-    if (!this.cardEl) return;
-    this.cardEl.empty();
-    const box = this.cardEl.createDiv({ cls: 'note-widget-placeholder' });
+    if (!this.screenEl) return;
+    this.screenEl.empty();
+    const box = this.screenEl.createDiv({ cls: 'note-widget-placeholder' });
     if (this.config.title) {
       box.createDiv({ cls: 'note-widget-placeholder-title', text: this.config.title });
     }
@@ -378,24 +443,29 @@ class WidgetRenderChild extends MarkdownRenderChild {
   }
 
   renderIframe(rawHtml) {
-    if (!this.cardEl || this.unloaded) return;
-    this.cardEl.empty();
+    if (!this.cardEl || !this.screenEl || this.unloaded) return;
+    const doc = this.getOwnerDoc();
+    const win = this.getOwnerWin();
+    if (!doc || !win) return;
+
+    this.screenEl.empty();
     this.cardEl.removeClass('is-fallback');
     this.cardEl.addClass('is-interactive');
 
-    const theme = readObsidianTheme();
+    const theme = readObsidianTheme(doc);
     this.lastThemeJson = JSON.stringify(theme);
+    this.themeToken = generateToken(win);
 
-    const iframe = document.createElement('iframe');
+    const iframe = doc.createElement('iframe');
     iframe.className = 'note-widget-iframe';
     iframe.setAttribute('sandbox', 'allow-scripts');
     iframe.setAttribute('scrolling', 'no');
     iframe.title = this.config.title || '可交互图';
     iframe.style.height = INITIAL_IFRAME_HEIGHT + 'px';
-    iframe.srcdoc = buildSrcdoc(rawHtml, theme, this.config.title);
+    iframe.srcdoc = buildSrcdoc(rawHtml, theme, this.config.title, this.themeToken);
     this.iframe = iframe;
 
-    this.registerDomEvent(window, 'message', (event) => this.handleMessage(event));
+    this.registerDomEvent(win, 'message', (event) => this.handleMessage(event));
     this.registerDomEvent(iframe, 'load', () => this.pushTheme(true));
 
     this.registerEvent(
@@ -404,17 +474,18 @@ class WidgetRenderChild extends MarkdownRenderChild {
       })
     );
 
-    if (typeof MutationObserver === 'function' && document.body) {
-      this.themeObserver = new MutationObserver(() => {
+    const MutationObs = typeof win.MutationObserver === 'function' ? win.MutationObserver : null;
+    if (MutationObs && doc.body) {
+      this.themeObserver = new MutationObs(() => {
         this.scheduleThemePush();
       });
-      this.themeObserver.observe(document.body, {
+      this.themeObserver.observe(doc.body, {
         attributes: true,
         attributeFilter: ['class', 'style'],
       });
     }
 
-    this.cardEl.appendChild(iframe);
+    this.screenEl.appendChild(iframe);
   }
 
   handleMessage(event) {
@@ -432,69 +503,74 @@ class WidgetRenderChild extends MarkdownRenderChild {
 
   scheduleThemePush() {
     if (this.unloaded || this.themeRafId !== null) return;
-    this.themeRafId = window.requestAnimationFrame(() => {
+    const win = this.getOwnerWin();
+    if (!win || typeof win.requestAnimationFrame !== 'function') {
+      this.pushTheme(false);
+      return;
+    }
+    this.themeRafWin = win;
+    this.themeRafId = win.requestAnimationFrame(() => {
       this.themeRafId = null;
+      this.themeRafWin = null;
       this.pushTheme(false);
     });
   }
 
   pushTheme(force) {
     if (this.unloaded || !this.iframe || !this.iframe.contentWindow) return;
-    const theme = readObsidianTheme();
+    const doc = this.getOwnerDoc();
+    if (!doc) return;
+    const theme = readObsidianTheme(doc);
     const json = JSON.stringify(theme);
     if (!force && json === this.lastThemeJson) return;
     this.lastThemeJson = json;
     try {
-      this.iframe.contentWindow.postMessage({ type: 'note-widget:theme', theme }, '*');
+      this.iframe.contentWindow.postMessage(
+        { type: 'note-widget:theme', token: this.themeToken, theme },
+        '*'
+      );
     } catch (err) {
       // Ignore if iframe is being detached
     }
   }
 
   renderFallback(reason) {
-    if (!this.cardEl || this.unloaded) return;
-    this.cardEl.empty();
+    if (!this.cardEl || !this.screenEl || this.unloaded) return;
+    this.screenEl.empty();
     this.cardEl.removeClass('is-interactive');
     this.cardEl.addClass('is-fallback');
 
-    const wrap = this.cardEl.createDiv({ cls: 'note-widget-fallback' });
+    const wrap = this.screenEl.createDiv({ cls: 'note-widget-fallback' });
     if (this.config.title) {
       wrap.createDiv({ cls: 'note-widget-fallback-title', text: this.config.title });
     }
 
-    const staticCheck = validateStaticPath(this.config.staticPath);
-    let shownStatic = false;
-    if (staticCheck.ok) {
-      const staticFile = this.app.vault.getAbstractFileByPath(staticCheck.path);
-      if (isVaultFile(staticFile)) {
-        const resourceUrl = this.app.vault.getResourcePath(staticFile);
-        const imgWrap = wrap.createDiv({ cls: 'note-widget-fallback-media' });
-        const img = imgWrap.createEl('img', {
-          cls: 'note-widget-fallback-img',
-          attr: {
-            src: resourceUrl,
-            alt: this.config.title || staticCheck.path,
-            loading: 'lazy',
-          },
-        });
-        const noteEl = wrap.createDiv({
-          cls: 'note-widget-fallback-note',
-          text: '可交互图未能加载（' + reason + '），当前显示静态备选图。',
-        });
-        this.registerDomEvent(img, 'error', () => {
-          imgWrap.remove();
-          noteEl.setText('可交互图未能加载（' + reason + '），静态备选图也未能显示。');
-        });
-        shownStatic = true;
-      }
+    const staticRes = this.resolveStaticResource();
+    if (staticRes) {
+      const imgWrap = wrap.createDiv({ cls: 'note-widget-fallback-media' });
+      const img = imgWrap.createEl('img', {
+        cls: 'note-widget-fallback-img',
+        attr: {
+          src: staticRes.url,
+          alt: this.config.title || staticRes.path,
+          loading: 'lazy',
+        },
+      });
+      const noteEl = wrap.createDiv({
+        cls: 'note-widget-fallback-note',
+        text: '可交互图未能加载（' + reason + '），当前显示静态备选图。',
+      });
+      this.registerDomEvent(img, 'error', () => {
+        imgWrap.remove();
+        noteEl.setText('可交互图未能加载（' + reason + '），静态备选图也未能显示。');
+      });
+      return;
     }
 
-    if (!shownStatic) {
-      wrap.createDiv({
-        cls: 'note-widget-fallback-note',
-        text: '可交互图未能加载（' + reason + '），且未找到可用的静态备选图。',
-      });
-    }
+    wrap.createDiv({
+      cls: 'note-widget-fallback-note',
+      text: '可交互图未能加载（' + reason + '），且未找到可用的静态备选图。',
+    });
   }
 
   onunload() {
@@ -505,8 +581,12 @@ class WidgetRenderChild extends MarkdownRenderChild {
       this.themeObserver = null;
     }
     if (this.themeRafId !== null) {
-      window.cancelAnimationFrame(this.themeRafId);
+      const win = this.themeRafWin || this.getOwnerWin();
+      if (win && typeof win.cancelAnimationFrame === 'function') {
+        win.cancelAnimationFrame(this.themeRafId);
+      }
       this.themeRafId = null;
+      this.themeRafWin = null;
     }
     this.iframe = null;
   }
