@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="474" viewBox="0 0 1020 474">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="26" y="38" class="title">通过 Jordan 化简计算矩阵指数 exp(tA)：换基回路与幂零截断</text>
+  <text x="26" y="64" class="subtitle">左：先换基把耦合矩阵拆成独立 Jordan 块，逐块求指数后再换回原基；右：幂零移位矩阵 N 有限步归零，无穷级数自然截断</text>
+
+  <!-- ==================== LEFT PANEL: Conjugation Loop ==================== -->
+  <rect x="24" y="84" width="474" height="366" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="84" width="474" height="40" rx="10" fill="#eff6ff"/>
+  <rect x="24" y="114" width="474" height="10" fill="#eff6ff"/>
+  <line x1="24" y1="124" x2="498" y2="124" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="261" y="110" text-anchor="middle" class="panel-title" fill="#1e3a8a">① 换基共轭回路（化耦合为分块）</text>
+
+  <!-- Top-left node: A -->
+  <rect x="44" y="156" width="144" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="116" y="186" text-anchor="middle" class="box-title" fill="#1d4ed8">原矩阵 A</text>
+  <text x="116" y="212" text-anchor="middle" class="txt" fill="#475569">一般耦合矩阵</text>
+
+  <!-- Top-right node: exp(tA) -->
+  <rect x="334" y="156" width="144" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <text x="406" y="186" text-anchor="middle" class="box-title" fill="#047857">目标 exp(tA)</text>
+  <text x="406" y="212" text-anchor="middle" class="txt" fill="#475569">所求矩阵指数</text>
+
+  <!-- Dashed top arrow -->
+  <line x1="194" y1="192" x2="326" y2="192" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>
+  <rect x="200" y="156" width="122" height="26" rx="5" fill="#fff1f2" stroke="#fecaca"/>
+  <text x="261" y="174" text-anchor="middle" class="txt-bold" fill="#b91c1c">级数难直算</text>
+
+  <!-- Bottom-left node: J -->
+  <rect x="44" y="328" width="154" height="76" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="121" y="358" text-anchor="middle" class="box-title" fill="#5b21b6">Jordan 型 J</text>
+  <text x="121" y="384" text-anchor="middle" class="txt" fill="#475569">分块对角 Jᵢ,ₖ</text>
+
+  <!-- Bottom-right node: exp(tJ) -->
+  <rect x="324" y="328" width="154" height="76" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="401" y="358" text-anchor="middle" class="box-title" fill="#b45309">块指数 exp(tJ)</text>
+  <text x="401" y="384" text-anchor="middle" class="txt" fill="#475569">逐块有限项</text>
+
+  <!-- Left downward arrow -->
+  <line x1="116" y1="234" x2="116" y2="320" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr-violet)"/>
+  <rect x="124" y="264" width="114" height="28" rx="5" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="181" y="283" text-anchor="middle" class="txt-bold" fill="#5b21b6">换基 P⁻¹AP</text>
+
+  <!-- Bottom rightward arrow -->
+  <line x1="204" y1="366" x2="316" y2="366" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <rect x="206" y="406" width="110" height="26" rx="5" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="261" y="424" text-anchor="middle" class="txt-bold" fill="#b45309">逐块求指数</text>
+
+  <!-- Right upward arrow -->
+  <line x1="406" y1="322" x2="406" y2="236" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <rect x="276" y="264" width="122" height="28" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="337" y="283" text-anchor="middle" class="txt-bold" fill="#047857">换回 P(·)P⁻¹</text>
+
+  <!-- ==================== RIGHT PANEL: 3x3 Nilpotent Truncation ==================== -->
+  <rect x="514" y="84" width="482" height="366" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="514" y="84" width="482" height="40" rx="10" fill="#fffbeb"/>
+  <rect x="514" y="114" width="482" height="10" fill="#fffbeb"/>
+  <line x1="514" y1="124" x2="996" y2="124" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="755" y="110" text-anchor="middle" class="panel-title" fill="#92400e">② 单个 3×3 Jordan 块的有限步截断</text>
+
+  <!-- Commuting split pill -->
+  <rect x="540" y="138" width="430" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="755" y="159" text-anchor="middle" class="txt-bold" fill="#0f172a">J = λI + N 可交换 ⇒ exp(tJ) = e<tspan dy="-4" font-size="15">λt</tspan><tspan dy="4"> · (I + tN + ½t²N²)</tspan></text>
+
+  <!-- 3x3 grid matrices N, N^2, N^3 = 0 -->
+  <text x="595.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#b45309">N</text>
+  <rect x="540" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="546" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="561.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="580" y="200" width="30" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="595.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#b45309">1</text>
+  <rect x="614" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="629.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="546" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="561.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="580" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="595.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="614" y="234" width="30" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="629.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#b45309">1</text>
+  <rect x="546" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="561.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="580" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="595.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="614" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="629.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <line x1="656" y1="249" x2="684" y2="249" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="745.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#b91c1c">N²</text>
+  <rect x="690" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="696" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="711.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="730" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="745.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="764" y="200" width="30" height="30" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="779.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#b91c1c">1</text>
+  <rect x="696" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="711.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="730" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="745.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="764" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="779.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="696" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="711.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="730" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="745.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="764" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="779.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <line x1="806" y1="249" x2="834" y2="249" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="895.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#64748b">N³ = 0</text>
+  <rect x="840" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="846" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="861.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="880" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="895.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="914" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="929.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="846" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="861.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="880" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="895.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="914" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="929.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="846" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="861.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="880" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="895.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+  <rect x="914" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="929.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
+
+  <!-- Caption centered cleanly inside Right Panel -->
+  <text x="755" y="328" text-anchor="middle" class="txt" fill="#475569">每次相乘把 1 往右上推一格，第 3 步全部推出界外</text>
+
+  <!-- Downward arrow into final matrix -->
+  <line x1="755" y1="336" x2="755" y2="354" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+  <!-- Final 3x3 truncated exponential box -->
+  <rect x="544" y="358" width="422" height="80" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="636" y="405" text-anchor="middle" class="box-title" fill="#047857">exp(tJ) = e<tspan dy="-4" font-size="15">λt</tspan></text>
+
+  <!-- Clean matrix brackets -->
+  <path d="M 718 368 Q 708 398 718 428" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <path d="M 936 368 Q 946 398 936 428" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Row 1 -->
+  <text x="748" y="383" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
+  <rect x="794" y="366" width="48" height="22" rx="4" fill="#fef3c7"/>
+  <text x="818" y="383" text-anchor="middle" class="txt-bold" fill="#b45309">t</text>
+  <rect x="866" y="366" width="58" height="22" rx="4" fill="#fee2e2"/>
+  <text x="895" y="383" text-anchor="middle" class="txt-bold" fill="#b91c1c">t²/2</text>
+
+  <!-- Row 2 -->
+  <text x="748" y="405" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
+  <text x="818" y="405" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
+  <rect x="866" y="388" width="58" height="22" rx="4" fill="#fef3c7"/>
+  <text x="895" y="405" text-anchor="middle" class="txt-bold" fill="#b45309">t</text>
+
+  <!-- Row 3 -->
+  <text x="748" y="427" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
+  <text x="818" y="427" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
+  <text x="895" y="427" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
+</svg>
