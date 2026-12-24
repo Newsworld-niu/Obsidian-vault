@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="404" viewBox="0 0 920 404">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: normal; fill: #0f172a; }
+      .math-lg { font-family: "Times New Roman", Georgia, serif; font-size: 21px; font-style: italic; font-weight: 700; fill: #0f172a; }
+      .math-lg-up { font-family: "Times New Roman", Georgia, serif; font-size: 21px; font-style: normal; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .iso { font-family: "Times New Roman", Georgia, serif; font-size: 28px; font-weight: 700; fill: #0f172a; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">D²f(a) 的两种等价视角与槽位对应</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">第 1 槽 u 挪动基点（外层对 Df 求导），第 2 槽 v 代入内层 Df</text>
+
+  <!-- ==================== LEFT PANEL: CURRIED VIEW ==================== -->
+  <rect x="24" y="80" width="406" height="300" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="227" y="108" text-anchor="middle" class="panel-title" fill="#1d4ed8">两步作用：L(E, L(E, F))</text>
+
+  <!-- Base space E with points a and a+u -->
+  <ellipse cx="227" cy="166" rx="164" ry="42" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="86" y="152" class="math" fill="#475569">E</text>
+
+  <circle cx="152" cy="170" r="5" fill="#1d4ed8"/>
+  <circle cx="302" cy="170" r="5" fill="#1d4ed8"/>
+  <line x1="160" y1="170" x2="291" y2="170" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="227" y="159" text-anchor="middle" class="math" fill="#1d4ed8" font-weight="700">u</text>
+
+  <text x="152" y="196" text-anchor="middle" class="math">a</text>
+  <text x="302" y="196" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>u</text>
+  <text x="152" y="149" text-anchor="middle" class="txt" fill="#475569">Df(a)</text>
+  <text x="302" y="149" text-anchor="middle" class="txt" fill="#1e40af">Df(a+u)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="227" y1="208" x2="227" y2="239" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="241" y="229" class="txt" fill="#1d4ed8">差的主部</text>
+
+  <!-- Step 2 pill -->
+  <rect x="65" y="244" width="324" height="44" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="227" y="272" text-anchor="middle" class="math">D<tspan class="math-up">(</tspan>Df<tspan class="math-up">)(</tspan>a<tspan class="math-up">)[</tspan><tspan fill="#1d4ed8" font-weight="700">u</tspan><tspan class="math-up">] ∈ </tspan>L<tspan class="math-up">(</tspan>E<tspan class="math-up">, </tspan>F<tspan class="math-up">)</tspan></text>
+
+  <!-- Arrow 2 -->
+  <line x1="227" y1="288" x2="227" y2="319" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <text x="241" y="309" class="txt" fill="#6d28d9">代入 v</text>
+
+  <!-- Step 3 pill -->
+  <rect x="95" y="324" width="264" height="42" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6"/>
+  <text x="227" y="351" text-anchor="middle" class="math-up">(<tspan class="math">D</tspan>(<tspan class="math">Df</tspan>)(<tspan class="math">a</tspan>)[<tspan class="math" fill="#1d4ed8" font-weight="700">u</tspan>])[<tspan class="math" fill="#6d28d9" font-weight="700">v</tspan>] ∈ <tspan class="math">F</tspan></text>
+
+  <!-- ==================== CENTER ISOMORPHISM ==================== -->
+  <text x="460" y="230" text-anchor="middle" class="iso">≅</text>
+  <text x="460" y="255" text-anchor="middle" class="txt" fill="#475569">等距</text>
+
+  <!-- ==================== RIGHT PANEL: BILINEAR VIEW ==================== -->
+  <rect x="490" y="80" width="406" height="300" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="693" y="108" text-anchor="middle" class="panel-title" fill="#6d28d9">双线性映射：L²(E, F)</text>
+
+  <!-- Slot 1 -->
+  <rect x="512" y="128" width="170" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="597" y="152" text-anchor="middle" class="txt-bold" fill="#1d4ed8">第 1 槽：u</text>
+  <text x="597" y="175" text-anchor="middle" class="txt" fill="#1e40af">外层求导</text>
+
+  <!-- Slot 2 -->
+  <rect x="704" y="128" width="170" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="789" y="152" text-anchor="middle" class="txt-bold" fill="#6d28d9">第 2 槽：v</text>
+  <text x="789" y="175" text-anchor="middle" class="txt" fill="#5b21b6">内层 Df</text>
+
+  <!-- Converging arrows -->
+  <line x1="597" y1="186" x2="648" y2="223" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="789" y1="186" x2="738" y2="223" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-violet)"/>
+
+  <!-- Bilinear box -->
+  <rect x="546" y="228" width="294" height="50" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <text x="693" y="260" text-anchor="middle" class="math-lg">D<tspan class="math-lg-up">²</tspan>f<tspan class="math-lg-up">(</tspan>a<tspan class="math-lg-up">)[</tspan><tspan fill="#1d4ed8">u</tspan><tspan class="math-lg-up">, </tspan><tspan fill="#6d28d9">v</tspan><tspan class="math-lg-up">] ∈ </tspan>F</text>
+
+  <!-- Hessian index correspondence -->
+  <line x1="520" y1="300" x2="866" y2="300" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="693" y="332" text-anchor="middle" class="math">H<tspan dy="4" class="sub" fill="#1d4ed8">i</tspan><tspan class="sub" fill="#6d28d9">j</tspan><tspan dy="-4" class="math-up"> = </tspan>D<tspan class="math-up">²</tspan>f<tspan class="math-up">(</tspan>a<tspan class="math-up">)[</tspan><tspan fill="#1d4ed8">e</tspan><tspan dy="4" class="sub" fill="#1d4ed8">i</tspan><tspan dy="-4" class="math-up">, </tspan><tspan fill="#6d28d9">e</tspan><tspan dy="4" class="sub" fill="#6d28d9">j</tspan><tspan dy="-4" class="math-up">] = ∂</tspan><tspan dy="4" class="sub" fill="#1d4ed8">i</tspan><tspan dy="-4" class="math-up">(∂</tspan><tspan dy="4" class="sub" fill="#6d28d9">j</tspan><tspan dy="-4"> f</tspan><tspan class="math-up">)(</tspan>a<tspan class="math-up">)</tspan></text>
+  <text x="693" y="360" text-anchor="middle" class="txt" fill="#475569">行号 <tspan class="math" fill="#1d4ed8">i</tspan> = 第 1 槽（最后求导）</text>
+</svg>

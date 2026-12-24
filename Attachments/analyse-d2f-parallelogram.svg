@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+      .sign { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #ffffff; }
+      .eq { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #059669; }
+    </style>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">平行四边形交错和 Δₜ：沿两个方向各用一次中值定理</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">Δₜ = f(a+tu+tv) − f(a+tu) − f(a+tv) + f(a)</text>
+
+  <!-- ==================== LEFT PANEL ==================== -->
+  <rect x="24" y="80" width="416" height="326" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="232" y="108" text-anchor="middle" class="panel-title" fill="#1d4ed8">沿 tu 用中值定理</text>
+
+  <!-- Parallelogram fill -->
+  <polygon points="86,282 276,282 346,168 156,168" fill="#eff6ff" fill-opacity="0.72"/>
+  <line x1="86" y1="282" x2="156" y2="168" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="276" y1="282" x2="346" y2="168" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="86" y1="282" x2="276" y2="282" stroke="#2563eb" stroke-width="3"/>
+  <line x1="156" y1="168" x2="346" y2="168" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- Difference arrow between z0=(192,282) and z1=(262,168) -->
+  <line x1="192" y1="282" x2="257" y2="176" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)"/>
+  <circle cx="192" cy="282" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="262" cy="168" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+  <rect x="164" y="213" width="124" height="28" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="226" y="233" text-anchor="middle" class="txt-bold" fill="#b45309">z₁ − z₀ = tv</text>
+
+  <!-- Corner badges -->
+  <circle cx="86" cy="282" r="12" fill="#059669"/>
+  <text x="86" y="282" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+  <circle cx="276" cy="282" r="12" fill="#dc2626"/>
+  <text x="276" y="282" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+  <circle cx="156" cy="168" r="12" fill="#dc2626"/>
+  <text x="156" y="168" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+  <circle cx="346" cy="168" r="12" fill="#059669"/>
+  <text x="346" y="168" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <!-- Vertex & midpoint labels -->
+  <text x="86" y="314" text-anchor="middle" class="math">a</text>
+  <text x="192" y="314" text-anchor="middle" class="math" fill="#b45309">a<tspan class="math-up" fill="#b45309">+</tspan>z<tspan dy="4" class="sub" fill="#b45309">0</tspan></text>
+  <text x="286" y="314" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>tu</text>
+  <text x="136" y="173" text-anchor="end" class="math">a<tspan class="math-up">+</tspan>tv</text>
+  <text x="250" y="146" text-anchor="middle" class="math" fill="#b45309">a<tspan class="math-up" fill="#b45309">+</tspan>z<tspan dy="4" class="sub" fill="#b45309">1</tspan></text>
+  <text x="364" y="146" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>tu<tspan class="math-up">+</tspan>tv</text>
+
+  <!-- Result formula pill (left) -->
+  <rect x="40" y="342" width="384" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="232" y="372" text-anchor="middle" class="txt-bold" fill="#1e40af">Δₜ = (Df(a+z₁) − Df(a+z₀))[tu] = t²B[v, u] + o(t²)</text>
+
+  <!-- Center equality sign between the two result pills -->
+  <text x="460" y="373" text-anchor="middle" class="eq">=</text>
+
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <rect x="480" y="80" width="416" height="326" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="688" y="108" text-anchor="middle" class="panel-title" fill="#6d28d9">沿 tv 用中值定理</text>
+
+  <!-- Parallelogram fill -->
+  <polygon points="542,282 732,282 802,168 612,168" fill="#f5f3ff" fill-opacity="0.72"/>
+  <line x1="542" y1="282" x2="732" y2="282" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="612" y1="168" x2="802" y2="168" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="542" y1="282" x2="612" y2="168" stroke="#7c3aed" stroke-width="3"/>
+  <line x1="732" y1="282" x2="802" y2="168" stroke="#7c3aed" stroke-width="3"/>
+
+  <!-- Difference arrow between w0=(580,220) and w1=(770,220) -->
+  <line x1="580" y1="220" x2="760" y2="220" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)"/>
+  <circle cx="580" cy="220" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="770" cy="220" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+  <rect x="610" y="206" width="128" height="28" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="674" y="226" text-anchor="middle" class="txt-bold" fill="#b45309">w₁ − w₀ = tu</text>
+
+  <!-- Corner badges -->
+  <circle cx="542" cy="282" r="12" fill="#059669"/>
+  <text x="542" y="282" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+  <circle cx="732" cy="282" r="12" fill="#dc2626"/>
+  <text x="732" y="282" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+  <circle cx="612" cy="168" r="12" fill="#dc2626"/>
+  <text x="612" y="168" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+  <circle cx="802" cy="168" r="12" fill="#059669"/>
+  <text x="802" y="168" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <!-- Vertex & midpoint labels -->
+  <text x="542" y="314" text-anchor="middle" class="math">a</text>
+  <text x="732" y="314" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>tu</text>
+  <text x="612" y="146" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>tv</text>
+  <text x="812" y="146" text-anchor="middle" class="math">a<tspan class="math-up">+</tspan>tu<tspan class="math-up">+</tspan>tv</text>
+  <text x="566" y="225" text-anchor="end" class="math" fill="#b45309">a<tspan class="math-up" fill="#b45309">+</tspan>w<tspan dy="4" class="sub" fill="#b45309">0</tspan></text>
+  <text x="784" y="225" text-anchor="start" class="math" fill="#b45309">a<tspan class="math-up" fill="#b45309">+</tspan>w<tspan dy="4" class="sub" fill="#b45309">1</tspan></text>
+
+  <!-- Result formula pill (right) -->
+  <rect x="496" y="342" width="384" height="48" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="688" y="372" text-anchor="middle" class="txt-bold" fill="#5b21b6">Δₜ = (Df(a+w₁) − Df(a+w₀))[tv] = t²B[u, v] + o(t²)</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="464" viewBox="0 0 920 464">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .node-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">二阶可微层级与反例（开集内一点 a）</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">实线箭头：推出　　红色虚线：推不出（附反例）</text>
+
+  <!-- ==================== ROW 1: C^2 ==================== -->
+  <rect x="320" y="82" width="280" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="460" y="110" text-anchor="middle" class="node-title" fill="#1e3a8a">f 在 a 的邻域内 ∈ C²</text>
+
+  <!-- Arrows Row 1 -> Row 2 -->
+  <line x1="390" y1="126" x2="236" y2="173" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <line x1="530" y1="126" x2="684" y2="173" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+  <!-- ==================== ROW 2: FR & SW ==================== -->
+  <rect x="44" y="178" width="272" height="46" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="180" y="207" text-anchor="middle" class="node-title" fill="#5b21b6">D²f(a) 存在</text>
+
+  <rect x="594" y="178" width="290" height="46" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="739" y="207" text-anchor="middle" class="node-title" fill="#065f46">单侧 Schwarz（∂ⱼ∂ᵢf 在 a 连续）</text>
+
+  <!-- Mutual non-implication between FR and SW -->
+  <line x1="320" y1="191" x2="586" y2="191" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <text x="455" y="182" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ g(x+y)（不连续）</text>
+
+  <line x1="590" y1="213" x2="324" y2="213" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <text x="455" y="242" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ |x|<tspan dy="-4">3/2</tspan><tspan dy="4">（缺 ∂ₓₓ）</tspan></text>
+
+  <!-- ==================== ROW 3: SYM & SYMIJ ==================== -->
+  <rect x="44" y="292" width="272" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="180" y="321" text-anchor="middle" class="node-title" fill="#0f172a">全部二阶偏导存在且 H<tspan dy="4" style="font-size:15px">f</tspan><tspan dy="-4"> 对称</tspan></text>
+
+  <rect x="604" y="292" width="272" height="46" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="740" y="321" text-anchor="middle" class="node-title" fill="#0f172a">指定一对 ∂ᵢⱼf(a) = ∂ⱼᵢf(a)</text>
+
+  <!-- Between Row 2L and Row 3L -->
+  <line x1="252" y1="224" x2="252" y2="285" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="264" y="253" class="txt-bold" fill="#334155">命题 2.4 +</text>
+  <text x="264" y="273" class="txt-bold" fill="#334155">Th 11.3.14</text>
+
+  <line x1="112" y1="292" x2="112" y2="231" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="30" y="246" width="164" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="112" y="264" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ x²y²/(x²+y²)</text>
+
+  <!-- Between Row 2R and Row 3R -->
+  <line x1="740" y1="224" x2="740" y2="285" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="752" y="261" class="txt-bold" fill="#334155">Th 11.3.10</text>
+
+  <!-- Row 3L -> Row 3R -->
+  <line x1="316" y1="315" x2="596" y2="315" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="460" y="305" text-anchor="middle" class="txt">取指定 (i, j)</text>
+
+  <!-- ==================== ROW 4: COMMON TRAPS ==================== -->
+  <rect x="44" y="396" width="272" height="46" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="180" y="425" text-anchor="middle" class="node-title" fill="#92400e">沿每条直线 φ''(0) 都存在</text>
+
+  <rect x="604" y="396" width="272" height="46" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="740" y="425" text-anchor="middle" class="node-title" fill="#92400e">所有二阶偏导在 a 处存在</text>
+
+  <!-- Trap arrows up -->
+  <line x1="180" y1="396" x2="180" y2="345" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="84" y="355" width="192" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="180" y="373" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ Peano（−1 ≠ +1）</text>
+
+  <line x1="740" y1="396" x2="740" y2="345" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="644" y="355" width="192" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="740" y="373" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ Peano（−1 ≠ +1）</text>
+</svg>
