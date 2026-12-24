@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="456" viewBox="0 0 920 456">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">一般弯曲区域的两种穿行方向与交换积分次序</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">穿行箭头进入与离开区域的边界方程，直接决定内层积分的下限与上限</text>
+
+  <!-- ==================== LEFT PANEL: Moon region ==================== -->
+  <rect x="24" y="80" width="424" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="236" y="109" text-anchor="middle" class="panel-title" fill="#1d4ed8">弯月形 E = {0 ≤ x ≤ 1, x² ≤ y ≤ x}</text>
+
+  <!-- Unit square [0,1]^2: origin=(104, 340), size=190 -> x:104..294, y:340..150 -->
+  <rect x="104" y="150" width="190" height="190" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Axes -->
+  <line x1="90" y1="340" x2="326" y2="340" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="104" y1="354" x2="104" y2="128" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="334" y="345" class="math">x</text>
+  <text x="116" y="136" class="math">y</text>
+
+  <!-- Axis ticks -->
+  <text x="94" y="357" text-anchor="end" class="txt">0</text>
+  <text x="294" y="360" text-anchor="middle" class="txt">1</text>
+  <text x="92" y="156" text-anchor="end" class="txt">1</text>
+
+  <!-- Moon region: y=x from (104,340) to (294,150); y=x^2 exact quadratic Bezier (104,340), (199,340), (294,150) -->
+  <path d="M 104 340 L 294 150 Q 199 340 104 340 Z" fill="#dbeafe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Intersections (0,0) and (1,1) -->
+  <circle cx="104" cy="340" r="4.5" fill="#0f172a"/>
+  <circle cx="294" cy="150" r="4.5" fill="#0f172a"/>
+  <text x="304" y="148" class="txt-bold" fill="#0f172a">(1, 1)</text>
+
+  <!-- Curve labels (well clear of all dashed lines) -->
+  <text x="178" y="232" text-anchor="end" class="txt-bold" fill="#1e40af">y = x</text>
+  <text x="260" y="310" text-anchor="middle" class="txt-bold" fill="#1e40af">y = x²</text>
+
+  <!-- Vertical piercing arrow (fixed x = 0.60 -> X=218; y from 0.36 to 0.60 -> Y from 271.6 to 226) -->
+  <line x1="218" y1="340" x2="218" y2="273" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="218" y1="271" x2="218" y2="230" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <circle cx="218" cy="271.6" r="3.5" fill="#1d4ed8"/>
+  <text x="218" y="360" text-anchor="middle" class="math" fill="#1d4ed8">x</text>
+
+  <!-- Right-side callout for vertical piercing -->
+  <text x="308" y="218" class="txt-bold" fill="#1d4ed8">竖穿（先积 y）</text>
+  <text x="308" y="238" class="txt" fill="#1e40af">y：x² → x</text>
+  <line x1="303" y1="248" x2="225" y2="248" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Horizontal piercing arrow (fixed y = 0.22 -> Y=298.2; x from 0.22 to 0.469 -> X from 145.8 to 193.1) -->
+  <line x1="104" y1="298" x2="144" y2="298" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="146" y1="298" x2="189" y2="298" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-red)"/>
+  <circle cx="145.8" cy="298" r="3.5" fill="#dc2626"/>
+  <text x="92" y="303" text-anchor="end" class="math" fill="#dc2626">y</text>
+
+  <!-- Right-side callout for horizontal piercing -->
+  <text x="308" y="290" class="txt-bold" fill="#dc2626">横穿（先积 x）</text>
+  <text x="308" y="310" class="txt" fill="#991b1b">x：y → √y</text>
+
+  <!-- Bottom summary pill (left) -->
+  <rect x="40" y="374" width="392" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="236" y="401" text-anchor="middle" class="txt-bold" fill="#1e40af">
+    <tspan fill="#1d4ed8">竖穿 y: x² → x</tspan>
+    <tspan fill="#64748b">　｜　</tspan>
+    <tspan fill="#dc2626">横穿 x: y → √y</tspan>
+  </text>
+
+  <!-- ==================== RIGHT PANEL: Triangle swap ==================== -->
+  <rect x="472" y="80" width="424" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="684" y="109" text-anchor="middle" class="panel-title" fill="#065f46">三角形 E = {0 ≤ y ≤ x ≤ 1} 换序</text>
+
+  <!-- Unit square [0,1]^2: origin=(548, 340), size=190 -> x:548..738, y:340..150 -->
+  <rect x="548" y="150" width="190" height="190" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Triangle region E: (548,340), (738,340), (738,150) -->
+  <polygon points="548,340 738,340 738,150" fill="#d1fae5" fill-opacity="0.72" stroke="#059669" stroke-width="2.2"/>
+
+  <!-- Axes -->
+  <line x1="534" y1="340" x2="770" y2="340" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="548" y1="354" x2="548" y2="128" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="778" y="345" class="math">x</text>
+  <text x="560" y="136" class="math">y</text>
+
+  <!-- Axis ticks -->
+  <text x="538" y="357" text-anchor="end" class="txt">0</text>
+  <text x="738" y="360" text-anchor="middle" class="txt">1</text>
+  <text x="536" y="156" text-anchor="end" class="txt">1</text>
+
+  <!-- Diagonal label (above dashed line y=222, clear open space) -->
+  <text x="640" y="200" text-anchor="end" class="txt-bold" fill="#065f46">y = x</text>
+  <circle cx="738" cy="150" r="4.5" fill="#0f172a"/>
+  <text x="748" y="148" class="txt-bold" fill="#0f172a">(1, 1)</text>
+
+  <!-- Original order: horizontal dashed arrow at y=0.62 (Y=222), x from 0.62 (X=666) to 1 (X=738) -->
+  <line x1="548" y1="222" x2="664" y2="222" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="666" y1="222" x2="733" y2="222" stroke="#64748b" stroke-width="2.6" stroke-dasharray="6,3" marker-end="url(#arr-slate)"/>
+  <circle cx="666" cy="222" r="3.5" fill="#64748b"/>
+  <text x="536" y="227" text-anchor="end" class="math" fill="#64748b">y</text>
+
+  <!-- Callout label for original order (right of square) -->
+  <text x="752" y="216" class="txt-bold" fill="#475569">原序（先积 x）</text>
+  <text x="752" y="236" class="txt" fill="#64748b">x：y → 1</text>
+
+  <!-- Swapped order: vertical solid emerald arrow at x=0.48 (X=639), y from 0 (Y=340) to 0.48 (Y=249) -->
+  <line x1="639" y1="340" x2="639" y2="254" stroke="#059669" stroke-width="3.0" marker-end="url(#arr-green)"/>
+  <circle cx="639" cy="340" r="3.5" fill="#059669"/>
+  <text x="639" y="360" text-anchor="middle" class="math" fill="#059669">x</text>
+
+  <!-- Callout label for swapped order (right of square) -->
+  <text x="752" y="286" class="txt-bold" fill="#065f46">换序（先积 y）</text>
+  <text x="752" y="306" class="txt" fill="#059669">y：0 → x</text>
+  <line x1="748" y1="292" x2="646" y2="292" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Bottom summary pill (right) -->
+  <rect x="488" y="374" width="392" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="684" y="401" text-anchor="middle" class="txt-bold" fill="#065f46">换序竖穿后内层积出因子 x，凑成 x² 的导数</text>
+</svg>
