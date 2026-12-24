@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15.5px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="470" y="38" text-anchor="middle" class="title">极坐标变换 Φ(ρ, θ) = (ρ cos θ, ρ sin θ)：局部可逆与整体不单</text>
+  <text x="470" y="64" text-anchor="middle" class="subtitle">每块小矩形一一映成弯曲扇环（面积放大约 ρ₀ 倍）；沿 θ 平移 2π 或绕原点一圈回到同一点</text>
+
+  <!-- ==================== LEFT PANEL: (rho, theta) ==================== -->
+  <rect x="24" y="84" width="394" height="362" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="221" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">源平面 (ρ, θ)（ρ &gt; 0）</text>
+
+  <!-- Light grid in rho > 0 -->
+  <g stroke="#e2e8f0" stroke-width="1.2">
+    <line x1="150" y1="142" x2="150" y2="372"/>
+    <line x1="194" y1="142" x2="194" y2="372"/>
+    <line x1="238" y1="142" x2="238" y2="372"/>
+    <line x1="282" y1="142" x2="282" y2="372"/>
+    <line x1="326" y1="142" x2="326" y2="372"/>
+    <line x1="370" y1="142" x2="370" y2="372"/>
+    <line x1="112" y1="168" x2="386" y2="168"/>
+    <line x1="112" y1="214" x2="386" y2="214"/>
+    <line x1="112" y1="252" x2="386" y2="252"/>
+    <line x1="112" y1="292" x2="386" y2="292"/>
+    <line x1="112" y1="338" x2="386" y2="338"/>
+  </g>
+
+  <!-- Axes: theta-axis dashed at x=112 (rho=0 excluded), rho-axis at y=372 -->
+  <line x1="112" y1="406" x2="112" y2="132" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dark)"/>
+  <text x="124" y="142" class="math">θ</text>
+  <line x1="112" y1="372" x2="396" y2="372" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="404" y="377" class="math">ρ</text>
+  <text x="70" y="404" text-anchor="middle" class="txt" fill="#64748b">ρ = 0 不含</text>
+
+  <!-- Lower solid rectangle ABCD: rho in [194, 268], theta in [292, 338] -->
+  <rect x="194" y="292" width="74" height="46" fill="#bfdbfe" fill-opacity="0.82" stroke="#2563eb" stroke-width="2.6"/>
+  <text x="186" y="352" text-anchor="end" class="math" fill="#1e40af">A</text>
+  <text x="275" y="354" class="math" fill="#1e40af">B</text>
+  <text x="266" y="286" text-anchor="end" class="math" fill="#1e40af">C</text>
+  <text x="188" y="286" text-anchor="end" class="math" fill="#1e40af">D</text>
+
+  <!-- Projection ticks to axes -->
+  <line x1="194" y1="338" x2="194" y2="372" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="268" y1="338" x2="268" y2="372" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="194" y="396" text-anchor="middle" class="math">ρ<tspan dy="4" class="sub">0</tspan></text>
+  <text x="282" y="396" text-anchor="middle" class="math">ρ<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">+Δ</tspan>ρ</text>
+
+  <line x1="112" y1="338" x2="194" y2="338" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <line x1="112" y1="292" x2="194" y2="292" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="104" y="343" text-anchor="end" class="math">θ<tspan dy="4" class="sub">0</tspan></text>
+  <text x="104" y="297" text-anchor="end" class="math">θ<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">+Δ</tspan>θ</text>
+
+  <!-- Upper shifted rectangle (+2pi): rho in [194, 268], theta in [168, 214] -->
+  <rect x="194" y="168" width="74" height="46" fill="#ffedd5" fill-opacity="0.82" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <line x1="112" y1="214" x2="194" y2="214" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="104" y="219" text-anchor="end" class="math" fill="#c2410c">θ<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">+2π</tspan></text>
+
+  <!-- Vertical curved arrow shifted cleanly right of C -->
+  <path d="M 278 314 Q 312 252 278 190" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <text x="308" y="246" class="txt-bold" fill="#c2410c">平移 +2π</text>
+  <text x="308" y="269" class="txt" fill="#c2410c">映到同一扇环</text>
+
+  <!-- ==================== MIDDLE BRIDGE ARROWS ==================== -->
+  <line x1="428" y1="234" x2="510" y2="234" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <text x="470" y="220" text-anchor="middle" class="math" fill="#1d4ed8">Φ</text>
+
+  <line x1="510" y1="292" x2="428" y2="292" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-green)"/>
+  <text x="470" y="318" text-anchor="middle" class="txt-bold" fill="#059669">局部 Φ⁻¹</text>
+
+  <!-- ==================== RIGHT PANEL: (x, y) ==================== -->
+  <rect x="522" y="84" width="394" height="362" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="719" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">像平面 (x, y)（弯曲极坐标网格）</text>
+
+  <!-- Polar grid centered at O = (698, 282) -->
+  <g stroke="#e2e8f0" stroke-width="1.2" fill="none">
+    <circle cx="698" cy="282" r="40"/>
+    <circle cx="698" cy="282" r="74"/>
+    <circle cx="698" cy="282" r="110"/>
+    <circle cx="698" cy="282" r="136"/>
+    <line x1="698" y1="282" x2="824" y2="231"/>
+    <line x1="698" y1="282" x2="774" y2="169"/>
+    <line x1="698" y1="282" x2="602" y2="186"/>
+    <line x1="698" y1="282" x2="602" y2="378"/>
+    <line x1="698" y1="282" x2="794" y2="378"/>
+  </g>
+
+  <!-- Axes through O = (698, 282) -->
+  <line x1="546" y1="282" x2="884" y2="282" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+  <text x="894" y="287" class="math">x</text>
+  <line x1="698" y1="392" x2="698" y2="132" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+  <text x="684" y="142" text-anchor="end" class="math">y</text>
+
+  <!-- Origin hollow circle (0,0) excluded -->
+  <circle cx="698" cy="282" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+
+  <!-- Rays for theta0 = 22 deg and theta0+dtheta = 56 deg -->
+  <line x1="698" y1="282" x2="824" y2="231" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="698" y1="282" x2="774" y2="169" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Angle arc Delta theta at r = 34 -->
+  <!-- 22 deg: (729.5, 269.3), 56 deg: (717.0, 253.8) -->
+  <path d="M 729.5 269.3 A 34 34 0 0 0 717.0 253.8" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="738" y="253" class="math-up" fill="#1e40af">Δ<tspan class="math">θ</tspan></text>
+
+  <!-- Highlighted curved sector patch A'B'C'D': r in [74, 110], theta in [22 deg, 56 deg] -->
+  <!-- A'=(766.6,254.3), B'=(800.0,240.8), C'=(759.5,190.8), D'=(739.4,220.7) -->
+  <path d="M 766.6 254.3 L 800.0 240.8 A 110 110 0 0 0 759.5 190.8 L 739.4 220.7 A 74 74 0 0 1 766.6 254.3 Z"
+        fill="#bfdbfe" fill-opacity="0.86" stroke="#2563eb" stroke-width="2.6"/>
+
+  <!-- Corner labels A' B' C' D' (cleanly off rays) -->
+  <text x="760" y="274" text-anchor="middle" class="math" fill="#1e40af">A′</text>
+  <text x="816" y="254" class="math" fill="#1e40af">B′</text>
+  <text x="752" y="182" text-anchor="end" class="math" fill="#1e40af">C′</text>
+  <text x="724" y="218" text-anchor="end" class="math" fill="#1e40af">D′</text>
+
+  <!-- Radii ticks rho0 and rho0+Delta rho on x-axis -->
+  <circle cx="772" cy="282" r="2.8" fill="#2563eb"/>
+  <circle cx="808" cy="282" r="2.8" fill="#2563eb"/>
+  <text x="768" y="304" text-anchor="middle" class="math" fill="#1e40af">ρ<tspan dy="4" class="sub">0</tspan></text>
+  <text x="832" y="304" text-anchor="middle" class="math" fill="#1e40af">ρ<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">+Δ</tspan>ρ</text>
+
+  <!-- Area scaling annotation cleanly in upper-right -->
+  <text x="838" y="156" text-anchor="middle" class="txt-bold" fill="#1d4ed8">面积 ≈ ρ₀ΔρΔθ</text>
+  <line x1="804" y1="164" x2="774" y2="212" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- Full-turn orange arrow circling origin at r = 92 from 62 deg CCW to 14 deg -->
+  <path d="M 741.2 200.8 A 92 92 0 1 0 787.3 259.7" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr-orange)"/>
+
+  <!-- Label for full-turn loop cleanly below y-axis -->
+  <rect x="602" y="400" width="194" height="30" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+  <text x="699" y="420" text-anchor="middle" class="txt-bold" fill="#c2410c">转 2π 重合，整体不单</text>
+</svg>
