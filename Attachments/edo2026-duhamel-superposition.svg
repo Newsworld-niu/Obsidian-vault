@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .sym { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .int-sym { font-family: "DejaVu Serif", "Times New Roman", serif; font-size: 26px; fill: #991b1b; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="30" y="38" class="title">Duhamel 公式（Th 2.9）：齐次搬运与外力脉冲叠加</text>
+  <text x="30" y="64" class="subtitle">时刻 t 的状态 = 初值 x₀ 沿 R(t, t₀) 搬到 t + 每个时刻 s 的外力推力 b(s)ds 沿 R(t, s) 搬到 t 后累加</text>
+
+  <!-- Main panel -->
+  <rect x="24" y="82" width="872" height="396" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Vertical time guides -->
+  <line x1="278" y1="282" x2="278" y2="424" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <line x1="454" y1="206" x2="454" y2="424" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <line x1="636" y1="150" x2="636" y2="424" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+  <!-- Axes -->
+  <line x1="74" y1="424" x2="862" y2="424" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="874" y="430" class="math">t</text>
+  <line x1="104" y1="440" x2="104" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="104" y="102" text-anchor="middle" class="math">x</text>
+
+  <!-- Homogeneous trajectory from (t0, x0) to (t, R(t,t0)x0) -->
+  <path d="M 104,352 C 240,342 430,350 628,334" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+  <rect x="148" y="362" width="90" height="26" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="193" y="380" text-anchor="middle" class="sym" fill="#1d4ed8">R(t, t₀)</text>
+
+  <!-- Impulse 1 at s1 = 278: rises from homogeneous curve y=344 to y=282 -->
+  <line x1="278" y1="344" x2="278" y2="288" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr-amber)"/>
+  <rect x="166" y="286" width="98" height="28" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="215" y="305" text-anchor="middle" class="sym" fill="#b45309">b(s₁)ds</text>
+
+  <!-- Transport of impulse 1 along R(t, s1) from (278, 282) to (636, 260) -->
+  <path d="M 278,282 C 390,272 508,274 628,260" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arr-amber)"/>
+  <rect x="322" y="236" width="84" height="26" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="364" y="254" text-anchor="middle" class="sym" fill="#b45309">R(t, s₁)</text>
+
+  <!-- Impulse 2 at s2 = 454: rises from shifted curve y=271 to y=206 -->
+  <line x1="454" y1="271" x2="454" y2="212" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arr-red)"/>
+  <rect x="342" y="182" width="98" height="28" rx="5" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="391" y="201" text-anchor="middle" class="sym" fill="#b91c1c">b(s₂)ds</text>
+
+  <!-- Transport of impulse 2 along R(t, s2) from (454, 206) to (636, 178) -->
+  <path d="M 454,206 C 516,196 574,192 628,178" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arr-red)"/>
+  <rect x="466" y="156" width="84" height="26" rx="5" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="508" y="174" text-anchor="middle" class="sym" fill="#b91c1c">R(t, s₂)</text>
+
+  <!-- Stacked contribution vectors at time t = 636 -->
+  <line x1="654" y1="424" x2="654" y2="338" stroke="#2563eb" stroke-width="3.6" marker-end="url(#arr-blue)"/>
+  <line x1="654" y1="334" x2="654" y2="264" stroke="#d97706" stroke-width="3.6" marker-end="url(#arr-amber)"/>
+  <line x1="654" y1="260" x2="654" y2="182" stroke="#dc2626" stroke-width="3.6" marker-end="url(#arr-red)"/>
+
+  <!-- Right-side labels for stacked vectors -->
+  <text x="670" y="386" class="sym" fill="#1d4ed8">R(t, t₀)x₀（初值搬运）</text>
+  <text x="670" y="302" class="sym" fill="#b45309">R(t, s₁)b(s₁)ds</text>
+  <text x="670" y="226" class="sym" fill="#b91c1c">R(t, s₂)b(s₂)ds</text>
+
+  <!-- Total Duhamel sum callout at top right -->
+  <rect x="540" y="94" width="340" height="56" rx="8" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="556" y="128" class="sym" fill="#991b1b">u(t) = R(t, t₀)x₀ +</text>
+  <text x="714" y="132" class="int-sym">∫</text>
+  <text x="729" y="113" class="sym" fill="#991b1b">t</text>
+  <text x="727" y="143" class="sym" fill="#991b1b">t₀</text>
+  <text x="747" y="128" class="sym" fill="#991b1b">R(t, s)b(s) ds</text>
+  <line x1="636" y1="150" x2="636" y2="170" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Key points -->
+  <circle cx="104" cy="352" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="90" y="357" text-anchor="end" class="sym" fill="#0f172a">x₀</text>
+  <circle cx="278" cy="344" r="4.5" fill="#2563eb"/>
+  <circle cx="454" cy="271" r="4.5" fill="#d97706"/>
+  <circle cx="636" cy="334" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="636" cy="260" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="636" cy="178" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+
+  <!-- Time axis labels -->
+  <text x="104" y="452" text-anchor="middle" class="txt-bold" fill="#0f172a">t₀</text>
+  <text x="278" y="452" text-anchor="middle" class="txt-bold" fill="#b45309">s₁</text>
+  <text x="454" y="452" text-anchor="middle" class="txt-bold" fill="#b91c1c">s₂</text>
+  <text x="636" y="452" text-anchor="middle" class="txt-bold" fill="#0f172a">t</text>
+  <text x="760" y="452" text-anchor="middle" class="txt" fill="#475569">叠加全部 s ∈ [t₀, t]</text>
+</svg>
