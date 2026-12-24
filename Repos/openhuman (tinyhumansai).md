@@ -42,7 +42,7 @@ updated: 2026-12-25
 
 OpenHuman 是用 Rust 写的智能体运行底座，既提供 macOS、Windows 和 Linux 桌面应用，也提供可嵌入的 Rust 库，作者自测主打低内存和上下文压缩（标称 10 美元服务器可跑数百个轻量代理）。日常已经用 Claude Code 和 Codex 写作业与代码时，没必要再换一套通用助手壳。
 
-项目 README 明确标注尚处早期测试阶段（early beta），接口和体验都还粗糙。虽然支持接 Ollama、LM Studio、MLX 本地模型并开启 Privacy Mode 全本地运行，但默认并非如此：统计与崩溃上报（Sentry、OpenPanel、GA4）在配置里**默认开启**，且 `share_usage_data` 也默认开启——登录后会把每次运行的对话提问、模型回答及截断后的工具调用参数与结果发往 OpenHuman 官方后端，使用前务必先在隐私设置里关掉，并在配置中将 `share_usage_data` 设为 `false`。此外仓库采用 GPL-3.0 协议，闭源二次开发须留意传染性。
+项目 README 明确标注尚处早期测试阶段（early beta），接口和体验都还粗糙。虽然可以接 Ollama、LM Studio、MLX 本地模型，再开 Privacy Mode 在本机运行（语音转写除外，仍会发到外部服务），但默认并非如此：统计与崩溃上报（Sentry、OpenPanel、GA4）在配置里**默认开启**，且 `share_usage_data` 也默认开启——登录后会把每次运行的对话提问、模型回答及截断后的工具调用参数与结果发往 OpenHuman 官方后端，使用前务必先在隐私设置里关掉，并在配置中将 `share_usage_data` 设为 `false`。此外仓库采用 GPL-3.0 协议，闭源二次开发须留意传染性。
 
 以后想研究 Rust 写低开销代理框架，或在服务器批量托管轻量代理时，再从 Releases 下载对应安装包，关掉上报后接入自己的模型密钥或本地 Ollama 试跑。
 
@@ -55,6 +55,6 @@ GPL-3.0 许可。最新正式发布 v0.64.15（2026-10-09），核对提交 `737
 
 ## 原推文哪里不准
 
-- 原推文称其「能完全本地部署」的私有 AI Agent；实际虽然支持接本地模型并开 Privacy Mode 跑，但默认不是全本地，且统计上报和登录后的对话内容回传（`share_usage_data`）均默认开启，须手动关闭。
+- 原推文说它「能完全本地部署」，这要自己接本地模型并打开 Privacy Mode，语音转写仍要联网；默认不是全本地，统计上报和登录后的对话内容回传（`share_usage_data`）也都默认开启，须手动关闭。
 
 ## 我的笔记

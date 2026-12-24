@@ -48,7 +48,7 @@ updated: 2026-12-25
 
 已有 CS61A 和 Python 基础后，大部分内容过于浅显，不必从头跟。另外仓内有两份残缺：`6_financial_data.ipynb` 只有 1 个空白单元格，`9_3d_plotting.ipynb` 只有 2 段画收益率曲线的代码；行情示例因原 IEX Cloud 停服已迁至 Alpha Vantage，第 8 份默认带 `demo` 密钥（查 IBM 免申请），换其他标的才须申请免费密钥填入 `.env`。
 
-想看跨式期权和 Altman Z" 的代码，可以直接在 GitHub 网页翻 `notebooks/2_straddle.ipynb` 和 `8_altman_z_double_prime.ipynb`；但笔记本均未保存运行结果（第 8 份只算评分不画图，画图在 `7_advanced_plotting.ipynb` 和 `9_3d_plotting.ipynb`），想看图须点 README 里的 Binder 徽章或在本地运行。
+想看跨式期权和 Altman Z" 的代码，可以直接在 GitHub 网页翻 `notebooks/2_straddle.ipynb` 和 `8_altman_z_double_prime.ipynb`；但这两份都没有保存运行结果（第 8 份只算评分不画图，画图在 `7_advanced_plotting.ipynb` 和 `9_3d_plotting.ipynb`），想看图须点 README 里的 Binder 徽章或在本地运行。
 
 ## 资料入口
 

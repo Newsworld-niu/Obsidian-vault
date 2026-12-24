@@ -44,7 +44,7 @@ updated: 2026-12-25
 
 `/last30days` 是给 Claude Code、Codex、Cursor、Gemini CLI 等助手用的跨平台近 30 天讨论汇总技能，按点赞、评论和预测市场热度排序后输出带出处的调研简报，报告默认存到 `~/Documents/Last30Days/`。学数学和基础算法时几乎用不上，等以后做产品调研或追踪某个开源工具的真实社区口碑时再来装。
 
-最大边界在数据源权限：零配置立即可用的有 Reddit、Hacker News、Polymarket、GitHub、专利和招聘页（arXiv、Techmeme、Yahoo Finance 由首次设置自动装免费命令行工具）。其余热门平台要各自另配一步：YouTube 装免费的 `yt-dlp` 即可，不用密钥也不用 Cookie；TikTok 和 Instagram 不配密钥靠 `yt-dlp` 也能抓少量结果，要抓全须用 ScrapeCreators 密钥（先送 1 万次，之后按量付费）；X 须配官方 API、第三方密钥或读取本机浏览器登录态（涉及账号风控，慎用）；小红书需另跑一个已登录的本地 `x-mcp` 或 `xiaohongshu-mcp` 服务并显式指定。
+最大边界在数据源权限：零配置立即可用的有 Reddit、Hacker News、Polymarket、GitHub，以及查公司时的专利和招聘页（arXiv、Techmeme、Yahoo Finance 由首次设置自动装免费命令行工具）。其余热门平台要各自另配一步：YouTube 装免费的 `yt-dlp` 即可，不用密钥也不用 Cookie；TikTok 和 Instagram 不配密钥靠 `yt-dlp` 也能抓少量结果，要抓全须用 ScrapeCreators 密钥（先送 1 万次，之后按量付费）；X 须配官方 API、第三方密钥或读取本机浏览器登录态（涉及账号风控，慎用）；小红书需另跑一个已登录的本地 `x-mcp` 或 `xiaohongshu-mcp` 服务并显式指定。
 
 需要时在 Claude Code 依次执行 `/plugin marketplace add mvanhorn/last30days-skill` 与 `/plugin install last30days`，其他助手可用 `npx skills add mvanhorn/last30days-skill -g`，先只用零配置数据源试跑。
 
