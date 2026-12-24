@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .over { text-decoration: overline; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="30" y="38" class="title">离开紧集命题（Prop 1.11）：有限时刻停下时的两种典型出路</text>
+  <text x="30" y="64" class="subtitle">只要 t₊ &lt; sup J，最大解过了某时刻 <tspan class="over">t</tspan>(K) 后一直留在紧集 K ⊂ Ω 外：全空间时冲向无穷，有界开集时贴近边界 ∂Ω</text>
+
+  <!-- ==================== LEFT PANEL: Blow-up in R ==================== -->
+  <rect x="24" y="84" width="416" height="402" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="42" y="112" class="panel-title">情形一：全空间 Ω = ℝ（x′ = x²，x₀ &gt; 0）</text>
+
+  <!-- Compact band K = [-R, R]: y in [315, 429], x starts right on vertical axis x = 82 -->
+  <rect x="82" y="315" width="314" height="114" fill="#d1fae5" fill-opacity="0.48" stroke="#10b981" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <!-- Reference line x = 0 at y = 372 -->
+  <line x1="82" y1="372" x2="396" y2="372" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="74" y="320" text-anchor="end" class="txt" fill="#065f46">R</text>
+  <text x="74" y="377" text-anchor="end" class="txt" fill="#64748b">0</text>
+  <text x="74" y="434" text-anchor="end" class="txt" fill="#065f46">−R</text>
+  <text x="92" y="408" class="txt-bold" fill="#065f46">紧集 K = [−R, R]</text>
+
+  <!-- Vertical asymptote t_+ = t_0 + 1/x_0 at x = 356 -->
+  <line x1="356" y1="142" x2="356" y2="444" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,4"/>
+
+  <!-- Projection of t_bar(K) = 274 and t_0 = 176 -->
+  <line x1="274" y1="315" x2="274" y2="444" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="176" y1="346" x2="176" y2="444" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+  <!-- Highlight interval (t_bar(K), t_+) along t-axis -->
+  <line x1="274" y1="444" x2="356" y2="444" stroke="#dc2626" stroke-width="4.2"/>
+
+  <!-- Axes -->
+  <line x1="66" y1="444" x2="412" y2="444" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="424" y="450" class="math">t</text>
+  <line x1="82" y1="458" x2="82" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="96" y="154" class="math">x</text>
+
+  <!-- Exact hyperbola x(t) = 1/(1-t) -->
+  <path d="M 100.4,353.7 L 103.3,353.5 L 106.3,353.3 L 109.2,353.0 L 112.1,352.8 L 115.1,352.6 L 118.0,352.3 L 120.9,352.1 L 123.9,351.8 L 126.8,351.6 L 129.7,351.3 L 132.6,351.0 L 135.6,350.8 L 138.5,350.5 L 141.4,350.2 L 144.4,349.9 L 147.3,349.6 L 150.2,349.3 L 153.2,348.9 L 156.1,348.6 L 159.0,348.2 L 162.0,347.9 L 164.9,347.5 L 167.8,347.1 L 170.8,346.7 L 173.7,346.3 L 176.6,345.9 L 179.6,345.5 L 182.5,345.0 L 185.4,344.6 L 188.4,344.1 L 191.3,343.6 L 194.2,343.1 L 197.1,342.5 L 200.1,342.0 L 203.0,341.4 L 205.9,340.8 L 208.9,340.2 L 211.8,339.5 L 214.7,338.9 L 217.7,338.2 L 220.6,337.4 L 223.5,336.7 L 226.5,335.9 L 229.4,335.0 L 232.3,334.2 L 235.3,333.2 L 238.2,332.3 L 241.1,331.3 L 244.1,330.2 L 247.0,329.1 L 249.9,327.9 L 252.9,326.6 L 255.8,325.3 L 258.7,323.9 L 261.6,322.4 L 264.6,320.8 L 267.5,319.1 L 270.4,317.3 L 273.4,315.4 L 276.3,313.3 L 279.2,311.0 L 282.2,308.6 L 285.1,306.0 L 288.0,303.1 L 291.0,300.0 L 293.9,296.6 L 296.8,292.9 L 299.8,288.8 L 302.7,284.2 L 305.6,279.1 L 308.6,273.4 L 311.5,266.9 L 314.4,259.5 L 317.3,250.9 L 320.3,241.0 L 323.2,229.3 L 326.1,215.2 L 329.1,198.2 L 332.0,176.9 L 334.9,149.8" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Key points & axis ticks -->
+  <circle cx="176" cy="346" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="176" y="334" text-anchor="middle" class="txt-bold" fill="#0f172a">(t₀, x₀)</text>
+  <text x="176" y="468" text-anchor="middle" class="txt-bold" fill="#0f172a">t₀</text>
+
+  <circle cx="274" cy="315" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="270" y="468" text-anchor="middle" class="txt-bold" fill="#b45309"><tspan class="over">t</tspan>(K)</text>
+  <text x="364" y="468" text-anchor="middle" class="txt-bold" fill="#dc2626">t₊ = t₀+1/x₀</text>
+
+  <!-- Direct annotations -->
+  <rect x="108" y="238" width="164" height="28" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="190" y="257" text-anchor="middle" class="txt-bold" fill="#b45309">过了 <tspan class="over">t</tspan>(K) 一直在 K 外</text>
+  <line x1="272" y1="252" x2="306" y2="262" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <rect x="220" y="156" width="90" height="28" rx="5" fill="#fff1f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="265" y="175" text-anchor="middle" class="txt-bold" fill="#dc2626">冲向 +∞</text>
+
+  <!-- ==================== RIGHT PANEL: Approach ∂Ω ==================== -->
+  <rect x="460" y="84" width="416" height="402" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="478" y="112" class="panel-title">情形二：有界开集 Ω ⊂ ℝⁿ</text>
+
+  <!-- Open set Omega strip [174, 416] with dashed gray boundary -->
+  <rect x="504" y="174" width="332" height="242" fill="#f1f5f9" fill-opacity="0.72" stroke="none"/>
+  <line x1="504" y1="174" x2="836" y2="174" stroke="#64748b" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <line x1="504" y1="416" x2="836" y2="416" stroke="#64748b" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <text x="514" y="198" class="txt-bold" fill="#475569">边界 ∂Ω</text>
+
+  <!-- Compact subset K inside Omega: [232, 366] -->
+  <rect x="504" y="232" width="332" height="134" fill="#d1fae5" fill-opacity="0.52" stroke="#10b981" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="514" y="256" class="txt-bold" fill="#065f46">紧集 K ⊂ Ω</text>
+
+  <!-- Vertical line t_+ at x = 790 -->
+  <line x1="790" y1="150" x2="790" y2="444" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,4"/>
+
+  <!-- Projection of t_bar(K) = 708 and t_0 = 576 -->
+  <line x1="708" y1="232" x2="708" y2="444" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="576" y1="302" x2="576" y2="444" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+  <!-- Highlight interval (t_bar(K), t_+) along t-axis -->
+  <line x1="708" y1="444" x2="790" y2="444" stroke="#dc2626" stroke-width="4.2"/>
+
+  <!-- Axes -->
+  <line x1="494" y1="444" x2="848" y2="444" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="860" y="450" class="math">t</text>
+  <line x1="504" y1="458" x2="504" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="518" y="154" class="math">x</text>
+
+  <!-- Solution curve exiting K at (708, 232) and approaching upper ∂Ω at (790, 177) -->
+  <path d="M 526,314 C 550,308 564,306 576,302 C 618,288 634,332 666,294 C 686,271 697,250 708,232 C 728,198 756,184 786,177" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Key points -->
+  <circle cx="576" cy="302" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="576" y="468" text-anchor="middle" class="txt-bold" fill="#0f172a">t₀</text>
+  <text x="576" y="328" text-anchor="middle" class="txt-bold" fill="#0f172a">(t₀, x₀)</text>
+
+  <circle cx="708" cy="232" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="708" y="468" text-anchor="middle" class="txt-bold" fill="#b45309"><tspan class="over">t</tspan>(K)</text>
+  <text x="794" y="468" text-anchor="middle" class="txt-bold" fill="#dc2626">t₊ &lt; sup J</text>
+
+  <!-- Direct annotations -->
+  <rect x="614" y="132" width="166" height="28" rx="5" fill="#fff1f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="697" y="151" text-anchor="middle" class="txt-bold" fill="#dc2626">贴近 ∂Ω（距离 → 0）</text>
+
+  <rect x="524" y="376" width="164" height="28" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="606" y="395" text-anchor="middle" class="txt-bold" fill="#b45309">过了 <tspan class="over">t</tspan>(K) 一直在 K 外</text>
+  <line x1="688" y1="398" x2="742" y2="440" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+</svg>

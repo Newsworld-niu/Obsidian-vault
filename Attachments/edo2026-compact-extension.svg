@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="490" viewBox="0 0 880 490">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="30" y="38" class="title">Prop 1.11 反证法的核心：一致存在时间 δ 直接跨过 t₊</text>
+  <text x="30" y="64" class="subtitle">若 u(tₙ) 留在紧集 K 内且 (tₙ, u(tₙ)) 聚向 (t₊, x₊)，进入一致邻域 V 后取 tₙ + δ &gt; t₊ 即可把解延拓过 t₊</text>
+
+  <!-- Plot panel -->
+  <rect x="24" y="84" width="832" height="382" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Domain J x Omega shading (widened cleanly to x = 824) -->
+  <rect x="86" y="108" width="738" height="304" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="8,5"/>
+  <text x="102" y="132" class="txt-bold" fill="#64748b">定义域 J × Ω</text>
+
+  <!-- Compact horizontal slab K subset Omega -->
+  <rect x="86" y="196" width="738" height="154" fill="#d1fae5" fill-opacity="0.46" stroke="#10b981" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="102" y="222" class="txt-bold" fill="#065f46">紧集 K ⊂ Ω</text>
+
+  <!-- Vertical dashed line t = t_+ at x = 556 -->
+  <line x1="556" y1="108" x2="556" y2="424" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="7,4"/>
+
+  <!-- Uniform neighborhood V around (t_+, x_+) = (556, 266) -->
+  <rect x="466" y="208" width="180" height="116" rx="8" fill="#ede9fe" fill-opacity="0.62" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="656" y="228" class="txt-bold" fill="#6d28d9">一致邻域 V（Cor 1.4）</text>
+
+  <!-- Projection lines for t_N = 514 and t_N + delta = 662 -->
+  <line x1="514" y1="274" x2="514" y2="424" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="662" y1="246" x2="662" y2="424" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,4"/>
+
+  <!-- Axes -->
+  <line x1="66" y1="424" x2="824" y2="424" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="838" y="430" class="math">t</text>
+  <line x1="86" y1="440" x2="86" y2="102" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="86" y="96" text-anchor="middle" class="math">x</text>
+
+  <!-- Blue oscillating solution u(t) starting at x = 166 so it does not touch "紧集 K ⊂ Ω" -->
+  <path d="M 166,284 C 194,274 212,158 250,162 C 282,166 296,296 330,296 C 358,296 376,158 404,164 C 428,170 434,290 456,288 C 474,286 482,226 496,232 C 506,236 508,274 514,274 C 526,274 542,268 554,266" fill="none" stroke="#2563eb" stroke-width="3.0"/>
+
+  <!-- Green local extension v(t) from t_N = 514 to t_N + delta = 662, crossing t_+ = 556 -->
+  <path d="M 514,274 C 538,271 548,268 556,266 C 590,258 626,252 662,246" fill="none" stroke="#059669" stroke-width="3.6" marker-end="url(#arr-green)"/>
+
+  <!-- Sequence points (t_n, u(t_n)) in K -->
+  <circle cx="330" cy="296" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="456" cy="288" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="514" cy="274" r="6.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+
+  <!-- Limit point (t_+, x_+) on red line -->
+  <circle cx="556" cy="266" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+
+  <!-- Width delta double arrow from t_N = 514 to t_N + delta = 662 -->
+  <line x1="518" y1="382" x2="658" y2="382" stroke="#7c3aed" stroke-width="2.4" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+  <rect x="558" y="352" width="60" height="24" rx="4" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="588" y="370" text-anchor="middle" class="txt-bold" fill="#6d28d9">步长 δ</text>
+
+  <!-- Direct labels -->
+  <text x="250" y="150" text-anchor="middle" class="txt-bold" fill="#1d4ed8">原最大解 u(t)</text>
+
+  <rect x="294" y="310" width="130" height="26" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="359" y="328" text-anchor="middle" class="txt-bold" fill="#b45309">点列：u(tₙ) ∈ K</text>
+
+  <rect x="572" y="154" width="144" height="28" rx="5" fill="#fff1f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="644" y="173" text-anchor="middle" class="txt-bold" fill="#dc2626">极限点 (t₊, x₊)</text>
+  <line x1="598" y1="182" x2="560" y2="258" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <rect x="668" y="264" width="148" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="742" y="283" text-anchor="middle" class="txt-bold" fill="#047857">局部解 v 跨过 t₊</text>
+
+  <!-- Axis ticks -->
+  <text x="510" y="450" text-anchor="middle" class="txt-bold" fill="#b45309">t<tspan dy="3" font-size="15">N</tspan></text>
+  <text x="558" y="450" text-anchor="middle" class="txt-bold" fill="#dc2626">t₊</text>
+  <text x="666" y="450" text-anchor="middle" class="txt-bold" fill="#047857">t<tspan dy="3" font-size="15">N</tspan><tspan dy="-3"> + δ</tspan></text>
+</svg>
