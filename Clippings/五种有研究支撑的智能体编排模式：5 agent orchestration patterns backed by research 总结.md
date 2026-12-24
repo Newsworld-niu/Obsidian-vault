@@ -63,20 +63,20 @@ updated: 2026-12-25
 - **研究依据（已核实）**：
   - *CooperBench*（2026，[arXiv:2601.13295](https://arxiv.org/abs/2601.13295)）：在 600+（原文写 652）项协作编码任务上，两个代理协同改同一仓库时平均成功率比单代理独自做两项**低约 30%**（通信混乱、偏离承诺、误判对方计划）。
   - Google Research / DeepMind & MIT（*Nature Machine Intelligence* 2026，[DOI:10.1038/s42256-026-01268-y](https://doi.org/10.1038/s42256-026-01268-y)）：可并行拆分的金融分析任务（Finance-Agent）上，集中式多代理准确率从单代理 34.9% 升至 63.1%（**相对提升约 80.8%**）；而在强串行依赖的规划基准上，多代理反降 39%–70%。
-  - *When Sub-Agents Work in Parallel*（2026，[arXiv:2610.10263](https://arxiv.org/abs/2610.10263)）：在 354 项任务 2,124 次受控运行中分析动态并发的成败条件——在单个 issue 基准（SWE-bench Verified）上开并行后，Claude Code 通过率降了 **24 个百分点**、Codex 基本持平；在长任务基准 LoopsBench 上 Claude Code 提升 **14.3 个百分点**；并发的 token 消耗是顺序执行的 **1.41–3.31 倍**。
+  - *When Sub-Agents Work in Parallel*（2026，[arXiv:2610.10263](https://arxiv.org/abs/2610.10263)）：在 354 项任务 2,124 次受控运行中分析动态并发的成败条件——在单个 issue 基准（SWE-bench Verified）上开并行后，Claude Code 通过率降了 **24 个百分点**、Codex 基本持平；在长任务基准 LoopsBench 上 Claude Code 提升 **14.3 个百分点**；并发的 token 消耗是顺序执行的 **1.41–3.31 倍**。这里的并发由代理自己决定，不是人预先分道；LoopsBench 只测了 28 题。
 
 ### 3. 多路择优（Best of N）
 
 - **做法**：在独立 Git worktree 中并行跑多个候选实现，用**自动化测试集或客观评测脚本**挑出最高分方案。
 - **什么时候用**：困难的算法、性能优化或疑难 bug，且**手头有可靠的自动化验证/评分器**。
-- **什么时候别用**：**没有可靠评分办法**的任务——靠多数投票或打分模型盲选，选出来的不一定是最好的（且约 100 次采样后增益基本见顶）。
+- **什么时候别用**：**没有可靠评分办法**的任务——靠多数投票或打分模型盲选，选出来的不一定是最好的（数学题实验里，约 100 次采样后增益基本见顶）。
 - **原文提示词**：
   ```text
   Run five subagents in parallel on Gemini 4 Hydrogen, each trying to optimize this in its own worktree. Score each attempt on the evals, pick the best one, and tell me the result.
   ```
 - **研究依据（已核实）**：
   - *AlphaCode*（DeepMind 2022，[arXiv:2203.07814](https://arxiv.org/abs/2203.07814)）：大量生成候选解再用运行测试过滤，达到编程竞赛竞争力。
-  - *Large Language Monkeys*（Brown et al. 2024，[arXiv:2407.21787](https://arxiv.org/abs/2407.21787)）：在 SWE-bench Lite 真实 GitHub 问题上，有自动测试时 `DeepSeek-Coder-V2-Instruct` 解决率从单次 15.9% 升至 250 次采样的 56%；无自动验证器时，多数投票与奖励模型在约 100 次采样后基本不再提高（论文摘要写的是「数百次」）。
+  - *Large Language Monkeys*（Brown et al. 2024，[arXiv:2407.21787](https://arxiv.org/abs/2407.21787)）：在 SWE-bench Lite 真实 GitHub 问题上，有自动测试时 `DeepSeek-Coder-V2-Instruct` 解决率从单次 15.9% 升至 250 次采样的 56%；另一组实验做的是 MATH 数学题：没有自动验证器、靠多数投票或奖励模型选答案时，约 100 次采样后基本不再提高（论文摘要写的是「数百次」）。
 
 ### 4. 模型委员会（Council of models）
 
@@ -102,7 +102,7 @@ updated: 2026-12-25
   Start four read-only reviewers in parallel for UX, code simplicity, edge cases, and security. Fix what they report, then repeat with fresh reviewers until all four approve.
   ```
 - **研究依据（已核实）**：
-  - Porter, Votta & Basili（1995，*IEEE TSE*，[DOI:10.1109/32.391380](https://doi.org/10.1109/32.391380)）：人类需求审查对照实验，每人专注不同缺陷场景的团队比全员用同一张通用检查表多发现约 35% 的缺陷（该具体数字与原文一致，未读论文全文独立核实）。
+  - Porter, Votta & Basili（1995，*IEEE TSE*，[DOI:10.1109/32.391380](https://doi.org/10.1109/32.391380)）：人类需求审查对照实验，每人专注不同缺陷场景的团队比全员用同一张通用检查表检出的缺陷更多（原文说多约 35%）。
   - *ChatEval*（Chan et al. 2023，[arXiv:2308.07201](https://arxiv.org/abs/2308.07201)）：在 2 个代理评价聊天回答的实验里，角色不同的多代理辩论比单裁判更接近人类评价（准确率 60.0% vs 53.8%），而角色全相同时和单裁判差不多（53.8%），没有带来有效提升。
 
 ## 原文细节补充
