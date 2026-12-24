@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .norm { font-family: "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">偏导连续推可微（Th 11.3.7）：沿坐标轴折线分段</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">在 ∞-正方形 Q ⊂ U(x) 内每步只改一个坐标，用一元中值定理后借连续性把误差压成 o(<tspan class="norm">‖</tspan>h<tspan class="norm">‖</tspan>)</text>
+
+  <!-- ==================== LEFT PANEL: Q SUBSET U(x) ==================== -->
+  <rect x="24" y="80" width="424" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="236" y="108" text-anchor="middle" class="panel-title" fill="#065f46">为什么取 ∞-正方形 Q ⊂ U(x)</text>
+
+  <!-- Open neighborhood U(x) cleanly above bottom caption -->
+  <path d="M 56 248 C 52 146, 148 124, 236 124 C 332 124, 418 148, 414 248 C 410 342, 338 368, 236 368 C 134 368, 60 342, 56 248 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="86" y="206" class="txt-bold" fill="#475569">U(x)</text>
+
+  <!-- Infinity square Q centered at (236, 246), side 204 (half=102): x=134..338, y=144..348 -->
+  <rect x="134" y="144" width="204" height="204" fill="#ecfdf5" fill-opacity="0.82" stroke="#10b981" stroke-width="2"/>
+  <text x="144" y="168" class="txt-bold" fill="#065f46">Q = {<tspan class="norm">‖</tspan>z−x<tspan class="norm">‖</tspan>∞ &lt; r}</text>
+
+  <!-- Dashed diagonal h -->
+  <line x1="236" y1="246" x2="296" y2="194" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+
+  <!-- Coordinate path inside Q -->
+  <line x1="236" y1="246" x2="294" y2="246" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <line x1="302" y1="246" x2="302" y2="196" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+
+  <!-- Points -->
+  <circle cx="236" cy="246" r="5.5" fill="#0f172a"/>
+  <circle cx="302" cy="246" r="5" fill="#1d4ed8"/>
+  <circle cx="302" cy="188" r="5.5" fill="#047857"/>
+  <circle cx="268" cy="246" r="4.8" fill="#d97706"/>
+  <circle cx="302" cy="218" r="4.8" fill="#d97706"/>
+
+  <!-- Labels cleanly inside Q -->
+  <text x="224" y="266" text-anchor="end" class="math">x</text>
+  <text x="304" y="274" text-anchor="middle" class="math" fill="#1d4ed8">x<tspan dy="-5" style="font-size:15px;font-style:normal">(1)</tspan></text>
+  <text x="302" y="176" text-anchor="middle" class="math" fill="#047857">x<tspan class="math-up" fill="#047857">+</tspan>h</text>
+  <text x="268" y="272" text-anchor="middle" class="math" fill="#b45309">η<tspan dy="4" style="font-size:15px;font-style:normal">1</tspan></text>
+  <text x="320" y="224" class="math" fill="#b45309">η<tspan dy="4" style="font-size:15px;font-style:normal">2</tspan></text>
+
+  <!-- Caption cleanly below U(x) -->
+  <text x="236" y="396" text-anchor="middle" class="txt-bold" fill="#065f46">拐点与整条折线自动留在 Q 内</text>
+
+  <!-- ==================== RIGHT PANEL: ZOOMED TWO-LEG MVT & CONTINUITY ==================== -->
+  <rect x="472" y="80" width="424" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="684" y="108" text-anchor="middle" class="panel-title" fill="#1d4ed8">分段中值定理与连续性收束</text>
+
+  <!-- Enlarged triangle: x=(534, 302), x^(1)=(754, 302), x+h=(754, 162) -->
+  <line x1="534" y1="302" x2="748" y2="166" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-gray)"/>
+  <text x="616" y="212" text-anchor="end" class="math" fill="#64748b">h</text>
+
+  <!-- Leg 1: blue horizontal -->
+  <line x1="534" y1="302" x2="746" y2="302" stroke="#2563eb" stroke-width="3.6" marker-end="url(#arr-blue)"/>
+  <!-- Leg 2: green vertical -->
+  <line x1="754" y1="302" x2="754" y2="170" stroke="#059669" stroke-width="3.6" marker-end="url(#arr-green)"/>
+
+  <!-- Curved purple arrows routed cleanly below label -->
+  <path d="M 642 296 Q 594 276, 544 294" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
+  <path d="M 744 248 Q 666 276, 546 296" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
+
+  <!-- Continuity label sitting cleanly in wide open space between diagonal and curves -->
+  <text x="676" y="242" text-anchor="middle" class="txt-bold" fill="#6d28d9">h → 0 时 η₁, η₂ → x</text>
+
+  <!-- Vertices & MVT points -->
+  <circle cx="534" cy="302" r="6" fill="#0f172a"/>
+  <circle cx="754" cy="302" r="5.5" fill="#1d4ed8"/>
+  <circle cx="754" cy="162" r="6" fill="#047857"/>
+  <circle cx="648" cy="302" r="6" fill="#d97706"/>
+  <circle cx="754" cy="244" r="6" fill="#d97706"/>
+
+  <!-- Labels attached to legs and points -->
+  <text x="524" y="328" text-anchor="middle" class="math">x<tspan class="math-up"> = </tspan>x<tspan dy="-5" style="font-size:15px;font-style:normal">(0)</tspan></text>
+  <text x="768" y="328" text-anchor="middle" class="math" fill="#1d4ed8">x<tspan dy="-5" style="font-size:15px;font-style:normal">(1)</tspan></text>
+  <text x="754" y="146" text-anchor="middle" class="math" fill="#047857">x<tspan class="math-up" fill="#047857"> + </tspan>h<tspan class="math-up" fill="#047857"> = </tspan>x<tspan dy="-5" style="font-size:15px;font-style:normal">(2)</tspan></text>
+
+  <text x="648" y="330" text-anchor="middle" class="txt-bold" fill="#1d4ed8">h₁ ∂₁f(η₁)</text>
+  <text x="768" y="238" class="txt-bold" fill="#047857">h₂ ∂₂f(η₂)</text>
+  <text x="768" y="260" class="math" fill="#b45309">η<tspan dy="4" style="font-size:15px;font-style:normal">2</tspan></text>
+  <text x="648" y="288" text-anchor="middle" class="math" fill="#b45309">η<tspan dy="4" style="font-size:15px;font-style:normal">1</tspan></text>
+
+  <!-- Concise bottom estimate box -->
+  <rect x="494" y="354" width="380" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="684" y="382" text-anchor="middle" class="txt-bold" fill="#1e40af">|余项| ≤ Σ |hₖ| · |∂ₖf(ηₖ) − ∂ₖf(x)| = o(<tspan class="norm">‖</tspan>h<tspan class="norm">‖</tspan>)</text>
+</svg>

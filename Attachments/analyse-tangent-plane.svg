@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .norm { font-family: "Times New Roman", Georgia, serif; font-style: normal; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" class="title">可微的几何画面：光滑曲面与切平面</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">在可微点附近，切平面与曲面的竖直缝隙比底面步长 <tspan class="norm">‖</tspan>h<tspan class="norm">‖</tspan> 缩得更快</text>
+
+  <!-- ==================== LEFT PANEL: SMOOTH SURFACE + TANGENT PLANE ==================== -->
+  <rect x="24" y="80" width="524" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="286" y="108" text-anchor="middle" class="panel-title" fill="#1d4ed8">在 x<tspan dy="3" style="font-size:15px">0</tspan><tspan dy="-3"> 处可微：切平面贴合曲面</tspan></text>
+
+  <!-- Shifted left by 26px so right side (x=340..536) is open for crisp labels -->
+  <!-- Base xy-plane parallelogram -->
+  <polygon points="44,358 292,398 424,332 176,292" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="68" y="354" class="math-up" fill="#64748b">ℝ²</text>
+
+  <!-- Vertical drop lines from base points -->
+  <line x1="150" y1="354" x2="150" y2="254" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="312" y1="340" x2="312" y2="240" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Horizontal reference line at height f(x0) parallel to h -->
+  <line x1="150" y1="254" x2="312" y2="240" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Smooth curved surface patch -->
+  <path d="M 56 264 Q 144 232, 280 128 L 352 152 Q 236 248, 120 286 Z" fill="#dcfce7" fill-opacity="0.58" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 88 274 Q 188 240, 318 142" fill="none" stroke="#059669" stroke-width="1.2" stroke-opacity="0.55"/>
+
+  <!-- Translucent blue tangent plane resting at P0=(150,254), passing through T=(312,188) -->
+  <polygon points="108,298 358,196 300,168 50,270" fill="#dbeafe" fill-opacity="0.62" stroke="#2563eb" stroke-width="2"/>
+
+  <!-- Tangent segment from P0=(150,254) to T=(312,188) -->
+  <line x1="150" y1="254" x2="312" y2="188" stroke="#1d4ed8" stroke-width="2.4"/>
+
+  <!-- Upper surface curve above tangent plane -->
+  <path d="M 150 254 Q 231 221, 312 158" fill="none" stroke="#047857" stroke-width="2.6"/>
+
+  <!-- Base vector h -->
+  <line x1="150" y1="354" x2="304" y2="340.7" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+  <circle cx="150" cy="354" r="5" fill="#0f172a"/>
+  <circle cx="312" cy="340" r="5" fill="#0f172a"/>
+  <text x="142" y="378" text-anchor="middle" class="math">x<tspan dy="4" style="font-size:15px;font-style:normal">0</tspan></text>
+  <text x="230" y="370" text-anchor="middle" class="math" font-weight="700">h</text>
+  <text x="334" y="366" text-anchor="middle" class="math">x<tspan dy="4" style="font-size:15px;font-style:normal">0</tspan><tspan dy="-4" class="math-up"> + </tspan>h</text>
+
+  <!-- Vertical segments above x0+h -->
+  <line x1="312" y1="240" x2="312" y2="192" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+  <line x1="312" y1="188" x2="312" y2="162" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-red)"/>
+
+  <!-- Dots at P0, T, S -->
+  <circle cx="150" cy="254" r="5.5" fill="#1d4ed8"/>
+  <circle cx="312" cy="188" r="4.8" fill="#2563eb"/>
+  <circle cx="312" cy="158" r="5" fill="#047857"/>
+
+  <!-- Clean non-overlapping labels in open white space -->
+  <text x="140" y="156" class="txt-bold" fill="#047857">曲面 z = f(x, y)</text>
+  <text x="44" y="246" class="txt-bold" fill="#1d4ed8">切平面</text>
+
+  <!-- Leader ticks for error & linear part -->
+  <line x1="320" y1="172" x2="372" y2="156" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="378" y="154" class="txt-bold" fill="#dc2626">误差 α(x<tspan dy="3" style="font-size:15px">0</tspan><tspan dy="-3">; h)</tspan></text>
+  <text x="378" y="176" class="txt" fill="#dc2626">= o(<tspan class="norm">‖</tspan>h<tspan class="norm">‖</tspan>)</text>
+
+  <line x1="320" y1="216" x2="372" y2="232" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="378" y="232" class="txt-bold" fill="#1d4ed8">线性主部</text>
+  <text x="378" y="255" class="math" fill="#1d4ed8">Df(x<tspan dy="4" style="font-size:15px;font-style:normal">0</tspan><tspan dy="-4">)h</tspan></text>
+
+  <!-- ==================== RIGHT PANEL: CONE COUNTEREXAMPLE ==================== -->
+  <rect x="564" y="80" width="332" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="730" y="108" text-anchor="middle" class="panel-title" fill="#b91c1c">圆锥尖点：放不下切平面</text>
+
+  <text x="730" y="138" text-anchor="middle" class="math">z<tspan class="math-up"> = √(</tspan>x<tspan class="math-up">² + </tspan>y<tspan class="math-up">²)</tspan></text>
+
+  <!-- Cone body -->
+  <polygon points="630,186 830,186 730,314" fill="#fef3c7" fill-opacity="0.72"/>
+  <ellipse cx="730" cy="186" rx="100" ry="24" fill="#fde68a" fill-opacity="0.65" stroke="#d97706" stroke-width="2"/>
+  <line x1="630" y1="186" x2="730" y2="314" stroke="#b45309" stroke-width="2.4"/>
+  <line x1="830" y1="186" x2="730" y2="314" stroke="#b45309" stroke-width="2.4"/>
+
+  <!-- Two conflicting red dashed plane attempts through apex -->
+  <line x1="604" y1="342" x2="856" y2="286" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <line x1="604" y1="286" x2="856" y2="342" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,5"/>
+
+  <!-- Apex point -->
+  <circle cx="730" cy="314" r="6" fill="#dc2626"/>
+  <text x="730" y="346" text-anchor="middle" class="txt-bold" fill="#0f172a">尖点 (0, 0)</text>
+  <text x="730" y="384" text-anchor="middle" class="txt-bold" fill="#b91c1c">连续，但尖点处任何平面都贴不住</text>
+</svg>
