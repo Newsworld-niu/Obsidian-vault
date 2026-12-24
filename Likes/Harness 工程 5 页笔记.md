@@ -18,7 +18,7 @@ updated: 2026-12-25
 
 # Harness 工程 5 页笔记
 
-**智能体 = 模型 + Harness。** 模型是大脑，Harness 是包在模型外面的整套工作环境（指令、工具、记忆、循环、权限与检查）。同一个模型表现好坏很大程度取决于 Harness——工程层次正从**提示词工程**（写好一条指令）→ **上下文工程**（控制每步看到什么）→ **Harness 工程**（设计整个工作环境）上移。落到具体工具配置可对照 [[Claude Code 最佳实践（新版）：Rethinking Claude Code best practices 总结|Claude Code 新版最佳实践]] 与 [[怎么搭一直运行的智能体：Building always-on agents 总结|怎么搭一直运行的智能体]]。
+**智能体 = 模型 + Harness。** 模型是大脑，Harness 是包在模型外面的整套工作环境（指令、工具、记忆、循环、权限与检查）。同一个模型表现好坏很大程度取决于 Harness——工程层次正从**提示词工程**（写好一条指令）→ **上下文工程**（控制每步看到什么）→ **Harness 工程**（设计整个工作环境）上移。整体 AI 应用分层选型看同系列 [[AI 工程 5 页笔记]]；落到具体工具配置可对照 [[Claude Code 最佳实践（新版）：Rethinking Claude Code best practices 总结|Claude Code 新版最佳实践]] 与 [[怎么搭一直运行的智能体：Building always-on agents 总结|怎么搭一直运行的智能体]]。
 
 ## 1. 运行框架：让每次出错变成永久修复
 
