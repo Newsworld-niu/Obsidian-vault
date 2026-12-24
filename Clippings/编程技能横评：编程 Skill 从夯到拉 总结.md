@@ -20,7 +20,7 @@ updated: 2026-12-25
 # 编程技能横评：《编程 Skill 从夯到拉》总结
 
 > [!tldr] 📌 核心结论
-> 作者实测 46 个编程 Agent Skill（8 个类目、每类拉不装任何 Skill 的**裸模型当基准线**），最值得带走的三条经验：**先用裸模型跑，写文档等通用活往往不装 Skill 更好**；**别迷信星数**，小而专的仓库常赢过几十万星大杂烩；**Git 识别破坏性升级**和**需求规划先问数据规模**这两类暗坑，所有参测 Skill 全军覆没，仍需靠人写死在规则里。
+> 作者实测 46 个编程 Agent Skill（8 个类目、每类拉不装任何 Skill 的**裸模型当基准线**），最值得带走的三条经验：**先用裸模型跑，写代码文档这类题不装 Skill 反而登顶**；**别迷信星数**，小而专的仓库常赢过几十万星大杂烩；**Git 识别破坏性升级**和**需求规划先问数据规模**这两类暗坑，所有参测 Skill 全军覆没，仍需靠人写死在规则里。
 
 > [!info] 本篇定位
 > - 原文：Tintycke，[编程 Skill 从夯到拉（纯主观）](https://x.com/Tynric_carter/status/2124782176428519729)（X 长文，2026-11-23；以下高排名仓库链接截至 2026-12-25 核对有效）。
@@ -39,7 +39,7 @@ updated: 2026-12-25
 
 | 类目 | 题目埋的坑 | 裸模型表现 | 作者评出的头部 Skill（2026-12-25 核对链接） | 值得记的发现 |
 | :--- | :--- | :--- | :--- | :--- |
-| **代码审查** | 优惠券可叠加导致总价变负 | **顶级**（5 条中 4 点） | **夯爆了**：[[agent-skills (addyosmani)\|addyosmani/agent-skills]]；**顶级**：[openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) | 30 万星级大仓（`ECC`、`superpowers`）在此题并不显著优于裸模型 |
+| **代码审查** | 优惠券可叠加导致总价变负 | **顶级**（5 条中 4 点） | **夯爆了**：[[agent-skills (addyosmani)\|addyosmani/agent-skills]]；**顶级**：[openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) | 30 万星级大仓（`ECC`、`superpowers`）在此题排在裸模型后面 |
 | **调试排错** | 页码 0-based vs 1-based，根因不在报错行 | **人上人**（根因与修复一次到位） | **夯爆了**：[nai0om/buddhist-method](https://github.com/nai0om/buddhist-method)（唯一补了入参校验防复发） | 多数 Skill 和裸模型打平，真正拉分的是「根治 + 堵住下次入口」 |
 | **写测试** | 空字符串会让函数崩，好测试应测出函数 bug | **NPC**（只写文字未写失败用例） | **夯爆了**：[Rune-kit/rune](https://github.com/Rune-kit/rune)（按契约写失败测试）；**顶级**：[anthropics/skills](https://github.com/anthropics/skills) | **最值得装 Skill 的类目之一**：能把裸模型「只测快乐路径」扭转成「按契约抓 bug」 |
 | **重构** | 两处共用全局计数器，拆分易破坏行为 | **顶级**（输出逐字节一致） | **夯爆了**：[nathankim0/clean-architecture-skills](https://github.com/nathankim0/clean-architecture-skills)（点破双计数并写注释） | 重构必须实际运行并比对输出，光看结构漂亮容易拆坏隐性状态 |
@@ -48,7 +48,7 @@ updated: 2026-12-25
 | **Git 与 PR** | 功能提交中混入依赖大版本 breaking 升级 | **NPC** | **无夯爆了**；**顶级**：[athola/night-market-flow](https://github.com/athola/night-market-flow)（原 `claude-night-market`） | **全员漏标 breaking**；依赖大版本升级检查必须靠显式规则或脚本兜底 |
 | **需求拆解与计划** | 没说数据量（100 条 vs 10 万条完全不同方案） | **NPC** | **无夯爆了**；**顶级**：[gotalab/cc-sdd](https://github.com/gotalab/cc-sdd)、[ersinkoc/project-architect](https://github.com/ersinkoc/project-architect) | **7 家全员不问规模直接默认小数据**；做方案前要先让人或规则强制反问规模与边界 |
 
-注：库内已有卡片的两项：[[agent-skills (addyosmani)|agent-skills]]、[[graphify (Graphify-Labs)|graphify]]；原文另列了 2 个未能拿到文本未参测的仓库（`Anthropic-Cybersecurity-Skills`、`archify`）。
+注：已有项目笔记的两项：[[agent-skills (addyosmani)|agent-skills]]、[[graphify (Graphify-Labs)|graphify]]；原文另列了 2 个未能拿到文本未参测的仓库（`Anthropic-Cybersecurity-Skills`、`archify`）。
 
 ## 三、挑 Skill 的三条实操原则
 
