@@ -14,6 +14,7 @@ tweets:
   - "https://x.com/PhedEU/status/2135161533676003396"
   - "https://x.com/TyanHi75657/status/2135165236923818460"
   - "https://x.com/AureaLibe/status/2135140088690717180"
+  - "https://x.com/addyosmani/status/2135271682311168394"
 published: 2026-12-21
 status: done
 created: 2026-12-24
