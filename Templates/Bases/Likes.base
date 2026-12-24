@@ -1,0 +1,80 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Likes")'
+    - 'list(categories).contains(link("Likes"))'
+properties:
+  file.name:
+    displayName: 标题
+  note.summary:
+    displayName: 摘要
+  note.author:
+    displayName: 作者
+  note.posted:
+    displayName: 推文日期
+  note.like_group:
+    displayName: 分组
+views:
+  - type: table
+    name: "学习与思维"
+    filters:
+      and:
+        - 'like_group == "学习与思维"'
+    order:
+      - file.name
+      - summary
+      - author
+      - posted
+    sort:
+      - property: posted
+        direction: DESC
+  - type: table
+    name: "量化与求职"
+    filters:
+      and:
+        - 'like_group == "量化与求职"'
+    order:
+      - file.name
+      - summary
+      - author
+      - posted
+    sort:
+      - property: posted
+        direction: DESC
+  - type: table
+    name: "AI 用法"
+    filters:
+      and:
+        - 'like_group == "AI 用法"'
+    order:
+      - file.name
+      - summary
+      - author
+      - posted
+    sort:
+      - property: posted
+        direction: DESC
+  - type: table
+    name: "工具与资源"
+    filters:
+      and:
+        - 'like_group == "工具与资源"'
+    order:
+      - file.name
+      - summary
+      - author
+      - posted
+    sort:
+      - property: posted
+        direction: DESC
+  - type: table
+    name: "全部"
+    order:
+      - file.name
+      - summary
+      - author
+      - posted
+      - like_group
+    sort:
+      - property: posted
+        direction: DESC
