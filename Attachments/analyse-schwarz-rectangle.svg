@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sign { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" class="title">同一个小矩形交错和，两种配对与取极限顺序</text>
+  <text x="460" y="64" text-anchor="middle" class="subtitle">四角按 ＋ − − ＋ 相加再除以 st，得到同一个矩形差商 Q(s, t)</text>
+
+  <!-- ==================== LEFT PANEL ==================== -->
+  <rect x="24" y="84" width="424" height="332" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="236" y="113" text-anchor="middle" class="panel-title" fill="#1d4ed8">横边配对：上边减下边</text>
+
+  <!-- Horizontal pair highlight bands -->
+  <rect x="118" y="159" width="236" height="30" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="118" y="269" width="236" height="30" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+
+  <!-- Rectangle edges -->
+  <line x1="136" y1="174" x2="136" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="336" y1="174" x2="336" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="136" y1="174" x2="336" y2="174" stroke="#2563eb" stroke-width="2.8"/>
+  <line x1="136" y1="284" x2="336" y2="284" stroke="#2563eb" stroke-width="2.8"/>
+
+  <!-- Vertical comparison arrow inside -->
+  <line x1="236" y1="262" x2="236" y2="198" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="184" y="218" width="104" height="24" rx="5" fill="#ffffff" fill-opacity="0.94"/>
+  <text x="236" y="235" text-anchor="middle" class="txt-bold" fill="#1d4ed8">上边 − 下边</text>
+
+  <!-- Axis labels (e_j vertical, e_i horizontal) -->
+  <line x1="102" y1="268" x2="102" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="90" y="225" text-anchor="end" class="math">e<tspan dy="4" class="sub">j</tspan></text>
+  <text x="90" y="248" text-anchor="end" class="txt">长 <tspan class="math">t</tspan></text>
+
+  <line x1="162" y1="312" x2="296" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="230" y="333" text-anchor="middle" class="txt">沿 <tspan class="math">e</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4">（长 </tspan><tspan class="math">s</tspan>）</text>
+
+  <!-- Four corner badges (+ - - +) -->
+  <circle cx="136" cy="284" r="13" fill="#059669"/>
+  <text x="136" y="284" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <circle cx="336" cy="284" r="13" fill="#dc2626"/>
+  <text x="336" y="284" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+
+  <circle cx="136" cy="174" r="13" fill="#dc2626"/>
+  <text x="136" y="174" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+
+  <circle cx="336" cy="174" r="13" fill="#059669"/>
+  <text x="336" y="174" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <!-- Four corner coordinate labels -->
+  <text x="136" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
+  <text x="336" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
+  <text x="136" y="321" text-anchor="middle" class="math">a</text>
+  <text x="346" y="321" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan></text>
+
+  <!-- Result box (left) -->
+  <rect x="44" y="348" width="384" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="236" y="370" text-anchor="middle" class="txt-bold" fill="#1e40af">先 s → 0，再 t → 0</text>
+  <text x="236" y="393" text-anchor="middle" class="txt">得到 <tspan class="math-up">∂</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-4" class="math-up">(∂</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math"> f</tspan><tspan class="math-up">)(</tspan><tspan class="math">a</tspan><tspan class="math-up">)</tspan></text>
+
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <rect x="472" y="84" width="424" height="332" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="684" y="113" text-anchor="middle" class="panel-title" fill="#6d28d9">竖边配对：右边减左边</text>
+
+  <!-- Vertical pair highlight bands -->
+  <rect x="569" y="156" width="30" height="146" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="769" y="156" width="30" height="146" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+
+  <!-- Rectangle edges -->
+  <line x1="584" y1="174" x2="784" y2="174" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="584" y1="284" x2="784" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="584" y1="174" x2="584" y2="284" stroke="#7c3aed" stroke-width="2.8"/>
+  <line x1="784" y1="174" x2="784" y2="284" stroke="#7c3aed" stroke-width="2.8"/>
+
+  <!-- Horizontal comparison arrow inside -->
+  <line x1="610" y1="229" x2="754" y2="229" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <rect x="632" y="216" width="104" height="24" rx="5" fill="#ffffff" fill-opacity="0.94"/>
+  <text x="684" y="233" text-anchor="middle" class="txt-bold" fill="#6d28d9">右边 − 左边</text>
+
+  <!-- Axis labels -->
+  <line x1="550" y1="268" x2="550" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="538" y="225" text-anchor="end" class="math">e<tspan dy="4" class="sub">j</tspan></text>
+  <text x="538" y="248" text-anchor="end" class="txt">长 <tspan class="math">t</tspan></text>
+
+  <line x1="610" y1="312" x2="744" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="678" y="333" text-anchor="middle" class="txt">沿 <tspan class="math">e</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4">（长 </tspan><tspan class="math">s</tspan>）</text>
+
+  <!-- Four corner badges (+ - - +) -->
+  <circle cx="584" cy="284" r="13" fill="#059669"/>
+  <text x="584" y="284" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <circle cx="784" cy="284" r="13" fill="#dc2626"/>
+  <text x="784" y="284" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+
+  <circle cx="584" cy="174" r="13" fill="#dc2626"/>
+  <text x="584" y="174" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
+
+  <circle cx="784" cy="174" r="13" fill="#059669"/>
+  <text x="784" y="174" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
+
+  <!-- Four corner coordinate labels -->
+  <text x="584" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
+  <text x="784" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
+  <text x="584" y="321" text-anchor="middle" class="math">a</text>
+  <text x="794" y="321" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan></text>
+
+  <!-- Result box (right) -->
+  <rect x="492" y="348" width="384" height="54" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="684" y="370" text-anchor="middle" class="txt-bold" fill="#5b21b6">先 t → 0，再 s → 0</text>
+  <text x="684" y="393" text-anchor="middle" class="txt">得到 <tspan class="math-up">∂</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up">(∂</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-4" class="math"> f</tspan><tspan class="math-up">)(</tspan><tspan class="math">a</tspan><tspan class="math-up">)</tspan></text>
+</svg>
