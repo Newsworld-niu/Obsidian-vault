@@ -20,7 +20,7 @@ updated: 2026-12-25
 # 谷歌 2026 年 AI 使用技巧精选：《70 of our most helpful tips and prompts of 2026》总结
 
 > [!tldr] 📌 核心结论
-> **原文 70 条涵盖大量日常消费、Pixel 手机与旅游购物技巧，这里只筛出和学习、开发、求职效率直接相关的 19 条。** 最值得立刻试的是三类：用 **Gemini Docs MCP + Agent Skills** 避免代理写过时 API 代码、用 **Gemini API 文件切片**只按需要的页/片段付费，以及用 **Gemma 4** 在本机离线跑代码与推理。
+> **原文 70 条涵盖大量日常消费、Pixel 手机与旅游购物技巧，这里只筛出和学习、开发、求职效率直接相关的 19 条。** 最值得立刻试的是三类：用 **Gemini Docs MCP + Agent Skills** 避免代理写过时 Gemini API 代码、用 **Gemini API 文件切片**只按需要的页/片段付费，以及用 **Gemma 4** 在本机离线跑代码与推理。
 
 > [!info] 本篇定位
 > - 原文：Molly McHugh-Johnson，[70 of our most helpful tips and prompts of 2026](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/)（Google 官方博客，2026-12-21；推文另附 X 长文版）。

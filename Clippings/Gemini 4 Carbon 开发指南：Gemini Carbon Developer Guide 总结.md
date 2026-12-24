@@ -29,9 +29,9 @@ updated: 2026-12-25
 
 | 模型 | Model ID | 适用场景 | 备注 |
 | :--- | :--- | :--- | :--- |
-| **Gemini Carbon** | `gemini-4-carbon` | 最难的多步软件工程、架构审查、形式化数学与科研推导、高精金融/法律综合、安全漏洞修复 | 默认 `medium` 思考；2026-12-01 起标准价输入 4 美元 / 输出 20 美元每百万 token（缓存输入立减 95%；11 月底前尝鲜半价已结束） |
-| **Gemini Neon** | `gemini-4-neon` | 复杂交互式重构、跨仓库调试与分析，需要更快响应与更少输出 token | 与 Carbon 共享 1M 窗口与工具接口，改字符串即可切换 |
-| **Gemini Hydrogen** | `gemini-4-hydrogen` | 日常交互式开发、常规改代码、多模态文档管线与并行工作子代理 | 速度快、成本更低 |
+| **Gemini Carbon** | `gemini-4-carbon` | 最难的多步软件工程、架构审查、形式化数学与科研推导、高精金融/法律综合、安全漏洞修复 | 默认 `medium` 思考；2026-12-01 起标准价输入 4 美元 / 输出 20 美元每百万 token（缓存输入立减 95%；**无免费层，且思考 token 同样计费**） |
+| **Gemini Neon** | `gemini-4-neon` | 复杂交互式重构、跨仓库调试与分析，需要更快响应与更少输出 token | 与 Carbon 共享 1M 窗口与工具接口，改字符串即可切换（同样无免费层、思考 token 计费） |
+| **Gemini Hydrogen** | `gemini-4-hydrogen` | 日常交互式开发、常规改代码、多模态文档管线与并行工作子代理 | **提供免费层**；付费标准价输入 1.50 美元 / 输出 7.50 美元每百万 token（含思考 token），速度快、成本更低 |
 
 - `gemini-4-argon` 已弃用（Google AI Studio 下线，新项目不可调用，旧项目请求自动路由至 `gemini-4-carbon`）。
 - 科研与学术人员可申请 6 个月免费 Google Antigravity 使用资格（官方指南附 [申请表](https://forms.gle/WvmBbPvRbpKG1BPn9)）；Google AI Ultra 订阅者与 Gemini API 付费层开发者可直接使用。
@@ -72,7 +72,8 @@ print(interaction.output_text)
 2. **删掉 `temperature`、`top_p`、`top_k`**：合法范围内的 `temperature` / `top_p` 会被静默忽略（返回 200 无提示）；传 `top_k` 或越界值直接报 `400`。
 3. **移除显式上下文缓存（`cached_content`）**：改由隐式缓存自动触发，命中缓存输入省 95%。
 4. **拉长客户端超时**：难题推理可能跑几分钟，建议开 `background=True`，或把 HTTP 超时至少调到 15–20 分钟。
-5. 官方提供 `gemini-api-dev` 技能，可直接装进编程助手自动迁移旧代码。
+
+迁移工具提示：官方提供 `gemini-api-dev` 技能，可直接装进编程助手自动迁移旧代码。
 
 ## 三、官方建议的 5 条工作流经验
 

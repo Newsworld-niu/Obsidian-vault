@@ -16,7 +16,7 @@ updated: 2026-12-25
 
 # Grok Build 送的云端 Mac
 
-xAI 于 2026 年 12 月为 **Grok Build Cloud Agents** 推出了 **macOS 云端虚拟机（beta）**，面向包含云端代理配额的付费订阅档位开放（截至 2026-12-25 核对）：
+xAI 于 2026 年 12 月为 **Grok Build Cloud Agents** 推出了 **macOS 云端虚拟机（beta）**（截至 2026-12-25 核对官方文档）：beta 期间不另行计费，但**前提是先拥有包含 Cloud Agents 的付费套餐**（不是面向免费用户白送；官方页只写「包含 Cloud Agents 的套餐」，媒体报道称 Free 和 Plus 不可用，需每月 30 美元起的 Premium 或旧版 Cursor Pro）：
 
 - **能做什么**：给云端代理动态分配隔离的 macOS 环境，预装 **Xcode** 与 **iOS Simulator**（无需实体苹果电脑，也不用本地折腾证书签名即可跑模拟器测试），同时内置 Homebrew、Python、Node.js、Rust、Go 等常见开发工具；代理可直接跑 `xcodebuild` 编译 Swift 应用、在模拟器走交互流程并把截图/录屏附进 PR。
 - **用户实测配置（非官方固定承诺）**：原推文与被引用帖作者均自测分到 **12 核 M4 Pro + 20 GB 内存**，被引用作者称 5 分 28 秒从零跑通一个 iOS App（属个人实测，具体领取步骤与注意事项见下方原推附带的 X 长文）。

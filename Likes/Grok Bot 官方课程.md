@@ -18,7 +18,7 @@ updated: 2026-12-25
 
 # Grok Bot 官方课程
 
-如果以后用到 Grok Bot 或 Grok Build，官方学习入口是 [learn.grok.com](https://learn.grok.com/)（截至 2026-12-25 核对有效），站内按产品线分两大块：
+如果以后用到 Grok Bot 或 Grok Build，官方学习入口是 [learn.grok.com](https://learn.grok.com/)（截至 2026-12-25 核对有效），从推文截图里能看到的两大块课程如下（Grok Build 一栏带「查看全部」，站内实际课程不止这些）：
 
 - **Grok Bot**：*Grok Bot 入门*（建首个机器人、连接应用、技能、例行任务、审批与安全）、*用 Grok Bot 做营销*（多机器人协作）、*Grok Bot 最佳实践*（20 条实用技巧）。
 - **Grok Build**：*快速入门*（选模式、Auto、审改动与规则）、*调度智能体*（多代理上下文、共享规则与拆任务）、*模型选择与 Token 效率*（研讨会回放）。

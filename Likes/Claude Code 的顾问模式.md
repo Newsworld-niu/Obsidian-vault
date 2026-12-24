@@ -16,12 +16,12 @@ updated: 2026-12-25
 
 # Claude Code 的顾问模式
 
-> [!warning] 官方已宣布弃用（截至 2026-12-25 核对官方文档）
-> [Claude Code 官方文档](https://code.claude.com/docs/en/advisor) 已将 Advisor 工具标为**弃用**：个人订阅与 Anthropic Console 账号将于 **2027-01-05 UTC** 停用（AWS/GCP 官方托管与 AWS Marketplace 企业版为 **2027-01-20 UTC**）。官方现建议直接用 `/model` 选单个强模型，或改用下面的 `opusplan` / 子代理方案；停用后若仍需强开，须在 v2.1.353+ 设置环境变量 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`。
+> [!warning] 已过时（截至 2026-12-25 官方已宣布弃用）
+> [Claude Code 官方文档](https://code.claude.com/docs/en/advisor) 已将 Advisor 工具标为**弃用**：Claude 订阅（含个人、团队与企业订阅）与 Anthropic Console 账号将于 **2027-01-05 UTC** 停用（通过 AWS Marketplace 付费的企业版以及 AWS/GCP 官方托管延至 **2027-01-20 UTC**）。官方现建议直接用 `/model` 选单个强模型，或改用下面的 `opusplan` / 子代理方案；停用后若仍需强开，须在 v2.1.353+ 设置环境变量 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` 并**重启 Claude Code** 生效。
 
 ## 核心思路与适用场景
 
-**顾问模式**（Advisor tool）让较快、较便宜的主模型负责日常读写和改代码，只在三类关键节点把完整对话交给更强模型把关：**定方案前、同一错误反复卡住时、宣布完成前**。
+**顾问模式**（Advisor tool）让较快、较便宜的主模型负责日常读写和改代码，由主模型自行决定何时把完整对话交给更强模型把关，常见于三类关键节点：**定方案前、同一错误反复卡住时、宣布完成前**。
 
 - **省钱机制**：只在决策点付费调用顾问，且中途开关 `/advisor` 不会失效主模型的 prompt cache（但顾问每次都要重读完整对话，顾问自身读入不复用缓存）。
 - **适合**：常规回合多、但关键决策定成败的长任务；短任务或每步都需要强推理的活直接切主模型更划算。
@@ -45,7 +45,6 @@ updated: 2026-12-25
 ## 原推文哪里不准
 
 - `@xsmryze` 推文顺带推荐的「JEV engineering」并非 Anthropic 或 Claude Code 官方功能，也没有出现在其附带的官方文档页里。
-- 推文写于 2026-11-12，此后官方文档已将 Advisor 工具标为弃用（2027-01-05 UTC 起逐步停用），现阶段建议改用官方推荐的 `/model`、`opusplan` 或子代理方案。
 
 ## 原推文
 

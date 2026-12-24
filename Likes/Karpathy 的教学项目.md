@@ -24,7 +24,7 @@ updated: 2026-12-25
 | 项目 | 做什么 | 什么时候看 |
 | :--- | :--- | :--- |
 | [karpathy/micrograd](https://github.com/karpathy/micrograd) | 几百行 Python 实现标量级自动求导引擎与微型神经网络 | **第一个动手敲**，只需基础 Python 和多元微积分链式法则 |
-| [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) | 极简清晰的 PyTorch 中等规模 GPT 训练与微调代码 | 读完 `micrograd` 后紧接着看，理解完整 Transformer 训练循环 |
+| [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) | 极简清晰的 PyTorch 中等规模 GPT 训练与微调代码（README 已标为很旧且不再维护，作者建议改看 `nanochat`） | 当精简教材读源码可以，真要跑训练实验优先用 `nanochat` |
 | [karpathy/nanochat](https://github.com/karpathy/nanochat) | 端到端极简聊天模型训练脚手架（项目简介称约 100 美元可训出自有 ChatGPT） | 想看懂预训练之外的对话后训练与全链路时再读 |
 | [karpathy/llm.c](https://github.com/karpathy/llm.c) | 用纯 C/CUDA 训练语言模型，不靠大型框架隐藏底层细节 | 学完系统编程或 C/C++ 后，想吃透内存布局与算子优化时再看 |
 | [karpathy/autoresearch](https://github.com/karpathy/autoresearch) | 让 AI 代理在单卡 `nanochat` 上彻夜自动做实验、评估并只保留有效改动 | 了解自动化研究闭环思路时当参考（与 [[AI 会怎样改变量化研究]] 里的 Loop 思路相通） |

@@ -19,12 +19,12 @@ updated: 2026-12-25
 
 ## 5 步上手流程
 
-1. **买一张空白 eUICC 卡**：电商搜「小白卡」或常见品牌如 9eSIM（作者提到十几元起；普通容量存 10–15 个配置，大容量如 9eSIM V3 1.5 MB 称可存约 50 个，价格与容量以购买页为准）。
+1. **买一张空白 eUICC 卡（关键前提）**：电商搜「小白卡」或常见品牌如 9eSIM（作者提到十几元起；普通容量存 10–15 个配置，大容量如 9eSIM V3 1.5 MB 可存约 50 个，价格与容量以购买页为准）。**下单前务必问清卖家是否支持 EasyEUICC**——EasyEUICC 只能管理内置白名单（ARA-M）主动放行它的卡，否则买回来插进安卓机也写不了。
 2. **下载免费开源写卡工具**：
-   - 安卓手机（免 root）：[OpenEUICC / EasyEUICC](https://gitea.angry.im/PeterCxy/OpenEUICC/releases)
-   - 电脑 + USB 智能卡读卡器：[estkme-group/lpac](https://github.com/estkme-group/lpac)
+   - 安卓手机：**EasyEUICC** 免 root（[发布页](https://gitea.angry.im/PeterCxy/OpenEUICC/releases)）；同仓库里的 OpenEUICC 需要系统权限，非 root 机别装错。
+   - 电脑 + USB 智能卡读卡器：[estkme-group/lpac](https://github.com/estkme-group/lpac)（接读卡器时不受 EasyEUICC 白名单限制）。
 3. **安卓直接写卡**：插卡打开 EasyEUICC 先点兼容检查，通过后点 `+` 扫 eSIM 二维码或粘激活码，几十秒写完点启用即有信号（部分手机仅卡槽 1 支持写卡，不识别时换卡槽试）。
-4. **iPhone 怎么用**：iPhone 无法直接写卡，只能**切卡**——最省事的办法是借安卓机或用电脑配读卡器写好，再插回 iPhone，通过「设置 → 蜂窝网络 → SIM 卡应用程序（STK 菜单）」切换号码。
+4. **iPhone 怎么用**：推文说普通实体卡插 iPhone 无法直接写卡、只能切卡——常见做法是借安卓机或用电脑配读卡器写好，再插回 iPhone，通过「设置 → 蜂窝网络 → SIM 卡应用程序（STK 菜单）」切换号码。另外 9eSIM 官网现已推出蓝牙款，称不用读卡器也能在 iPhone 上直接下载和切换 eSIM。
 5. **多号切换**：一张卡可存多个 eSIM 配置，但**同一时间只能启用 1 个**；落地在 App 或 STK 菜单里点切换即可，不用拔卡。
 
 注：原推文同时推荐搭配 Saily（被引用推文称「4.99 美元保一年美国号还能拨打国内电话」），该套餐价格与通话权益属作者个人体验，未在 Saily 官网核实，购卡前以运营商实时条款为准。

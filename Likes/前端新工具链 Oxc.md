@@ -21,15 +21,15 @@ updated: 2026-12-25
 
 ## 新旧前端工具链对照
 
-| 环节 | Oxc / VoidZero 新工具 | 替代的老工具 | 主要变化 |
+| 环节 | Oxc / VoidZero 新工具 | 替代的老工具 | 主要变化与成熟度（截至 2026-12-25） |
 | :--- | :--- | :--- | :--- |
-| 静态检查 | **Oxlint** | ESLint | 官方基准比 ESLint 快 50–100 倍，支持类型感知检查与 ESLint 兼容插件 |
-| 代码格式化 | **Oxfmt** | Prettier | 兼容 Prettier 规范，内置 import 与 Tailwind CSS 类名排序 |
+| 静态检查 | **Oxlint** | ESLint | 官方基准比 ESLint 快 50–100 倍，支持类型感知检查；JS 插件兼容目前标为 **Alpha** |
+| 代码格式化 | **Oxfmt**（Beta） | Prettier | 官方首页基准比 Prettier 快约 30 倍，兼容 Prettier 规范，内置 import 与 Tailwind CSS 类名排序；目前标为 **Beta** |
 | 语法转换与声明 | **oxc-transform** | Babel + `tsc` 生成 `.d.ts` | 支持 Isolated Declarations，无需跑完整 `tsc` 即可输出 `.d.ts` |
-| 语法解析 / 模块解析 / 压缩 | **oxc-parser** / **oxc-resolver** / **oxc-minify** | `@babel/parser` / `enhanced-resolve` / Terser | 全套 Rust 实现，供上层工具共用 |
+| 语法解析 / 模块解析 / 压缩 | **oxc-parser** / **oxc-resolver** / **oxc-minify**（Alpha） | `@babel/parser` / `enhanced-resolve` / Terser | 全套 Rust 实现，供上层工具共用；官网基准 `oxc-resolver` 比 `enhanced-resolve` 快约 28 倍，`oxc-minify` 目前标为 **Alpha** |
 | 打包与开发构建 | **Rolldown + Vite 8（Vite+）** | Rollup / Webpack / 双引擎旧 Vite | Vite 8 底层统一切为 Rolldown + Oxc，降内存并提速 CI；官网另已推出 Rust 类型检查器 `tsrs` |
 
-开新项目时直接把这套清单发给编程助手，让它按 `Vite 8 + Oxlint + Oxfmt` 初始化即可；只有老项目强依赖某个尚未适配的 ESLint / Prettier 边缘插件时才需要继续留旧工具。
+开新项目时直接把这套清单发给编程助手，让它按 `Vite 8 + Oxlint + Oxfmt` 初始化即可；注意其中 `Oxfmt` 仍处 Beta、`oxc-minify` 与 Oxlint 的 JS 插件兼容仍处 Alpha，生产项目或强依赖小众 ESLint/Prettier 插件的老项目换用前先小范围试跑。
 
 ## 原推文
 
