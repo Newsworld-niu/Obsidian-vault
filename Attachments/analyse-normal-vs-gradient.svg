@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15.5px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17.5px; font-style: italic; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17.5px; font-style: normal; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <clipPath id="left-plot-clip">
+      <rect x="40" y="130" width="392" height="236"/>
+    </clipPath>
+  </defs>
+
+  <!-- Title -->
+  <text x="470" y="36" text-anchor="middle" class="title">分清两个向量：平面梯度 ∇f(a) 与曲面法向量 n</text>
+  <text x="470" y="62" text-anchor="middle" class="subtitle">以抛物面 z = x² + y² 在参数点 a = (1, 1)、曲面点 p = (1, 1, 2) 处为例</text>
+
+  <!-- ==================== LEFT PANEL: 2D GRADIENT IN R^2 ==================== -->
+  <rect x="24" y="84" width="424" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="236" y="114" text-anchor="middle" class="panel-title" fill="#047857">平面 ℝ² 内：梯度 ∇f(a)</text>
+
+  <!-- Concentric level circles centered strictly at O = (132, 316), clipped cleanly -->
+  <!-- Scale = 70 px per unit -> a=(1,1) is (202, 246), r(a) = 70*sqrt(2) = 99.0 -->
+  <g clip-path="url(#left-plot-clip)">
+    <!-- Inner level circle r = 56 -->
+    <circle cx="132" cy="316" r="56" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <!-- Highlighted level circle x^2 + y^2 = 2, r = 99.0 (passes EXACTLY through a=(202, 246)) -->
+    <circle cx="132" cy="316" r="99.0" fill="none" stroke="#059669" stroke-width="2.5"/>
+    <!-- Outer level circle r = 142 -->
+    <circle cx="132" cy="316" r="142" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  </g>
+
+  <!-- 2D axes centered at O = (132, 316) -->
+  <line x1="56" y1="316" x2="394" y2="316" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="132" y1="364" x2="132" y2="136" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="404" y="322" class="math" fill="#0f172a">x</text>
+  <text x="144" y="146" class="math" fill="#0f172a">y</text>
+  <text x="120" y="336" text-anchor="end" class="math" fill="#0f172a">O</text>
+
+  <!-- Tangent line to circle x^2+y^2 = 2 at a=(202, 246), slope -1 in math -> (+1, +1) in SVG -->
+  <line x1="152" y1="196" x2="256" y2="300" stroke="#64748b" stroke-width="1.9" stroke-dasharray="6,4"/>
+
+  <!-- Right-angle symbol between tangent (+1,+1)/sqrt2 and gradient (+1,-1)/sqrt2 at (202,246) -->
+  <path d="M 211.2,255.2 L 220.4,246.0 L 211.2,236.8" fill="none" stroke="#047857" stroke-width="1.7"/>
+
+  <!-- Gradient arrow from a=(202, 246) along (+1, -1) -> (260, 188) -->
+  <line x1="202" y1="246" x2="258" y2="190" stroke="#059669" stroke-width="3.2" marker-end="url(#arr-green)"/>
+
+  <!-- Point a=(1,1) -->
+  <circle cx="202" cy="246" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Labels (zero overlap with axes or circles) -->
+  <rect x="136" y="254" width="66" height="22" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="198" y="271" text-anchor="end" class="txt-bold" fill="#0f172a"><tspan class="math">a</tspan>=(1,1)</text>
+
+  <text x="270" y="182" class="txt-bold" fill="#047857">∇<tspan class="math" fill="#047857">f</tspan>(<tspan class="math" fill="#047857">a</tspan>) = (2, 2)<tspan dy="-5" class="sub" fill="#047857">T</tspan></text>
+  <text x="272" y="206" class="txt" fill="#047857">∈ ℝ²（二维）</text>
+
+  <text x="264" y="298" class="txt" fill="#475569">等高线切线</text>
+
+  <text x="40" y="160" class="txt" fill="#047857">等高线</text>
+  <text x="40" y="182" class="math" fill="#047857">x<tspan class="math-up" fill="#047857">²+</tspan>y<tspan class="math-up" fill="#047857">²=2</tspan></text>
+  <line x1="76" y1="190" x2="90" y2="226" stroke="#059669" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+  <!-- Bottom summary badge (left) -->
+  <rect x="44" y="376" width="384" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="236" y="404" text-anchor="middle" class="txt-bold" fill="#065f46">躺在 xy 平面内，垂直于等高线</text>
+
+  <!-- ==================== RIGHT PANEL: 3D NORMAL IN R^3 ==================== -->
+  <rect x="468" y="84" width="448" height="352" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="692" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">空间 ℝ³ 中：曲面法向量</text>
+
+  <!-- Base xy-plane parallelogram -->
+  <polygon points="590.4,353.6 802.0,353.6 731.6,302.4 520.0,302.4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="346" class="math-up" fill="#64748b">xy 平面</text>
+
+  <!-- Projected level circle x^2+y^2 = 2 on base plane -->
+  <path d="M 703.1,328.0 L 696.7,324.1 L 688.5,320.3 L 678.8,316.7 L 667.8,313.5 L 656.0,310.7 L 643.6,308.4 L 631.0,306.7 L 618.7,305.7 L 606.9,305.4 L 596.1,305.7 L 586.5,306.7 L 578.5,308.4 L 572.4,310.7 L 568.2,313.5 L 566.1,316.7 L 566.2,320.3 L 568.5,324.1 L 572.9,328.0 L 579.3,331.9 L 587.5,335.7 L 597.2,339.3 L 608.2,342.5 L 620.0,345.3 L 632.4,347.6 L 645.0,349.3 L 657.3,350.3 L 669.1,350.6 L 679.9,350.3 L 689.5,349.3 L 697.5,347.6 L 703.6,345.3 L 707.8,342.5 L 709.9,339.3 L 709.8,335.7 L 707.5,331.9 L 703.1,328.0 Z" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+  <!-- Gradient on base plane at a=(703.1, 328) -->
+  <line x1="703.1" y1="328" x2="758" y2="328" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <circle cx="703.1" cy="328" r="4.5" fill="#0f172a"/>
+  <text x="768" y="333" class="txt-bold" fill="#047857">∇<tspan class="math" fill="#047857">f</tspan>(<tspan class="math" fill="#047857">a</tspan>)</text>
+  <text x="698" y="348" text-anchor="end" class="math" fill="#0f172a">a</text>
+
+  <!-- Vertical projection drop line from p to a -->
+  <line x1="703.1" y1="236" x2="703.1" y2="328" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Paraboloid bowl fill -->
+  <path d="M 553.9,191.4 Q 638.0,455.4 722.1,214.2 L 721.7,211.8 L 719.1,207.3 L 713.9,202.8 L 706.4,198.2 L 696.9,193.7 L 685.6,189.6 L 672.8,185.8 L 659.0,182.5 L 644.5,179.9 L 629.8,178.0 L 615.4,176.8 L 601.7,176.4 L 589.1,176.8 L 577.9,178.0 L 568.6,179.9 L 561.4,182.5 L 556.5,185.8 L 554.1,189.6 Z" fill="#dcfce7" fill-opacity="0.58"/>
+  <!-- Top rim -->
+  <path d="M 713.9,202.8 L 706.4,198.2 L 696.9,193.7 L 685.6,189.6 L 672.8,185.8 L 659.0,182.5 L 644.5,179.9 L 629.8,178.0 L 615.4,176.8 L 601.7,176.4 L 589.1,176.8 L 577.9,178.0 L 568.6,179.9 L 561.4,182.5 L 556.5,185.8 L 554.1,189.6 L 554.3,193.7 L 556.9,198.2 L 562.1,202.8 L 569.6,207.3 L 579.1,211.8 L 590.4,216.0 L 603.2,219.7 L 617.0,223.0 L 631.5,225.6 L 646.2,227.6 L 660.6,228.8 L 674.3,229.2 L 686.9,228.8 L 698.1,227.6 L 707.4,225.6 L 714.6,223.0 L 719.5,219.7 L 721.9,216.0 L 721.7,211.8 L 719.1,207.3 L 713.9,202.8 Z" fill="#ecfdf5" fill-opacity="0.72" stroke="#10b981" stroke-width="1.6"/>
+  <!-- Paraboloid silhouette -->
+  <path d="M 553.9,191.4 Q 638.0,455.4 722.1,214.2" fill="none" stroke="#059669" stroke-width="2"/>
+  <text x="534" y="182" text-anchor="end" class="txt" fill="#047857">曲面 <tspan class="math" fill="#047857">S</tspan></text>
+
+  <!-- Translucent tangent plane P = p + V at p=(703.1, 236) -->
+  <polygon points="707.8,304.8 743.6,203.4 697.4,169.8 661.6,271.2" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2"/>
+  <!-- Tangent line along u-direction inside P -->
+  <line x1="684.7" y1="288.0" x2="720.5" y2="186.6" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="748" y="182" class="txt-bold" fill="#1d4ed8">切平面 <tspan class="math" fill="#1d4ed8">P</tspan></text>
+
+  <!-- Right-angle symbol between tangent plane and n -->
+  <path d="M 706.7,225.6 L 717.1,229.3 L 713.5,239.7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+
+  <!-- Downward normal vector n = (2, 2, -1)^T (red solid, course Déf 11.3.25) -->
+  <line x1="703.1" y1="236.0" x2="770.0" y2="259.6" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-red)"/>
+
+  <!-- Upward normal vector -n = (-2, -2, 1)^T (blue dashed) -->
+  <line x1="703.1" y1="236.0" x2="632.0" y2="211.0" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6,4" marker-end="url(#arr-blue)"/>
+
+  <!-- Surface point p -->
+  <circle cx="703.1" cy="236.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="692" y="253" text-anchor="end" class="txt-bold" fill="#0f172a"><tspan class="math">p</tspan></text>
+
+  <!-- Normal labels -->
+  <text x="778" y="254" class="txt-bold" fill="#b91c1c"><tspan class="math" fill="#b91c1c">n</tspan> = (2, 2, −1)<tspan dy="-5" class="sub" fill="#b91c1c">T</tspan></text>
+  <text x="778" y="276" class="txt" fill="#b91c1c">朝下（本课定义）</text>
+
+  <text x="624" y="150" text-anchor="middle" class="txt-bold" fill="#1d4ed8">−<tspan class="math" fill="#1d4ed8">n</tspan> = (−2, −2, 1)<tspan dy="-5" class="sub" fill="#1d4ed8">T</tspan></text>
+  <line x1="636" y1="160" x2="646" y2="206" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+  <!-- Bottom summary badge (right) -->
+  <rect x="488" y="376" width="408" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="692" y="404" text-anchor="middle" class="txt-bold" fill="#1e40af">立在空间 ℝ³ 中，垂直于切平面 P</text>
+</svg>

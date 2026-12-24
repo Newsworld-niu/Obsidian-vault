@@ -23,7 +23,7 @@ last_reviewed:
 > - **课程页**：[[数学分析（多元）]]
 > - **原稿范围**：2026-12-12 导出的 37 页整本 PDF 原稿 P25–P30，对应 Chapitre 12 §12.1 前半部分：闭区间与体积（P25）→ 分割、标记、步长与基（P25）→ Riemann 和、可积性与有界性（P25–P26）→ Lebesgue 零测集、连续函数图像与紧集有限覆盖刻画（P26–P27）→ 振幅和判据与 Lebesgue 可积判据及双向证明（P27–P29）→ Darboux 上下和、上下积分与 Darboux 可积判据（P29–P30）。正文止于 P30 的 **[[#^th-12-1-17|Th 12.1.17]]**；P30 下半页自「Soit $E\subset I$ borné…」起的指示函数、可求积集及之后归 12-02。
 > - **依据与页码约定**：本篇正文所标「原稿 P25–P30」一律依据 2026-12-12 导出的 37 页整本 PDF；已归档的 `11-01`～`11-04` 引用的是旧 27 页版本页码，两套页码不通用，跨篇引用一律使用双链与节号，不混用页码。原图不入库，正文以「原稿 P25」这样的文字注明出处。
-> - **前置**：[[11-01-多元函数的微分与基本性质#1.2 Landau 记号、滤子基与算子范数|第 1 篇 §1.2 滤子基]]、[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5 Weierstrass 最值定理]]、[[11-04-隐函数定理-二元与多元及证明#1.1 动机例：圆与局部隐函数（P19 底，原稿 Ex）|第 4 篇 §1.1 圆作为两连续图像]]、[[11-04-隐函数定理-二元与多元及证明#1.8 完备度量空间与压缩映射原理（P22–P23 所用工具）〔编者补充〕|第 4 篇 §1.8 完备性]]、[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一 可数集]]、[[PD-07-常用离散分布族与可和族级数理论#§2.4 级数补遗与可和族（Séries et famille sommable）|PD-07 §2.4 非负级数重排]]；术语习惯对齐 [[REF-01-中法数学核心术语与符号对照词典|REF-01]]。
+> - **前置**：[[11-01-多元函数的微分与基本性质#1.2 Landau 记号、滤子基与算子范数|第 1 篇 §1.2 滤子基]]、[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5 Weierstrass 最值定理]]、[[11-04-隐函数定理-二元与多元及证明#1.1 动机例：圆与局部隐函数（P19 底，原稿 Ex）|第 4 篇 §1.1 圆作为两连续图像]]、[[11-04-隐函数定理-二元与多元及证明#1.8 完备度量空间与压缩映射原理（P22–P23 所用工具）〔编者补充〕|第 4 篇 §1.8 完备性]]、[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一 可数集]]、[[PD-07-常用离散分布族与可和族级数理论#§2.4 级数补遗与可和族（Séries et famille sommable）|PD-07 §2.4 非负级数重排]]；术语习惯对齐 [[REF-01-中法数学核心术语与符号对照词典|REF-01]]。
 > - **标注约定**：〔补证〕〔编者补充〕〔E#〕三种标签与三段式结构，详见 [[#§0 开篇：这一篇要解决什么|§0]] 阅读约定。
 
 > [!example] ✍️ 闭卷检测
@@ -729,7 +729,7 @@ $$
 > 1. **Heine 一致连续定理**：若 $K\subset\mathbb{R}^n$ 是紧集且 $f:K\to\mathbb{R}$ 连续，则 $f$ 在 $K$ 上**一致连续**（*uniformément continue*）：
 >    $$\forall\alpha>0,\quad \exists\delta>0,\quad \forall x,y\in K,\qquad \lVert x-y\rVert<\delta\implies\lvert f(x)-f(y)\rvert<\alpha.$$
 >    （*简证思路*：反设存在 $\alpha_0>0$ 及点列 $x_m,y_m\in K$ 满足 $\lVert x_m-y_m\rVert<1/m$ 但 $\lvert f(x_m)-f(y_m)\rvert\ge\alpha_0$；由紧性抽收敛子列 $x_{m_k}\to x^*\in K$，则 $y_{m_k}\to x^*$，由连续性得 $0=\lvert f(x^*)-f(x^*)\rvert\ge\alpha_0$，矛盾。）
-> 2. **Weierstrass 最值定理**（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]）：非空紧集上的连续实值函数必能取到最大值与最小值。
+> 2. **Weierstrass 最值定理**（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]）：非空紧集上的连续实值函数必能取到最大值与最小值。
 
 > [!example] 🧪 例 3.4-1（正例：$y=x^2$ 与 $y=\sin x$ 的图像与红框面积验算）
 > **想法**：亲手把 $f(x)=x^2$ 在 $[0,1]$ 上按原稿 P26 的红框法包起来，看看红框总面积怎么缩向 $0$。
@@ -759,7 +759,7 @@ $$
 >   - *踩了会怎样*：[[#^def-12-1-6|Déf 12.1.6]] 要求总体积严格小于预先给定的 $\varepsilon$，而不是 $\varepsilon\lvert I\rvert$（况且当闭盒退化 $\lvert I\rvert=0$ 时，原稿的严格不等式会写成 $0<0$）。
 >   - *怎么避开*：开头把一致连续目标设为 $\alpha:=\frac{\varepsilon}{1+\lvert I\rvert}>0$。这样无论 $\lvert I\rvert>0$ 还是退化 $\lvert I\rvert=0$，都能干净得到 $\alpha\lvert I\rvert=\frac{\lvert I\rvert}{1+\lvert I\rvert}\varepsilon<\varepsilon$（非退化情形直接重标 $\varepsilon\mapsto\frac{\varepsilon}{\lvert I\rvert}$ 同样可行）。
 > - *坑 2：直接写 $m_i=\min_{I_i}f$ 却忘了交代为什么最值一定取得到*。
->   - *怎么避开*：每块 $I_i$ 是非空闭盒（紧集），$f$ 连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]）保证 $m_i,M_i$ 确由块内某两点取到。
+>   - *怎么避开*：每块 $I_i$ 是非空闭盒（紧集），$f$ 连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]）保证 $m_i,M_i$ 确由块内某两点取到。
 
 **证明.** 固定任意 $\varepsilon>0$，令 $\alpha:=\frac{\varepsilon}{1+\lvert I\rvert}>0$（原稿此处直接用 $\varepsilon$ 并在末行得到 $\varepsilon\lvert I\rvert$，属常见重标跳步，已借 $\alpha$ 同步补齐并涵盖退化情形 $\lvert I\rvert=0$）。
 
@@ -769,7 +769,7 @@ $$
 \forall x,y\in I,\qquad \lVert x-y\rVert<\delta\implies \lvert f(x)-f(y)\rvert<\alpha.
 $$
 
-由 [[#^prop-12-1-3|Prop 12.1.3]]（步长基非空），存在 $I$ 的一个分割 $P=\{I_1,\dots,I_k\}$ 满足 $\lambda(P)<\delta$（例如取均匀网格）。对每一块非空闭盒 $I_i$，因 $I_i$ 紧且 $f$ 连续，由 Weierstrass 最值定理（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]），最小值 $m_i:=\min_{x\in I_i}f(x)$ 与最大值 $M_i:=\max_{x\in I_i}f(x)$ 均在 $I_i$ 内取到，分别记为 $f(x_i)=m_i,\ f(y_i)=M_i$（$x_i,y_i\in I_i$）。
+由 [[#^prop-12-1-3|Prop 12.1.3]]（步长基非空），存在 $I$ 的一个分割 $P=\{I_1,\dots,I_k\}$ 满足 $\lambda(P)<\delta$（例如取均匀网格）。对每一块非空闭盒 $I_i$，因 $I_i$ 紧且 $f$ 连续，由 Weierstrass 最值定理（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]），最小值 $m_i:=\min_{x\in I_i}f(x)$ 与最大值 $M_i:=\max_{x\in I_i}f(x)$ 均在 $I_i$ 内取到，分别记为 $f(x_i)=m_i,\ f(y_i)=M_i$（$x_i,y_i\in I_i$）。
 
 由于 $\lVert x_i-y_i\rVert\le\operatorname{diam}(I_i)\le\lambda(P)<\delta$，由一致连续性立得
 
@@ -1048,7 +1048,7 @@ $$
 > **入手**：这几乎就是把 [[#^prop-12-1-9|Prop 12.1.9]]（连续图像零测）的证明抄一遍：$I$ 紧 + $f$ 连续 $\Rightarrow$ 一致连续 $\Rightarrow$ 细分割上每块振幅 $<\alpha$ $\Rightarrow \Omega(P)\le\alpha\lvert I\rvert<\varepsilon$。
 > **避坑**：别忘了先由 Weierstrass 定理交代 $f$ 在紧集 $I$ 上有界（[[#^prop-12-1-12|Prop 12.1.12]] 的前提）。
 
-**解.** 因为闭盒 $I$ 紧且 $f$ 连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]）知 $f$ 在 $I$ 上有界；由 Heine 一致连续定理，对任意 $\varepsilon>0$，令 $\alpha:=\frac{\varepsilon}{1+\lvert I\rvert}>0$，存在 $\delta>0$ 使 $\lVert x-y\rVert<\delta\implies\lvert f(x)-f(y)\rvert<\alpha$。
+**解.** 因为闭盒 $I$ 紧且 $f$ 连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]）知 $f$ 在 $I$ 上有界；由 Heine 一致连续定理，对任意 $\varepsilon>0$，令 $\alpha:=\frac{\varepsilon}{1+\lvert I\rvert}>0$，存在 $\delta>0$ 使 $\lVert x-y\rVert<\delta\implies\lvert f(x)-f(y)\rvert<\alpha$。
 
 对任意步长 $\lambda(P)<\delta$ 的分割 $P=\{I_1,\dots,I_k\}$，每块 $I_i$ 上任意两点的距离都不超过 $\lambda(P)<\delta$，故 $\operatorname{osc}(f,I_i)\le\alpha$（其实由最值取到有严格 $<$）。于是
 
@@ -1875,7 +1875,7 @@ $$
 
 **解.** 若 $I$ 退化（$\lvert I\rvert=0$），任何实值函数均在 $R(I)$ 中，(1)(2) 平凡成立。下设 $I$ 非退化（此时由 [[#^prop-12-1-5|Prop 12.1.5]]，任意 $R(I)$ 中的函数均自动有界）。
 
-**(1)** 因为 $g:[m,M]\to\mathbb{R}$ 在紧闭区间 $[m,M]$ 上连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]）知 $g$ 在 $[m,M]$ 上有界，于是 $g\circ f:I\to\mathbb{R}$ 有界。
+**(1)** 因为 $g:[m,M]\to\mathbb{R}$ 在紧闭区间 $[m,M]$ 上连续，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]）知 $g$ 在 $[m,M]$ 上有界，于是 $g\circ f:I\to\mathbb{R}$ 有界。
 
 再检查不连续点集：任取 $x\in I\setminus D_f$，则 $f$ 在 $x$ 处相对 $I$ 连续；又因 $f(x)\in[m,M]$ 且 $g$ 在 $f(x)$ 处连续，连续函数的复合 $g\circ f$ 在 $x$ 处也连续，即 $x\notin D_{g\circ f}$。取逆否包含得
 

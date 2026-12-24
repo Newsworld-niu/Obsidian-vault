@@ -1573,7 +1573,7 @@ $$
 
 > [!note] 🧰 工具箱：一般子集的相对连通性与介值性质〔编者补充〕
 > 设 $E\subset\mathbb{R}^n$。称 $E$ 是**连通的**（*connexe*），如果不存在 $\mathbb{R}^n$ 中的两个开集 $U,V$ 同时满足：$E\subset U\cup V$、$(U\cap E)\cap(V\cap E)=\varnothing$ 且 $U\cap E\ne\varnothing,\ V\cap E\ne\varnothing$（直观上：$E$ 不能被分成两块互不粘连的非空部分；特别地，任何路径连通集都是连通集，参见 [[11-01-多元函数的微分与基本性质#3.2 区域连通性与零微分推常数|第 1 篇 §3.4]]）。
-> **核心定理（连通集的连续像仍是连通集）**：若 $E\subset\mathbb{R}^n$ 连通且 $f:E\to\mathbb{R}$ 连续，则值域 $f(E)\subset\mathbb{R}$ 连通；而 $\mathbb{R}$ 中的连通子集**恰为区间**（可以是开区间、半开区间、闭区间、射线或单点）。特别地，若 $E$ 还是**非空紧集**，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.5 Rq ② 内点前提与边界（P17）|第 3 篇 §2.5]]），$f(E)$ 就是闭区间 $[m,M]$。
+> **核心定理（连通集的连续像仍是连通集）**：若 $E\subset\mathbb{R}^n$ 连通且 $f:E\to\mathbb{R}$ 连续，则值域 $f(E)\subset\mathbb{R}$ 连通；而 $\mathbb{R}$ 中的连通子集**恰为区间**（可以是开区间、半开区间、闭区间、射线或单点）。特别地，若 $E$ 还是**非空紧集**，由 Weierstrass 定理（[[11-03-多元函数极值与曲面切平面#2.4 内点前提、边界与 Weierstrass 最值定理|第 3 篇 §2.5]]），$f(E)$ 就是闭区间 $[m,M]$。
 
 > [!info] 📐 Prop 12.1.40 c)–d)（积分第一中值定理，原稿 P35 `〔E4〕`）
 > - **c) 积分第一中值定理（前提：$E\subset\mathbb{R}^n$ 可求积且非空 `〔E4〕`）**：若 $f\in R(E)$，记 $m:=\inf_{x\in E}f(x)$、$M:=\sup_{x\in E}f(x)$（均有限），则存在 $\theta\in[m,M]$ 使得
