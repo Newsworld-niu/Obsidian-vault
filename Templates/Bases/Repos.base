@@ -66,6 +66,336 @@ views:
       - property: starred
         direction: DESC
   - type: table
+    name: "技能与插件"
+    filters:
+      and:
+        - 'list(repo_groups).contains("技能与插件")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "智能体框架与应用"
+    filters:
+      and:
+        - 'list(repo_groups).contains("智能体框架与应用")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "AI 编程实践"
+    filters:
+      and:
+        - 'list(repo_groups).contains("AI 编程实践")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "模型运行与评估"
+    filters:
+      and:
+        - 'list(repo_groups).contains("模型运行与评估")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "电脑操作自动化"
+    filters:
+      and:
+        - 'list(repo_groups).contains("电脑操作自动化")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "编程自学与课程"
+    filters:
+      and:
+        - 'list(repo_groups).contains("编程自学与课程")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "笔记与知识管理"
+    filters:
+      and:
+        - 'list(repo_groups).contains("笔记与知识管理")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "数学与机器学习"
+    filters:
+      and:
+        - 'list(repo_groups).contains("数学与机器学习")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "语言学习与翻译"
+    filters:
+      and:
+        - 'list(repo_groups).contains("语言学习与翻译")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "命令行与版本控制"
+    filters:
+      and:
+        - 'list(repo_groups).contains("命令行与版本控制")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "开发环境与基础设施"
+    filters:
+      and:
+        - 'list(repo_groups).contains("开发环境与基础设施")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "界面设计与网站优化"
+    filters:
+      and:
+        - 'list(repo_groups).contains("界面设计与网站优化")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "安全与逆向分析"
+    filters:
+      and:
+        - 'list(repo_groups).contains("安全与逆向分析")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "硬件与无线实验"
+    filters:
+      and:
+        - 'list(repo_groups).contains("硬件与无线实验")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "桌面与系统工具"
+    filters:
+      and:
+        - 'list(repo_groups).contains("桌面与系统工具")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "自托管与数据归档"
+    filters:
+      and:
+        - 'list(repo_groups).contains("自托管与数据归档")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "网络与远程访问"
+    filters:
+      and:
+        - 'list(repo_groups).contains("网络与远程访问")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "求职与生活服务"
+    filters:
+      and:
+        - 'list(repo_groups).contains("求职与生活服务")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "金融数据与量化"
+    filters:
+      and:
+        - 'list(repo_groups).contains("金融数据与量化")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "音视频与图像创作"
+    filters:
+      and:
+        - 'list(repo_groups).contains("音视频与图像创作")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "资讯与资源导航"
+    filters:
+      and:
+        - 'list(repo_groups).contains("资讯与资源导航")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
+    name: "游戏与媒体"
+    filters:
+      and:
+        - 'list(repo_groups).contains("游戏与媒体")'
+    order:
+      - file.name
+      - summary
+      - repo_type
+      - keywords
+      - repo_groups
+      - starred
+    sort:
+      - property: starred
+        direction: DESC
+  - type: table
     name: "待分类"
     filters:
       or:
