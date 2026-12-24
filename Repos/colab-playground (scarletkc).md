@@ -32,6 +32,8 @@ starred: 2026-11-23
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/realchendahuang/status/2124809310199058652"
 created: 2026-12-23
 updated: 2026-12-23
 ---

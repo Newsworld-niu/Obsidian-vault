@@ -34,6 +34,8 @@ starred: 2026-12-20
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/greco_dev/status/2134014680871977138"
 created: 2026-12-23
 updated: 2026-12-23
 ---

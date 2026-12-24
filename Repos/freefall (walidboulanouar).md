@@ -30,6 +30,8 @@ starred: 2026-12-20
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/NFT_Chen/status/2132774346699776509"
 created: 2026-12-23
 updated: 2026-12-23
 ---
