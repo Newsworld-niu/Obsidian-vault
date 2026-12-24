@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .sym { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; }
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Peano 反例：x′ = <tspan class="sym">√</tspan>|x|，x(0) = 0 的一族分叉解</text>
+  <text x="32" y="64" class="subtitle">右端在 x = 0 处连续但不满足局部 Lipschitz（Th 1.3 不适用），解可在 0 处停留任意久 a ≥ 0 再水平起飞</text>
+
+  <!-- Full-width Plot Panel -->
+  <rect x="24" y="82" width="832" height="374" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Subtle gridlines (origin at (300, 326), scale_t = 105, scale_x = 80) -->
+  <line x1="60" y1="166" x2="812" y2="166" stroke="#f1f5f9" stroke-width="1.2"/>
+  <line x1="60" y1="246" x2="812" y2="246" stroke="#f1f5f9" stroke-width="1.2"/>
+  <line x1="60" y1="406" x2="812" y2="406" stroke="#f1f5f9" stroke-width="1.2"/>
+
+  <!-- Axes -->
+  <line x1="56" y1="326" x2="814" y2="326" stroke="#334155" stroke-width="1.9" marker-end="url(#arr-dark)"/>
+  <text x="828" y="332" class="math">t</text>
+  <line x1="300" y1="444" x2="300" y2="108" stroke="#334155" stroke-width="1.9" marker-end="url(#arr-dark)"/>
+  <text x="300" y="99" text-anchor="middle" class="math">x</text>
+
+  <!-- x1(t) = 0 (blue thick horizontal line) -->
+  <line x1="68" y1="326" x2="800" y2="326" stroke="#2563eb" stroke-width="3.8"/>
+
+  <!-- x2(t) = t|t|/4 -->
+  <path d="M 69.0,422.8 Q 184.5,326 300,326" fill="none" stroke="#dc2626" stroke-width="3.4"/>
+  <path d="M 300,326 Q 468.0,326 636.0,121.2" fill="none" stroke="#dc2626" stroke-width="3.4"/>
+
+  <!-- x^{a1}: a1 = 1.0 (405, 326) to t = 4.1 (730.5, 133.8) -->
+  <path d="M 405,326 Q 567.75,326 730.5,133.8" fill="none" stroke="#059669" stroke-width="3.0"/>
+
+  <!-- x^{a2}: a2 = 2.0 (510, 326) to t = 4.5 (772.5, 201.0) -->
+  <path d="M 510,326 Q 641.25,326 772.5,201.0" fill="none" stroke="#0d9488" stroke-width="3.0"/>
+
+  <!-- x^{a3}: a3 = 3.0 (615, 326) to t = 4.6 (783.0, 274.8) -->
+  <path d="M 615,326 Q 699.0,326 783.0,274.8" fill="none" stroke="#7c3aed" stroke-width="3.0"/>
+
+  <!-- Takeoff dots and ticks -->
+  <circle cx="405" cy="326" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="405" y="354" text-anchor="middle" class="txt-bold" fill="#047857">a₁</text>
+
+  <circle cx="510" cy="326" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="510" y="354" text-anchor="middle" class="txt-bold" fill="#0f766e">a₂</text>
+
+  <circle cx="615" cy="326" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="615" y="354" text-anchor="middle" class="txt-bold" fill="#6d28d9">a₃</text>
+
+  <!-- Origin dot (0, 0) -->
+  <circle cx="300" cy="326" r="6.5" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+  <rect x="234" y="338" width="56" height="24" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="262" y="355" text-anchor="middle" class="txt-bold" fill="#0f172a">(0, 0)</text>
+
+  <!-- Direct curve labels hugging each curve -->
+  <rect x="86" y="286" width="140" height="26" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="156" y="304" text-anchor="middle" class="txt-bold" fill="#1d4ed8">恒零解 x₁(t) ≡ 0</text>
+
+  <rect x="442" y="138" width="144" height="26" rx="5" fill="#fff1f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="514" y="156" text-anchor="middle" class="txt-bold" fill="#dc2626">x₂(t) = t|t| / 4</text>
+
+  <text x="748" y="138" class="txt-bold" fill="#047857">xᵃ¹</text>
+  <text x="786" y="204" class="txt-bold" fill="#0f766e">xᵃ²</text>
+  <text x="794" y="278" class="txt-bold" fill="#6d28d9">xᵃ³</text>
+
+  <!-- Concise inline formula & tangent note in open lower-right area -->
+  <rect x="386" y="382" width="424" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="598" y="403" text-anchor="middle" class="txt-bold" fill="#0f172a">起飞解族 xᵃ(t) = (t − a)² / 4（t &gt; a，此前取 0）</text>
+  <text x="598" y="423" text-anchor="middle" class="txt">在每个起飞点 t = a 处水平相切，左右导数皆为 0</text>
+</svg>
