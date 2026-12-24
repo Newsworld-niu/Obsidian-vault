@@ -44,7 +44,7 @@ updated: 2026-12-25
 
 AgentMemory 给 Claude Code、Codex、Cursor、Antigravity 等编程助手补跨会话共享记忆，提供 54 个 MCP 工具和自动捕获钩子（Claude Code 为 12 个、Codex 为 6 个），默认不依赖外部数据库，把决策与历史留在本地并用 BM25 检索。长期在一个代码库里频繁切不同助手、老要重复交代上下文时才值得装；平时写独立作业用不到。
 
-要留意隐私、分词与外发边界：安装时会往所选助手写入钩子，自动抓取工具调用记录并做密钥脱敏；若主要用中文记内容，需另装分词包（`npm install @node-rs/jieba tiny-segmenter`），否则整段中文会被当成一个词导致关键词难命中。语义向量检索可设 `EMBEDDING_PROVIDER=local` 在本机免费算（仅首次下载模型联网）；只有明确选用 OpenAI、Voyage、Cohere、OpenRouter 等远程向量服务，或配了大模型并开启 `AGENTMEMORY_AUTO_COMPRESS=true` 自动压缩时，片段才会外发并产生接口费。README 里的 HotpotQA 榜单领先属作者自测检索对比。
+要留意隐私、分词与外发边界：安装时会往所选助手写入钩子，自动抓取工具调用记录并做密钥脱敏；若主要用中文记内容，需另装分词包（`npm install @node-rs/jieba tiny-segmenter`），否则整段中文会被当成一个词导致关键词难命中。默认不外发，语义向量检索可设 `EMBEDDING_PROVIDER=local` 在本机免费算（仅首次下载模型联网）。选了 OpenAI、Voyage、Cohere、OpenRouter 等远程向量服务，片段会发给对方；用 `AGENTMEMORY_LLM_PROVIDER` 选了云端大模型，不必打开自动压缩也会外发会话内容做摘要和记忆整理（整理默认开启，设 `CONSOLIDATION_ENABLED=false` 可关）。再开 `AGENTMEMORY_AUTO_COMPRESS=true` 请求会更多；这些都可能产生接口费，大模型也可以改接本机 Ollama。README 里的 HotpotQA 榜单领先属作者自测检索对比。
 
 想试用需 Node.js 20 及以上，执行 `npx -y @agentmemory/agentmemory@latest` 按向导勾选要接入的助手与本地存储模式即可。
 
