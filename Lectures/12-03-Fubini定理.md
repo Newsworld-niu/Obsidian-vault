@@ -24,7 +24,7 @@ last_reviewed:
 > - **原稿范围**：2026-12-12 导出的 37 页整本 PDF 原稿 **P36–P37**，对应 Chapitre 12 §12.2（*Théorème de Fubini*）：截面与外函数记号（`Notation 12.2.1`，P36）→ Fubini 定理陈述（`Th 12.2.2`，P36）→ 结论 a) 中 $f_x$ 一侧的证明（`Dém. a)`，P36–P37）。**原稿止于 P37 第 6 行**「`Donc Leb(D_η)=0 ⇒ f_x est intégrable p.p x`」，其下约 70% 为空白；$f^y$ 对称一侧及 `Th 12.2.2 b)、c)` 全部按模板标 **`〔补证〕`** 补全，其余正反例、数值演算、一般区域应用与 QR 选读均属 **`〔编者补充〕`**（总口径见 [[#§0 开篇：这一篇要解决什么|§0]] 阅读约定，不编造任何 `12.2.x` 编号）。原稿尚未讲到变量替换公式，本篇**不覆盖**变量替换。
 > - **依据与页码约定**：本篇正文所标「原稿 P36–P37」一律依据 2026-12-12 导出的 37 页整本 PDF；已归档的 `11-01`～`11-04` 引用的是旧 27 页版本页码，两套页码不通用，跨篇引用一律使用双链与节号，不混用页码。原图不入库，正文以「原稿 P36」这样的文字注明出处。
 > - **前置**：
->   - **第 6 篇**：[[12-01-多元Riemann积分与Lebesgue可积判据#1.1 Déf 12.1.1 闭区间与体积|§1.1 闭盒与体积]]、[[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|§1.3 分割与步长]]、[[12-01-多元Riemann积分与Lebesgue可积判据#1.4 Prop 12.1.3 步长基 $\mathcal{B}$|§1.4 步长基]]、[[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|§2.2 可积必有界]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Déf 12.1.6 Lebesgue 零测集|§3.1 零测集]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|§3.2 零测集性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.4 Prop 12.1.9 连续函数的图像是零测集|§3.4 连续图像零测]]、[[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|§4.1 振幅和判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.2 Lemme 12.1.15 Darboux 和的三条性质（a–c）|§5.2 Darboux 和性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|§5.4 Darboux 判据]]
+>   - **第 6 篇**：[[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|§1.1 闭盒与体积]]、[[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|§1.3 分割与步长]]、[[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|§1.4 步长基]]、[[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|§2.2 可积必有界]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Lebesgue 零测集|§3.1 零测集]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|§3.2 零测集性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.3 连续函数的图像是零测集|§3.4 连续图像零测]]、[[12-01-多元Riemann积分与Lebesgue可积判据#4.1 振幅和判据|§4.1 振幅和判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Darboux 上下和与基本性质|§5.2 Darboux 和性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|§5.4 Darboux 判据]]
 >   - **第 7 篇**：[[12-02-可求积集与Jordan测度及积分性质#2.1 Déf 12.1.20 可求积集（P30 绿字「可允许的.」）与 Exemples ①②|§2.1 可求积集]]、[[12-02-可求积集与Jordan测度及积分性质#3.1 Déf 12.1.24 有界集上积分的定义〔E3〕|§3.1 有界集积分]]、[[12-02-可求积集与Jordan测度及积分性质#3.3 Th 12.1.26 可求积集上的 Lebesgue 可积判据与记号 $R(E)$|§3.3 可求积集判据]]、[[12-02-可求积集与Jordan测度及积分性质#4.2 Déf 12.1.29 Jordan 零测集（Jordan 零容）|§4.2 Jordan 零测]]、[[12-02-可求积集与Jordan测度及积分性质#5.4 Lemme 12.1.35 e) ★ 非负积分为零 $\Rightarrow$ 几乎处处为零（P34 红星）|§5.4 红星引理]]
 >   - **概率篇与词典**：[[PD-07-常用离散分布族与可和族级数理论#4. 反例警示：如果丢掉条件 (1) 和 (2)，离散 Fubini 如何彻底崩溃？|PD-07 离散换序反例]]、[[PD-09-概率不等式与协方差相关系数#1.1 Markov 不等式（Inégalité de Markov）|PD-09 §1.1 Markov 不等式]]；术语习惯对齐 [[REF-01-中法数学核心术语与符号对照词典|REF-01]]。
 > - **标注约定**：`〔补证〕`、`〔编者补充〕`、`〔E#〕` 三种标签与三段式结构，详见 [[#§0 开篇：这一篇要解决什么|§0]] 阅读约定。
@@ -119,7 +119,7 @@ flowchart LR
 
 > [!tip] 💡 直白讲：坏截面处既不能挖洞留空，也不能随手乱填
 > 摆在你面前的只有三条路：
-> 1. **留空不定义？不行。** Fubini 定理的结论 b)、c) 要谈 $F\in R(I)$ 和 $\int_I F$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Déf 12.1.4 Riemann 和与 Riemann 可积|第 6 篇 Déf 12.1.4]]，Riemann 积分要求函数在闭盒 $I$ 的**每一点**都有有限实值，不能缺口。
+> 1. **留空不定义？不行。** Fubini 定理的结论 b)、c) 要谈 $F\in R(I)$ 和 $\int_I F$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Riemann 和与可积性|第 6 篇 Déf 12.1.4]]，Riemann 积分要求函数在闭盒 $I$ 的**每一点**都有有限实值，不能缺口。
 > 2. **在坏截面处随手填个常数？一般不保 b)。** Riemann 积分对零测集上的改值极其敏感：在下方[[#^ex-1-2-2|例 1.2-2]] 中，坏截面集是 $\mathbb{Q}\cap[0,1]$，本例对有理 $x$ 统一填 $1$ 会把外函数毁成不可积的 Dirichlet 函数从而失败，填 $0$ 则因落在上下积分之间依然成功。
 > 3. **安全兜底：取夹在地板 $\underline{J}(f_x)$ 与天花板 $\overline{J}(f_x)$ 之间的值。** 仅有界可保证各下、上积分 $\underline{J}(f_x),\overline{J}(f_x)$ 处处良定，却既不保 b)（如 $[0,1]^2$ 上 $\mathbf{1}_{\mathbb{Q}}(x)$ 使 $F=\mathbf{1}_{\mathbb{Q}}\notin R$），也不保 c)（如 $(2y-1)\mathbf{1}_{\mathbb{Q}}(x)$ 按下积分约定有 $\int F=0\ne -\frac14=\int G$，均见[[#^ex-2-2-4|例 2.2-4]] 反例 5）；在 $f$ **有界且整体可积**（$f\in R(I\times J)$）的前提下，逐点夹在 $[\underline{J}(f_x),\overline{J}(f_x)]$ 间（特别地取下积分 $\underline{J}(f_x)$）才足以通过 [[#§4 证明 b)、c)：外函数可积与累次积分相等〔补证〕|§4]] 的夹逼链保证 b)、c) 成立。
 > 
@@ -128,7 +128,7 @@ flowchart LR
 > - 第二，删除统一有界假设后，原条件 $f\in R(I\times J)$ **不足以保证 $F,G$ 处处有定义**——退化闭盒上会出现无界截面使下积分无定义（这就是下方 `〔E4〕` 补全前提的原因）。但全局有界并非每个个例满足结论的必要条件：例如取 $I=J=[0,1]\times\{0\}$，仅在 $x=y=(\frac1k,0)$ 处取 $k$、其余取 $0$，整体无界但每条截面有界，$F,G$ 与三个积分全为 $0$。
 
 > [!note] 📘 Notation 12.2.1（后半：外函数 $F$ 与 $G$，原稿 P36〔E1〕〔E2〕〔E4〕）
-> 设 $I\subset\mathbb{R}^n$、$J\subset\mathbb{R}^m$ 为有界闭盒，允许退化。设 $f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$。（若 $\lvert I\rvert,\lvert J\rvert>0$，有界性由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇 Prop 12.1.5]] 自动得到。）
+> 设 $I\subset\mathbb{R}^n$、$J\subset\mathbb{R}^m$ 为有界闭盒，允许退化。设 $f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$。（若 $\lvert I\rvert,\lvert J\rvert>0$，有界性由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 Prop 12.1.5]] 自动得到。）
 > 
 > 定义外函数 $F:I\to\mathbb{R}$ 与 $G:J\to\mathbb{R}$：
 > 
@@ -142,13 +142,13 @@ flowchart LR
 - **`〔E2〕`**：原稿 $G$ 左侧字面写成 `G(x) :=` 且分支条件写成 `si f^y ∈ R(J)`，已改为 $G(y):=$ 与 $f^y\in R(I)$（上一行已明写 $G:J\to\mathbb{R}$，同页 `Th 12.2.2 a)c)` 均为旁证）。
 - **`〔E4〕`**：原稿仅写 $I,J$ 为两个区间且 $f\in R(I\times J)$，漏写「$f$ 有界」。删除统一有界假设后，原条件不足以保证 $F,G$ 处处有定义，退化盒上 $F$ 或 $G$ 可能无定义（见下方[[#^ex-1-2-3|例 1.2-3]]）。
 
-**良定性、一致有界与恒等化简〔补证〕**（原稿此处跳步，已补齐）：因为 $f$ 有界，取常数 $M\ge 0$ 使 $\lvert f(x,y)\rvert\le M\ (\forall (x,y)\in I\times J)$。于是每条截面都共享同一界 $\lvert f_x\rvert\le M$、$\lvert f^y\rvert\le M$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Déf 12.1.14 Darboux 上下和|第 6 篇 Déf 12.1.14]]，上下 Darboux 积分在每一点都良定且一致有界：
+**良定性、一致有界与恒等化简〔补证〕**（原稿此处跳步，已补齐）：因为 $f$ 有界，取常数 $M\ge 0$ 使 $\lvert f(x,y)\rvert\le M\ (\forall (x,y)\in I\times J)$。于是每条截面都共享同一界 $\lvert f_x\rvert\le M$、$\lvert f^y\rvert\le M$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Darboux 上下和与基本性质|第 6 篇 Déf 12.1.14]]，上下 Darboux 积分在每一点都良定且一致有界：
 
 $$
 -M\lvert J\rvert \le \underline{J}(f_x) \le \overline{J}(f_x) \le M\lvert J\rvert \quad (\forall x\in I), \qquad \lvert G(y)\rvert \le M\lvert I\rvert \quad (\forall y\in J).
 $$
 
-再仔细看一眼这个分段定义：在 $f_x\in R(J)$ 的好点上，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]，普通积分本来就等于下积分 $\int_J f_x=\underline{J}(f_x)$！因此两段分支其实可以合并成一个处处成立的恒等式：
+再仔细看一眼这个分段定义：在 $f_x\in R(J)$ 的好点上，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]，普通积分本来就等于下积分 $\int_J f_x=\underline{J}(f_x)$！因此两段分支其实可以合并成一个处处成立的恒等式：
 
 $$
 F(x) \equiv \underline{J}(f_x) \quad (\forall x\in I), \qquad G(y) \equiv \underline{J}(f^y) \quad (\forall y\in J).
@@ -181,7 +181,7 @@ $$
 > $$
 > f(0,0):=0, \qquad f(0,y):=\frac{1}{y} \quad (0<y\le 1).
 > $$
-> 按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 Déf 12.1.1 闭区间与体积|第 6 篇 Déf 12.1.1]]（允许端点相等）与 `Déf 12.1.4`，$I\times J=\{0\}\times[0,1]$ 是退化闭盒，任意带点分割的每个子块体积皆为 $0$，而各标记值都是有限实数（未出现 $\infty\cdot 0$），故一切 Riemann 和恒为 $\sigma(f;R,\xi)=0$。于是 $f\in R(I\times J)$ 且 $\int_{I\times J}f=0$，完全满足原稿字面条件！
+> 按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Déf 12.1.1]]（允许端点相等）与 `Déf 12.1.4`，$I\times J=\{0\}\times[0,1]$ 是退化闭盒，任意带点分割的每个子块体积皆为 $0$，而各标记值都是有限实数（未出现 $\infty\cdot 0$），故一切 Riemann 和恒为 $\sigma(f;R,\xi)=0$。于是 $f\in R(I\times J)$ 且 $\int_{I\times J}f=0$，完全满足原稿字面条件！
 > 
 > 但截面 $f_0:[0,1]\to\mathbb{R}$ 在非退化闭盒 $J=[0,1]$ 上无界（$f_0(1/k)=k\to\infty$）。由第 6 篇 `Prop 12.1.5` 的逆否命题，$f_0\notin R(J)$，必须进入 `sinon` 分支求 $\underline{J}(f_0)$——而 Darboux 下积分（`Déf 12.1.14 / Th 12.1.16–12.1.17`）**只对有界函数有定义**！即便强行在分点 $0$ 与 $2^{-r}\ (0\le r\le N)$ 处算下和（最左段 $[0,2^{-N}]$ 下确界为 $0$，其余 $N$ 段长度依次为 $2^{-r}$），也得
 > $$
@@ -210,7 +210,7 @@ $$
 > - 在连续的 Riemann 积分里，**重积分**（高维网格的极限）和**累次积分**（嵌套两次低维积分）本来就是两个不同的概念：不仅个别切片可能不可积，反过来，哪怕横切竖切都能算且结果一样，整体也未必 Riemann 可积（见下节[[#^ex-2-2-3|反例 4]]）。
 
 > [!info] 📐 Th 12.2.2（Fubini 定理，*théorème de Fubini*，原稿 P36〔E4〕）
-> 设 $I\subset\mathbb{R}^n$、$J\subset\mathbb{R}^m$ 为有界闭盒，允许退化。设 $f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$。（若 $\lvert I\rvert,\lvert J\rvert>0$，有界性由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇 Prop 12.1.5]] 自动得到。）沿用 `Notation 12.2.1` 定义的外函数 $F:I\to\mathbb{R}$ 与 $G:J\to\mathbb{R}$，则：
+> 设 $I\subset\mathbb{R}^n$、$J\subset\mathbb{R}^m$ 为有界闭盒，允许退化。设 $f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$。（若 $\lvert I\rvert,\lvert J\rvert>0$，有界性由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 Prop 12.1.5]] 自动得到。）沿用 `Notation 12.2.1` 定义的外函数 $F:I\to\mathbb{R}$ 与 $G:J\to\mathbb{R}$，则：
 > 
 > - **a)（截面几乎处处可积）**：集合 $\{x\in I : f_x\notin R(J)\}$ 是 $\mathbb{R}^n$ 中的 Lebesgue 零测集，集合 $\{y\in J : f^y\notin R(I)\}$ 是 $\mathbb{R}^m$ 中的 Lebesgue 零测集；
 > - **b)（外函数可积）**：函数 $F:I\to\mathbb{R}$ 与 $G:J\to\mathbb{R}$ 都是 Riemann 可积的（即 $F\in R(I),\ G\in R(J)$）；
@@ -255,7 +255,7 @@ $$
 > $$
 > f(x,y) := \mathbf{1}_{\{1/2\}}(x)\mathbf{1}_{\mathbb{Q}}(y) = \begin{cases} 1, & x=\tfrac{1}{2}\text{ 且 }y\in\mathbb{Q}\cap[0,1], \\ 0, & \text{其他}. \end{cases}
 > $$
-> - **证 $f\in R([0,1]^2)$ 且积分为 $0$**：显然 $0\le f\le 1$ 有界。在相对开集 $([0,1]\setminus\{\frac12\})\times[0,1]$ 内 $f$ 局部恒为 $0$，故处处连续；因此间断点集 $D_f\subset\{\frac12\}\times[0,1]$（实则相等）。竖线段 $\{\frac12\}\times[0,1]$ 是 $\mathbb{R}^2$ 中的退化闭盒，二维体积为 $0$，故 $\operatorname{Leb}(D_f)=0$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 Th 12.1.13]]，**$f\in R([0,1]^2)$**！又因每个非退化小块都含 $x\ne\frac12$ 的点，下和恒为 $0$，由 `Th 12.1.17`（或 [[12-02-可求积集与Jordan测度及积分性质#5.2 Lemme 12.1.35 a)–b) 几乎处处为零则积分为零（P33 黑字小注）|第 7 篇 Lemme 12.1.35 a)]]）得 $\int_{[0,1]^2}f=0$。
+> - **证 $f\in R([0,1]^2)$ 且积分为 $0$**：显然 $0\le f\le 1$ 有界。在相对开集 $([0,1]\setminus\{\frac12\})\times[0,1]$ 内 $f$ 局部恒为 $0$，故处处连续；因此间断点集 $D_f\subset\{\frac12\}\times[0,1]$（实则相等）。竖线段 $\{\frac12\}\times[0,1]$ 是 $\mathbb{R}^2$ 中的退化闭盒，二维体积为 $0$，故 $\operatorname{Leb}(D_f)=0$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Th 12.1.13]]，**$f\in R([0,1]^2)$**！又因每个非退化小块都含 $x\ne\frac12$ 的点，下和恒为 $0$，由 `Th 12.1.17`（或 [[12-02-可求积集与Jordan测度及积分性质#5.2 Lemme 12.1.35 a)–b) 几乎处处为零则积分为零（P33 黑字小注）|第 7 篇 Lemme 12.1.35 a)]]）得 $\int_{[0,1]^2}f=0$。
 > - **核验两侧截面**：竖直截面仅在 $x=\frac12$ 处坏（$f_{1/2}=\mathbf{1}_{\mathbb{Q}}\notin R([0,1])$），坏 $x$ 集 $\{\frac12\}$ 在 $\mathbb{R}$ 中零测；水平截面在 $y\in\mathbb{Q}$ 时是单点尖峰 $\mathbf{1}_{\{1/2\}}\in R([0,1])$，在 $y\notin\mathbb{Q}$ 时恒为 $0$，坏 $y$ 集竟然是空集！
 > **看点**：一条在二维里面积为 $0$ 的细线，拆回一维就是满格的整段区间 $[0,1]$，足够藏下一整只 Dirichlet 函数。所以整体 $f\in R(I\times J)$ 绝不可能保证「每条截面都可积」。
 
@@ -315,12 +315,12 @@ $$
 > **避坑**
 > - *坑 1（把 $\sup/\inf$ 误当作 $\max/\min$）*：呼应第 6 篇 `E4`，上、下 Darboux 和未必被某个标记取到；幸好 $S-s$ **严格**大于 $\eta$，按上/下确界定义必有两套标记把带权差撑过 $\eta$。
 > - *坑 2（乘以 $\lvert I_i\rvert$ 求和后保留严格 `<`，原稿 `〔E3〕`）*：严格不等式两边乘以可能为 $0$ 的非负数（或对空集求和）只剩 $\le$；即使坏块集非空，若 $I$ 是退化盒使坏块权重全为 $0$，严格 `<` 照样得出 $0<0$！
-> - *坑 3（把本篇 $D_\eta$ 和[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）|第 6 篇 §4.3]] 的 $D_\eta$ 搞混）*：第 6 篇的 $D_\eta=\{x:\operatorname{osc}(f,x)\ge\eta\}$ 是闭而紧的点振幅集；本篇的 $D_\eta=\{x\in I:\overline{J}(f_x)-\underline{J}(f_x)>\eta\}$ 用严格 `>`、测截面落差、未必闭。
+> - *坑 3（把本篇 $D_\eta$ 和[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性|第 6 篇 §4.3]] 的 $D_\eta$ 搞混）*：第 6 篇的 $D_\eta=\{x:\operatorname{osc}(f,x)\ge\eta\}$ 是闭而紧的点振幅集；本篇的 $D_\eta=\{x\in I:\overline{J}(f_x)-\underline{J}(f_x)>\eta\}$ 用严格 `>`、测截面落差、未必闭。
 > - *坑 4（忘掉见证点 $x_i$ 与标记 $\xi,\tilde\xi$ 都依赖坏块下标 $i$）*：原稿省去了下标 $i$，自己推演时务必记清——每块坏块 $I_i$ 挑的是**自己**的 $x_i\in I_i\cap D_\eta$ 和专属标记。
 
 ### 3.1 归约到阈值集与可数并（原稿 P36 蓝字）
 
-按 `〔E4〕` 前提，$f$ 在 $I\times J$ 上有界，故每条截面 $f_x$ 在 $J$ 上有界，上下积分 $\underline{J}(f_x),\overline{J}(f_x)$ 良定。由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]（原稿 P36 蓝字 `D'après Darbaux`，拼写校订为 `Darboux`），有
+按 `〔E4〕` 前提，$f$ 在 $I\times J$ 上有界，故每条截面 $f_x$ 在 $J$ 上有界，上下积分 $\underline{J}(f_x),\overline{J}(f_x)$ 良定。由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]（原稿 P36 蓝字 `D'après Darbaux`，拼写校订为 `Darboux`），有
 
 $$
 f_x\notin R(J) \iff \underline{J}(f_x) < \overline{J}(f_x) \iff \overline{J}(f_x) - \underline{J}(f_x) > 0.
@@ -337,7 +337,7 @@ $$
 - 若 $x\in D_{1/n}$，则 $\overline{J}(f_x)-\underline{J}(f_x)>1/n>0$，故 $f_x\notin R(J)$。
 - 反之，若 $f_x\notin R(J)$，则 $d:=\overline{J}(f_x)-\underline{J}(f_x)>0$；由 Archimedean 性质，存在正整数 $n>1/d$，即 $d>1/n$，从而 $x\in D_{1/n}$。
 
-↳ *为什么归约到这里就够了*：由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)]]，可数个 Lebesgue 零测集之并仍是 Lebesgue 零测集。因此只需证明「对任意 $\eta>0$，均有 $\operatorname{Leb}(D_\eta)=0$」（实际只需 $\eta=1/n$），即可推出 $\{x\in I:f_x\notin R(J)\}$ 在 $\mathbb{R}^n$ 中零测。
+↳ *为什么归约到这里就够了*：由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)]]，可数个 Lebesgue 零测集之并仍是 Lebesgue 零测集。因此只需证明「对任意 $\eta>0$，均有 $\operatorname{Leb}(D_\eta)=0$」（实际只需 $\eta=1/n$），即可推出 $\{x\in I:f_x\notin R(J)\}$ 在 $\mathbb{R}^n$ 中零测。
 
 ### 3.2 乘积分割与步长勾股关系〔补证〕
 
@@ -355,11 +355,11 @@ $$
      - ① 每块 $I_i=\prod_{r=1}^n[a_r,b_r]$ 与 $J_j=\prod_{s=1}^m[c_s,d_s]$ 都是闭盒，其笛卡尔积 $I_i\times J_j$ 仍是 $\mathbb{R}^{n+m}$ 中的闭盒（第 6 篇 `Déf 12.1.1`）。
      - ② $\bigcup_{i=1}^k\bigcup_{j=1}^\ell (I_i\times J_j)=\bigl(\bigcup_{i=1}^k I_i\bigr)\times\bigl(\bigcup_{j=1}^\ell J_j\bigr)=I\times J$，完整铺满。
      - ③ 由乘积拓扑知 $\operatorname{int}_{\mathbb{R}^{n+m}}(I_i\times J_j)=\operatorname{int}_{\mathbb{R}^n}(I_i)\times\operatorname{int}_{\mathbb{R}^m}(J_j)$（任一因子退化则内部为空）。当 $(i,j)\ne(i',j')$ 时，必有 $i\ne i'$ 或 $j\ne j'$，相应因子内部不交，故两乘积块内部不交。
-  2. **步长的勾股关系**：按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 Déf 12.1.2]]，闭盒直径是对角线的欧氏长度，故 $\operatorname{diam}(I_i\times J_j)=\sqrt{\operatorname{diam}(I_i)^2+\operatorname{diam}(J_j)^2}$。对下标 $i,j$ 各自独立取最大值，立得
+  2. **步长的勾股关系**：按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 Déf 12.1.2]]，闭盒直径是对角线的欧氏长度，故 $\operatorname{diam}(I_i\times J_j)=\sqrt{\operatorname{diam}(I_i)^2+\operatorname{diam}(J_j)^2}$。对下标 $i,j$ 各自独立取最大值，立得
      $$
      \lambda(R) = \sqrt{\lambda(P)^2 + \lambda(Q)^2} \le \sqrt{2}\,\max\bigl(\lambda(P),\,\lambda(Q)\bigr).
      $$
-  3. **任意细的 $(P,Q)$ 存在（含退化盒）**：对任意 $\delta>0$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.4 Prop 12.1.3 步长基 $\mathcal{B}$|第 6 篇 Prop 12.1.3]]，存在分割 $P,Q$ 使 $\lambda(P)<\delta,\ \lambda(Q)<\delta$（具体只需细分子盒的正长边；全零长边的单点盒取单块即有 $\lambda=0<\delta$）。
+  3. **任意细的 $(P,Q)$ 存在（含退化盒）**：对任意 $\delta>0$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 Prop 12.1.3]]，存在分割 $P,Q$ 使 $\lambda(P)<\delta,\ \lambda(Q)<\delta$（具体只需细分子盒的正长边；全零长边的单点盒取单块即有 $\lambda=0<\delta$）。
 - **看点**：千万别把 $\lambda(R)$ 误记成 $\max(\lambda(P),\lambda(Q))$！比如 $\lambda(P)=\frac32,\ \lambda(Q)=2$ 时，$\max=2$，而真实斜边步长是 $\lambda(R)=\frac52$，若步长门槛是 $\frac94$ 就会误放行。另外留意撞名：本篇无括号的 $R$ 是乘积分割，带括号的 $R(I\times J)$ 是可积函数类（见 [[#6.2 本课记号对照、符号撞名警示与新增中法术语表|§6.2]] 撞名表）。
 
 ### 3.3 坏块振幅估计：讲透 P36 末行红字批注
@@ -372,13 +372,13 @@ $$
 
 **先看一眼 $\lvert J\rvert=0$ 的退化情形〔补证〕**（原稿此处跳步，已补齐）：若 $\lvert J\rvert=0$，则每条截面 $f_x$ 的所有 Darboux 上下和恒为 $0$，故 $\overline{J}(f_x)=\underline{J}(f_x)=0$，从而 $D_\eta=\varnothing$、$A=\varnothing$，$\operatorname{Leb}(D_\eta)=0$ 已平凡成立，无需往下取点。下面考察任意坏块下标 $i\in A$（这自动蕴含 $D_\eta\ne\varnothing$ 且 $\lvert J\rvert>0$）。
 
-因为 $I_i\cap D_\eta\ne\varnothing$，我们选取一个**依赖 $i$ 的见证点** $x_i\in I_i\cap D_\eta$（原稿简写为 $x$，未标下标 $i$），满足 $\overline{J}(f_{x_i})-\underline{J}(f_{x_i})>\eta$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Déf 12.1.14 Darboux 上下和|第 6 篇 §5.1]] 与 `Th 12.1.16`（上和不小于上积分，下和不大于下积分），对 $J$ 的分割 $Q=\{J_1,\dots,J_\ell\}$ 有
+因为 $I_i\cap D_\eta\ne\varnothing$，我们选取一个**依赖 $i$ 的见证点** $x_i\in I_i\cap D_\eta$（原稿简写为 $x$，未标下标 $i$），满足 $\overline{J}(f_{x_i})-\underline{J}(f_{x_i})>\eta$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Darboux 上下和与基本性质|第 6 篇 §5.1]] 与 `Th 12.1.16`（上和不小于上积分，下和不大于下积分），对 $J$ 的分割 $Q=\{J_1,\dots,J_\ell\}$ 有
 
 $$
 S(f_{x_i}, Q) - s(f_{x_i}, Q) = \sum_{j=1}^{\ell} \operatorname{osc}(f_{x_i}, J_j)\,\lvert J_j\rvert \ge \overline{J}(f_{x_i}) - \underline{J}(f_{x_i}) > \eta.
 $$
 
-↳ *为什么存在两套标记 $\xi,\tilde\xi$ 让加权差严格大于 $\eta$（不假定极值可达）*：由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.2 Lemme 12.1.15 Darboux 和的三条性质（a–c）|第 6 篇 Lemme 12.1.15 a)]]（已按第 6 篇 `E4` 修正为 $\sup/\inf$），上和是带点和的上确界、下和是带点和的下确界。记严格正余量 $d:=S(f_{x_i},Q)-s(f_{x_i},Q)-\eta>0$（此时必有 $\lvert J\rvert>0$）；在每块 $J_j$ 中分别取 $\xi_j,\tilde\xi_j\in J_j$，使
+↳ *为什么存在两套标记 $\xi,\tilde\xi$ 让加权差严格大于 $\eta$（不假定极值可达）*：由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Darboux 上下和与基本性质|第 6 篇 Lemme 12.1.15 a)]]（已按第 6 篇 `E4` 修正为 $\sup/\inf$），上和是带点和的上确界、下和是带点和的下确界。记严格正余量 $d:=S(f_{x_i},Q)-s(f_{x_i},Q)-\eta>0$（此时必有 $\lvert J\rvert>0$）；在每块 $J_j$ 中分别取 $\xi_j,\tilde\xi_j\in J_j$，使
 
 $$
 f(x_i,\xi_j) > \sup_{J_j} f_{x_i} - \frac{d}{4\lvert J\rvert}, \qquad f(x_i,\tilde\xi_j) < \inf_{J_j} f_{x_i} + \frac{d}{4\lvert J\rvert}.
@@ -424,7 +424,7 @@ $$
 
 ^ex-8a
 
-**现在拆解你在原稿 P37 第 2 行中段画出的红字批注**：你在 `|I_i||J_j|` 下划红横线，正上方竖排等号标出红字 **`|I_{ij}|`**。按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 Déf 12.1.1 闭区间与体积|第 6 篇 Déf 12.1.1]]，闭盒体积是各边长的连乘积，所以乘积闭盒 $I_{ij}=I_i\times J_j$ 的体积就是两因子体积之积：
+**现在拆解你在原稿 P37 第 2 行中段画出的红字批注**：你在 `|I_i||J_j|` 下划红横线，正上方竖排等号标出红字 **`|I_{ij}|`**。按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Déf 12.1.1]]，闭盒体积是各边长的连乘积，所以乘积闭盒 $I_{ij}=I_i\times J_j$ 的体积就是两因子体积之积：
 
 $$
 \lvert I_{ij}\rvert = \lvert I_i\times J_j\rvert = \lvert I_i\rvert\cdot\lvert J_j\rvert.
@@ -452,7 +452,7 @@ $$
 D_\eta \subset \bigcup_{i\in A} I_i.
 $$
 
-**第二步（用振幅和判据压预算到 $<\eta\varepsilon$）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|第 6 篇 Prop 12.1.12]]，对目标预算 **$\varepsilon':=\eta\varepsilon>0$**（切记乘上 $\eta$！仅取 $\varepsilon$ 不能对任意 $\eta>0$ 保证目标，$0<\eta<1$ 时界 $\varepsilon/\eta$ 可能过大），存在 $\delta'>0$，使得对一切步长 $\lambda(R)<\delta'$ 的分割 $R$ 都有
+**第二步（用振幅和判据压预算到 $<\eta\varepsilon$）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 振幅和判据|第 6 篇 Prop 12.1.12]]，对目标预算 **$\varepsilon':=\eta\varepsilon>0$**（切记乘上 $\eta$！仅取 $\varepsilon$ 不能对任意 $\eta>0$ 保证目标，$0<\eta<1$ 时界 $\varepsilon/\eta$ 可能过大），存在 $\delta'>0$，使得对一切步长 $\lambda(R)<\delta'$ 的分割 $R$ 都有
 
 $$
 \sum_{r}\operatorname{osc}(f,R_r)\,\lvert R_r\rvert < \eta\varepsilon.
@@ -470,7 +470,7 @@ $$
 \sum_{i\in A}\lvert I_i\rvert \le \frac{1}{\eta}\sum_{i=1}^{k}\sum_{j=1}^{\ell}\operatorname{osc}(f,I_{ij})\,\lvert I_{ij}\rvert < \varepsilon.
 $$
 
-↳ *为什么这里直接推出 $\operatorname{Leb}(D_\eta)=0$，无需预设可测或调用外测度*：对照 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Déf 12.1.6 Lebesgue 零测集|第 6 篇 Déf 12.1.6]]——一个集合是 Lebesgue 零测集，就是对任意 $\varepsilon>0$ 存在至多可数个闭盒覆盖它且总体积 $<\varepsilon$。有限族本身就是至多可数族！
+↳ *为什么这里直接推出 $\operatorname{Leb}(D_\eta)=0$，无需预设可测或调用外测度*：对照 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Lebesgue 零测集|第 6 篇 Déf 12.1.6]]——一个集合是 Lebesgue 零测集，就是对任意 $\varepsilon>0$ 存在至多可数个闭盒覆盖它且总体积 $<\varepsilon$。有限族本身就是至多可数族！
 
 于是直接按定义得 $\operatorname{Leb}(D_\eta)=0$，结合 [[#3.1 归约到阈值集与可数并（原稿 P36 蓝字）|§3.1]] 的可数并即证 $\{x\in I:f_x\notin R(J)\}$ 在 $\mathbb{R}^n$ 中 Lebesgue 零测。（原稿 P37 第 6 行写作 `Donc Leb(D_η)=0 ⇒ f_x est intégrable p.p x`，**原稿正文在此处停止**。）
 
@@ -555,13 +555,13 @@ $$
 
 *(数值验真：对[[#^ex-1-1-1|例 1.1-1]] 的 $I=[0,2],J=[3,6],f(x,y)=x+2y$，取分点 $\frac12$ 与 $4$，精确算出 $\frac{185}{4}<\frac{225}{4}<60<\frac{255}{4}<\frac{295}{4}$；另一侧 $G$ 的链条为 $\frac{185}{4}<50<60<70<\frac{295}{4}$，分毫不差。)*
 
-**第三步（取细乘积分割夹出可积性与积分等式）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|第 6 篇 Prop 12.1.12]]（振幅和判据） 存在 $\delta'>0$，使 $\lambda(R)<\delta'$ 时 $S(f,R)-s(f,R)<\varepsilon$。按 [[#3.2 乘积分割与步长勾股关系〔补证〕|§3.2]] 取 $\delta=\delta'/\sqrt{2}$ 并调用 `Prop 12.1.3` 取一对分割 $(P,Q)$ 使 $\max(\lambda(P),\lambda(Q))<\delta$，则 $\lambda(R)<\delta'$。代入上面夹逼链立得
+**第三步（取细乘积分割夹出可积性与积分等式）**：给定任意 $\varepsilon>0$。因为 $f\in R(I\times J)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 振幅和判据|第 6 篇 Prop 12.1.12]]（振幅和判据） 存在 $\delta'>0$，使 $\lambda(R)<\delta'$ 时 $S(f,R)-s(f,R)<\varepsilon$。按 [[#3.2 乘积分割与步长勾股关系〔补证〕|§3.2]] 取 $\delta=\delta'/\sqrt{2}$ 并调用 `Prop 12.1.3` 取一对分割 $(P,Q)$ 使 $\max(\lambda(P),\lambda(Q))<\delta$，则 $\lambda(R)<\delta'$。代入上面夹逼链立得
 
 $$
 0 \le \overline{J}(\Phi) - \underline{J}(\Phi) \le S(f,R) - s(f,R) < \varepsilon.
 $$
 
-由 $\varepsilon>0$ 的任意性，得 $\underline{J}(\Phi)=\overline{J}(\Phi)$。因 $\Phi$ 有界，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]（Darboux 可积判据），**$\Phi\in R(I)$** 且 $\int_I\Phi(x)\,dx=\underline{J}(\Phi)=\overline{J}(\Phi)$。
+由 $\varepsilon>0$ 的任意性，得 $\underline{J}(\Phi)=\overline{J}(\Phi)$。因 $\Phi$ 有界，由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]（Darboux 可积判据），**$\Phi\in R(I)$** 且 $\int_I\Phi(x)\,dx=\underline{J}(\Phi)=\overline{J}(\Phi)$。
 
 再看积分值：$\int_{I\times J}f$ 与 $\int_I\Phi$ 同时落在闭区间 $[s(f,R),S(f,R)]$ 内，因此
 
@@ -622,7 +622,7 @@ $$
 
 取常数 $c<\min_{[a,b]}\varphi$、$d>\max_{[a,b]}\psi$，于是外包闭盒 $I\times J=[a,b]\times[c,d]$ 自动非退化（按第 7 篇 `Prop 12.1.25` 积分不依赖 $c,d$ 的选法）。整个证明链严格走完以下**六步**：
 
-1. **边界零测（调用 `12-01`）**：$E$ 有界且闭。边界 $\partial E$ 含于四段之并：上下两条连续图像 $\{(x,\varphi(x))\}$、$\{(x,\psi(x))\}$（由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 Prop 12.1.9 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]] 零测），与左右两条竖线段 $\{a\}\times[c,d]$、$\{b\}\times[c,d]$（二维退化闭盒，零测）。有限并仍零测（第 6 篇 `Lemme 12.1.7 b)`），故 $\operatorname{Leb}(\partial E)=0$。
+1. **边界零测（调用 `12-01`）**：$E$ 有界且闭。边界 $\partial E$ 含于四段之并：上下两条连续图像 $\{(x,\varphi(x))\}$、$\{(x,\psi(x))\}$（由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.3 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]] 零测），与左右两条竖线段 $\{a\}\times[c,d]$、$\{b\}\times[c,d]$（二维退化闭盒，零测）。有限并仍零测（第 6 篇 `Lemme 12.1.7 b)`），故 $\operatorname{Leb}(\partial E)=0$。
 2. **区域可求积（调用 `12-02`）**：$E$ 有界且 $\operatorname{Leb}(\partial E)=0$，由 [[12-02-可求积集与Jordan测度及积分性质#2.1 Déf 12.1.20 可求积集（P30 绿字「可允许的.」）与 Exemples ①②|第 7 篇 Déf 12.1.20]]，**$E$ 可求积**。
 3. **函数在 $E$ 上可积（调用 `12-02`）**：$E$ 闭且有界即为紧集，故 $f\in C(E)$ 自动有界且相对间断集 $D_f=\varnothing$。由 [[12-02-可求积集与Jordan测度及积分性质#3.3 Th 12.1.26 可求积集上的 Lebesgue 可积判据与记号 $R(E)$|第 7 篇 Th 12.1.26]]（可求积集 Lebesgue 可积判据），**$f\in R(E)$**。
 4. **零延拓落入闭盒 Fubini 前提（调用 `12-02`）**：按 [[12-02-可求积集与Jordan测度及积分性质#3.1 Déf 12.1.24 有界集上积分的定义〔E3〕|第 7 篇 Déf 12.1.24]]，零延拓 $\tilde f:=f\chi_E$ 在 $[a,b]\times[c,d]$ 上有界且属于 $R([a,b]\times[c,d])$，并且 $\int_E f=\int_{[a,b]\times[c,d]}\tilde f$。
@@ -715,12 +715,12 @@ $$
 
 - **想法**：前两篇里为了不超纲，我们硬靠 $N\times N$ 均匀网格数像素块才算出的几道题，现在套上 Fubini 引擎，体会一下什么叫「降维打击」。
 - **演算**：
-  1. **回收 [[12-01-多元Riemann积分与Lebesgue可积判据#6.1 例题 6-1：二维可积性判定与积分计算|第 6 篇例题 6-1 (1)]] 与 [[12-02-可求积集与Jordan测度及积分性质#7.5 梯级自测题（题目）|第 7 篇自测题 ②]]**：抛物线区域 $E=\{0\le x\le 1,\ 0\le y\le x^2\}$ 已证可求积，$\chi_E\in R([0,1]^2)$ 且竖直截面至多单点间断。由 `Th 12.2.2 c)` 一行出答案：
+  1. **回收 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇例题 6-1 (1)]] 与 [[12-02-可求积集与Jordan测度及积分性质#7.5 梯级自测题（题目）|第 7 篇自测题 ②]]**：抛物线区域 $E=\{0\le x\le 1,\ 0\le y\le x^2\}$ 已证可求积，$\chi_E\in R([0,1]^2)$ 且竖直截面至多单点间断。由 `Th 12.2.2 c)` 一行出答案：
      $$
      \mu(E) = \int_{[0,1]^2}\mathbf{1}_{\{y\le x^2\}}\,dx\,dy = \int_0^1\left(\int_0^{x^2} 1\,dy\right)dx = \int_0^1 x^2\,dx = \frac{1}{3}.
      $$
      第 7 篇忙活一整页的 $\lfloor(i-1)^2/N\rfloor$ 平方和夹逼，瞬间化作一行！
-  2. **回收 [[12-01-多元Riemann积分与Lebesgue可积判据#6.1 例题 6-1：二维可积性判定与积分计算|第 6 篇例题 6-1 (3)]]（$f_3(x,y)=T(x)y$）与 [[12-01-多元Riemann积分与Lebesgue可积判据#7.5 梯级自测题（题目）|第 6 篇自测题 ②]]（$g(x,y)=T(x)T(y)$）**：已知两者均属于 $R([0,1]^2)$。对 $f_3$，固定 $x$ 积 $y$ 得 $F(x)=\frac12 T(x)$，再积 $x$ 得 $\frac12\int_0^1 T(x)\,dx=0$；对 $g$，每条竖直截面 $g_x(y)=T(x)T(y)$ 皆可积且积分恒为 $F(x)=T(x)\int_0^1 T(y)\,dy=0$，立得 $\int_{[0,1]^2}T(x)T(y)\,dx\,dy=0$。
+  2. **回收 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇例题 6-1 (3)]]（$f_3(x,y)=T(x)y$）与 [[12-01-多元Riemann积分与Lebesgue可积判据#7 本篇脉络与自测|第 6 篇自测题 ②]]（$g(x,y)=T(x)T(y)$）**：已知两者均属于 $R([0,1]^2)$。对 $f_3$，固定 $x$ 积 $y$ 得 $F(x)=\frac12 T(x)$，再积 $x$ 得 $\frac12\int_0^1 T(x)\,dx=0$；对 $g$，每条竖直截面 $g_x(y)=T(x)T(y)$ 皆可积且积分恒为 $F(x)=T(x)\int_0^1 T(y)\,dy=0$，立得 $\int_{[0,1]^2}T(x)T(y)\,dx\,dy=0$。
 - **看点**：Fubini 定理不仅大幅省力，也正面解释了为什么对连续非负函数 $f:[a,b]\to[0,+\infty)$ 与曲边梯形 $E=\{a\le x\le b,\ 0\le y\le f(x)\}$，一元定积分 $\int_a^b f(x)\,dx$ 与二维 Jordan 面积 $\mu(E)$ 必然完全一致（若 $f$ 可取负值，如在 $[a,b]$（$a<b$）上取 $f\equiv -1$，一元有向积分 $-(b-a)<0$ 并非面积）。
 
 ### 5.6 QR 视角选读：次序统计量期望与边缘密度
@@ -788,7 +788,7 @@ flowchart TD
 | 易混符号 | 常见混淆的两种（或多种）含义 | 正文消歧要点 |
 |---|---|---|
 | 闭盒 $J$ vs $\underline{J},\overline{J}$ | 第二个因子闭盒 $J\subset\mathbb{R}^m$ vs Darboux 下/上积分记号 | $\underline{J}(f^y)$ 是 $f^y$ 在 **$I$**（不是 $J$！）上的下积分，记号 `J` 并非积分域名称 |
-| 本篇 $D_\eta$ vs 第 6 篇 $D_\eta$ | $\{x\in I:\overline{J}(f_x)-\underline{J}(f_x)>\eta\}$ vs [[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）\|第 6 篇 §4.3]] 的 $\{x\in I:\operatorname{osc}(f,x)\ge\eta\}$ | 所在空间（$I\subset\mathbb{R}^n$ vs 原整体盒）、定义量、不等号（严格 `>` vs `≥`）与拓扑性质（未必闭、单层 Jordan 零测 vs 闭而紧）全部不同 |
+| 本篇 $D_\eta$ vs 第 6 篇 $D_\eta$ | $\{x\in I:\overline{J}(f_x)-\underline{J}(f_x)>\eta\}$ vs [[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性\|第 6 篇 §4.3]] 的 $\{x\in I:\operatorname{osc}(f,x)\ge\eta\}$ | 所在空间（$I\subset\mathbb{R}^n$ vs 原整体盒）、定义量、不等号（严格 `>` vs `≥`）与拓扑性质（未必闭、单层 Jordan 零测 vs 闭而紧）全部不同 |
 | 不同维数的体积 $\lvert\cdot\rvert$ | $\lvert I_i\rvert$ vs $\lvert J_j\rvert$ vs $\lvert I_{ij}\rvert$ | 分别按 $n$、$m$、$n+m$ 维计算（$n$ 与 $m$ 可相同），由 P37 红字 $\lvert I_i\rvert\lvert J_j\rvert=\lvert I_{ij}\rvert$ 串联 |
 | $R$ vs $R(I\times J)$ | 乘积分割 $R=\{I_i\times J_j\}$（无括号）vs 可积函数类 $R(I\times J)$（带括号） | 看有无括号立辨（原稿后者手写花体 $\mathcal{R}$） |
 | $\ell$ / $\lambda(P)$ / $f_x,f^y$ | 块数 $l$ vs 数字 $1$；步长 $\lambda(P)$ vs 测度 $\lambda$；截面 $f_x,f^y$ vs 偏导数 / 幂次 | 块数改写 $\ell$；零测统一用 $\operatorname{Leb}$；本篇 $f_x,f^y$ 专指截面，绝非求导或乘方 |
@@ -811,7 +811,7 @@ flowchart TD
 | **〔E1〕** | P36 `Notation 12.2.1`（左栏） | $f_x:I\to\mathbb{R}$；$F(x)$ 分支条件写 $\text{si }f_x\in R(I)$ | $f_x:J\to\mathbb{R}$；分支条件改为 $\text{si }f_x\in R(J)$ | **定义域错配**。固定 $x\in I$ 后自由变量为 $y\in J$；同页 $\int_J$ 与 `Th 12.2.2 a)` 的 $f_x\notin R(J)$ 均为旁证。不相交区间 $I=[0,2],J=[3,6]$（[[#^ex-1-1-1\|例 1.1-1]]）立刻暴露错误 |
 | **〔E2〕** | P36 `Notation 12.2.1`（右栏） | $G(x):=$；分支条件写 $\text{si }f^y\in R(J)$ | $G(y):=$；分支条件改为 $\text{si }f^y\in R(I)$ | **自变量/可积域错配**。上一行明写 $G:J\to\mathbb{R}$，同页 $f^y:I\to\mathbb{R}$、$\int_I$、`Th 12.2.2 a)` 的 $f^y\notin R(I)$ 与 `c)` 的 $\int_J G(y)\,dy$ 均为旁证 |
 | **〔E3〕** | P37 第 2 行左侧 & 第 4 行（`Dém. a)`） | $\eta\sum_{i:I_i\cap D_\eta\ne\varnothing}\lvert I_i\rvert<\sum\sum\cdots$ 与 $\sum_{i:I_i\cap D_\eta\ne\varnothing}\lvert I_i\rvert<\frac{1}{\eta}\sum\sum\cdots$ | 两处严格 $<$ 统一改为 **$\le$**（末尾仍由第 5 行总振幅和 $<\eta\varepsilon$ 得严格 $<\varepsilon$） | **结论边界错（缺空集与零权坏块分支）**。当 $A=\varnothing$（如 $f\equiv 0$）时退化为 $0<0$；即使 $A\ne\varnothing$，取边界[[#^ex-8a\|例 8a]]（$I=\{0\},J=[0,1],f(0,y)=\mathbf{1}_{\mathbb{Q}}(y),\eta=\frac12$）单块分割得 $A=\{1\}$ 但 $\lvert I_1\rvert=0$，严格版仍给 $0<0$ 失效；改 $\le$ 后得 $0\le 0<\varepsilon$ |
-| **〔E4〕** | P36 `Notation 12.2.1` & `Th 12.2.2`（共用） | 仅写 $I\subset\mathbb{R}^n,J\subset\mathbb{R}^m$ 两个区间且 $f\in R(I\times J)$，未写 $f$ 有界 | 统一补全为：$I\subset\mathbb{R}^n,J\subset\mathbb{R}^m$ 为有界闭盒（允许退化），$f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$（若 $\lvert I\rvert,\lvert J\rvert>0$ 则由 `Prop 12.1.5` 自动得到） | **漏前提**。按 `12-01 Déf 12.1.1/1.4`，退化盒上任意实值函数带点和恒 $0$ 故可积，但 Darboux 上下积分要求有界。反例 7（[[#^ex-1-2-3\|例 1.2-3]]）：$I=\{0\},J=[0,1],f(0,0)=0,f(0,y)=1/y\ (y>0)$ 满足 $f\in R(I\times J)$，但 $f_0$ 无界致 $\underline{J}(f_0)$ 无定义。补「$f$ 有界」后无须排除退化盒；与 [[12-01-多元Riemann积分与Lebesgue可积判据#7.3 原稿勘误表\|第 6 篇 §7.3 `E2`]]、[[12-02-可求积集与Jordan测度及积分性质#7.3 原稿勘误表\|第 7 篇 §7.3 `E2`/`E3`]] 口径一致 |
+| **〔E4〕** | P36 `Notation 12.2.1` & `Th 12.2.2`（共用） | 仅写 $I\subset\mathbb{R}^n,J\subset\mathbb{R}^m$ 两个区间且 $f\in R(I\times J)$，未写 $f$ 有界 | 统一补全为：$I\subset\mathbb{R}^n,J\subset\mathbb{R}^m$ 为有界闭盒（允许退化），$f:I\times J\to\mathbb{R}$ **有界**且 $f\in R(I\times J)$（若 $\lvert I\rvert,\lvert J\rvert>0$ 则由 `Prop 12.1.5` 自动得到） | **漏前提**。按 `12-01 Déf 12.1.1/1.4`，退化盒上任意实值函数带点和恒 $0$ 故可积，但 Darboux 上下积分要求有界。反例 7（[[#^ex-1-2-3\|例 1.2-3]]）：$I=\{0\},J=[0,1],f(0,0)=0,f(0,y)=1/y\ (y>0)$ 满足 $f\in R(I\times J)$，但 $f_0$ 无界致 $\underline{J}(f_0)$ 无定义。补「$f$ 有界」后无须排除退化盒；与 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界\|第 6 篇 §7.3 `E2`]]、[[12-02-可求积集与Jordan测度及积分性质#7.3 原稿勘误表\|第 7 篇 §7.3 `E2`/`E3`]] 口径一致 |
 | **拼写汇总** | P36–P37 多处（不编 E 号） | P36 `Théorème Fubini`、`Darbaux`、`mesure de Leb nulle`；P37 `reconvert pas` | 依次校订为：`Théorème de Fubini`、`Darboux`、`mesure de Lebesgue nulle`（缩写 `Leb` 保留说明）、`recouvert par`（原图 `ou` 误作 `n`、`par` 误作 `pas`） | 原稿法语拼写与手写笔误汇总，无数学歧义 |
 
 *(说明两处**不判错**的原稿写法：① P36 `Th 12.2.2 c)` 的第二、第四个等号 $\int_I(\int_J f\,dy)\,dx$ 与 $\int_J(\int_I f\,dx)\,dy$ 系沿用 `Notation 12.2.1` 的记号约定，按 $\int_I F$、$\int_J G$ 理解；② P37 第 5 行 `∀P, Q vérifiant max(λ(P), λ(Q)) < δ` 陈述本身正确，仅省略调用 `Prop 12.1.3` 取存在一对 $(P,Q)$ 的课堂跳步。)*
@@ -819,7 +819,7 @@ flowchart TD
 ### 6.4 待确认清单
 
 > [!note]- 已定夺记录（2026-12-15，原 1 条待确认项已结案）
-> 1. **闭盒非退化与 $f$ 有界（P36 `Notation 12.2.1`、`Th 12.2.2`）——编者判断（2026-12-15）**：维持书面版本现有的「$f$ 有界」补充和 [[#6.3 原稿勘误表|§6.3]] `〔E4〕`，理由同 [[12-01-多元Riemann积分与Lebesgue可积判据#7.4 待确认清单|第 6 篇 §7.4 第 2 项]]、[[12-02-可求积集与Jordan测度及积分性质#7.4 待确认清单|第 7 篇 §7.4 第 3 项]]；原稿看不出课上是否口头默认非退化或已预设 $f$ 有界，不影响正文。
+> 1. **闭盒非退化与 $f$ 有界（P36 `Notation 12.2.1`、`Th 12.2.2`）——编者判断（2026-12-15）**：维持书面版本现有的「$f$ 有界」补充和 [[#6.3 原稿勘误表|§6.3]] `〔E4〕`，理由同 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 §7.4 第 2 项]]、[[12-02-可求积集与Jordan测度及积分性质#7.4 待确认清单|第 7 篇 §7.4 第 3 项]]；原稿看不出课上是否口头默认非退化或已预设 $f$ 有界，不影响正文。
 > 
 > *（已核实销项：① 经高分辨率原图逐行核查，P36–P37 两页均无任何问号或「疑问」批注，彩色批注确为 4 处；② P37 第 5 行右缘 `< ε` 经局部放大确认完整清晰、未截断；③ P37 第 3 行 `reconvert pas` 确系 `recouvert par` 法语手写笔误，已归入 [[#6.3 原稿勘误表|§6.3]] 拼写汇总；④ 已核查 37 页 PDF 的 P35 下半页为空白，与 `12-02` 间无遗漏内容。）*
 
@@ -864,22 +864,22 @@ $$
 > **完整讲稿与答案要点**：
 > 
 > **(i) 为什么要先按阈值分层，最后又凭什么拼回整个坏集**
-> - 由 `〔E4〕` 前提 $f$ 有界，每条截面 $f_x$ 有界，上下积分 $\overline{J}(f_x)$、$\underline{J}(f_x)$ 处处良定。按 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]，$f_x\notin R(J)\iff\overline{J}(f_x)-\underline{J}(f_x)>0$。
+> - 由 `〔E4〕` 前提 $f$ 有界，每条截面 $f_x$ 有界，上下积分 $\overline{J}(f_x)$、$\underline{J}(f_x)$ 处处良定。按 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]，$f_x\notin R(J)\iff\overline{J}(f_x)-\underline{J}(f_x)>0$。
 > - 「差 $>0$」没有统一的正下界：坏点的落差可以任意逼近 $0$，你没法拿总振幅和去除以一个统一的数来「数」坏块总体积。
 > - 固定阈值 $\eta>0$ 后，定义 $D_\eta:=\{x\in I:\overline{J}(f_x)-\underline{J}(f_x)>\eta\}$。现在 $D_\eta$ 里每个坏点至少贡献 $\eta$ 的落差，才能做出「总振幅和 $\ge\eta\times$ 坏块总体积」的 Markov 式计数！
-> - **回到整个坏集**：对任何正落差 $d>0$，总有正整数 $n>1/d$ 使 $d>1/n$，因此 $\{x\in I:f_x\notin R(J)\}=\bigcup_{n=1}^\infty D_{1/n}$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)]]，可数个零测集之并仍零测，故只需证每个 $D_\eta$ 零测。
+> - **回到整个坏集**：对任何正落差 $d>0$，总有正整数 $n>1/d$ 使 $d>1/n$，因此 $\{x\in I:f_x\notin R(J)\}=\bigcup_{n=1}^\infty D_{1/n}$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)]]，可数个零测集之并仍零测，故只需证每个 $D_\eta$ 零测。
 > 
 > **(ii) 块内一个坏点的一条截面，凭什么逼出整块二维振幅和（含两处红字与 `〔E3〕`）**
 > - 取 $I$ 的分割 $P=\{I_1,\dots,I_k\}$、$J$ 的分割 $Q=\{J_1,\dots,J_\ell\}$，拼成乘积分割 $R=\{I_{ij}=I_i\times J_j\}$（若 $\lvert J\rvert=0$ 则 $D_\eta=\varnothing$ 平凡成立）。设 $I_i\cap D_\eta\ne\varnothing$，取依赖 $i$ 的见证点 $x_i\in I_i\cap D_\eta$。
 > - 因上和不小于上积分、下和不大于下积分，有 $S(f_{x_i},Q)-s(f_{x_i},Q)=\sum_{j=1}^\ell\operatorname{osc}(f_{x_i},J_j)\lvert J_j\rvert\ge\overline{J}(f_{x_i})-\underline{J}(f_{x_i})>\eta$。
-> - 由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.2 Lemme 12.1.15 Darboux 和的三条性质（a–c）|第 6 篇 Lemme 12.1.15 a)]]（上/下和是带点和的 $\sup/\inf$，未必可达极值），存在依赖 $i$ 的两套标记 $\xi,\tilde\xi$，使 $\sum_{j=1}^\ell\bigl(f(x_i,\xi_j)-f(x_i,\tilde\xi_j)\bigr)\lvert J_j\rvert>\eta$。
+> - 由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.1 Darboux 上下和与基本性质|第 6 篇 Lemme 12.1.15 a)]]（上/下和是带点和的 $\sup/\inf$，未必可达极值），存在依赖 $i$ 的两套标记 $\xi,\tilde\xi$，使 $\sum_{j=1}^\ell\bigl(f(x_i,\xi_j)-f(x_i,\tilde\xi_j)\bigr)\lvert J_j\rvert>\eta$。
 > - **P36 末行红字**：因为 $x_i\in I_i$ 且 $\xi_j,\tilde\xi_j\in J_j$，两点 $(x_i,\xi_j)$、$(x_i,\tilde\xi_j)$ 都属于乘积闭盒 $I_{ij}=I_i\times J_j$（可在边界上），因此 $f(x_i,\xi_j)-f(x_i,\tilde\xi_j)\le\sup_{I_{ij}}f-\inf_{I_{ij}}f=\operatorname{osc}(f,I_{ij})$——一条线上的落差不会超过包含它的整块振幅。由此得 $\eta<\sum_{j=1}^\ell\operatorname{osc}(f,I_{ij})\lvert J_j\rvert$。（*等价捷径*：由 $\{x_i\}\times J_j\subset I_{ij}$ 直接得 $\operatorname{osc}(f_{x_i},J_j)\le\operatorname{osc}(f,I_{ij})$，可跳过选标记。）
 > - **P37 红字**：两边乘 $\lvert I_i\rvert\ge 0$，利用边长连乘公式 $\lvert I_i\rvert\lvert J_j\rvert=\lvert I_{ij}\rvert$（三者分别按 $n$、$m$、$n+m$ 维计算，$n$ 与 $m$ 可相同），得 $\eta\lvert I_i\rvert\le\sum_{j=1}^\ell\operatorname{osc}(f,I_{ij})\lvert I_{ij}\rvert$。
 > - 对坏指标集 $A=\{i:I_i\cap D_\eta\ne\varnothing\}$ 求和并补齐其余非负项，得 $\eta\sum_{i\in A}\lvert I_i\rvert\le\sum_{i=1}^k\sum_{j=1}^\ell\operatorname{osc}(f,I_{ij})\lvert I_{ij}\rvert=S(f,R)-s(f,R)$。
 > - **为什么必须写 $\le$ 而不是原稿的 $<$〔E3〕**：严格不等式乘以可能为 $0$ 的非负数（或对空集求和）只能保留 $\le$。两种反例：① $A=\varnothing$（如 $f\equiv 0$）时原稿得 $0<0$；② $A\ne\varnothing$ 但坏块体积全为 $0$ 时同样得 $0<0$，例如 $I=\{0\},J=[0,1],f(0,y)=\mathbf{1}_{\mathbb{Q}}(y),\eta=\frac12$、单块分割，此时 $A=\{1\}$ 但 $\lvert I_1\rvert=0$。改成 $\le$ 后结论不受影响，最后的严格 $<\varepsilon$ 来自下一步。
 > 
 > **(iii) 单层是有限覆盖（Jordan 零测），为何定理只说 Lebesgue 零测**
-> - 给定 $\varepsilon>0$。由 $f\in R(I\times J)$ 与 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 Prop 12.1.12 振幅和判据|第 6 篇 Prop 12.1.12]]，取预算 $\eta\varepsilon$ 得 $\delta'>0$ 使 $\lambda(R)<\delta'$ 时总振幅和 $<\eta\varepsilon$。由 $\lambda(R)=\sqrt{\lambda(P)^2+\lambda(Q)^2}\le\sqrt2\max(\lambda(P),\lambda(Q))$，令 $\delta=\delta'/\sqrt2$，按 `Prop 12.1.3` 取满足 $\max(\lambda(P),\lambda(Q))<\delta$ 的一对 $(P,Q)$。
+> - 给定 $\varepsilon>0$。由 $f\in R(I\times J)$ 与 [[12-01-多元Riemann积分与Lebesgue可积判据#4.1 振幅和判据|第 6 篇 Prop 12.1.12]]，取预算 $\eta\varepsilon$ 得 $\delta'>0$ 使 $\lambda(R)<\delta'$ 时总振幅和 $<\eta\varepsilon$。由 $\lambda(R)=\sqrt{\lambda(P)^2+\lambda(Q)^2}\le\sqrt2\max(\lambda(P),\lambda(Q))$，令 $\delta=\delta'/\sqrt2$，按 `Prop 12.1.3` 取满足 $\max(\lambda(P),\lambda(Q))<\delta$ 的一对 $(P,Q)$。
 > - 每个 $x\in D_\eta$ 都落在某块坏块 $I_i$（$i\in A$）内，故有限闭盒族 $\{I_i:i\in A\}$ 盖住 $D_\eta$ 且 $\sum_{i\in A}\lvert I_i\rvert\le\frac1\eta\bigl(S(f,R)-s(f,R)\bigr)<\varepsilon$，按 `Déf 12.1.6` 直接得 $\operatorname{Leb}(D_\eta)=0$。
 > - 因为覆盖只有**有限个**闭盒，每个单层 $D_\eta$ 确实是 Jordan 零测集（[[12-02-可求积集与Jordan测度及积分性质#4.2 Déf 12.1.29 Jordan 零测集（Jordan 零容）|第 7 篇 Déf 12.1.29]]）。但整个坏集是**可数并** $\bigcup_{n=1}^\infty D_{1/n}$：Lebesgue 零测对可数并封闭，Jordan 零测不封闭！例如[[#^ex-2-2-2|反例 2]]（$h(x,y)=T(x)\mathbf{1}_{\mathbb{Q}}(y)$）中每个 $D_\eta$ 都是有限点集，可数并起来却成了稠密的 $\mathbb{Q}\cap[0,1]$，不再是 Jordan 零测集（[[12-02-可求积集与Jordan测度及积分性质#4.4 Exemple：单位区间有理点是 Lebesgue 零测但非 Jordan 零测（P33 蓝字）|第 7 篇 §4.4]]）。
 > 
@@ -973,7 +973,7 @@ $$
 
 至此，我们完整走完了这本 37 页原稿的最后一节（P36–P37），也为 Chapitre 12 现有笔记画上了闭环：第 6 篇 [[12-01-多元Riemann积分与Lebesgue可积判据|12-01]] 建起闭盒积分与 Lebesgue 判据，第 7 篇 [[12-02-可求积集与Jordan测度及积分性质|12-02]] 通过零延拓与可求积集把积分推广到弯曲区域，本篇则借助 **Fubini 定理** 真正把重积分落地为可计算的累次一元积分。
 
-需要留意的是，原稿止于 P37 第 6 行，Chapitre 12 全章标题中预告（见 [[12-01-多元Riemann积分与Lebesgue可积判据#§0 开篇：这一篇要解决什么|第 6 篇 §0]]）的另一台计算引擎——**变量替换公式**（*changement de variables*，即极坐标、柱坐标、球坐标变换与 Jacobian 行列式）——尚未出现在这本 37 页原稿里。等后续课程笔记补齐后，我们再顺着这条主线继续往后写。
+需要留意的是，原稿止于 P37 第 6 行，Chapitre 12 全章标题中预告（见 [[12-01-多元Riemann积分与Lebesgue可积判据#12-01 多元 Riemann 积分与 Lebesgue 可积判据|第 6 篇 §0]]）的另一台计算引擎——**变量替换公式**（*changement de variables*，即极坐标、柱坐标、球坐标变换与 Jacobian 行列式）——尚未出现在这本 37 页原稿里。等后续课程笔记补齐后，我们再顺着这条主线继续往后写。
 
 ---
 

@@ -23,7 +23,7 @@ last_reviewed:
 > - **课程页**：[[数学分析（多元）]]
 > - **原稿范围**：2026-12-12 导出的 37 页整本 PDF 原稿 **P30 下半页至 P35 上半页**，对应 Chapitre 12 §12.1 后半部分：有界集上积分的动机与指示函数（P30）→ 可求积集及其有限运算（P30–P31）→ 有界集上的积分定义、外盒无关性与 Lebesgue 可积判据（P31–P32）→ Jordan 体积、Jordan 零测、紧集等价与内外多面体逼近（P32–P33）→ 几乎处处、积分线性性、商空间、区域可加性、中值定理与商空间 $L^1$ 范数（P33–P35 `Prop 12.1.40 f)`）。P30 上半页至 **[[12-01-多元Riemann积分与Lebesgue可积判据#^th-12-1-17|Th 12.1.17]]** 属 [[12-01-多元Riemann积分与Lebesgue可积判据|第 6 篇]]，本篇仅作上下文。
 > - **依据与页码约定**：本篇正文所标「原稿 P30–P35」一律依据 2026-12-12 导出的 37 页整本 PDF；已归档的 `11-01`～`11-04` 引用的是旧 27 页版本页码，两套页码不通用，跨篇引用一律使用双链与节号，不混用页码。原图不入库，正文以「原稿 P31」这样的文字注明出处。
-> - **前置**：[[12-01-多元Riemann积分与Lebesgue可积判据#1.1 Déf 12.1.1 闭区间与体积|第 6 篇 §1.1 闭盒与退化约定]]、[[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇 §2.2 可积必有界]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 §3.2 零测集性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 §3.6 紧集有限覆盖]]、[[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 §4.2 Lebesgue 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 §5.4 Darboux 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#6.2 例题 6-2：Riemann 可积函数的复合与代数封闭性|第 6 篇 §6.2 代数封闭性]]、[[11-01-多元函数的微分与基本性质#3.2 区域连通性与零微分推常数|第 1 篇 §3.2 连通性]]、[[11-02-高阶Frechet微分与多元Taylor公式#2.1 赋范空间上的 Fréchet 可微|第 2 篇 §2.1 赋范空间]]、[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一 可数集]]、[[PD-11-依概率收敛与强大数定律#3.2 几乎必然收敛（Convergence presque sûre）与收敛层级全对比|PD-11 §3.2 几乎必然]]；术语习惯对齐 [[REF-01-中法数学核心术语与符号对照词典|REF-01]]。
+> - **前置**：[[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 §1.1 闭盒与退化约定]]、[[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 §2.2 可积必有界]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 §3.2 零测集性质]]、[[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 §3.6 紧集有限覆盖]]、[[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 §4.2 Lebesgue 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 §5.4 Darboux 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|第 6 篇 §6.2 代数封闭性]]、[[11-01-多元函数的微分与基本性质#3.2 区域连通性与零微分推常数|第 1 篇 §3.2 连通性]]、[[11-02-高阶Frechet微分与多元Taylor公式#2.1 赋范空间上的 Fréchet 可微|第 2 篇 §2.1 赋范空间]]、[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一 可数集]]、[[PD-11-依概率收敛与强大数定律#3.2 几乎必然收敛（Convergence presque sûre）与收敛层级全对比|PD-11 §3.2 几乎必然]]；术语习惯对齐 [[REF-01-中法数学核心术语与符号对照词典|REF-01]]。
 > - **标注约定**：`〔补证〕`、`〔编者补充〕`、`〔E#〕` 三种标签与三段式结构，详见 [[#§0 开篇：这一篇要解决什么|§0]] 阅读约定。
 
 > [!example] ✍️ 闭卷检测
@@ -124,7 +124,7 @@ $$
 这里有三个容易串台的小细节，正好借你的绿字批注「延拓.」一次理清：
 
 - **记号对照**：本课用 $\chi_E$；在概率论与 [[REF-01-中法数学核心术语与符号对照词典|REF-01]] 中，同一个概念常写作 $\mathbf{1}_E$。
-- **与上篇 `12-01` 的对比**：在 [[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）|第 6 篇 §4.3]] 勘误 `E3` 里，我们严禁对闭盒上的函数擅自做零延拓，因为那里算的是 $f$ **相对闭盒 $I$** 的点振幅（$f\equiv 1$ 在端点相对振幅是 $0$，零延拓后变 $1$）；而本篇的**定义本身**就是零延拓 $\tilde f=f\chi_E$，故意把集合 $E$ 的边界几何转化成函数跳跃。
+- **与上篇 `12-01` 的对比**：在 [[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性|第 6 篇 §4.3]] 勘误 `E3` 里，我们严禁对闭盒上的函数擅自做零延拓，因为那里算的是 $f$ **相对闭盒 $I$** 的点振幅（$f\equiv 1$ 在端点相对振幅是 $0$，零延拓后变 $1$）；而本篇的**定义本身**就是零延拓 $\tilde f=f\chi_E$，故意把集合 $E$ 的边界几何转化成函数跳跃。
 - **与常微分方程同词异义**：法语 *prolongement* 在 [[EDO-02-最大解与生命期及全局解判别与初值连续依赖性|EDO-02]] 里指「把微分方程的局部解沿着方程继续延伸成更大区间上的解」（解的延拓）；这里则只是最粗暴的「域外补零」（零延拓），不要求在边界保持连续或可微。
 
 > [!example] 🧪 例 1.2-1（正例：正方形的指示函数）
@@ -155,7 +155,7 @@ $$
 >    \partial E := \overline E\setminus\operatorname{int}E = \overline E\cap\overline{E^c} = \{x\in\mathbb{R}^n:\forall r>0,\; B(x,r)\cap E\ne\varnothing\ \text{且}\ B(x,r)\cap E^c\ne\varnothing\}.
 >    $$
 >    于是全空间被不交地三分：$\mathbb{R}^n = \operatorname{int}E \sqcup \partial E \sqcup \operatorname{ext}E$。
-> 5. **边界的紧性**：$\partial E=\overline E\cap\overline{E^c}$ 是两闭集之交，故**恒为闭集**。若 $E$ 有界，则 $\overline E$ 有界，从而 $\partial E\subset\overline E$ 既闭又有界；由 $\mathbb{R}^n$ 中的 Heine–Borel 定理（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 §3.2 工具箱]]），**任何有界集的边界 $\partial E$ 都是紧集**。
+> 5. **边界的紧性**：$\partial E=\overline E\cap\overline{E^c}$ 是两闭集之交，故**恒为闭集**。若 $E$ 有界，则 $\overline E$ 有界，从而 $\partial E\subset\overline E$ 既闭又有界；由 $\mathbb{R}^n$ 中的 Heine–Borel 定理（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 §3.2 工具箱]]），**任何有界集的边界 $\partial E$ 都是紧集**。
 > 6. **闭盒的凸性与连通性**：任意闭盒 $I=\prod_{j=1}^n[a_j,b_j]$ 都是凸集，从而是连通集——它不可能被拆成两个非空且不交的相对开集之并。
 
 回到原稿 P30（你在 $D_{\chi_E}$ 上方特意用红字标了「`←不连续点`」提醒记号含义）：
@@ -213,7 +213,7 @@ $$
 > $$
 
 > [!question] 🧭 证前思考
-> **入手**：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|Th 12.1.13]] 说的是「相对 $I$ 的间断集 $D_{\chi_E\vert_I}$ 零测」，而这里要的是「$\partial E$ 零测」。只要证明两者之差全落在零测集 $\partial I$ 里，零测性就完全等价。
+> **入手**：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|Th 12.1.13]] 说的是「相对 $I$ 的间断集 $D_{\chi_E\vert_I}$ 零测」，而这里要的是「$\partial E$ 零测」。只要证明两者之差全落在零测集 $\partial I$ 里，零测性就完全等价。
 > **避坑**：别忘了检查 $I$ 是退化闭盒的情形（此时不能直接套 `Th 12.1.13` 里对非退化闭盒的常用直觉，但两边会同时平凡成立）。
 
 **证明〔补证〕.** 先看特殊情形：若 $I$ 是退化闭盒（$\lvert I\rvert=0$），则 $I$ 本身是零测集；因 $I$ 闭且 $E\subset I$，有 $\partial E\subset\overline E\subset I$，故 $\operatorname{Leb}(\partial E)=0$ 自动成立；同时退化盒上一切函数的 Riemann 和恒为 $0$，故 $\chi_E\vert_I\in R(I)$ 也自动成立，等价式两边同真。
@@ -229,7 +229,7 @@ $$
   ↳ *为什么落在 $\operatorname{int}I$ 里就躲不掉了*：对任意更小的 $\delta\in(0,r)$，$B(x,\delta)\cap I=B(x,\delta)$，完全看得见 $x$ 周围的 $E$ 和 $E^c$，因此 $\chi_E\vert_I$ 在 $x$ 处依然跳变，必有 $x\in D_{\chi_E\vert_I}$。
   从而 $\partial E\subset D_{\chi_E\vert_I}\cup\partial I$。
 
-最后，闭盒边界 $\partial I$ 是 $2n$ 个退化闭盒（每个都在某一坐标上固定为 $a_j$ 或 $b_j$）之并：单个退化闭盒体积为 $0$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Déf 12.1.6 Lebesgue 零测集|第 6 篇 Déf 12.1.6]] 用自身覆盖即为零测集，再由有限并封闭（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)]]）知 $\operatorname{Leb}(\partial I)=0$。再由零测集对子集与有限并的封闭性（Lemme 12.1.7 b)c)），结合 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 Th 12.1.13]]，立即得到
+最后，闭盒边界 $\partial I$ 是 $2n$ 个退化闭盒（每个都在某一坐标上固定为 $a_j$ 或 $b_j$）之并：单个退化闭盒体积为 $0$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Lebesgue 零测集|第 6 篇 Déf 12.1.6]] 用自身覆盖即为零测集，再由有限并封闭（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)]]）知 $\operatorname{Leb}(\partial I)=0$。再由零测集对子集与有限并的封闭性（Lemme 12.1.7 b)c)），结合 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Th 12.1.13]]，立即得到
 
 $$
 \chi_E\vert_I\in R(I) \iff \operatorname{Leb}(D_{\chi_E\vert_I})=0 \iff \operatorname{Leb}(\partial E)=0. \qquad \blacksquare
@@ -267,14 +267,14 @@ $$
 >    $$
 >    \partial E \subset \bigcup_{j=1}^n \bigl\{x\in B : x_j\in\{a_j,b_j\}\bigr\}.
 >    $$
->    右端每一项都是第 $j$ 坐标固定为 $a_j$ 或 $b_j$ 的两个退化闭盒之并，共 $2n$ 个退化闭盒；每个退化闭盒体积为 $0$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Déf 12.1.6 Lebesgue 零测集|第 6 篇 Déf 12.1.6]] 用自身覆盖即得零测，再由有限并与子集仍零测（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)c)]]），故 $\operatorname{Leb}(\partial E)=0$，$E$ 可求积。
+>    右端每一项都是第 $j$ 坐标固定为 $a_j$ 或 $b_j$ 的两个退化闭盒之并，共 $2n$ 个退化闭盒；每个退化闭盒体积为 $0$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Lebesgue 零测集|第 6 篇 Déf 12.1.6]] 用自身覆盖即得零测，再由有限并与子集仍零测（[[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)c)]]），故 $\operatorname{Leb}(\partial E)=0$，$E$ 可求积。
 > 2. **$n$ 维球（开球或闭球）**：设 $B(a,r)=\{x\in\mathbb{R}^n:\lVert x-a\rVert<r\}$（或闭球 $\overline B(a,r)$），$r>0$，显然有界。
 >    - 若 $n=1$，边界是两点集 $\{a-r,a+r\}$，有限集必零测。
 >    - 若 $n\ge 2$，边界是 $(n-1)$ 维球面 $S=\{x\in\mathbb{R}^n:\lVert x-a\rVert=r\}$。记 $x=(x',x_n)\in\mathbb{R}^{n-1}\times\mathbb{R}$，在闭底盒 $K:=\prod_{j=1}^{n-1}[a_j-r,a_j+r]$ 上定义两个连续函数
 >      $$
 >      g_\pm(x') := a_n \pm \sqrt{\max\bigl(0,\; r^2 - \lVert x'-a'\rVert^2\bigr)}.
 >      $$
->      当 $\lVert x'-a'\rVert\le r$ 时 $\max$ 内恰为 $r^2-\lVert x'-a'\rVert^2$，故整个球面 $S$ 包含在上下两个连续图像的并集 $\Gamma(g_+)\cup\Gamma(g_-)$ 中。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 Prop 12.1.9 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]]，两张闭盒上的连续图像都是 $\mathbb{R}^n$ 中的零测集，故子集 $S$ 零测，球可求积。
+>      当 $\lVert x'-a'\rVert\le r$ 时 $\max$ 内恰为 $r^2-\lVert x'-a'\rVert^2$，故整个球面 $S$ 包含在上下两个连续图像的并集 $\Gamma(g_+)\cup\Gamma(g_-)$ 中。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.3 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]]，两张闭盒上的连续图像都是 $\mathbb{R}^n$ 中的零测集，故子集 $S$ 零测，球可求积。
 > **看点**：对球面做 $\max(0,\cdot)$ 延拓到闭矩形底盒上，是为了精准满足 `Prop 12.1.9` 的「定义域须为闭盒」前提，一滴水都不漏。
 
 ^ex-2-1-1
@@ -284,7 +284,7 @@ $$
 > **演算**：在 $\mathbb{R}$ 中取 $E=\mathbb{Q}\cap[0,1]$。它含于 $[0,1]$，确实有界。但任意开区间里既有有理数又有无理数：
 > - 闭包 $\overline E = [0,1]$（任何 $[0,1]$ 中的点都能被有理数逼近）；
 > - 内部 $\operatorname{int}E = \varnothing$（没有任何开区间只含 $E$ 的点，因为里面必有无理数）。
-> 因此边界 $\partial E = \overline E\setminus\operatorname{int}E = [0,1]$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 d)]] 非退化闭区间 $[0,1]$ 不是零测集，故 $\mathbb{Q}\cap[0,1]$ **不可求积**。
+> 因此边界 $\partial E = \overline E\setminus\operatorname{int}E = [0,1]$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 d)]] 非退化闭区间 $[0,1]$ 不是零测集，故 $\mathbb{Q}\cap[0,1]$ **不可求积**。
 > **看点**：自身 Lebesgue 零测，边界却胖成一整条实心线段 $[0,1]$！这是贯穿全篇的主角首次登场，记住它的边界 $[0,1]$。
 
 ^ex-2-1-2
@@ -305,7 +305,7 @@ $$
 > 
 > 1. $K$ 是闭集之交故闭，含于 $[0,1]$ 故有界，所以 **$K$ 是紧集**。
 > 2. 任意一步剩下的单段闭区间长度严格小于 $2^{-(m-1)}\to 0$，故 $K$ 不含任何非退化开区间，即 $\operatorname{int}K=\varnothing$，从而 $\partial K = K$。
-> 3. **为什么 $K$ 不是 Lebesgue 零测集**（仅用上篇工具自足证明）：反设 $\operatorname{Leb}(K)=0$。因 $K$ 紧，由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]]，存在**有限个**开区间 $J_1,\dots,J_r$ 覆盖 $K$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\frac14$。此时 $\{J_1,\dots,J_r\}\cup\{U_k:k\ge 1\}$ 构成紧集 $[0,1]$ 的开覆盖！由 Heine–Borel 定理抽出有限子覆盖 $\{J_1,\dots,J_r, U_{k_1},\dots,U_{k_M}\}$。把各开区间取闭包（长度不变），由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 Lemme 12.1.1-bis 体积的齐次性、可加性与次可加性|第 6 篇 Lemme 12.1.1-bis c)]] 得
+> 3. **为什么 $K$ 不是 Lebesgue 零测集**（仅用上篇工具自足证明）：反设 $\operatorname{Leb}(K)=0$。因 $K$ 紧，由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]]，存在**有限个**开区间 $J_1,\dots,J_r$ 覆盖 $K$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\frac14$。此时 $\{J_1,\dots,J_r\}\cup\{U_k:k\ge 1\}$ 构成紧集 $[0,1]$ 的开覆盖！由 Heine–Borel 定理抽出有限子覆盖 $\{J_1,\dots,J_r, U_{k_1},\dots,U_{k_M}\}$。把各开区间取闭包（长度不变），由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Lemme 12.1.1-bis c)]] 得
 >    $$
 >    1 = \lvert[0,1]\rvert \le \sum_{j=1}^r\lvert J_j\rvert + \sum_{s=1}^M\lvert U_{k_s}\rvert < \frac14 + \frac12 = \frac34,
 >    $$
@@ -390,7 +390,7 @@ $$
 
 **第一步（两集合的并、交、差）**：
 1. **有界性**：设 $E_1\subset B(0,R_1),\ E_2\subset B(0,R_2)$，取 $R=\max(R_1,R_2)$，则 $E_1\cup E_2\subset B(0,R)$，$E_1\cap E_2\subset E_1\subset B(0,R_1)$，$E_1\setminus E_2\subset E_1\subset B(0,R_1)$，三者均有界。
-2. **边界零测**：由 **[[#^lem-12-1-21|Lemme 12.1.21]]**，三者的边界均含于 $\partial E_1\cup\partial E_2$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)c)]]（零测集的有限并及子集仍为零测），得 $\partial(E_1\cup E_2)$、$\partial(E_1\cap E_2)$、$\partial(E_1\setminus E_2)$ 均零测。
+2. **边界零测**：由 **[[#^lem-12-1-21|Lemme 12.1.21]]**，三者的边界均含于 $\partial E_1\cup\partial E_2$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)c)]]（零测集的有限并及子集仍为零测），得 $\partial(E_1\cup E_2)$、$\partial(E_1\cap E_2)$、$\partial(E_1\setminus E_2)$ 均零测。
 
 由 **[[#^def-12-1-20|Déf 12.1.20]]**，$E_1\cup E_2$、$E_1\cap E_2$ 与 $E_1\setminus E_2$ 均为可求积集（已证毕 b) 与 a) 的 $m=2$ 情形）。
 
@@ -460,7 +460,7 @@ $$
 
 > [!tip] 💡 直白讲：套个「正体积的大盒子」，零延拓后直接积分
 > 要定义有界集 $E$ 上的积分 $\int_E f(x)\,dx$，只需拿一个**非退化**（每条边长严格大于 $0$）的有界闭盒 $I$ 把 $E$ 整个装进去，在 $E$ 外补 $0$ 构成 $\tilde f=f\chi_E$，然后照搬上篇的闭盒积分 $\int_I\tilde f$。
-> **直觉的失效边界（为什么必须要求外盒「闭」且「非退化」）**：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 Déf 12.1.1 闭区间与体积|第 6 篇 §1.1]] 的闭盒定义允许某条边长为 $0$（退化闭盒，体积为 $0$）。如果 $E$ 恰好是 $\mathbb{R}^2$ 里的一条线段，你又允许选它自己当退化外盒，那么连**无界函数**的 Riemann 和都会因为每块面积乘 $0$ 而假装收敛成 $0$；可换成一个胖胖的正方形外盒，无界函数立刻暴露出不可积！下面[[#^ex-3-1-2|例 3.1-2]] 就是精准击穿这个漏洞的反例（勘误 `〔E3〕`）。
+> **直觉的失效边界（为什么必须要求外盒「闭」且「非退化」）**：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 §1.1]] 的闭盒定义允许某条边长为 $0$（退化闭盒，体积为 $0$）。如果 $E$ 恰好是 $\mathbb{R}^2$ 里的一条线段，你又允许选它自己当退化外盒，那么连**无界函数**的 Riemann 和都会因为每块面积乘 $0$ 而假装收敛成 $0$；可换成一个胖胖的正方形外盒，无界函数立刻暴露出不可积！下面[[#^ex-3-1-2|例 3.1-2]] 就是精准击穿这个漏洞的反例（勘误 `〔E3〕`）。
 
 > [!note] 📘 Déf 12.1.24（有界集上的 Riemann 积分，原稿 P31 `〔E3〕`）
 > 设 $E\subset\mathbb{R}^n$ **有界**，$f:E\to\mathbb{R}$。在全空间 $\mathbb{R}^n$ 上定义 $f$ 的**零延拓**（*prolongement par zéro*）：
@@ -480,13 +480,13 @@ $$
 这里把定义背后的逻辑闭环一次交代清楚（对齐上篇与下一节 **[[#^prop-12-1-25|Prop 12.1.25]]**）：
 
 1. **非退化外盒总存在**：$E$ 有界，必含于某个 $[-R,R]^n$（$R>0$），它显然是非退化闭盒。定义也允许 $E$ 贴着 $I$ 的盒面，允许 $E$ 本身是退化盒（如二维里的线段）甚至空集 $\varnothing$。
-2. **有界性自动成为推论**：与原稿风格一致，定义里没有预先假设 $f$ 有界。但只要 $f$ 在某个非退化外盒 $I$ 上满足 $\tilde f\vert_I\in R(I)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇 Prop 12.1.5]] 立得 $\tilde f\vert_I$ 有界，限制到 $E$ 上即得 **$f$ 有界**——**此时**立刻可以调用下一节的 **[[#^prop-12-1-25|Prop 12.1.25]]** 自由更换外包闭盒！反过来，如果 $f$ 在 $E$ 上无界，则 $\tilde f$ 在**每一个**非退化外盒上都无界，由 `Prop 12.1.5` 的逆否命题在所有非退化外盒上皆不可积。
-3. **退化盒避坑提醒**：当 $E$ 本身是退化闭盒（如 $[0,1]\times\{0\}\subset\mathbb{R}^2$）时，上篇「直接把 $E$ 当闭盒取 Riemann 和」与本篇「装进非退化外盒做零延拓积分」这两套定义，对**有界函数**结果完全一致（皆可积且积分为 $0$），但对**无界函数**不可混用（参见 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇例 2.2-1]]）。
+2. **有界性自动成为推论**：与原稿风格一致，定义里没有预先假设 $f$ 有界。但只要 $f$ 在某个非退化外盒 $I$ 上满足 $\tilde f\vert_I\in R(I)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 Prop 12.1.5]] 立得 $\tilde f\vert_I$ 有界，限制到 $E$ 上即得 **$f$ 有界**——**此时**立刻可以调用下一节的 **[[#^prop-12-1-25|Prop 12.1.25]]** 自由更换外包闭盒！反过来，如果 $f$ 在 $E$ 上无界，则 $\tilde f$ 在**每一个**非退化外盒上都无界，由 `Prop 12.1.5` 的逆否命题在所有非退化外盒上皆不可积。
+3. **退化盒避坑提醒**：当 $E$ 本身是退化闭盒（如 $[0,1]\times\{0\}\subset\mathbb{R}^2$）时，上篇「直接把 $E$ 当闭盒取 Riemann 和」与本篇「装进非退化外盒做零延拓积分」这两套定义，对**有界函数**结果完全一致（皆可积且积分为 $0$），但对**无界函数**不可混用（参见 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇例 2.2-1]]）。
 4. **勘误 `〔E3〕` 说明**：原稿 P31 仅写 `si E est borné et I ⊃ E est un intervalle`，漏写「闭」与「非退化」；正文已显式补全为非退化有界闭盒，详录于 [[#7.3 原稿勘误表|§7.3]]。
 
 > [!example] 🧪 例 3.1-1（正例：正方形上的一元线性函数）
 > **想法**：先用最简单的例子验证定义与闭盒积分完全衔接。
-> **演算**：取 $E=[0,1]^2\subset\mathbb{R}^2$，$f(x,y)=x$。选非退化外盒 $I=[0,1]^2$ 本身，$\tilde f\vert_I=f$ 在 $I$ 上连续故可积；由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 §5.4 例 5.4-1]] 得 $\int_E x\,dx\,dy=\frac12$。
+> **演算**：取 $E=[0,1]^2\subset\mathbb{R}^2$，$f(x,y)=x$。选非退化外盒 $I=[0,1]^2$ 本身，$\tilde f\vert_I=f$ 在 $I$ 上连续故可积；由 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 §5.4 例 5.4-1]] 得 $\int_E x\,dx\,dy=\frac12$。
 > **看点**：当 $E$ 本身就是非退化闭盒时，直接取 $I=E$，新定义退化回上篇的闭盒积分，丝滑无缝。
 
 > [!danger] ✗ 例 3.1-2（反例 1 & 反例 2：无界函数与 `〔E3〕` 退化外盒漏洞）
@@ -555,7 +555,7 @@ $$
 $$
 
 分两种情形收尾第一步：
-- 若 $I_1,I_2$ 均非退化，由于 $\tilde f$ 有界，直接应用 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 Th 12.1.13]]，即得 $\tilde f\vert_{I_1}\in R(I_1)\iff\operatorname{Leb}(D_1)=0\iff\operatorname{Leb}(D_2)=0\iff\tilde f\vert_{I_2}\in R(I_2)$。
+- 若 $I_1,I_2$ 均非退化，由于 $\tilde f$ 有界，直接应用 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Th 12.1.13]]，即得 $\tilde f\vert_{I_1}\in R(I_1)\iff\operatorname{Leb}(D_1)=0\iff\operatorname{Leb}(D_2)=0\iff\tilde f\vert_{I_2}\in R(I_2)$。
 - 若 $I_1,I_2$ 中至少有一个退化（不妨设 $\lvert I_1\rvert=0$），则 $\tilde f\vert_{I_1}\in R(I_1)$ 平凡成立；同时 $J\subset I_1$ 也是零测集，故 $D_{\tilde f}\subset J$ 零测，从而 $D_2$ 零测。于是无论 $I_2$ 退化还是非退化，都有 $\tilde f\vert_{I_2}\in R(I_2)$（非退化时由 `Th 12.1.13` 与 $\tilde f$ 有界得出）。等价式两边同真！
 
 **第二步：设两边均可积，证明积分值相等（按交盒 $J$ 分三类）。**
@@ -600,7 +600,7 @@ $$
 > **想法**：构造一个完全合法的带点分割延拓，展示为什么「仅凭 $\tilde f$ 在 $I_k\setminus J$ 上为零」不能保证任意延拓都等和。
 > **演算**：在 $\mathbb{R}$ 中取 $I_1=[-1,1]$，$I_2=[0,3]$，$E=J=I_1\cap I_2=[0,1]$，$f\equiv 1$（即 $\tilde f=\chi_{[0,1]}$）。对每个正整数 $m\ge 1$，取步长 $h=1/m$ 的均匀网格：
 > - 若交盒与两个外盒的所有小块都取**中点**作标记，则外围块中点全在 $[0,1]$ 外，三组 Riemann 和恒为 $1=1=1$；
-> - 现在保留 $J$ 上的全部块与标记不变，只把 $I_2$ 的第一个新增闭块 $[1,1+h]$ 的标记改成其左端点 $\xi^*=1\in[1,1+h]$（完全符合 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 Déf 12.1.2]] 允许在闭块端点取标记的规则！）。因 $\tilde f(1)=1$，该新增块贡献 $1\cdot h=h$，于是 $I_2$ 上的 Riemann 和变成 $1+h$（当 $m=2,3,4,16,64$ 时依次为 $\frac32,\frac43,\frac54,\frac{17}{16},\frac{65}{64}$），在每一个有限网格上都打破了等式！
+> - 现在保留 $J$ 上的全部块与标记不变，只把 $I_2$ 的第一个新增闭块 $[1,1+h]$ 的标记改成其左端点 $\xi^*=1\in[1,1+h]$（完全符合 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 Déf 12.1.2]] 允许在闭块端点取标记的规则！）。因 $\tilde f(1)=1$，该新增块贡献 $1\cdot h=h$，于是 $I_2$ 上的 Riemann 和变成 $1+h$（当 $m=2,3,4,16,64$ 时依次为 $\frac32,\frac43,\frac54,\frac{17}{16},\frac{65}{64}$），在每一个有限网格上都打破了等式！
 > **看点**：尽管 $h\to 0$ 时极限依然回到 $1$，但在任意有限步长下「三和相等」已经不成立——根源就是新增闭块可以与 $J$ 共享端点/边界面，整块并不含于 $I_k\setminus J$。改取块中心就一劳永逸避开了这堵墙。
 
 ^ex-3-2-2
@@ -627,7 +627,7 @@ $$
 > [!question] 🧭 证前思考
 > **入手**
 > - *怎么把闭盒版的 `Th 12.1.13` 搬到一般可求积集 $E$ 上？* 取一个包含 $E$ 的非退化闭盒 $I$，按定义 $f\in R(E)\iff\tilde f\vert_I\in R(I)\iff\operatorname{Leb}(D_{\tilde f\vert_I})=0$。我们刚在 **[[#^prop-12-1-25|Prop 12.1.25]]** 证明了 $\operatorname{Leb}(D_{\tilde f\vert_I})=0\iff\operatorname{Leb}(D_{\tilde f})=0$，所以整座桥只差最后一块板：**把 $D_{\tilde f}$ 夹在 $D_f$ 和 $D_f\cup\partial E$ 之间**！
-> - *为什么只用零测集的集合运算，而不用原稿括号里的数值不等式？* 原稿 P32 蓝字括号里顺手写了 $\operatorname{Leb}(D_f)\le\operatorname{Leb}(D_{\tilde f})\le\operatorname{Leb}(D_f)+\operatorname{Leb}(\partial E)$。但本课目前**只定义了「$\operatorname{Leb}(A)=0$」这个谓词，尚未给一般集合定义实数值测度 $\operatorname{Leb}(A)$**！直接用 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 b)c)]]（零测集的子集与有限并仍零测），一步就能严谨绕过尚未定义的数值测度。
+> - *为什么只用零测集的集合运算，而不用原稿括号里的数值不等式？* 原稿 P32 蓝字括号里顺手写了 $\operatorname{Leb}(D_f)\le\operatorname{Leb}(D_{\tilde f})\le\operatorname{Leb}(D_f)+\operatorname{Leb}(\partial E)$。但本课目前**只定义了「$\operatorname{Leb}(A)=0$」这个谓词，尚未给一般集合定义实数值测度 $\operatorname{Leb}(A)$**！直接用 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 b)c)]]（零测集的子集与有限并仍零测），一步就能严谨绕过尚未定义的数值测度。
 > 
 > **避坑**
 > - *坑 1（遗忘「$f$ 有界」或「$E$ 可求积」）*：两条前提缺一不可，各自都有一秒证伪的反例（见[[#^ex-3-3-2|例 3.3-2]]）。顺带一提，仔细看证明就会发现：**只有「$\Leftarrow$」方向用到了 $E$ 可求积**，「$\Rightarrow$」方向对任意有界集 $E$ 都成立！
@@ -645,7 +645,7 @@ $$
 
 **第二步：用零测集运算（替代原稿括号中的数值测度不等式）完成双向推导。**
 
-由 **[[#^prop-12-1-25|Prop 12.1.25]]** 第一步已证 $\operatorname{Leb}(D_{\tilde f\vert_I})=0 \iff \operatorname{Leb}(D_{\tilde f})=0$；又由 `Déf 12.1.24` 与 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 Th 12.1.13]]（非退化闭盒 $I$ 且 $\tilde f\vert_I$ 有界），有
+由 **[[#^prop-12-1-25|Prop 12.1.25]]** 第一步已证 $\operatorname{Leb}(D_{\tilde f\vert_I})=0 \iff \operatorname{Leb}(D_{\tilde f})=0$；又由 `Déf 12.1.24` 与 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Th 12.1.13]]（非退化闭盒 $I$ 且 $\tilde f\vert_I$ 有界），有
 
 $$
 f\in R(E) \iff \tilde f\vert_I\in R(I) \iff \operatorname{Leb}(D_{\tilde f\vert_I})=0 \iff \operatorname{Leb}(D_{\tilde f})=0.
@@ -660,7 +660,7 @@ $$
 > **实用价值**：以后判断一般弯曲区域 $E$ 上的函数可不可积，再也不用折腾零延拓 $\tilde f$ 在边界上的假间断——只需**三步安检**：① $E$ 可求积；② $f$ 有界；③ $f$ 自身相对 $E$ 的间断集 $D_f$ 零测！
 
 > [!example] 🧪 例 3.3-1（应用例题：闭圆盘上含跳跃线的分段函数）
-> **想法**：练习三步安检，对比上篇的 [[12-01-多元Riemann积分与Lebesgue可积判据#4.6 Th 12.1.13「⇒」：逆否、边界点与 $1/(2N)$（原稿 P29）|第 6 篇例题 4.6-A]]。
+> **想法**：练习三步安检，对比上篇的 [[12-01-多元Riemann积分与Lebesgue可积判据#4.5 必要性：分层、拼缝与 1/(2N)|第 6 篇例题 4.6-A]]。
 > **演算**：设 $E=\overline B(0,1)\subset\mathbb{R}^2$，令 $f(x,y)=1$（当 $y\ge x$）与 $f(x,y)=x^2+y^2$（当 $y<x$）。
 > 1. 由[[#^ex-2-1-1|例 2.1-1]]，$E$ 可求积；
 > 2. 显然 $0\le f\le 1$ 有界；
@@ -728,7 +728,7 @@ $$
 
 ## §4 Jordan 测度、Jordan 零测与内外逼近（原稿 P32–P33）
 
-前面我们借着「常数 $1$ 可积」找到了可求积集，现在终于可以把面积、体积的概念正式落到一般弯曲区域上，并且解开上一篇在 [[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 §3.6]] 埋下的终极伏笔：**Lebesgue 零测与 Jordan 零测到底差在哪？**
+前面我们借着「常数 $1$ 可积」找到了可求积集，现在终于可以把面积、体积的概念正式落到一般弯曲区域上，并且解开上一篇在 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 §3.6]] 埋下的终极伏笔：**Lebesgue 零测与 Jordan 零测到底差在哪？**
 
 ### 4.1 Déf 12.1.28 Jordan 体积（测度）$\mu(E)$
 
@@ -754,7 +754,7 @@ $$
 **新旧记号一致性检验〔补证〕**：
 - **想法**：验证 **Déf 12.1.28** 的 $\mu(I)$ 与第 6 篇 `Déf 12.1.1` 的 $\lvert I\rvert=\prod_{r=1}^n(b_r-a_r)$ 没有撞车。
 - **演算**：
-  1. 若闭盒 $I$ **非退化**（$\lvert I\rvert>0$），直接取外包闭盒就是 $I$ 自身。对 $I$ 的任意带点分割 $(P,\xi)$（$P=\{I_1,\dots,I_k\}$），因被积函数恒为 $1$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 Lemme 12.1.1-bis 体积的齐次性、可加性与次可加性|第 6 篇 Lemme 12.1.1-bis b)]] 得
+  1. 若闭盒 $I$ **非退化**（$\lvert I\rvert>0$），直接取外包闭盒就是 $I$ 自身。对 $I$ 的任意带点分割 $(P,\xi)$（$P=\{I_1,\dots,I_k\}$），因被积函数恒为 $1$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Lemme 12.1.1-bis b)]] 得
      $$
      \sigma(1; P, \xi) = \sum_{i=1}^k 1\cdot\lvert I_i\rvert = \lvert I\rvert.
      $$
@@ -801,7 +801,7 @@ $$
 > 1. **有限点集** $\{p_1,\dots,p_m\}\subset\mathbb{R}^n$：围绕每个点放一个边长为 $(\frac{\varepsilon}{2m})^{1/n}$ 的闭立方体，共 $m$ 个，总体积 $\frac{\varepsilon}{2}<\varepsilon$。
 > 2. **二维线段** $[0,1]\times\{0\}\subset\mathbb{R}^2$：只需 $k=1$ 个矩形 $[0,1]\times[-\frac{\varepsilon}{4},\frac{\varepsilon}{4}]$，面积 $\frac{\varepsilon}{2}<\varepsilon$。
 > 3. **带极限点的可数集** $K=\{0\}\cup\{\frac{1}{j}:j\ge 1\}\subset\mathbb{R}$：对任意正整数 $N\ge 2$，先用 $1$ 个闭区间 $[0,\frac{1}{N}]$ 盖住 $0$ 以及所有 $\frac{1}{j}\le\frac{1}{N}$ 的无穷多个点；外面只剩 $N-1$ 个孤立点 $\frac{1}{N-1},\dots,1$，各用长 $\frac{1}{N(N-1)}$ 的闭区间盖住。总共 $N$ 个闭区间，总长度恰为 $\frac{1}{N}+(N-1)\cdot\frac{1}{N(N-1)}=\frac{2}{N}$。取 $N=10,100,1000$ 时有限覆盖总长依次为 $\frac15,\frac{1}{50},\frac{1}{500}$，任意 $\varepsilon>0$ 只要取 $N>2/\varepsilon$ 即可压到 $<\varepsilon$！
-> 4. **三分 Cantor 集 $C\subset[0,1]$**（[[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 §3.6]]）：第 $m$ 层保留的 $2^m$ 个闭区间总长为 $(2/3)^m\to 0$。对任意 $\varepsilon>0$，增大 $m$ 使 $(2/3)^m<\varepsilon$，这 $2^m$ 个闭区间就盖住了不可数的 $C$！
+> 4. **三分 Cantor 集 $C\subset[0,1]$**（[[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 §3.6]]）：第 $m$ 层保留的 $2^m$ 个闭区间总长为 $(2/3)^m\to 0$。对任意 $\varepsilon>0$，增大 $m$ 使 $(2/3)^m<\varepsilon$，这 $2^m$ 个闭区间就盖住了不可数的 $C$！
 > **看点**：第 3 个例子说明可数集**只要聚点够少**依然可以是 Jordan 零测；第 4 个例子说明不可数集也可以是 Jordan 零测（第 $m$ 层给出 $2^m$ 个区间、总长 $(2/3)^m$，$\varepsilon$ 下降时增大 $m$ 即可）。若把量词错倒成「存在固定 $k$ 对所有 $\varepsilon$ 都行」，取 $C$ 内 $k+1$ 个不同点（最小间距 $\delta>0$），总长 $<\delta$ 的 $k$ 个区间至多覆盖其中 $k$ 点，$C$ 会立刻反击！
 
 > [!danger] ✗ 例 4.2-2（反例：闭但无界的直线 $\mathbb{R}\times\{0\}\subset\mathbb{R}^2$）
@@ -835,7 +835,7 @@ $$
 > [!question] 🧭 证前思考
 > **入手**
 > - *「$\Rightarrow$」方向*：对任意集合都无条件成立！因为一个有限族 $I_1,\dots,I_k$ 补上空集（或重复写最后一个零体积盒/零长退化盒）就是至多可数族，总体积完全相同。
-> - *「$\Leftarrow$」方向*：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]] 早就帮我们把最脏的活干完了——对紧的 Lebesgue 零测集 $K$，它已经证明对任意 $\varepsilon>0$ 存在**有限个开盒** $J_1,\dots,J_r$ 覆盖 $K$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$！如果习惯把 Jordan 零测定义里的「区间」理解成闭盒，只需顺手把每个开盒取闭包（体积不变）即可。
+> - *「$\Leftarrow$」方向*：上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]] 早就帮我们把最脏的活干完了——对紧的 Lebesgue 零测集 $K$，它已经证明对任意 $\varepsilon>0$ 存在**有限个开盒** $J_1,\dots,J_r$ 覆盖 $K$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$！如果习惯把 Jordan 零测定义里的「区间」理解成闭盒，只需顺手把每个开盒取闭包（体积不变）即可。
 > 
 > **避坑**
 > - *坑（漏掉「微扩成开盒」直接对闭盒套 Heine–Borel）*：Heine–Borel 定理只接受**开覆盖**！幸好 `Lemme 12.1.11` 的证明里已经先把每个闭盒微扩成开盒、把第 $j$ 个盒子体积增幅压在 $\frac{\varepsilon}{2^{j+1}}$ 以内，再抽出有限子覆盖。
@@ -843,13 +843,13 @@ $$
 
 **证明〔补证〕.**
 - **（$\Rightarrow$，无需 $K$ 紧）**：若 $K$ 是 Jordan 零测集，则对任意 $\varepsilon>0$，存在有限个盒子 $I_1,\dots,I_k$ 使 $K\subset\bigcup_{j=1}^k I_j$ 且 $\sum_{j=1}^k\lvert I_j\rvert<\varepsilon$。有限族本就是至多可数族（若要求可数无穷序列，令 $j>k$ 时取单点退化闭盒 $\{0\}$，其体积为 $0$，不增加总体积），故 $K$ 是 Lebesgue 零测集。
-- **（$\Leftarrow$，依赖 $K$ 紧）**：设 $K$ 紧且是 Lebesgue 零测集。对任意 $\varepsilon>0$，直接调用 [[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]]，存在**有限个开盒** $J_1,\dots,J_r$ 满足 $K\subset\bigcup_{j=1}^r J_j$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$。取各开盒的闭包 $I_j:=\overline{J_j}$，则 $I_1,\dots,I_r$ 为有限个闭盒，仍有 $K\subset\bigcup_{j=1}^r I_j$，且每个闭盒与对应开盒体积相等，故 $\sum_{j=1}^r\lvert I_j\rvert=\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$。由此知 $K$ 是 Jordan 零测集。$\blacksquare$
+- **（$\Leftarrow$，依赖 $K$ 紧）**：设 $K$ 紧且是 Lebesgue 零测集。对任意 $\varepsilon>0$，直接调用 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 Lemme 12.1.11]]，存在**有限个开盒** $J_1,\dots,J_r$ 满足 $K\subset\bigcup_{j=1}^r J_j$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$。取各开盒的闭包 $I_j:=\overline{J_j}$，则 $I_1,\dots,I_r$ 为有限个闭盒，仍有 $K\subset\bigcup_{j=1}^r I_j$，且每个闭盒与对应开盒体积相等，故 $\sum_{j=1}^r\lvert I_j\rvert=\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$。由此知 $K$ 是 Jordan 零测集。$\blacksquare$
 
 > [!summary] 🔁 证后总结
 > **核心方法**：直接接力上篇 `Lemme 12.1.11`（先微扩成开盒再借紧性抽有限子覆盖），一举打通紧集上两种零测的等价性。
 > **推论**：对任意集合，总有「Jordan 零测 $\Rightarrow$ Lebesgue 零测」，即 `Rq` 所说的包含关系；而紧性是让箭头倒回去的充分条件（但不是必要条件！例如非闭集 $\{1/j:j\ge 1\}$ 照样是 Jordan 零测集）。
 
-紧接着，我们顺手把上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.6 Lemme 12.1.11 紧集零测的有限覆盖刻画|第 6 篇 §3.6]] 留下的伏笔彻底揭晓——对于**一般有界集**（未必闭），成为 Jordan 零测集的精确充要条件是什么？
+紧接着，我们顺手把上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 紧集零测的有限覆盖刻画|第 6 篇 §3.6]] 留下的伏笔彻底揭晓——对于**一般有界集**（未必闭），成为 Jordan 零测集的精确充要条件是什么？
 
 > [!note] 📐 补充命题：有界集为 Jordan 零测的三种等价刻画〔编者补充〕
 > 设 $E\subset\mathbb{R}^n$ **有界**。以下三条等价：
@@ -865,7 +865,7 @@ $$
 - **$(1)\Rightarrow(2)$**：若 $E$ 是 Jordan 零测集，对任意 $\varepsilon>0$ 取有限个有界盒子 $I_1,\dots,I_k$ 覆盖 $E$ 且 $\sum\lvert I_j\rvert<\varepsilon$，再将各盒取闭包换成**闭盒** $\overline{I_1},\dots,\overline{I_k}$（体积不变）。有限个闭集之并 $\bigcup_{j=1}^k\overline{I_j}$ 仍为闭集，故必包含 $E$ 的最小闭超集 $\overline E$。于是 $\overline E$ 也是 Jordan 零测集，从而是 Lebesgue 零测集。
 - **$(2)\Rightarrow(1)$**：因 $E$ 有界，其闭包 $\overline E$ 既闭又有界故为紧集。若 $\overline E$ 是 Lebesgue 零测集，由 **[[#^cor-12-1-30|Cor 12.1.30]]** 知 $\overline E$ 是 Jordan 零测集，于是其子集 $E\subset\overline E$ 自动是 Jordan 零测集。
 - **$(2)\Rightarrow(3)$**：由 $\partial E\subset\overline E$ 及零测集子集封闭，知 $\operatorname{Leb}(\partial E)=0$，故 $E$ 可求积。取非退化闭盒 $I\supset E$。若 $E=\varnothing$ 显然 $\mu(\varnothing)=0$；若 $E\ne\varnothing$，对任意 $\varepsilon>0$，因 $\overline E$ 紧且 Lebesgue 零测，由第 6 篇 `Lemme 12.1.11` 存在有限个有界开盒 $J_1,\dots,J_r$ 使 $\overline E\subset U:=\bigcup_{j=1}^r J_j$ 且 $\sum_{j=1}^r\lvert J_j\rvert<\varepsilon$。
-  ↳ *怎么用 $U$ 控制 $\mu(E)$*：因 $U$ 是有限个有界开盒之并从而有界，$\mathbb{R}^n\setminus U$ 非空且闭，又 $\overline E$ 非空紧且与 $\mathbb{R}^n\setminus U$ 不交，故距离 $d:=\operatorname{dist}(\overline E,\mathbb{R}^n\setminus U)>0$。对 $I$ 取任意步长 $\lambda(P)<d$ 的分割 $P=\{K_1,\dots,K_m\}$，凡是与 $E$ 相交的子块 $K_i$ 必与 $\overline E$ 相交，且直径 $<d$，故整块含于 $U=\bigcup_{j=1}^r J_j$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 Lemme 12.1.1-bis 体积的齐次性、可加性与次可加性|第 6 篇 Lemme 12.1.1-bis c′)]] 有限覆盖比较，得上和
+  ↳ *怎么用 $U$ 控制 $\mu(E)$*：因 $U$ 是有限个有界开盒之并从而有界，$\mathbb{R}^n\setminus U$ 非空且闭，又 $\overline E$ 非空紧且与 $\mathbb{R}^n\setminus U$ 不交，故距离 $d:=\operatorname{dist}(\overline E,\mathbb{R}^n\setminus U)>0$。对 $I$ 取任意步长 $\lambda(P)<d$ 的分割 $P=\{K_1,\dots,K_m\}$，凡是与 $E$ 相交的子块 $K_i$ 必与 $\overline E$ 相交，且直径 $<d$，故整块含于 $U=\bigcup_{j=1}^r J_j$。由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Lemme 12.1.1-bis c′)]] 有限覆盖比较，得上和
   $$
   S(\chi_E,P) = \sum_{i:\,K_i\cap E\ne\varnothing} \lvert K_i\rvert \le \sum_{j=1}^r \lvert J_j\rvert < \varepsilon.
   $$
@@ -896,7 +896,7 @@ $$
 
 > [!question] 🧭 证前思考
 > **入手**
-> - *第一半（是 Lebesgue 零测）*：直接调用上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Déf 12.1.6 Lebesgue 零测集|第 6 篇 §3.1 例 3.1-1]]——把 $\mathbb{Q}\cap[0,1]$ 排成一列 $\{r_1,r_2,\dots\}$（[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一]]），给第 $k$ 个有理数罩一个长度为 $\frac{\varepsilon}{2^{k+1}}$ 的小区间，可数个区间总长等比求和仅 $\frac{\varepsilon}{2}<\varepsilon$（例如 $\varepsilon=\frac{1}{10}$ 时，全级数和仅 $\frac{1}{20}<\frac{1}{10}$）。
+> - *第一半（是 Lebesgue 零测）*：直接调用上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#3.1 Lebesgue 零测集|第 6 篇 §3.1 例 3.1-1]]——把 $\mathbb{Q}\cap[0,1]$ 排成一列 $\{r_1,r_2,\dots\}$（[[PD-03-可数集与无穷基数理论#一、可数集、满射判别引理与可数并定理（§1.3.1 Ensemble dénombrable）|PD-03 §一]]），给第 $k$ 个有理数罩一个长度为 $\frac{\varepsilon}{2^{k+1}}$ 的小区间，可数个区间总长等比求和仅 $\frac{\varepsilon}{2}<\varepsilon$（例如 $\varepsilon=\frac{1}{10}$ 时，全级数和仅 $\frac{1}{20}<\frac{1}{10}$）。
 > - *第二半（非 Jordan 零测）*：把你写在 P33 顶部的蓝字补全为严密的三步反证：
 >   ① 若有限覆盖用的是开区间，先取闭包（长度丝毫不变）；
 >   ② **有限个闭集之并仍是闭集**，所以盖住了 $E$ 就必须连它的闭包 $\overline E=[0,1]$ 一起盖住；
@@ -922,7 +922,7 @@ $$
      $$
      [0,1] = \overline E \subset \bigcup_{j=1}^N K_j.
      $$
-   - **第三步（次可加性导出矛盾）**：由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 Lemme 12.1.1-bis 体积的齐次性、可加性与次可加性|第 6 篇 Lemme 12.1.1-bis c)]]（闭盒体积的有限次可加性），立即得到
+   - **第三步（次可加性导出矛盾）**：由 [[12-01-多元Riemann积分与Lebesgue可积判据#1.1 闭盒与体积|第 6 篇 Lemme 12.1.1-bis c)]]（闭盒体积的有限次可加性），立即得到
      $$
      1 = \lvert[0,1]\rvert \le \sum_{j=1}^N \lvert K_j\rvert = \sum_{j=1}^N \lvert I_j\rvert < 1,
      $$
@@ -1004,7 +1004,7 @@ $$
 > 外估减内估的差 $S(\chi_E,P)-s(\chi_E,P)$ 是什么？不多不少，恰好就是**跨在圆周边界上的那一圈「半里半外」的混合像素格的总面积**！当像素越划越细，如果边界足够细（零测），这圈跨边界像素格的总面积就会缩成 $0$，内外估值稳稳夹出同一个面积。
 > **直觉的两个失效边界**：
 > 1. **单点角接触也算外接**：只要一个闭方格哪怕只在一个角点处轻轻蹭到闭图形 $E$，就有 $I_i\cap E\ne\varnothing$，它照样被算进外接多面体 $S(\chi_E,P)$ 里（下面的三角形精确计算会直观展示这些角接触块）。
-> 2. **「格子越来越多」$\ne$「步长趋于 $0$」**：正如 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 §1.3]] 提醒的，如果你只把左半边无限切碎、右半边纹丝不动，步长 $\lambda(P)$ 根本不趋于 $0$，内外逼近也不会收敛。
+> 2. **「格子越来越多」$\ne$「步长趋于 $0$」**：正如 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 §1.3]] 提醒的，如果你只把左半边无限切碎、右半边纹丝不动，步长 $\lambda(P)$ 根本不趋于 $0$，内外逼近也不会收敛。
 
 先来看看原稿 P33 的正式陈述，并把右侧的**黑笔网格图与三处红字批注**原原本本地拆解清楚：
 
@@ -1023,7 +1023,7 @@ $$
 > - **$S(\chi_E,P)$ 的几何意义**：是所有与 $E$ 相交的分割子块之并（原稿红线下划线 + 红字标注 **`"polyèdre circonscrit" 外接多面体.`**）的体积。
 >   *(术语辨析：这里的 *polyèdre* 特指由网格闭盒有限并拼成的「阶梯型多面体 / 像素多面体」，而非任意斜切凸多面体。)*
 > 
-> 结合 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Th 12.1.16 Darboux 定理（原稿 P30）|第 6 篇 Th 12.1.16]] 与 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|Th 12.1.17]]：
+> 结合 [[12-01-多元Riemann积分与Lebesgue可积判据#5.2 Darboux 定理|第 6 篇 Th 12.1.16]] 与 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|Th 12.1.17]]：
 > - 若 $E$ **可求积**，则当 $\lambda(P)\to 0$ 时，$s(\chi_E,P)$ 与 $S(\chi_E,P)$ 收敛到同一个极限 $\underline J(\chi_E)=\overline J(\chi_E)=\mu(E)$，即可以用内接、外接多面体从内外两侧逼近 $E$ 的体积；
 > - 若 $E$ **不可求积**，则 $\underline J(\chi_E)<\overline J(\chi_E)$，内外逼近不趋于同一极限，Jordan 体积无法定义。
 
@@ -1064,9 +1064,9 @@ $$
 
 > [!danger] ✗ 例 4.7-2（反例 · 贯穿例第 5 次：$\mathbb{Q}\cap[0,1]$ 的内外多面体永不重合）
 > **想法**：把 $\mathbb{Q}\cap[0,1]$ 放进像素格里，亲眼看看它的内接与外接多面体长什么样。
-> **演算**：取 $E=\mathbb{Q}\cap[0,1]\subset I=[0,1]$，任取 $[0,1]$ 的分割 $P=\{I_1,\dots,I_k\}$（按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 §1.3]] 允许混入单点退化块，例如 $\{[0,1],\{\frac12\}\}$）：
+> **演算**：取 $E=\mathbb{Q}\cap[0,1]\subset I=[0,1]$，任取 $[0,1]$ 的分割 $P=\{I_1,\dots,I_k\}$（按 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 §1.3]] 允许混入单点退化块，例如 $\{[0,1],\{\frac12\}\}$）：
 > - **无非退化内含块，$s\equiv 0$**：每个非退化小闭区间 $I_i$ 里都必含无理数，故 $I_i\not\subset E$；即便分割中含单点退化块 $\{r\}\subset E$，其长度也为 $0$（删去全部退化块后内接并为空）。因此对一切分割恒有 $s(\chi_E,P)\equiv 0$；
-> - **外接多面体铺满整个 $[0,1]$，$S\equiv 1$**：每个非退化小闭区间 $I_i$ 里都必含有理数（有理数稠密），故 $I_i\cap E\ne\varnothing$。由上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 §1.3 退化子块消去引理]]，删去退化块后余下的正体积子块仍覆盖整个 $[0,1]$ 且总长为 $\lvert[0,1]\rvert=1$，故对一切分割恒有 $S(\chi_E,P)=\sum_{i:\,I_i\cap E\ne\varnothing}\lvert I_i\rvert=1$。
+> - **外接多面体铺满整个 $[0,1]$，$S\equiv 1$**：每个非退化小闭区间 $I_i$ 里都必含有理数（有理数稠密），故 $I_i\cap E\ne\varnothing$。由上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 §1.3 退化子块消去引理]]，删去退化块后余下的正体积子块仍覆盖整个 $[0,1]$ 且总长为 $\lvert[0,1]\rvert=1$，故对一切分割恒有 $S(\chi_E,P)=\sum_{i:\,I_i\cap E\ne\varnothing}\lvert I_i\rvert=1$。
 > 
 > 于是下积分 $\underline J(\chi_E)=0$、上积分 $\overline J(\chi_E)=1$，无论分割怎么加密，内逼近极限 $0$ 与外逼近极限 $1$ 永远隔着宽度为 $1$ 的鸿沟！
 > **看点**：由此彻底回答开篇问题 2——$\mathbb{Q}\cap[0,1]$ 尽管是 Lebesgue 零测集，但它**没有 Jordan 体积**（既**不能**写 $\mu=0$，也**不能**写 $\mu=1$）！
@@ -1161,7 +1161,7 @@ $$
 **证明〔补证〕.**
 - **证 a)**：若 $I$ 退化（$\lvert I\rvert=0$），一切 Riemann 和恒为 $0$，结论平凡成立。下设 $I$ 非退化。记 $Z:=\{x\in I:f(x)\ne 0\}$，由前提知 $\operatorname{Leb}(Z)=0$。
   对 $I$ 的任意分割 $P=\{I_1,\dots,I_k\}$，检查每个子块 $I_i$：
-  - 若 $I_i$ 非退化（$\lvert I_i\rvert>0$），由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 Lemme 12.1.7 零测集的五条基本性质（a–e）|第 6 篇 Lemme 12.1.7 d)]] 知 $I_i$ 不是零测集；再由 `Lemme 12.1.7 c)`（零测集的子集仍零测），必有 $I_i\not\subset Z$。因此存在点 $\xi_i\in I_i\setminus Z$，满足 $f(\xi_i)=0$。
+  - 若 $I_i$ 非退化（$\lvert I_i\rvert>0$），由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.2 零测集的五条基本性质|第 6 篇 Lemme 12.1.7 d)]] 知 $I_i$ 不是零测集；再由 `Lemme 12.1.7 c)`（零测集的子集仍零测），必有 $I_i\not\subset Z$。因此存在点 $\xi_i\in I_i\setminus Z$，满足 $f(\xi_i)=0$。
   - 若 $I_i$ 退化（$\lvert I_i\rvert=0$），任取 $\xi_i\in I_i$，该项贡献 $f(\xi_i)\lvert I_i\rvert=0$。
   ↳ *为什么这就足以锁死积分值*：对这样选出的标记 $\xi=(\xi_1,\dots,\xi_k)$，Riemann 和恒为
   $$
@@ -1210,7 +1210,7 @@ $$
 > **入手**
 > - *c) 的证明*：几乎一步到位——每个 Riemann 和 $\sigma(f;P,\xi)$ 都是非负项之和，极限保持非负。
 > - *d) 的证明（如何严防前向引用？）*：在原稿顺序里，我们此刻**还没有证明**后面的积分线性性和单调性（那是 [[#5.5 Prop 12.1.36 积分的线性性与 p.p. 不变性|§5.5]] 和 [[#5.9 Prop 12.1.40 a)–b) 单调性与上下界估计〔E4〕|§5.9]] 才讲的！），所以千万不能在这里先定义小盒上的阶梯函数再套单调性。
-> - *最干净的零前向引用证法*：直接借上篇刚证完的 **Darboux 下和**（[[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]）！由连续性找一个含 $x_0$ 的非退化小闭盒 $J\subset I$，使 $J$ 上 $f\ge\frac12 f(x_0)$；再把 $J$ 的边界坐标延拓成整个 $I$ 的一个乘积分割 $P$，于是 $J$ 自己就是 $P$ 里的一个小块！因为其余块上 $f\ge 0$（下确界 $\ge 0$），单把 $J$ 这块的贡献留下来就有 $\int_I f = \underline J(f)\ge s(f,P)\ge\frac{f(x_0)}{2}\lvert J\rvert>0$！
+> - *最干净的零前向引用证法*：直接借上篇刚证完的 **Darboux 下和**（[[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]）！由连续性找一个含 $x_0$ 的非退化小闭盒 $J\subset I$，使 $J$ 上 $f\ge\frac12 f(x_0)$；再把 $J$ 的边界坐标延拓成整个 $I$ 的一个乘积分割 $P$，于是 $J$ 自己就是 $P$ 里的一个小块！因为其余块上 $f\ge 0$（下确界 $\ge 0$），单把 $J$ 这块的贡献留下来就有 $\int_I f = \underline J(f)\ge s(f,P)\ge\frac{f(x_0)}{2}\lvert J\rvert>0$！
 > 
 > **避坑**
 > - *坑 1（$x_0$ 恰好落在 $I$ 的边界 $\partial I$ 上）*：不能直接写「取闭立方体 $\prod[x_{0,r}-\delta,x_{0,r}+\delta]\subset I$」，因为 $x_0$ 在边上时，立方体有一半会伸到 $I$ 外面！正确做法是取交集 $J := I\cap\prod_{r=1}^n[x_{0,r}-\delta,x_{0,r}+\delta]$：只要 $I$ 非退化（每个 $a_r<b_r$），交集在每一维的区间长度至少是 $\min(\delta,b_r-a_r)>0$，所以 $J$ 照样是非退化闭盒！
@@ -1229,7 +1229,7 @@ $$
   其中 $\alpha_r:=\max(a_r, x_{0,r}-\delta)$、$\beta_r:=\min(b_r, x_{0,r}+\delta)$。
   ↳ *为什么即使 $x_0\in\partial I$，也有 $\lvert J\rvert>0$*：因 $x_{0,r}\in[a_r,b_r]$ 且 $a_r<b_r$，若 $x_{0,r}=a_r$ 则 $\beta_r-\alpha_r=\min(\delta,b_r-a_r)>0$，其他位置同样满足 $\beta_r-\alpha_r\ge\min(\delta,b_r-a_r)>0$，故 $\lvert J\rvert=\prod_{r=1}^n(\beta_r-\alpha_r)>0$。
 
-  现在对每个坐标 $r=1,\dots,n$，将 $\{a_r,\alpha_r,\beta_r,b_r\}$ 去重升序排列作为第 $r$ 维节点，形成 $I$ 的一个乘积网格分割 $P=\{I_1,\dots,I_k\}$，显然 $J$ 是其中的一个子块（不妨记作 $I_1=J$）。因 $I$ 非退化且 $f\in R(I)$，由第 6 篇 `Prop 12.1.5` 知 $f$ 有界，从而可应用 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 Th 12.1.17]]；又因在 $I_1=J$ 上 $m_1=\inf_J f\ge\frac{f(x_0)}{2}$，且在其余块上 $m_i\ge 0$，立得
+  现在对每个坐标 $r=1,\dots,n$，将 $\{a_r,\alpha_r,\beta_r,b_r\}$ 去重升序排列作为第 $r$ 维节点，形成 $I$ 的一个乘积网格分割 $P=\{I_1,\dots,I_k\}$，显然 $J$ 是其中的一个子块（不妨记作 $I_1=J$）。因 $I$ 非退化且 $f\in R(I)$，由第 6 篇 `Prop 12.1.5` 知 $f$ 有界，从而可应用 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 Th 12.1.17]]；又因在 $I_1=J$ 上 $m_1=\inf_J f\ge\frac{f(x_0)}{2}$，且在其余块上 $m_i\ge 0$，立得
 
   $$
   \int_I f(x)\,dx = \underline J(f) \ge s(f,P) = \sum_{i=1}^k m_i\lvert I_i\rvert \ge m_1\lvert I_1\rvert \ge \frac{f(x_0)}{2}\lvert J\rvert > 0. \qquad \blacksquare
@@ -1290,7 +1290,7 @@ $$
    $$
    \{x\in I : f(x)\ne 0\} \subset D_f.
    $$
-   因为 $I$ 非退化且 $f\in R(I)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 Prop 12.1.5 可积 $\Rightarrow$ 有界|第 6 篇 Prop 12.1.5]] 知 $f$ 有界；再由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Th 12.1.13 Lebesgue 判据：陈述|第 6 篇 Th 12.1.13]] 得 $\operatorname{Leb}(D_f)=0$。由零测集的子集仍零测（[[12-01-多元Riemann积分与Lebesgue可积判据#^lem-12-1-7|Lemme 12.1.7]] c)），即得 $\operatorname{Leb}\{x\in I:f(x)\ne 0\}=0$，即 $f=0$ p.p. 于 $I$。
+   因为 $I$ 非退化且 $f\in R(I)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 Prop 12.1.5]] 知 $f$ 有界；再由 [[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Th 12.1.13]] 得 $\operatorname{Leb}(D_f)=0$。由零测集的子集仍零测（[[12-01-多元Riemann积分与Lebesgue可积判据#^lem-12-1-7|Lemme 12.1.7]] c)），即得 $\operatorname{Leb}\{x\in I:f(x)\ne 0\}=0$，即 $f=0$ p.p. 于 $I$。
 3. **证「$E$ 版本」**：取包含有界集 $E$ 的非退化有界闭盒 $I$。由 $f\in R(E)$ 与 $f\ge 0$，其零延拓 $\tilde f=f\chi_E$ 满足 $\tilde f\in R(I)$、$\tilde f\ge 0$，且 $\int_I\tilde f=\int_E f=0$。由刚证的闭盒版 e) 得 $\tilde f=0$ p.p. 于 $I$；又 $\{x\in E:f(x)\ne 0\}=\{x\in I:\tilde f(x)\ne 0\}$，故 $f=0$ p.p. 于 $E$。$\blacksquare$
 
 > [!summary] 🔁 证后总结
@@ -1305,7 +1305,7 @@ $$
 > **想法**：把红星引理的每一条边界都用最经典的函数敲一遍。
 > **演算**：
 > 1. **删去「$f\ge 0$」**：取 $I=[0,1]$，$f(x)=2x-1$。正负两部分完美抵消得 $\int_0^1(2x-1)\,dx=0$，但 $f$ 只在 $x=\frac12$ 处为 $0$，几乎处处**非零**！
-> 2. **把结论误升级为「处处为零」**：取 $I=[0,1]$ 上的 Thomae 函数 $T$（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）|第 6 篇 §4.3]]）：$T\in R([0,1])$、$T\ge 0$ 且 $\int_0^1 T = 0$，但 $T$ 在每个有理点上都严格大于 $0$（例如 $T(\frac12)=\frac12>0$）。
+> 2. **把结论误升级为「处处为零」**：取 $I=[0,1]$ 上的 Thomae 函数 $T$（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性|第 6 篇 §4.3]]）：$T\in R([0,1])$、$T\ge 0$ 且 $\int_0^1 T = 0$，但 $T$ 在每个有理点上都严格大于 $0$（例如 $T(\frac12)=\frac12>0$）。
 > 3. **删去「可积」**：$I=[0,1]$ 上 $f=\chi_{\mathbb{Q}\cap[0,1]}\ge 0$，连积分都不存在。
 > **看点**：记住这三连击——「$2x-1$ 抵消、Thomae 抬头、Dirichlet 不可积」——考试和做题时绝不会乱套红星引理。
 
@@ -1329,14 +1329,14 @@ $$
 - 概率论里的 *distribution* 指的是概率分布（*loi de probabilité*）。
 
 > [!question] 🧭 证前思考
-> **入手**：固定一个包含 $E$ 的非退化闭盒 $I$。因为零延拓对线性组合完全满足 $(\alpha f+\beta g)\chi_E = \alpha(f\chi_E)+\beta(g\chi_E)$，直接调用上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Déf 12.1.4 Riemann 和与 Riemann 可积|第 6 篇 §2.1 例题 2.1-A]]（闭盒上 Riemann 和的线性封闭性）立得 a)、b)；再对 $h:=f-g\in R(E)$ 调用 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)** 即得 c)。
+> **入手**：固定一个包含 $E$ 的非退化闭盒 $I$。因为零延拓对线性组合完全满足 $(\alpha f+\beta g)\chi_E = \alpha(f\chi_E)+\beta(g\chi_E)$，直接调用上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Riemann 和与可积性|第 6 篇 §2.1 例题 2.1-A]]（闭盒上 Riemann 和的线性封闭性）立得 a)、b)；再对 $h:=f-g\in R(E)$ 调用 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)** 即得 c)。
 
 **证明〔补证〕.** 取包含有界集 $E$ 的非退化有界闭盒 $I$。
 - **证 a) 与 b)**：零函数 $0\in R(E)$ 故 $R(E)$ 非空。任取 $f,g\in R(E)$ 与 $\alpha,\beta\in\mathbb{R}$，则 $f\chi_E,\ g\chi_E\in R(I)$。逐点检验可知
   $$
   (\alpha f+\beta g)\chi_E = \alpha(f\chi_E) + \beta(g\chi_E).
   $$
-  由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Déf 12.1.4 Riemann 和与 Riemann 可积|第 6 篇 §2.1 例题 2.1-A]]（对闭盒上任意带点分割均有 $\sigma(\alpha\tilde f+\beta\tilde g;P,\xi)=\alpha\sigma(\tilde f;P,\xi)+\beta\sigma(\tilde g;P,\xi)$，令步长趋于 $0$），立得 $(\alpha f+\beta g)\chi_E\in R(I)$，即 $\alpha f+\beta g\in R(E)$，且
+  由 [[12-01-多元Riemann积分与Lebesgue可积判据#2.1 Riemann 和与可积性|第 6 篇 §2.1 例题 2.1-A]]（对闭盒上任意带点分割均有 $\sigma(\alpha\tilde f+\beta\tilde g;P,\xi)=\alpha\sigma(\tilde f;P,\xi)+\beta\sigma(\tilde g;P,\xi)$，令步长趋于 $0$），立得 $(\alpha f+\beta g)\chi_E\in R(I)$，即 $\alpha f+\beta g\in R(E)$，且
   $$
   \mathcal{I}(\alpha f+\beta g) = \int_I \bigl(\alpha(f\chi_E)+\beta(g\chi_E)\bigr) = \alpha\int_I f\chi_E + \beta\int_I g\chi_E = \alpha\mathcal{I}(f)+\beta\mathcal{I}(g).
   $$
@@ -1412,7 +1412,7 @@ $$
 >   $$
 >   f\chi_{E_1}=(f\chi_{E_1\cup E_2})\chi_{E_1},\quad f\chi_{E_2}=(f\chi_{E_1\cup E_2})\chi_{E_2},\quad f\chi_{E_1\cap E_2}=(f\chi_{E_1})\chi_{E_2},\quad f\chi_{E_1\cup E_2}=f\chi_{E_1}+f\chi_{E_2}-f\chi_{E_1\cap E_2}.
 >   $$
->   只需援引 [[12-01-多元Riemann积分与Lebesgue可积判据#6.2 例题 6-2：Riemann 可积函数的复合与代数封闭性|第 6 篇 §6.2 例题 6-2]]（两个 $R(I)$ 函数之积仍在 $R(I)$）和 **[[#^prop-12-1-36|Prop 12.1.36]]** 的线性性，全部自动落袋！
+>   只需援引 [[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|第 6 篇 §6.2 例题 6-2]]（两个 $R(I)$ 函数之积仍在 $R(I)$）和 **[[#^prop-12-1-36|Prop 12.1.36]]** 的线性性，全部自动落袋！
 > - *在 b) 里怎么由 $\mu(E_1\cap E_2)=0$ 推出 $\int_{E_1\cap E_2}f=0$，而不提前引用 [[#5.9 Prop 12.1.40 a)–b) 单调性与上下界估计〔E4〕|§5.9]] 的 `Prop 12.1.40 b)`？* 我们给出两条完全不前向引用的合法路线——**路线 A** 用有界夹逼加 `12.1.35 c)`，**路线 B** 直接亮出红星引理 **`★12.1.35 e)`** 的威力！
 > 
 > **避坑**
@@ -1426,7 +1426,7 @@ $$
     $$
     f\chi_{E_1} = (f\chi_{E_1\cup E_2})\cdot\chi_{E_1}, \qquad f\chi_{E_2} = (f\chi_{E_1\cup E_2})\cdot\chi_{E_2},
     $$
-    而两个 $R(I)$ 函数的乘积仍在 $R(I)$ 中（[[12-01-多元Riemann积分与Lebesgue可积判据#6.2 例题 6-2：Riemann 可积函数的复合与代数封闭性|第 6 篇 §6.2 例题 6-2]]），立得 $f\chi_{E_1},\ f\chi_{E_2}\in R(I)$，即 $f\in R(E_1)$ 且 $f\in R(E_2)$。
+    而两个 $R(I)$ 函数的乘积仍在 $R(I)$ 中（[[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|第 6 篇 §6.2 例题 6-2]]），立得 $f\chi_{E_1},\ f\chi_{E_2}\in R(I)$，即 $f\in R(E_1)$ 且 $f\in R(E_2)$。
   - **交集可积**：若 $f\in R(E_1)$，同理由 $f\chi_{E_1\cap E_2}=(f\chi_{E_1})\cdot\chi_{E_2}\in R(I)$，立得 $f\in R(E_1\cap E_2)$。
   - **（$\Leftarrow$）**：设 $f\in R(E_1)$ 且 $f\in R(E_2)$，则 $f\chi_{E_1},\ f\chi_{E_2}\in R(I)$，且由上步知 $f\chi_{E_1\cap E_2}\in R(I)$。由指示函数的容斥恒等式 $\chi_{E_1\cup E_2}=\chi_{E_1}+\chi_{E_2}-\chi_{E_1\cap E_2}$，逐点乘以 $f$ 得
     $$
@@ -1489,7 +1489,7 @@ $$
 > $$
 > \lvert f\rvert\chi_E = \lvert f\chi_E\rvert = \lvert\tilde f\rvert.
 > $$
-> 这样一来，根本不用管 $E$ 可不可求积——直接对闭盒 $I$ 上的可积函数 $\tilde f\in R(I)$ 套用 [[12-01-多元Riemann积分与Lebesgue可积判据#6.2 例题 6-2：Riemann 可积函数的复合与代数封闭性|第 6 篇 §6.2 例题 6-2]]（或由 $D_{\lvert\tilde f\rvert}\subset D_{\tilde f}$ 结合 `Th 12.1.13`），立得 $\lvert\tilde f\rvert\in R(I)$，即 $\lvert f\rvert\in R(E)$！确认两边极限都存在后，再对逐和三角不等式取极限即可。
+> 这样一来，根本不用管 $E$ 可不可求积——直接对闭盒 $I$ 上的可积函数 $\tilde f\in R(I)$ 套用 [[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|第 6 篇 §6.2 例题 6-2]]（或由 $D_{\lvert\tilde f\rvert}\subset D_{\tilde f}$ 结合 `Th 12.1.13`），立得 $\lvert\tilde f\rvert\in R(I)$，即 $\lvert f\rvert\in R(E)$！确认两边极限都存在后，再对逐和三角不等式取极限即可。
 > **避坑**：绝不能跳过第一步「证 $\lvert f\rvert\in R(E)$」而直接对 $\lvert\sigma(f\chi_E;P,\xi)\rvert\le\sigma(\lvert f\rvert\chi_E;P,\xi)$ 两边取极限——右边要是极限不存在，不等式右边根本没有意义！
 
 **证明〔补证〕.** 取包含有界集 $E$ 的非退化有界闭盒 $I$，记 $\tilde f:=f\chi_E\in R(I)$。因为 $\chi_E\ge 0$，有 $\lvert f\rvert\chi_E = \lvert f\chi_E\rvert = \lvert\tilde f\rvert$。
@@ -1656,7 +1656,7 @@ $$
 $$
 (fg)\chi_E = (f\chi_E)(g\chi_E).
 $$
-由 $f\chi_E,g\chi_E\in R(I)$ 及 [[12-01-多元Riemann积分与Lebesgue可积判据#6.2 例题 6-2：Riemann 可积函数的复合与代数封闭性|第 6 篇 §6.2 例题 6-2]]（乘积封闭性），立得 $(fg)\chi_E\in R(I)$，即 $fg\in R(E)$。
+由 $f\chi_E,g\chi_E\in R(I)$ 及 [[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|第 6 篇 §6.2 例题 6-2]]（乘积封闭性），立得 $(fg)\chi_E\in R(I)$，即 $fg\in R(E)$。
 
 又因 $g\ge 0$ 且 $m\le f\le M$，在 $E$ 上逐点有 $mg(x)\le f(x)g(x)\le Mg(x)$。由 **[[#^prop-12-1-40-ab|Prop 12.1.40]] a)** 的单调性与 **[[#^prop-12-1-36|Prop 12.1.36]] b)** 的线性性，直接得到 $m\int_E g\le\int_E fg\le M\int_E g$（全程无需除以 $\int_E g$，因此 $\int_E g=0$ 也自动包容）。$\blacksquare$
 
@@ -1790,7 +1790,7 @@ $$
 
 > [!question] 🧭 解题前思考
 > **入手**
-> - *判断可积走三步安检（**[[#^th-12-1-26|Th 12.1.26]]**）*：① $E=\overline B(0,1)$ 是二维闭球，已由[[#^ex-2-1-1|例 2.1-1]] 知可求积；② $0\le f\le 1$ 显然有界；③ 只需精确定位相对间断集 $D_f$ 并证它在 $\mathbb{R}^2$ 中零测（回忆 [[12-01-多元Riemann积分与Lebesgue可积判据#4.6 Th 12.1.13「⇒」：逆否、边界点与 $1/(2N)$（原稿 P29）|第 6 篇 §4.6 例题 4.6-A]] 的二维 Thomae 函数）。
+> - *判断可积走三步安检（**[[#^th-12-1-26|Th 12.1.26]]**）*：① $E=\overline B(0,1)$ 是二维闭球，已由[[#^ex-2-1-1|例 2.1-1]] 知可求积；② $0\le f\le 1$ 显然有界；③ 只需精确定位相对间断集 $D_f$ 并证它在 $\mathbb{R}^2$ 中零测（回忆 [[12-01-多元Riemann积分与Lebesgue可积判据#4.5 必要性：分层、拼缝与 1/(2N)|第 6 篇 §4.6 例题 4.6-A]] 的二维 Thomae 函数）。
 > - *怎么一秒算出积分值？* 确认 $f\in R(E)$ 之后，完全不用去写圆盘上的网格分割——注意到 $\{f\ne 0\}=D_f$ 已经零测，即 $f=0$ p.p. 于 $E$，直接一记 **[[#^lem-12-1-35-ab|Lemme 12.1.35]] b)** 收尾！
 > 
 > **避坑**
@@ -1798,7 +1798,7 @@ $$
 
 **解.**
 **(1) 求相对不连续点集 $D_f$**：记 $(x_0,y_0)\in E$，按横坐标 $x_0$ 是否有理分两类：
-- **若 $x_0\notin\mathbb{Q}$**：由 $T(x)=T(\lvert x\rvert)$，把上篇 $[0,1]$ 上的 Thomae 函数偶延拓到 $[-1,1]$ 后，其在无理点连续的性质保持不变（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）|第 6 篇 §4.3 例 4.3-1]]）。对任意 $(x,y)\in E$，当 $(x,y)\to(x_0,y_0)$ 时有 $x\to x_0$，故 $f(x,y)=T(x)\to T(x_0)=0=f(x_0,y_0)$，因此 $f$ 在 $(x_0,y_0)$ 处相对 $E$ 连续。
+- **若 $x_0\notin\mathbb{Q}$**：由 $T(x)=T(\lvert x\rvert)$，把上篇 $[0,1]$ 上的 Thomae 函数偶延拓到 $[-1,1]$ 后，其在无理点连续的性质保持不变（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性|第 6 篇 §4.3 例 4.3-1]]）。对任意 $(x,y)\in E$，当 $(x,y)\to(x_0,y_0)$ 时有 $x\to x_0$，故 $f(x,y)=T(x)\to T(x_0)=0=f(x_0,y_0)$，因此 $f$ 在 $(x_0,y_0)$ 处相对 $E$ 连续。
 - **若 $x_0\in\mathbb{Q}$**：则 $f(x_0,y_0)=T(x_0)>0$。由于圆盘 $E=\overline B(0,1)$ 是凸集且包含原点 $(0,0)$：
   - 若 $x_0\ne 0$，线段 $t\mapsto(tx_0,ty_0)\ (t\in[0,1])$ 全含于 $E$，选取无理数列 $t_k\to 1^-$ 使 $t_kx_0\notin\mathbb{Q}$，则 $(t_kx_0,t_ky_0)\in E$ 趋于 $(x_0,y_0)$，但 $f(t_kx_0,t_ky_0)=0\not\to T(x_0)$；
   - 若 $x_0=0$，选取正无理数列 $\varepsilon_k\to 0^+$（$\varepsilon_k<1$），令 $p_k:=(\varepsilon_k,(1-\varepsilon_k)y_0)$，因 $\varepsilon_k^2+(1-\varepsilon_k)^2y_0^2\le \varepsilon_k^2+(1-\varepsilon_k)^2=1-2\varepsilon_k(1-\varepsilon_k)<1$，故 $p_k\in E$ 且 $p_k\to(0,y_0)$，而 $f(p_k)=T(\varepsilon_k)=0\not\to T(0)=1$。
@@ -1833,7 +1833,7 @@ $$
 
 > [!question] 🧭 解题前思考
 > **入手**
-> - *计算单个矩形上线性函数 $f(x,y)=x$ 的积分*：直接沿用 [[12-01-多元Riemann积分与Lebesgue可积判据#5.4 Th 12.1.17 Darboux 可积判据（原稿 P30，本篇正文终点）|第 6 篇 §5.4 例 5.4-1]] 的 $N\times N$ 均匀网格 Darboux 上下和夹逼，无需 Fubini。
+> - *计算单个矩形上线性函数 $f(x,y)=x$ 的积分*：直接沿用 [[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|第 6 篇 §5.4 例 5.4-1]] 的 $N\times N$ 均匀网格 Darboux 上下和夹逼，无需 Fubini。
 > - *拼接*：交集 $E_1\cap E_2=\{1\}\times[0,1]$ 非空但二维体积为 $0$，正好触发 **[[#^prop-12-1-38|Prop 12.1.38]] b)**（P34 红字「交集体积为0.」）。
 > **避坑**：别忘了检查 $E$ 连通且非空、可求积，$f$ 连续且可积，再下中值点结论。
 
@@ -1870,7 +1870,7 @@ $$
 ### 6.3 QR 视角选读：均匀分布下区域概率的网格求积误差界
 
 > [!note]- 🔍 深入：QR 视角——均匀分布下区域概率的网格求积误差界〔编者补充〕
-> **承接 [[12-01-多元Riemann积分与Lebesgue可积判据#6.3 QR 视角选读：二元数字期权收益与网格求积收敛|第 6 篇 §6.3]]**：在二维定价与风险模拟中，设随机向量 $(X,Y)$ 服从非退化闭盒 $I$ 上的均匀分布（概率密度恒为 $\frac{1}{\lvert I\rvert}$），设 $E\subset I$ 为可测触发事件区域，我们要估算其真实概率 $p:=\mathbb{P}\bigl((X,Y)\in E\bigr)$。
+> **承接 [[12-01-多元Riemann积分与Lebesgue可积判据#4.5 必要性：分层、拼缝与 1/(2N)|第 6 篇 §6.3]]**：在二维定价与风险模拟中，设随机向量 $(X,Y)$ 服从非退化闭盒 $I$ 上的均匀分布（概率密度恒为 $\frac{1}{\lvert I\rvert}$），设 $E\subset I$ 为可测触发事件区域，我们要估算其真实概率 $p:=\mathbb{P}\bigl((X,Y)\in E\bigr)$。
 > 
 > 1. **Jordan 可测刻画什么**：事件概率 $p$ 本身可对更一般的非 Jordan 可测事件（如可测有理点集）存在；而 **$E$ 可求积（Jordan 可测）** 精确刻画的是——对**任意**标记点选取，只要网格步长 $\lambda(P)\to 0$，确定性网格求积和 $\hat p_P:=\frac{1}{\lvert I\rvert}\sigma(\chi_E;P,\xi)$ 都必定收敛到同一个极限 $p=\frac{\mu(E)}{\lvert I\rvert}=\frac{1}{\lvert I\rvert}\int_I\chi_E$。
 > 2. **最坏误差界与跨边界像素**：当 $E$ 可求积时，在分割 $P=\{I_1,\dots,I_k\}$ 上，无论每个子块取中心点、左下角还是任意确定性求积点 $\xi_i\in I_i$，所得网格概率估计 $\hat p_P$ 永远夹在内外多面体占比之间：
@@ -1927,7 +1927,7 @@ flowchart TD
 | `Lemme 12.1.35 d)` | 删掉「$I$ 非退化（$\lvert I\rvert>0$）」（`〔E2〕`） | $I=[0,1]\times\{0\}\subset\mathbb{R}^2,\ f\equiv 1$（连续恒正但二维积分为 $0$） |
 | `Lemme 12.1.35 d)` | 删掉「在该点连续」 | $I=[0,1],\ f=\chi_{\{1/2\}}$（$f(\frac12)=1>0$ 但积分为 $0$） |
 | `Lemme 12.1.35 e) ★` | 删掉「$f\ge 0$」 | $I=[0,1],\ f(x)=2x-1$（积分为 $0$ 却几乎处处非零） |
-| `Lemme 12.1.35 e) ★` | 误将结论 p.p. 升级成处处为零 | Thomae 函数 $T\ge 0,\ \int_0^1 T=0$，但 $T(\frac12)=\frac12>0$（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅、$D_f$ 与 $D_\eta$（原稿 P28 开头）\|第 6 篇 §4.3]]） |
+| `Lemme 12.1.35 e) ★` | 误将结论 p.p. 升级成处处为零 | Thomae 函数 $T\ge 0,\ \int_0^1 T=0$，但 $T(\frac12)=\frac12>0$（[[12-01-多元Riemann积分与Lebesgue可积判据#4.3 点振幅与层集紧性\|第 6 篇 §4.3]]） |
 | `Prop 12.1.36 c)` / `12.1.37` | 误以为 p.p. 相等传递可积性 | $[0,1]$ 上 $f\equiv 0\in R$ 与 $g=\chi_{\mathbb{Q}\cap[0,1]}\notin R$ 满足 $f=g$ p.p. |
 | `Prop 12.1.38 a)` | 删掉「$E_1,E_2$ 可求积」 | $E_1=\mathbb{Q}\cap[0,1],\ E_2=[0,1]\setminus\mathbb{Q},\ f\equiv 1$（并上可积，分块不可积） |
 | `Prop 12.1.38 b)` | 删掉「$\mu(E_1\cap E_2)=0$」 | $E_1=E_2=[0,1],\ f\equiv 1$（$\int_{E_1\cup E_2}=1\ne 2=\int_{E_1}+\int_{E_2}$） |
@@ -2006,7 +2006,7 @@ flowchart TD
 > 1. **P32 顶部蓝字 Riemann 和等式——编者判断（2026-12-15）**：原稿三处划分下标看着都是 $P_1$，定为手写笔误；依据：按上文 $(P,\xi)$、$(P_1,\xi_1)$、$(P_2,\xi_2)$ 的定义应依次为 $P_1$、$P$、$P_2$。正文写法已正确，保留；分隔符统一用分号 `;` 只是记号选择。
 > 2. **P33 `Déf 12.1.34 a)` 左侧首字母——编者判断（2026-12-15）**：保留首现写法 $\mathcal{L}(E)=0$，后文统一用 $\operatorname{Leb}$。依据：同页的 `Leb`、`Lemme` 也用这种带圈的 L，属书写习惯，无法也不必区分字体。
 > 3. **非退化闭盒与 `Prop 12.1.40` 前提——编者判断（2026-12-15）**：
->    - **非退化闭盒（P31 `Déf 12.1.24` `〔E3〕`、P34 `Lemme 12.1.35 d)` `〔E2〕`）**：维持正文显式补充的非退化条件（$\lvert I\rvert>0$），理由同 [[12-01-多元Riemann积分与Lebesgue可积判据#7.4 待确认清单|第 6 篇 §7.4 第 2 项]]。
+>    - **非退化闭盒（P31 `Déf 12.1.24` `〔E3〕`、P34 `Lemme 12.1.35 d)` `〔E2〕`）**：维持正文显式补充的非退化条件（$\lvert I\rvert>0$），理由同 [[12-01-多元Riemann积分与Lebesgue可积判据#2.2 可积必有界|第 6 篇 §7.4 第 2 项]]。
 >    - **P34–P35 `Prop 12.1.40`（`〔E4〕`）**：`b)` 用到 $\mu(E)$，而 $\mu(E)$ 只对 *admissible* 的 $E$ 有定义（`Déf 12.1.28`），因此 $E$ 必须 *admissible*；其余小问保留正文现有的最小充分前提（`a)、e)、f)` 需 $E$ 有界，`c)、d)` 需 $E$ 可求积且非空）。
 > 4. **课程页归属（已定，2026-12-14）**：已确认 Chapitre 12 挂 [[数学分析（多元）]]。
 > 5. **后续篇目——已核实（2026-12-15）**：[[12-03-Fubini定理|12-03]] 已写完（原稿 P36–P37），[[#7.7 承上启下|§7.7]] 的双链已补准；变量替换公式不在这本 37 页原稿里。
@@ -2056,7 +2056,7 @@ flowchart TD
 > **(ii) 删去退化块后内接多面体为空（$s\equiv 0$），外接多面体铺满整个 $[0,1]$（$S\equiv 1$）**
 > - 取 $I=[0,1]$ 的任意分割 $P=\{I_1,\dots,I_k\}$。由 **[[#^rq-12-1-33|Rq 12.1.33]]**：$s(\chi_E,P)=\sum_{i:\,I_i\subset E}\lvert I_i\rvert$，$S(\chi_E,P)=\sum_{i:\,I_i\cap E\ne\varnothing}\lvert I_i\rvert$。
 > - 每个非退化小闭区间 $I_i$ 都含无理数，故 $I_i\not\subset E$（即没有非退化内含块；即便分割中含退化单点块 $\{r\}\subset E$，其长度也为 $0$，删去退化块后内接并为空），因此 $s(\chi_E,P)\equiv 0$。
-> - 每个非退化小闭区间 $I_i$ 都含有理数（稠密性），故 $I_i\cap E\ne\varnothing$；由上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.3 Déf 12.1.2 分割、标记与步长|第 6 篇 §1.3 退化子块消去引理]] 保证删去退化块后余下的正体积子块仍覆盖整个 $[0,1]$ 且总长为 $1$，因此外接多面体铺满整个 $[0,1]$，$S(\chi_E,P)=\sum_{i:\,I_i\cap E\ne\varnothing}\lvert I_i\rvert=1$。
+> - 每个非退化小闭区间 $I_i$ 都含有理数（稠密性），故 $I_i\cap E\ne\varnothing$；由上篇 [[12-01-多元Riemann积分与Lebesgue可积判据#1.2 分割、标记与步长基|第 6 篇 §1.3 退化子块消去引理]] 保证删去退化块后余下的正体积子块仍覆盖整个 $[0,1]$ 且总长为 $1$，因此外接多面体铺满整个 $[0,1]$，$S(\chi_E,P)=\sum_{i:\,I_i\cap E\ne\varnothing}\lvert I_i\rvert=1$。
 > - 对一切分割恒有下积分 $\underline J(\chi_E)=0$、上积分 $\overline J(\chi_E)=1$。由第 6 篇 `Th 12.1.16 / 12.1.17`，内逼近极限 $0$ 与外逼近极限 $1$ 永不重合，故 $\chi_E\notin R([0,1])$。由 **[[#^cor-12-1-27|Cor 12.1.27]]**，常数 $1\notin R(E)$，从而 **$\mu(E)$ 无定义**。
 > - *易错提醒*：既**不能**写 $\mu(E)=0$（尽管 $\operatorname{Leb}(E)=0$），也**不能**写 $\mu(E)=1$。Lebesgue 零测不等于 Jordan 体积为 $0$，$\mathbb{Q}\cap[0,1]$ 甚至不是 Jordan 零测集（见 [[#4.4 Exemple：单位区间有理点是 Lebesgue 零测但非 Jordan 零测（P33 蓝字）|§4.4]]）。
 > 
@@ -2088,7 +2088,7 @@ flowchart TD
 > - $E=\{(x,y)\in\mathbb{R}^2:0\le x\le 1\}\cap\{y\ge 0\}\cap\{y\le x^2\}$ 是闭集之交，故 $E$ 为闭集，从而 $\partial E\subset\overline E=E$。
 > - 开集 $U:=\{(x,y)\in\mathbb{R}^2:0<x<1,\ 0<y<x^2\}\subset E$，故 $U\subset\operatorname{int}E$。
 > - 于是 $\partial E = E\setminus\operatorname{int}E \subset E\setminus U = \Gamma\cup S_1\cup S_2$，其中：
->   - 抛物线弧 $\Gamma:=\{(x,x^2):x\in[0,1]\}$ 是连续函数 $x\mapsto x^2$ 在闭区间 $[0,1]$ 上的图像，由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.4 Prop 12.1.9 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]] 知 $\operatorname{Leb}(\Gamma)=0$；
+>   - 抛物线弧 $\Gamma:=\{(x,x^2):x\in[0,1]\}$ 是连续函数 $x\mapsto x^2$ 在闭区间 $[0,1]$ 上的图像，由 [[12-01-多元Riemann积分与Lebesgue可积判据#3.3 连续函数的图像是零测集|第 6 篇 Prop 12.1.9]] 知 $\operatorname{Leb}(\Gamma)=0$；
 >   - 底边 $S_1:=[0,1]\times\{0\}$ 与右边 $S_2:=\{1\}\times[0,1]$ 均为二维退化闭盒，故零测（$x=0$ 时 $E$ 中只有 $(0,0)\in S_1$）。
 > - 由零测集的有限并与子集封闭（第 6 篇 `Lemme 12.1.7 b)c)`），得 $\operatorname{Leb}(\partial E)=0$。由 **[[#^def-12-1-20|Déf 12.1.20]]**，**$E$ 可求积**。
 > 
