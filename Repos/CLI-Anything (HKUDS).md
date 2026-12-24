@@ -34,6 +34,8 @@ starred: 2026-11-23
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/mingzi206/status/2124806740478988552"
 created: 2026-12-23
 updated: 2026-12-23
 ---

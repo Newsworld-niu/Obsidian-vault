@@ -37,6 +37,8 @@ starred: 2026-10-26
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/foodloss_otoko/status/2128544487215714768"
 created: 2026-12-23
 updated: 2026-12-23
 ---

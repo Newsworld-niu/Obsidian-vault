@@ -31,6 +31,8 @@ starred: 2026-09-18
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/crbpite8/status/2100498490912883089"
 created: 2026-12-23
 updated: 2026-12-23
 ---

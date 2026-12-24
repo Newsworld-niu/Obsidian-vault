@@ -31,6 +31,8 @@ starred: 2026-11-12
 is_starred: true
 status:
 trial: "unrecorded"
+tweets:
+  - "https://x.com/khyssabc/status/2120593904957276263"
 created: 2026-12-23
 updated: 2026-12-23
 ---
