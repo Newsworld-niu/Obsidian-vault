@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两种混合偏导为什么会不相等</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --nw-math-font: Georgia, "Times New Roman", serif;
+
+    --c-pos: #047857;
+    --c-pos-soft: rgba(5, 150, 105, 0.13);
+    --c-neg: #b91c1c;
+    --c-neg-soft: rgba(220, 38, 38, 0.13);
+    --c-good: #6d28d9;
+    --c-good-soft: rgba(124, 58, 237, 0.13);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-panel: #f8f9fb;
+    --c-chip: rgba(15, 23, 42, 0.045);
+    --c-shadow: rgba(15, 23, 42, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --c-pos: #34d399;
+    --c-pos-soft: rgba(52, 211, 153, 0.16);
+    --c-neg: #f87171;
+    --c-neg-soft: rgba(248, 113, 113, 0.16);
+    --c-good: #a78bfa;
+    --c-good-soft: rgba(167, 139, 250, 0.18);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-panel: rgba(255, 255, 255, 0.03);
+    --c-chip: rgba(255, 255, 255, 0.06);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --c-pos: #34d399;
+      --c-pos-soft: rgba(52, 211, 153, 0.16);
+      --c-neg: #f87171;
+      --c-neg-soft: rgba(248, 113, 113, 0.16);
+      --c-good: #a78bfa;
+      --c-good-soft: rgba(167, 139, 250, 0.18);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-panel: rgba(255, 255, 255, 0.03);
+      --c-chip: rgba(255, 255, 255, 0.06);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .widget-card {
+    padding: 18px 20px 16px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  /* Header */
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 210px;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .widget-subtitle {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--nw-text-muted);
+    line-height: 1.48;
+  }
+
+  /* Function Segmented Switch */
+  .seg-group {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--c-chip);
+    border: 1px solid var(--nw-border);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--nw-text-muted);
+    font-family: var(--nw-font);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    white-space: nowrap;
+  }
+
+  .seg-btn:hover {
+    color: var(--nw-text);
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-weight: 600;
+    box-shadow: 0 1px 3px var(--c-shadow);
+  }
+
+  .seg-btn:focus-visible,
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  /* Formula strip */
+  .formula-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 8px 0 10px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: var(--c-panel);
+    border: 1px solid var(--nw-border);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--nw-text-muted);
+  }
+
+  .formula-item {
+    display: block;
+  }
+
+  .math {
+    font-family: var(--nw-math-font);
+    font-style: italic;
+    color: var(--nw-text);
+    font-size: 13.5px;
+  }
+
+  .math-up {
+    font-family: var(--nw-math-font);
+    font-style: normal;
+    color: var(--nw-text);
+    font-size: 13.5px;
+  }
+
+  .formula-bar sup,
+  .formula-bar sub,
+  .limit-sym sub,
+  .conclusion-bar sub {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  .formula-bar sup { top: -0.42em; }
+  .formula-bar sup .math,
+  .formula-bar sub .math { font-size: 1em; }
+  .formula-bar sub,
+  .limit-sym sub,
+  .conclusion-bar sub { bottom: -0.22em; }
+
+  /* Controls row */
+  .controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .preset-label {
+    font-size: 12px;
+    color: var(--nw-text-muted);
+    margin-right: 2px;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    background: color-mix(in srgb, var(--nw-accent) 14%, var(--nw-bg));
+    color: var(--nw-text);
+  }
+
+  .preset-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .preset-btn-ghost {
+    margin-left: auto;
+    color: var(--nw-text-muted);
+    border-color: transparent;
+    background: transparent;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .preset-btn-ghost:hover {
+    color: var(--nw-text);
+    background: var(--c-chip);
+    border-color: transparent;
+  }
+
+  /* Sliders */
+  .sliders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .slider-group {
+    padding: 8px 11px 7px;
+    border-radius: 8px;
+    background: var(--c-panel);
+    border: 1px solid var(--nw-border);
+  }
+
+  .slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .slider-name {
+    font-size: 12.5px;
+    color: var(--nw-text-muted);
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--nw-mono);
+    font-size: 10.5px;
+    color: var(--nw-text-faint);
+    margin-top: 1px;
+  }
+
+  /* Main Visual Workspace */
+  .visual-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .panel {
+    border: 1px solid var(--nw-border);
+    border-radius: 10px;
+    background: var(--c-panel);
+    padding: 11px 12px 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    min-height: 22px;
+  }
+
+  .panel-caption {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--nw-text-muted);
+  }
+
+  .zoom-badge {
+    font-family: var(--nw-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--nw-border);
+    color: var(--nw-text-muted);
+    background: var(--nw-bg);
+    white-space: nowrap;
+  }
+
+  .zoom-badge.is-zoomed {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: color-mix(in srgb, var(--nw-accent) 12%, var(--nw-bg));
+  }
+
+  .plot-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  .plot-hint-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--nw-text-faint);
+    flex-wrap: wrap;
+  }
+
+  .thin-note {
+    color: var(--nw-accent);
+    font-weight: 500;
+  }
+
+  /* Right Panel: Big R + Axis + Limits */
+  .r-hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .r-number {
+    font-family: var(--nw-mono);
+    font-size: clamp(28px, 5vw, 34px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .r-number.is-pos { color: var(--c-pos); }
+  .r-number.is-neg { color: var(--c-neg); }
+  .r-number.is-good { color: var(--c-good); }
+
+  .ratio-pill {
+    font-family: var(--nw-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--c-chip);
+    border: 1px solid var(--nw-border);
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .r-subline {
+    font-size: 11.5px;
+    color: var(--nw-text-faint);
+    font-family: var(--nw-mono);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .axis-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .limits-box {
+    margin-top: auto;
+    border-top: 1px solid var(--nw-border);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .limit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--nw-bg);
+    border: 1px solid var(--nw-border);
+  }
+
+  .limit-row.is-near {
+    border-color: var(--nw-accent);
+  }
+
+  .limit-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--nw-text-muted);
+    min-width: 0;
+  }
+
+  .limit-sym {
+    font-family: var(--nw-math-font);
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .limit-val {
+    font-family: var(--nw-mono);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Conclusion footer */
+  .conclusion-bar {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--c-panel);
+    border: 1px solid var(--nw-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--nw-text);
+  }
+
+  .conclusion-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+    background: var(--nw-accent);
+  }
+
+  /* Narrow layout (<= 580px, down to 360px) */
+  @media (max-width: 580px) {
+    .widget-card {
+      padding: 12px 12px 11px;
+    }
+
+    .visual-grid {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .panel {
+      padding: 9px 10px 8px;
+    }
+
+    .plot-svg {
+      max-width: 264px;
+      margin: 0 auto;
+    }
+
+    .seg-group {
+      width: 100%;
+    }
+
+    .seg-btn {
+      flex: 1 1 0;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .sliders-grid {
+      gap: 8px;
+    }
+
+    .slider-group {
+      padding: 6px 8px 5px;
+    }
+
+    .slider-name {
+      font-size: 11.5px;
+    }
+
+    .slider-val {
+      font-size: 12px;
+    }
+
+    .widget-title {
+      font-size: 15px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+
+    .preset-btn-ghost {
+      margin-left: 0;
+    }
+
+    .r-number {
+      font-size: 26px;
+    }
+
+    .limit-row {
+      font-size: 11.5px;
+      padding: 4px 6px;
+    }
+
+    .conclusion-bar {
+      margin-top: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <h2 class="widget-title" id="widget-title">两种混合偏导为什么会不相等</h2>
+      <p class="widget-subtitle">把小矩形的四角差除以面积得到 <span class="math">R</span>(<span class="math">h</span>, <span class="math">k</span>)，比较不同缩小顺序下它走向哪里。</p>
+    </div>
+    <div class="seg-group" role="group" aria-label="选择函数">
+      <button type="button" class="seg-btn" id="fn-peano" aria-pressed="true">反例：Peano 函数</button>
+      <button type="button" class="seg-btn" id="fn-smooth" aria-pressed="false">好函数：½eˣ sin y</button>
+    </div>
+  </header>
+
+  <div class="formula-bar" aria-live="polite">
+    <span class="formula-item">
+      <span class="math">R</span>(<span class="math">h</span>, <span class="math">k</span>) = [<span class="math">f</span>(<span class="math">h</span>, <span class="math">k</span>) − <span class="math">f</span>(<span class="math">h</span>, 0) − <span class="math">f</span>(0, <span class="math">k</span>) + <span class="math">f</span>(0, 0)] / (<span class="math">hk</span>)
+    </span>
+    <span class="formula-item" id="fn-formula"></span>
+  </div>
+
+  <section class="controls-bar" aria-label="参数与缩小路径控制">
+    <div class="preset-row">
+      <span class="preset-label">缩小顺序</span>
+      <button type="button" class="preset-btn" id="preset-k" title="先令 k 趋于 0，再令 h 趋于 0">
+        <span class="preset-dot" id="dot-k" style="background: var(--c-pos);"></span>k 先缩小
+      </button>
+      <button type="button" class="preset-btn" id="preset-h" title="先令 h 趋于 0，再令 k 趋于 0">
+        <span class="preset-dot" id="dot-h" style="background: var(--c-neg);"></span>h 先缩小
+      </button>
+      <button type="button" class="preset-btn" id="preset-both" title="保持 h = k 一起趋于 0">
+        <span class="preset-dot" id="dot-both" style="background: var(--nw-text-muted);"></span>一起缩小
+      </button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+
+    <div class="sliders-grid">
+      <div class="slider-group">
+        <div class="slider-head">
+          <label class="slider-name" for="slider-h">横边 <span class="math">h</span>（<span class="math">x</span> 方向）</label>
+          <span class="slider-val" id="val-h">0.500</span>
+        </div>
+        <input class="slider-input" id="slider-h" type="range" min="-4" max="0" step="0.005" value="-0.301" aria-label="横边长 h">
+        <div class="slider-ticks" aria-hidden="true"><span>0.0001</span><span>0.01</span><span>1</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <label class="slider-name" for="slider-k">竖边 <span class="math">k</span>（<span class="math">y</span> 方向）</label>
+          <span class="slider-val" id="val-k">0.150</span>
+        </div>
+        <input class="slider-input" id="slider-k" type="range" min="-4" max="0" step="0.005" value="-0.824" aria-label="竖边长 k">
+        <div class="slider-ticks" aria-hidden="true"><span>0.0001</span><span>0.01</span><span>1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visual-grid">
+    <div class="panel">
+      <div class="panel-top">
+        <span class="panel-caption">矩形区域 [0, h] × [0, k]</span>
+        <span class="zoom-badge" id="zoom-badge">1× 视野</span>
+      </div>
+      <svg class="plot-svg" id="rect-svg" viewBox="0 0 320 264" role="img" aria-label="可拖动右上角的小矩形区域图">
+        <g id="plot-grid"></g>
+        <g id="plot-regions"></g>
+        <line id="diag-line" stroke-dasharray="4 4" stroke-width="1.2"></line>
+        <text id="diag-label" font-size="10.5" font-style="italic"></text>
+        <line id="ray-line" stroke-dasharray="2 3" stroke-width="1.2"></line>
+        <g id="plot-axes"></g>
+        <rect id="diff-rect" rx="1.5" stroke-width="2"></rect>
+        <g id="corner-badges"></g>
+        <g id="corner-label-group">
+          <rect id="corner-label-bg" rx="4" height="20"></rect>
+          <text id="corner-label-text" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"></text>
+        </g>
+        <g id="drag-handle" style="cursor: grab;">
+          <circle id="handle-halo" r="13" fill-opacity="0.18"></circle>
+          <circle id="handle-ring" r="6.5" stroke-width="2.4"></circle>
+          <circle id="handle-hit" r="24" fill="transparent"></circle>
+        </g>
+      </svg>
+      <div class="plot-hint-row">
+        <span>拖动右上角圆点直接改 <span class="math">h</span>、<span class="math">k</span></span>
+        <span class="thin-note" id="thin-note"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <span class="panel-caption">矩形差商 <span class="math">R</span>(<span class="math">h</span>, <span class="math">k</span>)</span>
+        <span class="ratio-pill" id="ratio-pill">h : k = 3.3 : 1</span>
+      </div>
+
+      <div class="r-hero">
+        <div class="r-number" id="r-value">+0.835</div>
+      </div>
+      <div class="r-subline" id="r-subline">(h² − k²) / (h² + k²)</div>
+
+      <svg class="axis-svg" id="axis-svg" viewBox="0 0 320 136" role="img" aria-label="R 在 -1 到 1 数轴上的位置及变化轨迹">
+        <!-- Number line section -->
+        <g id="numline-layer"></g>
+        <!-- History sparkline section -->
+        <g id="trail-layer"></g>
+      </svg>
+
+      <div class="limits-box">
+        <div class="limit-row" id="limit-row-k">
+          <span class="limit-order">
+            <span class="preset-dot" id="lim-dot-k"></span>
+            <span>先 k → 0，再 h → 0</span>
+          </span>
+          <span class="limit-sym">∂<sub>x</sub>(∂<sub>y</sub> f)(0,0)</span>
+          <span class="limit-val" id="lim-val-k">+1</span>
+        </div>
+        <div class="limit-row" id="limit-row-h">
+          <span class="limit-order">
+            <span class="preset-dot" id="lim-dot-h"></span>
+            <span>先 h → 0，再 k → 0</span>
+          </span>
+          <span class="limit-sym">∂<sub>y</sub>(∂<sub>x</sub> f)(0,0)</span>
+          <span class="limit-val" id="lim-val-h">−1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="conclusion-bar" aria-live="polite">
+    <span class="conclusion-dot" id="conclusion-dot"></span>
+    <span id="conclusion-text"></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var MIN_LOG = -4;
+  var MAX_LOG = 0;
+  var MIN_VAL = 1e-4;
+  var MAX_VAL = 1.0;
+  var DEFAULT_H = 0.50;
+  var DEFAULT_K = 0.15;
+  var SCALE_STEPS = [1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
+
+  var PLOT = { left: 48, top: 20, size: 204 };
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  // Pure math functions
+  function fPeano(x, y) {
+    var r2 = x * x + y * y;
+    if (r2 === 0) return 0;
+    return (x * y * (x * x - y * y)) / r2;
+  }
+
+  function fSmooth(x, y) {
+    return 0.5 * Math.exp(x) * Math.sin(y);
+  }
+
+  function computeR(fnId, h, k) {
+    var f = fnId === 'peano' ? fPeano : fSmooth;
+    return (f(h, k) - f(h, 0) - f(0, k) + f(0, 0)) / (h * k);
+  }
+
+  var FUNCTIONS = {
+    peano: {
+      id: 'peano',
+      formulaHtml: '<span class="math">f</span>(<span class="math">x</span>,<span class="math">y</span>) = <span class="math">xy</span>(<span class="math">x</span><sup>2</sup>−<span class="math">y</span><sup>2</sup>)/(<span class="math">x</span><sup>2</sup>+<span class="math">y</span><sup>2</sup>)，<span class="math">R</span> = (<span class="math">h</span><sup>2</sup>−<span class="math">k</span><sup>2</sup>)/(<span class="math">h</span><sup>2</sup>+<span class="math">k</span><sup>2</sup>)',
+      limKFirst: 1,
+      limHFirst: -1,
+      limKText: '+1',
+      limHText: '−1'
+    },
+    smooth: {
+      id: 'smooth',
+      formulaHtml: '<span class="math">f</span>(<span class="math">x</span>,<span class="math">y</span>) = ½<span class="math">e</span><sup><span class="math">x</span></sup> sin <span class="math">y</span>（C<sup>2</sup>），<span class="math">R</span> = ½·(<span class="math">e</span><sup><span class="math">h</span></sup>−1)/<span class="math">h</span>·(sin <span class="math">k</span>)/<span class="math">k</span>',
+      limKFirst: 0.5,
+      limHFirst: 0.5,
+      limKText: '+0.5',
+      limHText: '+0.5'
+    }
+  };
+
+  var state = {
+    fn: 'peano',
+    h: DEFAULT_H,
+    k: DEFAULT_K,
+    scale: 1,
+    dragging: false,
+    activePreset: '',
+    animId: null,
+    history: []
+  };
+
+  // DOM references
+  var elRoot = document.getElementById('widget-root');
+  var elTitle = document.getElementById('widget-title');
+  var elFormula = document.getElementById('fn-formula');
+  var btnPeano = document.getElementById('fn-peano');
+  var btnSmooth = document.getElementById('fn-smooth');
+  var btnPresetK = document.getElementById('preset-k');
+  var btnPresetH = document.getElementById('preset-h');
+  var btnPresetBoth = document.getElementById('preset-both');
+  var btnReset = document.getElementById('btn-reset');
+  var sliderH = document.getElementById('slider-h');
+  var sliderK = document.getElementById('slider-k');
+  var valH = document.getElementById('val-h');
+  var valK = document.getElementById('val-k');
+  var zoomBadge = document.getElementById('zoom-badge');
+  var thinNote = document.getElementById('thin-note');
+  var rValue = document.getElementById('r-value');
+  var rSubline = document.getElementById('r-subline');
+  var ratioPill = document.getElementById('ratio-pill');
+  var limRowK = document.getElementById('limit-row-k');
+  var limRowH = document.getElementById('limit-row-h');
+  var limDotK = document.getElementById('lim-dot-k');
+  var limDotH = document.getElementById('lim-dot-h');
+  var limValK = document.getElementById('lim-val-k');
+  var limValH = document.getElementById('lim-val-h');
+  var dotK = document.getElementById('dot-k');
+  var dotH = document.getElementById('dot-h');
+  var conclusionDot = document.getElementById('conclusion-dot');
+  var conclusionText = document.getElementById('conclusion-text');
+
+  var rectSvg = document.getElementById('rect-svg');
+  var plotGrid = document.getElementById('plot-grid');
+  var plotRegions = document.getElementById('plot-regions');
+  var plotAxes = document.getElementById('plot-axes');
+  var diagLine = document.getElementById('diag-line');
+  var diagLabel = document.getElementById('diag-label');
+  var rayLine = document.getElementById('ray-line');
+  var diffRect = document.getElementById('diff-rect');
+  var cornerBadges = document.getElementById('corner-badges');
+  var cornerLabelBg = document.getElementById('corner-label-bg');
+  var cornerLabelText = document.getElementById('corner-label-text');
+  var dragHandle = document.getElementById('drag-handle');
+  var handleHalo = document.getElementById('handle-halo');
+  var handleRing = document.getElementById('handle-ring');
+  var numlineLayer = document.getElementById('numline-layer');
+  var trailLayer = document.getElementById('trail-layer');
+
+  function applyHostConfig() {
+    var cfg = window.__NW_CONFIG__;
+    if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) {
+      elTitle.textContent = cfg.title.trim();
+    }
+  }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function clamp(v, lo, hi) {
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function formatReal(v) {
+    if (v >= 0.9995) return '1.000';
+    if (v >= 0.1) return v.toFixed(3);
+    if (v >= 0.01) return v.toFixed(4);
+    return v.toFixed(4);
+  }
+
+  function formatShort(v) {
+    if (v >= 0.9995) return '1';
+    if (v >= 0.1) return Number(v.toFixed(2)).toString();
+    if (v >= 0.01) return Number(v.toFixed(3)).toString();
+    return Number(v.toFixed(4)).toString();
+  }
+
+  function formatSignedR(r) {
+    if (Math.abs(r) < 0.0005) return '0.000';
+    var sign = r > 0 ? '+' : '−';
+    return sign + Math.abs(r).toFixed(3);
+  }
+
+  function formatRatio(h, k) {
+    if (h >= k) {
+      var q = h / k;
+      if (q < 1.05) return 'h : k ≈ 1 : 1';
+      if (q >= 100) return 'h : k = ' + Math.round(q) + ' : 1';
+      if (q >= 10) return 'h : k = ' + q.toFixed(0) + ' : 1';
+      return 'h : k = ' + q.toFixed(1) + ' : 1';
+    } else {
+      var q2 = k / h;
+      if (q2 < 1.05) return 'h : k ≈ 1 : 1';
+      if (q2 >= 100) return 'h : k = 1 : ' + Math.round(q2);
+      if (q2 >= 10) return 'h : k = 1 : ' + q2.toFixed(0);
+      return 'h : k = 1 : ' + q2.toFixed(1);
+    }
+  }
+
+  function chooseScale(h, k) {
+    var maxDim = Math.max(h, k);
+    var chosen = SCALE_STEPS[0];
+    for (var i = 0; i < SCALE_STEPS.length; i++) {
+      if (maxDim <= SCALE_STEPS[i] * 0.86) {
+        chosen = SCALE_STEPS[i];
+      } else {
+        break;
+      }
+    }
+    return chosen;
+  }
+
+  function pushHistory(r) {
+    state.history.push(r);
+    if (state.history.length > 180) {
+      state.history.shift();
+    }
+  }
+
+  function cssVar(name) {
+    return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function getPalette() {
+    return {
+      bg: cssVar('--nw-bg') || '#ffffff',
+      border: cssVar('--nw-border') || '#e1e4ea',
+      text: cssVar('--nw-text') || '#1b1f24',
+      muted: cssVar('--nw-text-muted') || '#57606a',
+      faint: cssVar('--nw-text-faint') || '#8b949e',
+      accent: cssVar('--nw-accent') || '#cf7530',
+      pos: cssVar('--c-pos') || '#047857',
+      posSoft: cssVar('--c-pos-soft') || 'rgba(5,150,105,0.13)',
+      neg: cssVar('--c-neg') || '#b91c1c',
+      negSoft: cssVar('--c-neg-soft') || 'rgba(220,38,38,0.13)',
+      good: cssVar('--c-good') || '#6d28d9',
+      goodSoft: cssVar('--c-good-soft') || 'rgba(124,58,237,0.13)',
+      grid: cssVar('--c-grid') || 'rgba(15,23,42,0.08)',
+      axis: cssVar('--c-axis') || 'rgba(15,23,42,0.42)'
+    };
+  }
+
+  function getConclusion(fnId, h, k, r) {
+    var ratio = h / k;
+    var maxDim = Math.max(h, k);
+    if (fnId === 'peano') {
+      if (k <= h * 0.05) {
+        return {
+          color: 'pos',
+          html: 'k 远小于 h，矩形压成横扁条，R 贴近 +1；哪怕再把 h 一起缩到很小，只要保持这么扁，R 仍停在 ∂<sub>x</sub>(∂<sub>y</sub> f)(0,0) = +1 附近。'
+        };
+      }
+      if (h <= k * 0.05) {
+        return {
+          color: 'neg',
+          html: 'h 远小于 k，矩形压成竖长条，R 贴近 −1；继续把 k 缩小，只要保持这么瘦，R 仍停在 ∂<sub>y</sub>(∂<sub>x</sub> f)(0,0) = −1 附近。'
+        };
+      }
+      if (ratio >= 0.85 && ratio <= 1.18) {
+        return {
+          color: 'neutral',
+          html: 'h 与 k 接近，矩形近似正方形，R 靠近 0；在 Peano 函数里，按比例一起缩小并不会让它靠近 +1 或 −1。'
+        };
+      }
+      if (k < h) {
+        return {
+          color: 'pos',
+          html: '当前矩形偏扁（k < h），R = ' + formatSignedR(r) + ' 偏向 +1；Peano 函数的 R 只看长宽比，与矩形本身大小无关。'
+        };
+      }
+      return {
+        color: 'neg',
+        html: '当前矩形偏瘦（h < k），R = ' + formatSignedR(r) + ' 偏向 −1；Peano 函数的 R 只看长宽比，与矩形本身大小无关。'
+      };
+    }
+
+    // Smooth C^2 function: 0.5 * e^x * sin(y), limit = +0.5
+    if (maxDim <= 0.035) {
+      return {
+        color: 'good',
+        html: 'h 和 k 都已足够小，无论矩形偏扁、偏瘦还是正方形，R 都收拢到同一个极限 +0.5，两种求导顺序结果一致。'
+      };
+    }
+    if (k <= h * 0.05) {
+      return {
+        color: 'good',
+        html: 'k 已很小但 h 还偏大，R 暂时停在 ½(e<sup>h</sup> − 1)/h = ' + formatSignedR(r) + ' 附近；继续缩小 h，R 会稳步回到 +0.5。'
+      };
+    }
+    if (h <= k * 0.05) {
+      return {
+        color: 'good',
+        html: 'h 已很小但 k 还偏大，R 暂时停在 ½(sin k)/k = ' + formatSignedR(r) + ' 附近；继续缩小 k，R 会稳步回到 +0.5。'
+      };
+    }
+    return {
+      color: 'good',
+      html: '矩形还较大时 R 会随 h、k 变化，但只要把两条边都缩向 0，无论按哪种顺序，R 都会走向同一个值 +0.5。'
+    };
+  }
+
+  function renderPlot(pal, r) {
+    var scale = state.scale;
+    var mag = Math.round(1 / scale);
+    var left = PLOT.left;
+    var top = PLOT.top;
+    var size = PLOT.size;
+    var bottom = top + size;
+    var right = left + size;
+
+    function toX(x) { return left + (x / scale) * size; }
+    function toY(y) { return bottom - (y / scale) * size; }
+
+    // Zoom badge
+    if (mag > 1) {
+      zoomBadge.textContent = '放大 ' + mag + '× · 视野 [0, ' + formatShort(scale) + ']²';
+      zoomBadge.classList.add('is-zoomed');
+    } else {
+      zoomBadge.textContent = '1× 原始视野 · [0, 1]²';
+      zoomBadge.classList.remove('is-zoomed');
+    }
+
+    // Regions tint for Peano
+    clearNode(plotRegions);
+    if (state.fn === 'peano') {
+      var polyPos = svgEl('polygon', {
+        points: left + ',' + bottom + ' ' + right + ',' + bottom + ' ' + right + ',' + top,
+        fill: pal.posSoft,
+        'fill-opacity': '0.32'
+      });
+      var polyNeg = svgEl('polygon', {
+        points: left + ',' + bottom + ' ' + left + ',' + top + ' ' + right + ',' + top,
+        fill: pal.negSoft,
+        'fill-opacity': '0.32'
+      });
+      plotRegions.appendChild(polyPos);
+      plotRegions.appendChild(polyNeg);
+
+      var tPos = svgEl('text', {
+        x: right - 6,
+        y: bottom - 8,
+        'text-anchor': 'end',
+        'font-size': '10.5',
+        fill: pal.pos,
+        'fill-opacity': '0.85'
+      });
+      tPos.textContent = 'k < h（R > 0）';
+      var tNeg = svgEl('text', {
+        x: left + 7,
+        y: top + 14,
+        'text-anchor': 'start',
+        'font-size': '10.5',
+        fill: pal.neg,
+        'fill-opacity': '0.85'
+      });
+      tNeg.textContent = 'h < k（R < 0）';
+      plotRegions.appendChild(tPos);
+      plotRegions.appendChild(tNeg);
+    }
+
+    // Grid lines & ticks
+    clearNode(plotGrid);
+    clearNode(plotAxes);
+    var divisions = 4;
+    for (var i = 0; i <= divisions; i++) {
+      var frac = i / divisions;
+      var gx = left + frac * size;
+      var gy = bottom - frac * size;
+      if (i > 0) {
+        plotGrid.appendChild(svgEl('line', {
+          x1: gx, y1: top, x2: gx, y2: bottom,
+          stroke: pal.grid, 'stroke-width': '1'
+        }));
+        plotGrid.appendChild(svgEl('line', {
+          x1: left, y1: gy, x2: right, y2: gy,
+          stroke: pal.grid, 'stroke-width': '1'
+        }));
+      }
+      if (i === 0 || i === 2 || i === 4) {
+        var tickVal = formatShort(scale * frac);
+        var tx = svgEl('text', {
+          x: gx, y: bottom + 15,
+          'text-anchor': 'middle', 'font-size': '10.5',
+          fill: pal.faint, 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
+        });
+        tx.textContent = tickVal;
+        plotAxes.appendChild(tx);
+
+        if (i > 0) {
+          var ty = svgEl('text', {
+            x: left - 7, y: gy + 3.5,
+            'text-anchor': 'end', 'font-size': '10.5',
+            fill: pal.faint, 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
+          });
+          ty.textContent = tickVal;
+          plotAxes.appendChild(ty);
+        }
+      }
+    }
+
+    // Axes lines
+    plotAxes.appendChild(svgEl('line', {
+      x1: left, y1: bottom, x2: right + 10, y2: bottom,
+      stroke: pal.axis, 'stroke-width': '1.4'
+    }));
+    plotAxes.appendChild(svgEl('line', {
+      x1: left, y1: bottom, x2: left, y2: top - 10,
+      stroke: pal.axis, 'stroke-width': '1.4'
+    }));
+
+    var axX = svgEl('text', {
+      x: right + 15, y: bottom + 4,
+      'font-size': '12.5', 'font-style': 'italic',
+      'font-family': 'Georgia, "Times New Roman", serif',
+      fill: pal.muted
+    });
+    axX.textContent = 'x';
+    plotAxes.appendChild(axX);
+
+    var axY = svgEl('text', {
+      x: left + 10, y: top - 7,
+      'text-anchor': 'start', 'font-size': '12.5', 'font-style': 'italic',
+      'font-family': 'Georgia, "Times New Roman", serif',
+      fill: pal.muted
+    });
+    axY.textContent = 'y';
+    plotAxes.appendChild(axY);
+
+    // Axis bottom title
+    var capX = svgEl('text', {
+      x: left + size / 2, y: bottom + 31,
+      'text-anchor': 'middle', 'font-size': '11',
+      fill: pal.muted
+    });
+    capX.textContent = '横边长 h';
+    plotAxes.appendChild(capX);
+
+    // Diagonal h = k
+    diagLine.setAttribute('x1', left);
+    diagLine.setAttribute('y1', bottom);
+    diagLine.setAttribute('x2', right);
+    diagLine.setAttribute('y2', top);
+    diagLine.setAttribute('stroke', pal.faint);
+    diagLine.setAttribute('stroke-opacity', '0.55');
+
+    diagLabel.setAttribute('x', right - 3);
+    diagLabel.setAttribute('y', top - 5);
+    diagLabel.setAttribute('text-anchor', 'end');
+    diagLabel.setAttribute('fill', pal.faint);
+    diagLabel.textContent = 'h = k';
+
+    // Ray from origin through (h, k)
+    var hx = clamp(toX(state.h), left, right);
+    var ky = clamp(toY(state.k), top, bottom);
+    var rayEndX, rayEndY;
+    if (state.h >= state.k) {
+      rayEndX = right;
+      rayEndY = bottom - (state.k / state.h) * size;
+    } else {
+      rayEndY = top;
+      rayEndX = left + (state.h / state.k) * size;
+    }
+    rayLine.setAttribute('x1', left);
+    rayLine.setAttribute('y1', bottom);
+    rayLine.setAttribute('x2', rayEndX);
+    rayLine.setAttribute('y2', rayEndY);
+    rayLine.setAttribute('stroke', pal.accent);
+    rayLine.setAttribute('stroke-opacity', state.fn === 'peano' ? '0.55' : '0.25');
+
+    // Difference rectangle (preserve true geometry, minimum 2.5px hairline visibility when ultra-thin)
+    var realW = hx - left;
+    var realH = bottom - ky;
+    var drawW = Math.max(realW, 2.5);
+    var drawH = Math.max(realH, 2.5);
+    var drawY = bottom - drawH;
+
+    var rectStroke = pal.accent;
+    var rectFill = pal.accent;
+    if (state.fn === 'peano') {
+      if (r > 0.06) { rectStroke = pal.pos; rectFill = pal.pos; }
+      else if (r < -0.06) { rectStroke = pal.neg; rectFill = pal.neg; }
+    } else {
+      rectStroke = pal.good;
+      rectFill = pal.good;
+    }
+
+    diffRect.setAttribute('x', left);
+    diffRect.setAttribute('y', drawY);
+    diffRect.setAttribute('width', drawW);
+    diffRect.setAttribute('height', drawH);
+    diffRect.setAttribute('fill', rectFill);
+    diffRect.setAttribute('fill-opacity', '0.18');
+    diffRect.setAttribute('stroke', rectStroke);
+
+    // Thin edge notice so tiny side is never misread
+    if (realH < 2.5 && realW >= 6) {
+      thinNote.textContent = 'k = ' + formatShort(state.k) + '（极扁，已贴近 x 轴）';
+    } else if (realW < 2.5 && realH >= 6) {
+      thinNote.textContent = 'h = ' + formatShort(state.h) + '（极瘦，已贴近 y 轴）';
+    } else {
+      thinNote.textContent = '';
+    }
+
+    // Four corner sign badges (+ - - +) when rectangle has enough room
+    clearNode(cornerBadges);
+    if (realW >= 26 && realH >= 26) {
+      var corners = [
+        { x: left, y: bottom, sign: '+', color: pal.pos },
+        { x: hx, y: bottom, sign: '−', color: pal.neg },
+        { x: left, y: ky, sign: '−', color: pal.neg }
+      ];
+      for (var c = 0; c < corners.length; c++) {
+        var pt = corners[c];
+        cornerBadges.appendChild(svgEl('circle', {
+          cx: pt.x, cy: pt.y, r: '6.5',
+          fill: pt.color, stroke: pal.bg, 'stroke-width': '1.4'
+        }));
+        var st = svgEl('text', {
+          x: pt.x, y: pt.y + 0.4,
+          'text-anchor': 'middle', 'dominant-baseline': 'central',
+          'font-size': '10', 'font-weight': '700', fill: '#ffffff'
+        });
+        st.textContent = pt.sign;
+        cornerBadges.appendChild(st);
+      }
+    }
+
+    // Draggable handle at (hx, ky)
+    dragHandle.setAttribute('transform', 'translate(' + hx.toFixed(1) + ',' + ky.toFixed(1) + ')');
+    handleHalo.setAttribute('fill', pal.accent);
+    handleRing.setAttribute('fill', pal.bg);
+    handleRing.setAttribute('stroke', pal.accent);
+
+    // Coordinate label near handle (auto-flip so it never overflows SVG)
+    var coordStr = '(' + formatShort(state.h) + ', ' + formatShort(state.k) + ')';
+    cornerLabelText.textContent = coordStr;
+    var boxW = Math.max(66, coordStr.length * 6.8 + 12);
+    var lx = hx + 11;
+    var ly = ky - 25;
+    if (lx + boxW > 314) lx = hx - boxW - 11;
+    if (lx < left + 2) lx = left + 2;
+    if (ly < 4) ly = ky + 11;
+    if (ly + 20 > bottom - 2) ly = bottom - 24;
+
+    cornerLabelBg.setAttribute('x', lx);
+    cornerLabelBg.setAttribute('y', ly);
+    cornerLabelBg.setAttribute('width', boxW);
+    cornerLabelBg.setAttribute('fill', pal.bg);
+    cornerLabelBg.setAttribute('stroke', pal.border);
+    cornerLabelBg.setAttribute('stroke-width', '1');
+
+    cornerLabelText.setAttribute('x', lx + boxW / 2);
+    cornerLabelText.setAttribute('y', ly + 13.5);
+    cornerLabelText.setAttribute('text-anchor', 'middle');
+    cornerLabelText.setAttribute('fill', pal.text);
+  }
+
+  function renderAxisAndTrail(pal, r) {
+    clearNode(numlineLayer);
+    clearNode(trailLayer);
+
+    var x0 = 20;
+    var x1 = 300;
+    var span = x1 - x0;
+    function rToX(v) {
+      return x0 + ((clamp(v, -1, 1) + 1) / 2) * span;
+    }
+
+    // Track
+    var lineY = 34;
+    numlineLayer.appendChild(svgEl('line', {
+      x1: x0, y1: lineY, x2: x1, y2: lineY,
+      stroke: pal.border, 'stroke-width': '4', 'stroke-linecap': 'round'
+    }));
+
+    // Active fill from 0 to r
+    var zeroX = rToX(0);
+    var rX = rToX(r);
+    var fillColor = state.fn === 'peano'
+      ? (r > 0.04 ? pal.pos : (r < -0.04 ? pal.neg : pal.muted))
+      : pal.good;
+
+    numlineLayer.appendChild(svgEl('line', {
+      x1: Math.min(zeroX, rX), y1: lineY, x2: Math.max(zeroX, rX), y2: lineY,
+      stroke: fillColor, 'stroke-width': '4', 'stroke-linecap': 'round'
+    }));
+
+    // Ticks at -1, -0.5, 0, +0.5, +1
+    var ticks = [-1, -0.5, 0, 0.5, 1];
+    for (var i = 0; i < ticks.length; i++) {
+      var tv = ticks[i];
+      var tx = rToX(tv);
+      var major = (tv === -1 || tv === 0 || tv === 1);
+      numlineLayer.appendChild(svgEl('line', {
+        x1: tx, y1: lineY - (major ? 6 : 4), x2: tx, y2: lineY + (major ? 6 : 4),
+        stroke: major ? pal.axis : pal.border, 'stroke-width': major ? '1.5' : '1'
+      }));
+      var tl = svgEl('text', {
+        x: tx, y: lineY + 19,
+        'text-anchor': 'middle', 'font-size': '10.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: major ? pal.muted : pal.faint
+      });
+      tl.textContent = tv > 0 ? '+' + tv : (tv < 0 ? '−' + Math.abs(tv) : '0');
+      numlineLayer.appendChild(tl);
+    }
+
+    // Target limit markers above line
+    if (state.fn === 'peano') {
+      var mNeg = svgEl('text', {
+        x: rToX(-1), y: 14, 'text-anchor': 'start',
+        'font-size': '10.5', 'font-weight': '600', fill: pal.neg
+      });
+      mNeg.textContent = '先 h 后 k (−1)';
+      numlineLayer.appendChild(mNeg);
+
+      var mZero = svgEl('text', {
+        x: rToX(0), y: 14, 'text-anchor': 'middle',
+        'font-size': '10', fill: pal.faint
+      });
+      mZero.textContent = 'h = k';
+      numlineLayer.appendChild(mZero);
+
+      var mPos = svgEl('text', {
+        x: rToX(1), y: 14, 'text-anchor': 'end',
+        'font-size': '10.5', 'font-weight': '600', fill: pal.pos
+      });
+      mPos.textContent = '先 k 后 h (+1)';
+      numlineLayer.appendChild(mPos);
+    } else {
+      var targetX = rToX(0.5);
+      numlineLayer.appendChild(svgEl('line', {
+        x1: targetX, y1: 18, x2: targetX, y2: lineY + 8,
+        stroke: pal.good, 'stroke-width': '1.6', 'stroke-dasharray': '2 2'
+      }));
+      var mGood = svgEl('text', {
+        x: targetX, y: 13, 'text-anchor': 'middle',
+        'font-size': '10.5', 'font-weight': '600', fill: pal.good
+      });
+      mGood.textContent = '共同极限 +0.5';
+      numlineLayer.appendChild(mGood);
+    }
+
+    // Current R pin on number line
+    numlineLayer.appendChild(svgEl('circle', {
+      cx: rX, cy: lineY, r: '9.5',
+      fill: fillColor, 'fill-opacity': '0.2'
+    }));
+    numlineLayer.appendChild(svgEl('circle', {
+      cx: rX, cy: lineY, r: '5.5',
+      fill: fillColor, stroke: pal.bg, 'stroke-width': '2'
+    }));
+
+    // Trail sparkline box
+    var boxTop = 78;
+    var boxH = 50;
+    var boxLeft = x0;
+    var boxW = span;
+
+    var trLabel = svgEl('text', {
+      x: boxLeft, y: boxTop - 6,
+      'font-size': '10.5', fill: pal.faint
+    });
+    trLabel.textContent = 'R 的最近变化轨迹（范围 −1 到 +1）';
+    trailLayer.appendChild(trLabel);
+
+    trailLayer.appendChild(svgEl('rect', {
+      x: boxLeft, y: boxTop, width: boxW, height: boxH, rx: '6',
+      fill: pal.bg, stroke: pal.border, 'stroke-width': '1'
+    }));
+
+    function rToTrailY(v) {
+      return boxTop + boxH - 6 - ((clamp(v, -1, 1) + 1) / 2) * (boxH - 12);
+    }
+
+    // Reference dashed lines inside sparkline
+    var refs = state.fn === 'peano'
+      ? [{ v: 1, c: pal.pos }, { v: 0, c: pal.border }, { v: -1, c: pal.neg }]
+      : [{ v: 0.5, c: pal.good }, { v: 0, c: pal.border }];
+
+    for (var j = 0; j < refs.length; j++) {
+      var ry = rToTrailY(refs[j].v);
+      trailLayer.appendChild(svgEl('line', {
+        x1: boxLeft + 4, y1: ry, x2: boxLeft + boxW - 4, y2: ry,
+        stroke: refs[j].c, 'stroke-width': '1',
+        'stroke-dasharray': refs[j].v === 0 ? '3 3' : '2 3',
+        'stroke-opacity': refs[j].v === 0 ? '0.9' : '0.65'
+      }));
+    }
+
+    // Draw trajectory polyline
+    var hist = state.history;
+    if (hist.length > 0) {
+      var pts = [];
+      var n = hist.length;
+      var innerW = boxW - 14;
+      for (var p = 0; p < n; p++) {
+        var px = n === 1 ? boxLeft + boxW / 2 : boxLeft + 7 + (p / (n - 1)) * innerW;
+        var py = rToTrailY(hist[p]);
+        pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+      }
+      if (n >= 2) {
+        trailLayer.appendChild(svgEl('polyline', {
+          points: pts.join(' '),
+          fill: 'none',
+          stroke: fillColor,
+          'stroke-width': '2',
+          'stroke-linejoin': 'round',
+          'stroke-linecap': 'round'
+        }));
+      }
+      var lastPt = pts[pts.length - 1].split(',');
+      trailLayer.appendChild(svgEl('circle', {
+        cx: lastPt[0], cy: lastPt[1], r: '3.6',
+        fill: fillColor, stroke: pal.bg, 'stroke-width': '1.5'
+      }));
+    }
+  }
+
+  function render() {
+    var fn = FUNCTIONS[state.fn];
+    var r = computeR(state.fn, state.h, state.k);
+    var pal = getPalette();
+
+    // Header & function toggle
+    btnPeano.setAttribute('aria-pressed', state.fn === 'peano' ? 'true' : 'false');
+    btnSmooth.setAttribute('aria-pressed', state.fn === 'smooth' ? 'true' : 'false');
+    elFormula.innerHTML = fn.formulaHtml;
+
+    // Preset active state & dot colors
+    btnPresetK.classList.toggle('is-active', state.activePreset === 'k');
+    btnPresetH.classList.toggle('is-active', state.activePreset === 'h');
+    btnPresetBoth.classList.toggle('is-active', state.activePreset === 'both');
+    dotK.style.background = state.fn === 'peano' ? 'var(--c-pos)' : 'var(--c-good)';
+    dotH.style.background = state.fn === 'peano' ? 'var(--c-neg)' : 'var(--c-good)';
+
+    // Sliders & real value labels
+    var logH = Math.log10(state.h);
+    var logK = Math.log10(state.k);
+    sliderH.value = logH.toFixed(3);
+    sliderK.value = logK.toFixed(3);
+    sliderH.setAttribute('aria-valuetext', 'h = ' + formatReal(state.h));
+    sliderK.setAttribute('aria-valuetext', 'k = ' + formatReal(state.k));
+    valH.textContent = formatReal(state.h);
+    valK.textContent = formatReal(state.k);
+
+    // Big R readout
+    rValue.textContent = formatSignedR(r);
+    rValue.classList.remove('is-pos', 'is-neg', 'is-good');
+    if (state.fn === 'peano') {
+      if (r > 0.06) rValue.classList.add('is-pos');
+      else if (r < -0.06) rValue.classList.add('is-neg');
+    } else {
+      rValue.classList.add('is-good');
+    }
+    ratioPill.textContent = formatRatio(state.h, state.k);
+
+    if (state.fn === 'peano') {
+      rSubline.textContent = '(h² − k²) / (h² + k²) = ' + formatSignedR(r);
+    } else {
+      var eh = Math.expm1(state.h) / state.h;
+      var sk = Math.sin(state.k) / state.k;
+      rSubline.textContent = '½ · ' + eh.toFixed(3) + ' · ' + sk.toFixed(3) + ' = ' + formatSignedR(r);
+    }
+
+    // Limits rows
+    limValK.textContent = fn.limKText;
+    limValH.textContent = fn.limHText;
+    if (state.fn === 'peano') {
+      limDotK.style.background = 'var(--c-pos)';
+      limDotH.style.background = 'var(--c-neg)';
+      limValK.style.color = 'var(--c-pos)';
+      limValH.style.color = 'var(--c-neg)';
+      limRowK.classList.toggle('is-near', r >= 0.92);
+      limRowH.classList.toggle('is-near', r <= -0.92);
+    } else {
+      limDotK.style.background = 'var(--c-good)';
+      limDotH.style.background = 'var(--c-good)';
+      limValK.style.color = 'var(--c-good)';
+      limValH.style.color = 'var(--c-good)';
+      var nearGood = Math.abs(r - 0.5) <= 0.025;
+      limRowK.classList.toggle('is-near', nearGood);
+      limRowH.classList.toggle('is-near', nearGood);
+    }
+
+    // Visual SVGs
+    renderPlot(pal, r);
+    renderAxisAndTrail(pal, r);
+
+    // Dynamic conclusion
+    var concl = getConclusion(state.fn, state.h, state.k, r);
+    conclusionText.innerHTML = concl.html;
+    if (concl.color === 'pos') conclusionDot.style.background = 'var(--c-pos)';
+    else if (concl.color === 'neg') conclusionDot.style.background = 'var(--c-neg)';
+    else if (concl.color === 'good') conclusionDot.style.background = 'var(--c-good)';
+    else conclusionDot.style.background = 'var(--nw-text-muted)';
+
+    reportHeight();
+  }
+
+  function stopAnimation() {
+    if (state.animId !== null) {
+      window.cancelAnimationFrame(state.animId);
+      state.animId = null;
+    }
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function runPreset(mode) {
+    stopAnimation();
+    state.activePreset = mode;
+    state.history = [];
+
+    // Keyframes in log10 space:
+    // k first: (0.8, 0.8) -> (0.8, 0.0001) -> (0.01, 0.0001)  (keeps k << h throughout step 2)
+    // h first: (0.8, 0.8) -> (0.0001, 0.8) -> (0.0001, 0.01)  (keeps h << k throughout step 2)
+    // both:    (0.8, 0.8) -> (0.002, 0.002)                   (h = k together)
+    var s0 = Math.log10(0.8);
+    var sMid = Math.log10(0.01);
+    var sMin = Math.log10(0.0001);
+    var sBoth = Math.log10(0.002);
+
+    var finalH, finalK;
+    if (mode === 'k') { finalH = 0.01; finalK = 0.0001; }
+    else if (mode === 'h') { finalH = 0.0001; finalK = 0.01; }
+    else { finalH = 0.002; finalK = 0.002; }
+
+    function sampleAt(u) {
+      var lh, lk;
+      if (mode === 'k') {
+        if (u <= 0.55) {
+          var t1 = easeInOut(u / 0.55);
+          lh = s0;
+          lk = lerp(s0, sMin, t1);
+        } else {
+          var t2 = easeInOut((u - 0.55) / 0.45);
+          lh = lerp(s0, sMid, t2);
+          lk = sMin;
+        }
+      } else if (mode === 'h') {
+        if (u <= 0.55) {
+          var t3 = easeInOut(u / 0.55);
+          lh = lerp(s0, sMin, t3);
+          lk = s0;
+        } else {
+          var t4 = easeInOut((u - 0.55) / 0.45);
+          lh = sMin;
+          lk = lerp(s0, sMid, t4);
+        }
+      } else {
+        var t5 = easeInOut(u);
+        lh = lerp(s0, sBoth, t5);
+        lk = lerp(s0, sBoth, t5);
+      }
+      return { h: Math.pow(10, lh), k: Math.pow(10, lk) };
+    }
+
+    if (prefersReducedMotion()) {
+      for (var i = 0; i <= 24; i++) {
+        var pt = sampleAt(i / 24);
+        pushHistory(computeR(state.fn, pt.h, pt.k));
+      }
+      state.h = finalH;
+      state.k = finalK;
+      state.scale = chooseScale(state.h, state.k);
+      render();
+      return;
+    }
+
+    var duration = mode === 'both' ? 1400 : 1850;
+    var start = window.performance.now();
+
+    function step(now) {
+      var u = clamp((now - start) / duration, 0, 1);
+      var pt = sampleAt(u);
+      state.h = pt.h;
+      state.k = pt.k;
+      state.scale = chooseScale(state.h, state.k);
+      pushHistory(computeR(state.fn, state.h, state.k));
+      render();
+      if (u < 1) {
+        state.animId = window.requestAnimationFrame(step);
+      } else {
+        state.animId = null;
+      }
+    }
+
+    state.animId = window.requestAnimationFrame(step);
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  function setFunction(fnId) {
+    if (state.fn === fnId) return;
+    stopAnimation();
+    state.fn = fnId;
+    state.activePreset = '';
+    state.history = [computeR(state.fn, state.h, state.k)];
+    render();
+  }
+
+  function setFromSliders() {
+    stopAnimation();
+    state.activePreset = '';
+    state.h = clamp(Math.pow(10, Number(sliderH.value)), MIN_VAL, MAX_VAL);
+    state.k = clamp(Math.pow(10, Number(sliderK.value)), MIN_VAL, MAX_VAL);
+    state.scale = chooseScale(state.h, state.k);
+    pushHistory(computeR(state.fn, state.h, state.k));
+    render();
+  }
+
+  function resetState() {
+    stopAnimation();
+    state.h = DEFAULT_H;
+    state.k = DEFAULT_K;
+    state.scale = chooseScale(state.h, state.k);
+    state.activePreset = '';
+    state.history = [computeR(state.fn, state.h, state.k)];
+    render();
+  }
+
+  // Pointer drag on rectangle corner (mouse + iPad touch)
+  function clientToMathCoords(clientX, clientY) {
+    var pt = rectSvg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    var ctm = rectSvg.getScreenCTM();
+    if (!ctm) return null;
+    var svgPt = pt.matrixTransform(ctm.inverse());
+    var rawH = ((svgPt.x - PLOT.left) / PLOT.size) * state.scale;
+    var rawK = ((PLOT.top + PLOT.size - svgPt.y) / PLOT.size) * state.scale;
+    return {
+      h: clamp(rawH, MIN_VAL, MAX_VAL),
+      k: clamp(rawK, MIN_VAL, MAX_VAL),
+      rawH: rawH,
+      rawK: rawK
+    };
+  }
+
+  function onPointerDown(ev) {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.preventDefault();
+    stopAnimation();
+    state.dragging = true;
+    state.activePreset = '';
+    dragHandle.style.cursor = 'grabbing';
+    if (dragHandle.setPointerCapture) {
+      try { dragHandle.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    updateFromPointer(ev);
+  }
+
+  function updateFromPointer(ev) {
+    var coords = clientToMathCoords(ev.clientX, ev.clientY);
+    if (!coords) return;
+    // Allow smoothly zooming out if dragging beyond current zoomed viewport
+    if (state.scale < 1 && (coords.rawH > state.scale * 0.96 || coords.rawK > state.scale * 0.96)) {
+      var idx = SCALE_STEPS.indexOf(state.scale);
+      if (idx > 0) {
+        state.scale = SCALE_STEPS[idx - 1];
+        coords = clientToMathCoords(ev.clientX, ev.clientY) || coords;
+      }
+    }
+    state.h = clamp(coords.h, MIN_VAL, state.scale);
+    state.k = clamp(coords.k, MIN_VAL, state.scale);
+    pushHistory(computeR(state.fn, state.h, state.k));
+    render();
+  }
+
+  function onPointerMove(ev) {
+    if (!state.dragging) return;
+    ev.preventDefault();
+    updateFromPointer(ev);
+  }
+
+  function onPointerUp(ev) {
+    if (!state.dragging) return;
+    state.dragging = false;
+    dragHandle.style.cursor = 'grab';
+    if (dragHandle.releasePointerCapture) {
+      try { dragHandle.releasePointerCapture(ev.pointerId); } catch (e) {}
+    }
+    // Settle auto-zoom cleanly once drag finishes
+    state.scale = chooseScale(state.h, state.k);
+    render();
+  }
+
+  // Click anywhere inside plot box also jumps corner & starts drag
+  function onPlotPointerDown(ev) {
+    if (ev.target === dragHandle || dragHandle.contains(ev.target)) return;
+    var coords = clientToMathCoords(ev.clientX, ev.clientY);
+    if (!coords) return;
+    if (coords.rawH < -state.scale * 0.08 || coords.rawK < -state.scale * 0.08) return;
+    if (coords.rawH > state.scale * 1.08 || coords.rawK > state.scale * 1.08) return;
+    onPointerDown(ev);
+  }
+
+  // Height reporting to host plugin
+  var lastReportedHeight = 0;
+  function reportHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(elRoot.getBoundingClientRect().height);
+    if (h > 0 && h !== lastReportedHeight) {
+      lastReportedHeight = h;
+      try {
+        window.parent.postMessage({ type: 'note-widget:resize', height: h }, '*');
+      } catch (e) {}
+    }
+  }
+
+  // Wire up events
+  btnPeano.addEventListener('click', function () { setFunction('peano'); });
+  btnSmooth.addEventListener('click', function () { setFunction('smooth'); });
+  btnPresetK.addEventListener('click', function () { runPreset('k'); });
+  btnPresetH.addEventListener('click', function () { runPreset('h'); });
+  btnPresetBoth.addEventListener('click', function () { runPreset('both'); });
+  btnReset.addEventListener('click', resetState);
+  sliderH.addEventListener('input', setFromSliders);
+  sliderK.addEventListener('input', setFromSliders);
+
+  dragHandle.addEventListener('pointerdown', onPointerDown);
+  rectSvg.addEventListener('pointerdown', onPlotPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
+
+  window.addEventListener('nw-theme-change', function () {
+    render();
+  });
+
+  if (typeof ResizeObserver === 'function') {
+    var ro = new ResizeObserver(function () {
+      reportHeight();
+    });
+    ro.observe(elRoot);
+  }
+  window.addEventListener('load', reportHeight);
+
+  // Initialize
+  applyHostConfig();
+  state.scale = chooseScale(state.h, state.k);
+  state.history = [computeR(state.fn, state.h, state.k)];
+  render();
+})();
+</script>
+</body>
+</html>

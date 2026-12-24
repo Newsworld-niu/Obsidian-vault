@@ -138,6 +138,14 @@
 
 ^ce-2
 
+下面可以动手试一下：拖动小矩形的右上角或调节 $h, k$，也可以点预设按钮，看 Peano 函数的矩形差商 $R(h,k)$ 怎样只随矩形胖瘦在 $-1$ 和 $+1$ 之间摆动，再切到光滑函数对照它为什么会统一收拢到同一个数。
+
+```widget
+src: Attachments/widgets/analyse-schwarz-rapport.html
+static: Attachments/analyse-schwarz-rapport.svg
+title: 两种混合偏导为什么会不相等
+```
+
 连续性省不掉。至于两个一阶偏导的存在性：$\partial_i f$ 的存在已经包含在 $\partial_j(\partial_i f)$ 存在里了，那 $\partial_j f$ 的存在能不能也从混合偏导那里白得？
 
 > [!danger] ✗ 反例 3：没有「$\partial_j f$ 存在」，另一种顺序写不出来

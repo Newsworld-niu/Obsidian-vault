@@ -1,0 +1,9 @@
+{
+  "id": "note-widgets",
+  "name": "笔记可交互图",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "在 Obsidian 笔记中以隔离沙箱渲染本地交互式 HTML 图示，支持主题同步、自动高度与静态图后备。",
+  "author": "Note Widgets",
+  "isDesktopOnly": false
+}
