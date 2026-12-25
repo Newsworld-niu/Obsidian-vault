@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sub-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+</style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="38" text-anchor="middle" class="title">极坐标紧扇环逼近与高斯积分的内外圆盘夹逼</text>
+  <text x="480" y="64" text-anchor="middle" class="subtitle">左：挖掉退化点并在内部取紧扇环 <tspan class="math" fill="#475569">E</tspan><tspan dy="4" class="sub" fill="#475569">ε</tspan><tspan dy="-4"> 套用 Th 12.3.2；右：用同心圆盘夹住正方形 [−</tspan><tspan class="math" fill="#475569">R</tspan>, <tspan class="math" fill="#475569">R</tspan>]<tspan dy="-5" class="sub-up" fill="#475569">2</tspan></text>
+
+  <!-- ==================== LEFT PANEL ==================== -->
+  <rect x="24" y="84" width="444" height="372" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="246" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">割缝圆盘 <tspan class="math" fill="#1d4ed8">V</tspan><tspan dy="4" class="sub-up" fill="#1d4ed8">0</tspan><tspan dy="-4" fill="#1d4ed8"> 与内部紧扇环 </tspan><tspan class="math" fill="#1d4ed8">E</tspan><tspan dy="4" class="sub" fill="#1d4ed8">ε</tspan></text>
+
+  <!-- Outer open disk B(0, R) dashed -->
+  <circle cx="266.0" cy="260.0" r="104.0" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Compact annular sector E_eps -->
+  <path d="M 182.7 281.3 L 184.2 286.6 L 186.1 291.8 L 188.3 296.8 L 190.8 301.8 L 193.7 306.5 L 196.8 311.1 L 200.2 315.4 L 203.9 319.5 L 207.9 323.4 L 212.0 327.0 L 216.5 330.3 L 221.1 333.3 L 225.9 336.1 L 230.8 338.5 L 236.0 340.6 L 241.2 342.3 L 246.5 343.8 L 251.9 344.8 L 257.4 345.6 L 262.9 345.9 L 268.5 346.0 L 274.0 345.6 L 279.5 344.9 L 284.9 343.9 L 290.2 342.5 L 295.5 340.8 L 300.6 338.7 L 305.6 336.3 L 310.4 333.6 L 315.1 330.6 L 319.5 327.3 L 323.7 323.8 L 327.7 319.9 L 331.4 315.9 L 334.8 311.5 L 338.0 307.0 L 340.9 302.3 L 343.4 297.4 L 345.7 292.3 L 347.6 287.2 L 349.2 281.9 L 350.4 276.5 L 351.3 271.0 L 351.8 265.5 L 352.0 260.0 L 351.8 254.5 L 351.3 249.0 L 350.4 243.5 L 349.2 238.1 L 347.6 232.8 L 345.7 227.7 L 343.4 222.6 L 340.9 217.7 L 338.0 213.0 L 334.8 208.5 L 331.4 204.1 L 327.7 200.1 L 323.7 196.2 L 319.5 192.7 L 315.1 189.4 L 310.4 186.4 L 305.6 183.7 L 300.6 181.3 L 295.5 179.2 L 290.2 177.5 L 284.9 176.1 L 279.5 175.1 L 274.0 174.4 L 268.5 174.0 L 262.9 174.1 L 257.4 174.4 L 251.9 175.2 L 246.5 176.2 L 241.2 177.7 L 236.0 179.4 L 230.8 181.5 L 225.9 183.9 L 221.1 186.7 L 216.5 189.7 L 212.0 193.0 L 207.9 196.6 L 203.9 200.5 L 200.2 204.6 L 196.8 208.9 L 193.7 213.5 L 190.8 218.2 L 188.3 223.2 L 186.1 228.2 L 184.2 233.4 L 182.7 238.7 L 240.8 253.6 L 241.3 252.0 L 241.8 250.4 L 242.5 248.9 L 243.3 247.4 L 244.1 245.9 L 245.1 244.6 L 246.1 243.3 L 247.2 242.0 L 248.4 240.8 L 249.7 239.8 L 251.0 238.7 L 252.4 237.8 L 253.9 237.0 L 255.4 236.3 L 256.9 235.6 L 258.5 235.1 L 260.1 234.7 L 261.8 234.3 L 263.4 234.1 L 265.1 234.0 L 266.7 234.0 L 268.4 234.1 L 270.1 234.3 L 271.7 234.6 L 273.3 235.1 L 274.9 235.6 L 276.5 236.2 L 278.0 236.9 L 279.4 237.7 L 280.8 238.6 L 282.2 239.6 L 283.4 240.7 L 284.6 241.9 L 285.8 243.1 L 286.8 244.4 L 287.8 245.8 L 288.6 247.2 L 289.4 248.7 L 290.1 250.2 L 290.7 251.8 L 291.1 253.4 L 291.5 255.0 L 291.8 256.7 L 291.9 258.3 L 292.0 260.0 L 291.9 261.7 L 291.8 263.3 L 291.5 265.0 L 291.1 266.6 L 290.7 268.2 L 290.1 269.8 L 289.4 271.3 L 288.6 272.8 L 287.8 274.2 L 286.8 275.6 L 285.8 276.9 L 284.6 278.1 L 283.4 279.3 L 282.2 280.4 L 280.8 281.4 L 279.4 282.3 L 278.0 283.1 L 276.5 283.8 L 274.9 284.4 L 273.3 284.9 L 271.7 285.4 L 270.1 285.7 L 268.4 285.9 L 266.7 286.0 L 265.1 286.0 L 263.4 285.9 L 261.8 285.7 L 260.1 285.3 L 258.5 284.9 L 256.9 284.4 L 255.4 283.7 L 253.9 283.0 L 252.4 282.2 L 251.0 281.3 L 249.7 280.2 L 248.4 279.2 L 247.2 278.0 L 246.1 276.7 L 245.1 275.4 L 244.1 274.1 L 243.3 272.6 L 242.5 271.1 L 241.8 269.6 L 241.3 268.0 L 240.8 266.4 Z" fill="#bfdbfe" fill-opacity="0.72" stroke="#2563eb" stroke-width="2.4"/>
+
+  <!-- Small angle gap arc -->
+  <path d="M 204.0 244.2 L 203.5 246.1 L 203.1 248.1 L 202.8 250.0 L 202.5 252.0 L 202.3 254.0 L 202.1 256.0 L 202.0 258.0 L 202.0 260.0 L 202.0 262.0 L 202.1 264.0 L 202.3 266.0 L 202.5 268.0 L 202.8 270.0 L 203.1 271.9 L 203.5 273.9 L 204.0 275.8" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Coordinate axes -->
+  <line x1="266.0" y1="260.0" x2="408.0" y2="260.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="266.0" y1="386.0" x2="266.0" y2="132.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text x="415.0" y="265.0" class="math" fill="#0f172a">x</text>
+  <text x="276.0" y="140.0" class="math" fill="#0f172a">y</text>
+
+  <!-- Red slit: negative x-axis + origin -->
+  <line x1="142.0" y1="260.0" x2="266.0" y2="260.0" stroke="#dc2626" stroke-width="3.4"/>
+  <circle cx="266.0" cy="260.0" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Radius indicators (all cleanly separated!) -->
+  <line x1="266.0" y1="260.0" x2="318.9" y2="192.2" stroke="#1d4ed8" stroke-width="1.9" marker-end="url(#arr-blue)"/>
+  <rect x="322.9" y="166.2" width="46" height="22" rx="4" fill="#ffffff" fill-opacity="0.94"/>
+  <text x="345.9" y="183.2" text-anchor="middle" class="math" fill="#1d4ed8">R−ε</text>
+
+  <line x1="266.0" y1="260.0" x2="348.0" y2="324.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-dark)"/>
+  <text x="358.0" y="334.0" class="math" fill="#334155">R</text>
+
+  <line x1="266.0" y1="260.0" x2="252.2" y2="238.0" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="242.2" y="234.0" text-anchor="end" class="math" fill="#0f172a">ε</text>
+
+  <!-- Label E_eps placed in completely open lower-left/upper-right area -->
+  <text x="320.0" y="248.0" text-anchor="middle" class="math" fill="#1e3a8a" style="font-size:20px; font-weight:700;">E<tspan dy="4" class="sub" fill="#1e3a8a">ε</tspan></text>
+
+  <!-- Gap & slit annotations on far left with ample room -->
+  <text x="90" y="218" text-anchor="middle" class="txt" fill="#b91c1c">张角缺口 2ε</text>
+  <line x1="136" y1="216" x2="199.0" y2="248.9" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="86" y="286" text-anchor="middle" class="txt-bold" fill="#dc2626">割缝与原点</text>
+  <text x="86" y="306" text-anchor="middle" class="txt" fill="#b91c1c">（零测集）</text>
+
+  <!-- Left bottom badge -->
+  <rect x="44" y="406" width="404" height="36" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="246" y="430" text-anchor="middle" class="txt"><tspan class="math" fill="#0f172a">E</tspan><tspan dy="4" class="sub" fill="#0f172a">ε</tspan><tspan dy="-4"> ⊂ </tspan><tspan class="math" fill="#0f172a">V</tspan><tspan dy="4" class="sub-up" fill="#0f172a">0</tspan><tspan dy="-4"> 紧且避开退化集，令 </tspan><tspan class="math" fill="#0f172a">ε</tspan> → 0<tspan dy="-5" class="sub-up">＋</tspan><tspan dy="5"> 逼近全圆盘</tspan></text>
+
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <rect x="492" y="84" width="444" height="372" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="714" y="114" text-anchor="middle" class="panel-title" fill="#047857">高斯积分夹逼：同心圆盘与正方形</text>
+
+  <!-- Outer disk B(0, sqrt(2) R) -->
+  <circle cx="766.0" cy="264.0" r="101.8" fill="#ede9fe" fill-opacity="0.45" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,4"/>
+
+  <!-- Square [-R, R]^2 -->
+  <rect x="694.0" y="192.0" width="144.0" height="144.0" fill="#d1fae5" fill-opacity="0.55" stroke="#059669" stroke-width="2.4"/>
+
+  <!-- Inner disk B(0, R) -->
+  <circle cx="766.0" cy="264.0" r="72.0" fill="#bfdbfe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2.4"/>
+
+  <!-- Axes -->
+  <line x1="648.2" y1="264.0" x2="891.8" y2="264.0" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="766.0" y1="381.8" x2="766.0" y2="142.2" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <text x="897.8" y="269.0" class="math" fill="#0f172a">x</text>
+  <text x="776.0" y="150.2" class="math" fill="#0f172a">y</text>
+
+  <!-- Inner radius R (left-down at -150 deg) -->
+  <line x1="766.0" y1="264.0" x2="703.6" y2="300.0" stroke="#1d4ed8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <text x="724.0" y="306.0" class="math" fill="#1d4ed8">R</text>
+
+  <!-- Outer radius sqrt(2)R (to top-right corner of square) -->
+  <line x1="766.0" y1="264.0" x2="838.0" y2="192.0" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <rect x="802.0" y="208.0" width="46" height="24" rx="4" fill="#ffffff" fill-opacity="0.94"/>
+  <text x="825.0" y="226.0" text-anchor="middle" class="math-up" fill="#6d28d9">√2<tspan class="math" fill="#6d28d9">R</tspan></text>
+
+  <!-- Legend cleanly separated on the left of the right panel -->
+  <rect x="506" y="132" width="128" height="86" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="516" y="144" width="14" height="14" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="538" y="156" class="math" fill="#1d4ed8">B̄<tspan class="math-up" fill="#1d4ed8">(0, </tspan>R<tspan class="math-up" fill="#1d4ed8">)</tspan></text>
+  <rect x="516" y="169" width="14" height="14" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="538" y="181" class="math-up" fill="#047857">[−<tspan class="math" fill="#047857">R</tspan>, <tspan class="math" fill="#047857">R</tspan>]<tspan dy="-5" class="sub-up" fill="#047857">2</tspan></text>
+  <rect x="516" y="194" width="14" height="14" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <text x="538" y="206" class="math" fill="#6d28d9">B̄<tspan class="math-up" fill="#6d28d9">(0, √2</tspan>R<tspan class="math-up" fill="#6d28d9">)</tspan></text>
+
+  <!-- Right bottom badge -->
+  <rect x="512" y="406" width="404" height="36" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3"/>
+  <text x="714" y="430" text-anchor="middle" class="txt-bold" fill="#065f46"><tspan class="math" fill="#065f46">B̄</tspan>(0, <tspan class="math" fill="#065f46">R</tspan>) ⊂ [−<tspan class="math" fill="#065f46">R</tspan>, <tspan class="math" fill="#065f46">R</tspan>]<tspan dy="-5" class="sub-up" fill="#065f46">2</tspan><tspan dy="5"> ⊂ </tspan><tspan class="math" fill="#065f46">B̄</tspan>(0, <tspan class="math-up" fill="#065f46">√2</tspan><tspan class="math" fill="#065f46">R</tspan>)，令 <tspan class="math" fill="#065f46">R</tspan> → +∞</text>
+</svg>
