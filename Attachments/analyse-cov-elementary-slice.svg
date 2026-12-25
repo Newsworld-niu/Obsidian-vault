@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sub-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+</style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="38" text-anchor="middle" class="title">初等微分同胚：底投影 Û 保持不动，逐根竖直纤维做一维换元</text>
+  <text x="480" y="64" text-anchor="middle" class="subtitle">只改变末位坐标时，同一横坐标 <tspan class="math" fill="#475569">t̂</tspan> 处的切片 <tspan class="math" fill="#475569">U</tspan><tspan dy="4" class="sub" fill="#475569">t̂</tspan><tspan dy="-4"> 经一维微分同胚 </tspan><tspan class="math" fill="#475569">φ</tspan><tspan dy="4" class="sub" fill="#475569">d</tspan><tspan dy="-4" class="math-up" fill="#475569">(</tspan><tspan class="math" fill="#475569">t̂</tspan><tspan class="math-up" fill="#475569">, ·)</tspan><tspan> 一一映到 </tspan><tspan class="math" fill="#475569">V</tspan><tspan dy="4" class="sub" fill="#475569">t̂</tspan></text>
+
+  <!-- Left panel -->
+  <rect x="24" y="84" width="396" height="362" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="222" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">源开集 <tspan class="math" fill="#1d4ed8">U</tspan> ⊂ ℝ<tspan dy="-5" class="sub" fill="#1d4ed8">d</tspan></text>
+
+  <!-- Projection guide dashed lines (left) -->
+  <line x1="116.0" y1="270.8" x2="116.0" y2="368.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="348.0" y1="270.8" x2="348.0" y2="368.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <!-- Domain U -->
+  <path d="M 348.0 270.8 L 347.8 266.2 L 347.4 261.6 L 346.6 257.0 L 345.5 252.3 L 344.0 247.7 L 342.3 243.1 L 340.3 238.5 L 338.0 234.1 L 335.4 229.7 L 332.5 225.5 L 329.3 221.5 L 325.8 217.6 L 322.1 214.0 L 318.2 210.5 L 314.0 207.3 L 309.6 204.3 L 305.0 201.6 L 300.2 199.2 L 295.2 197.0 L 290.0 195.2 L 284.7 193.6 L 279.2 192.3 L 273.6 191.4 L 267.8 190.7 L 262.0 190.4 L 256.1 190.4 L 250.1 190.6 L 244.1 191.1 L 238.1 192.0 L 232.0 193.0 L 225.9 194.4 L 219.9 195.9 L 213.9 197.7 L 207.9 199.7 L 202.0 201.9 L 196.2 204.3 L 190.4 206.8 L 184.8 209.5 L 179.3 212.2 L 174.0 215.1 L 168.8 218.1 L 163.8 221.1 L 159.0 224.1 L 154.4 227.2 L 150.0 230.3 L 145.8 233.4 L 141.9 236.5 L 138.2 239.5 L 134.7 242.5 L 131.5 245.5 L 128.6 248.4 L 126.0 251.2 L 123.7 254.0 L 121.7 256.6 L 120.0 259.2 L 118.5 261.7 L 117.4 264.1 L 116.6 266.4 L 116.2 268.6 L 116.0 270.8 L 116.2 272.9 L 116.6 274.9 L 117.4 276.8 L 118.5 278.7 L 120.0 280.5 L 121.7 282.2 L 123.7 283.9 L 126.0 285.6 L 128.6 287.3 L 131.5 288.9 L 134.7 290.5 L 138.2 292.1 L 141.9 293.7 L 145.8 295.3 L 150.0 296.9 L 154.4 298.5 L 159.0 300.1 L 163.8 301.7 L 168.8 303.3 L 174.0 304.9 L 179.3 306.5 L 184.8 308.1 L 190.4 309.7 L 196.2 311.3 L 202.0 312.8 L 207.9 314.3 L 213.9 315.8 L 219.9 317.2 L 225.9 318.5 L 232.0 319.8 L 238.1 320.9 L 244.1 322.0 L 250.1 322.9 L 256.1 323.7 L 262.0 324.3 L 267.8 324.8 L 273.6 325.1 L 279.2 325.2 L 284.7 325.1 L 290.0 324.8 L 295.2 324.3 L 300.2 323.6 L 305.0 322.6 L 309.6 321.4 L 314.0 319.9 L 318.2 318.2 L 322.1 316.2 L 325.8 314.0 L 329.3 311.6 L 332.5 308.9 L 335.4 305.9 L 338.0 302.7 L 340.3 299.4 L 342.3 295.8 L 344.0 292.0 L 345.5 288.0 L 346.6 283.9 L 347.4 279.7 L 347.8 275.3 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="7,4"/>
+  <text x="172" y="256" class="math" fill="#1e40af" style="font-size:21px; font-weight:700;">U</text>
+
+  <!-- Left axes -->
+  <line x1="60" y1="368" x2="394" y2="368" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="72" y1="382" x2="72" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="404" y="373" class="math" fill="#0f172a">t̂</text>
+  <text x="58" y="140" class="math" fill="#0f172a">s</text>
+
+  <!-- Projection bar U_hat (left) -->
+  <line x1="116.0" y1="368" x2="348.0" y2="368" stroke="#2563eb" stroke-width="5"/>
+  <circle cx="116.0" cy="368" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="348.0" cy="368" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="194.0" y="398" text-anchor="middle" class="math" fill="#1d4ed8" style="font-size:18px;">Û</text>
+
+  <!-- Vertical fiber U_t_hat -->
+  <line x1="260.0" y1="368.0" x2="260.0" y2="324.1" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="260.0" y1="324.1" x2="260.0" y2="190.4" stroke="#dc2626" stroke-width="3.6"/>
+  <circle cx="260.0" cy="324.1" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="260.0" cy="190.4" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="260.0" cy="246.5" r="5" fill="#dc2626"/>
+  <circle cx="260.0" cy="368" r="4.5" fill="#dc2626"/>
+
+  <text x="260.0" y="396" text-anchor="middle" class="math" fill="#dc2626">t̂</text>
+  <text x="282.0" y="294.0" text-anchor="middle" class="math" fill="#b91c1c">U<tspan dy="4" class="sub" fill="#b91c1c">t̂</tspan></text>
+  <text x="292.0" y="251.5" text-anchor="middle" class="math" fill="#b91c1c">(t̂, s)</text>
+
+  <!-- Center arrows -->
+  <path d="M 426 218 Q 480 198 534 218" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="480" y="176" text-anchor="middle" class="math" fill="#1d4ed8" style="font-size:18px;">φ(t̂, s)</text>
+  <text x="480" y="198" text-anchor="middle" class="math" fill="#1d4ed8" style="font-size:16px;">= (t̂, φ<tspan dy="4" class="sub" fill="#1d4ed8">d</tspan><tspan dy="-4" fill="#1d4ed8">(t̂, s))</tspan></text>
+
+  <path d="M 428 292 Q 480 278 532 292" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="480" y="272" text-anchor="middle" class="math" fill="#b91c1c" style="font-size:17px;">φ<tspan dy="4" class="sub" fill="#b91c1c">d</tspan><tspan dy="-4" class="math-up" fill="#b91c1c">(</tspan><tspan class="math" fill="#b91c1c">t̂</tspan><tspan class="math-up" fill="#b91c1c">, ·)</tspan></text>
+  <text x="480" y="316" text-anchor="middle" class="txt" fill="#b91c1c">一维微分同胚</text>
+
+  <!-- Right panel -->
+  <rect x="540" y="84" width="396" height="362" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="738" y="114" text-anchor="middle" class="panel-title" fill="#047857">像开集 <tspan class="math" fill="#047857">V</tspan> = <tspan class="math" fill="#047857">φ</tspan>(<tspan class="math" fill="#047857">U</tspan>)</text>
+
+  <!-- Projection guide dashed lines (right) -->
+  <line x1="612.0" y1="273.3" x2="612.0" y2="368.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="844.0" y1="270.6" x2="844.0" y2="368.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <!-- Domain V -->
+  <path d="M 844.0 270.6 L 843.8 265.9 L 843.4 260.9 L 842.6 255.7 L 841.5 250.3 L 840.0 244.8 L 838.3 239.1 L 836.3 233.2 L 834.0 227.3 L 831.4 221.4 L 828.5 215.4 L 825.3 209.5 L 821.8 203.6 L 818.1 197.8 L 814.2 192.2 L 810.0 186.7 L 805.6 181.5 L 801.0 176.6 L 796.2 172.0 L 791.2 167.7 L 786.0 163.8 L 780.7 160.4 L 775.2 157.5 L 769.6 155.0 L 763.8 153.1 L 758.0 151.7 L 752.1 150.9 L 746.1 150.6 L 740.1 151.0 L 734.1 151.9 L 728.0 153.4 L 721.9 155.4 L 715.9 157.9 L 709.9 160.9 L 703.9 164.3 L 698.0 168.1 L 692.2 172.3 L 686.4 176.8 L 680.8 181.6 L 675.3 186.5 L 670.0 191.6 L 664.8 196.8 L 659.8 202.0 L 655.0 207.3 L 650.4 212.5 L 646.0 217.7 L 641.8 222.7 L 637.9 227.6 L 634.2 232.3 L 630.7 236.9 L 627.5 241.3 L 624.6 245.5 L 622.0 249.4 L 619.7 253.2 L 617.7 256.7 L 616.0 260.0 L 614.5 263.1 L 613.4 265.9 L 612.6 268.6 L 612.2 271.0 L 612.0 273.3 L 612.2 275.3 L 612.6 277.2 L 613.4 278.9 L 614.5 280.4 L 616.0 281.7 L 617.7 282.9 L 619.7 283.9 L 622.0 284.8 L 624.6 285.5 L 627.5 286.1 L 630.7 286.5 L 634.2 286.9 L 637.9 287.1 L 641.8 287.2 L 646.0 287.3 L 650.4 287.3 L 655.0 287.2 L 659.8 287.1 L 664.8 286.9 L 670.0 286.8 L 675.3 286.7 L 680.8 286.6 L 686.4 286.6 L 692.2 286.7 L 698.0 286.8 L 703.9 287.1 L 709.9 287.5 L 715.9 288.0 L 721.9 288.7 L 728.0 289.5 L 734.1 290.4 L 740.1 291.4 L 746.1 292.5 L 752.1 293.7 L 758.0 295.0 L 763.8 296.3 L 769.6 297.7 L 775.2 298.9 L 780.7 300.2 L 786.0 301.3 L 791.2 302.3 L 796.2 303.2 L 801.0 303.9 L 805.6 304.3 L 810.0 304.6 L 814.2 304.5 L 818.1 304.2 L 821.8 303.6 L 825.3 302.6 L 828.5 301.4 L 831.4 299.8 L 834.0 297.9 L 836.3 295.6 L 838.3 293.0 L 840.0 290.1 L 841.5 286.8 L 842.6 283.2 L 843.4 279.3 L 843.8 275.1 Z" fill="#ecfdf5" stroke="#059669" stroke-width="2.4" stroke-dasharray="7,4"/>
+  <text x="646" y="264" class="math" fill="#065f46" style="font-size:21px; font-weight:700;">V</text>
+
+  <!-- Right axes -->
+  <line x1="556" y1="368" x2="892" y2="368" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="568" y1="382" x2="568" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="902" y="373" class="math" fill="#0f172a">t̂</text>
+  <text x="554" y="140" class="math" fill="#0f172a">τ</text>
+
+  <!-- Projection bar U_hat (right) -->
+  <line x1="612.0" y1="368" x2="844.0" y2="368" stroke="#059669" stroke-width="5"/>
+  <circle cx="612.0" cy="368" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <circle cx="844.0" cy="368" r="4" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="690.0" y="398" text-anchor="middle" class="math" fill="#047857" style="font-size:18px;">Û</text>
+
+  <!-- Vertical fiber V_t_hat -->
+  <line x1="756.0" y1="368.0" x2="756.0" y2="294.6" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="756.0" y1="294.6" x2="756.0" y2="151.4" stroke="#dc2626" stroke-width="3.6"/>
+  <circle cx="756.0" cy="294.6" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="756.0" cy="151.4" r="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="756.0" cy="220.0" r="5" fill="#dc2626"/>
+  <circle cx="756.0" cy="368" r="4.5" fill="#dc2626"/>
+
+  <text x="756.0" y="396" text-anchor="middle" class="math" fill="#dc2626">t̂</text>
+  <text x="778.0" y="226.0" text-anchor="middle" class="math" fill="#b91c1c">V<tspan dy="4" class="sub" fill="#b91c1c">t̂</tspan></text>
+  <!-- Place point label cleanly inside V to the LEFT of the red fiber -->
+  <text x="704.0" y="225.5" text-anchor="middle" class="math" fill="#b91c1c" style="font-size:16px;">(t̂, φ<tspan dy="4" class="sub" fill="#b91c1c">d</tspan><tspan dy="-4" fill="#b91c1c">(t̂, s))</tspan></text>
+
+  <!-- Bottom note inside left & right panels -->
+  <text x="222" y="430" text-anchor="middle" class="txt">底投影相同：<tspan class="math" fill="#0f172a">P(U) = P(V) = Û</tspan></text>
+  <text x="738" y="430" text-anchor="middle" class="txt">|det <tspan class="math" fill="#0f172a">φ′</tspan>(<tspan class="math" fill="#0f172a">t̂, s</tspan>)| = |<tspan class="math-up" fill="#0f172a">∂</tspan><tspan dy="4" class="sub" fill="#0f172a">d</tspan><tspan dy="-4" class="math" fill="#0f172a">φ</tspan><tspan dy="4" class="sub" fill="#0f172a">d</tspan><tspan dy="-4" fill="#334155">(</tspan><tspan class="math" fill="#0f172a">t̂, s</tspan>)|</text>
+</svg>

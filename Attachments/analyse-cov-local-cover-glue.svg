@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; }
+      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sub-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+</style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="38" text-anchor="middle" class="title">紧支集有限覆盖、双倍半径球嵌套与逐块拼接</text>
+  <text x="480" y="64" text-anchor="middle" class="subtitle">步长 &lt; <tspan class="math" fill="#475569">δ</tspan> = min <tspan class="math" fill="#475569">δ</tspan><tspan dy="4" class="sub" fill="#475569">ℓ</tspan><tspan dy="-4"> 的细方块碰上 </tspan><tspan class="math" fill="#475569">B</tspan>(<tspan class="math" fill="#475569">t</tspan><tspan dy="4" class="sub" fill="#475569">ℓ</tspan><tspan dy="-4">, </tspan><tspan class="math" fill="#475569">δ</tspan><tspan dy="4" class="sub" fill="#475569">ℓ</tspan><tspan dy="-4">) 后，整块落入可局部分解的 </tspan><tspan class="math" fill="#475569">B</tspan>(<tspan class="math" fill="#475569">t</tspan><tspan dy="4" class="sub" fill="#475569">ℓ</tspan><tspan dy="-4">, 2</tspan><tspan class="math" fill="#475569">δ</tspan><tspan dy="4" class="sub" fill="#475569">ℓ</tspan><tspan dy="-4">)</tspan></text>
+
+  <!-- Left panel -->
+  <rect x="24" y="84" width="404" height="372" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="226" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">源域 <tspan class="math" fill="#1d4ed8">D</tspan><tspan dy="4" class="sub" fill="#1d4ed8">t</tspan><tspan dy="-4" fill="#1d4ed8"> 内的球覆盖与细网格</tspan></text>
+
+  <!-- Fine grid -->
+  <line x1="106.4" y1="362.1" x2="106.4" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="129.9" y1="362.1" x2="129.9" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="153.4" y1="362.1" x2="153.4" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="177.0" y1="362.1" x2="177.0" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="200.5" y1="362.1" x2="200.5" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="224.0" y1="362.1" x2="224.0" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="247.5" y1="362.1" x2="247.5" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="271.0" y1="362.1" x2="271.0" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="294.6" y1="362.1" x2="294.6" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="318.1" y1="362.1" x2="318.1" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="341.6" y1="362.1" x2="341.6" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="362.1" x2="341.6" y2="362.1" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="338.6" x2="341.6" y2="338.6" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="315.0" x2="341.6" y2="315.0" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="291.5" x2="341.6" y2="291.5" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="268.0" x2="341.6" y2="268.0" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="244.5" x2="341.6" y2="244.5" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="221.0" x2="341.6" y2="221.0" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="197.4" x2="341.6" y2="197.4" stroke="#e2e8f0" stroke-width="1.0"/><line x1="106.4" y1="173.9" x2="341.6" y2="173.9" stroke="#e2e8f0" stroke-width="1.0"/>
+
+  <!-- Outer open domain D_t -->
+  <path d="M 381.9 268.0 L 381.6 259.9 L 380.5 251.9 L 378.7 244.0 L 376.2 236.3 L 373.0 229.0 L 369.1 222.1 L 364.6 215.5 L 359.5 209.4 L 353.8 203.9 L 347.6 198.8 L 340.8 194.2 L 333.5 190.2 L 325.8 186.7 L 317.7 183.7 L 309.3 181.1 L 300.5 179.0 L 291.5 177.3 L 282.3 175.8 L 272.9 174.7 L 263.4 173.9 L 253.8 173.2 L 244.2 172.8 L 234.6 172.5 L 225.1 172.3 L 215.6 172.2 L 206.3 172.3 L 197.1 172.5 L 188.2 172.8 L 179.5 173.2 L 171.0 173.9 L 162.8 174.7 L 155.0 175.8 L 147.5 177.3 L 140.3 179.0 L 133.5 181.1 L 127.1 183.7 L 121.1 186.7 L 115.5 190.2 L 110.4 194.2 L 105.6 198.8 L 101.3 203.9 L 97.5 209.4 L 94.1 215.5 L 91.1 222.1 L 88.6 229.0 L 86.5 236.3 L 84.9 244.0 L 83.8 251.9 L 83.1 259.9 L 82.9 268.0 L 83.1 276.1 L 83.8 284.1 L 84.9 292.0 L 86.5 299.7 L 88.6 307.0 L 91.1 313.9 L 94.1 320.5 L 97.5 326.6 L 101.3 332.1 L 105.6 337.2 L 110.4 341.8 L 115.5 345.8 L 121.1 349.3 L 127.1 352.3 L 133.5 354.9 L 140.3 357.0 L 147.5 358.7 L 155.0 360.2 L 162.8 361.3 L 171.0 362.1 L 179.5 362.8 L 188.2 363.2 L 197.1 363.5 L 206.3 363.7 L 215.6 363.8 L 225.1 363.7 L 234.6 363.5 L 244.2 363.2 L 253.8 362.8 L 263.4 362.1 L 272.9 361.3 L 282.3 360.2 L 291.5 358.7 L 300.5 357.0 L 309.3 354.9 L 317.7 352.3 L 325.8 349.3 L 333.5 345.8 L 340.8 341.8 L 347.6 337.2 L 353.8 332.1 L 359.5 326.6 L 364.6 320.5 L 369.1 313.9 L 373.0 307.0 L 376.2 299.7 L 378.7 292.0 L 380.5 284.1 L 381.6 276.1 Z" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="72" y="160" class="math" fill="#475569" style="font-size:19px;">D<tspan dy="4" class="sub" fill="#475569">t</tspan></text>
+
+  <!-- Other small covering balls -->
+  <circle cx="177.0" cy="261.3" r="37.0" fill="#e0f2fe" fill-opacity="0.32" stroke="#60a5fa" stroke-width="1.4"/><circle cx="212.2" cy="252.9" r="33.6" fill="#e0f2fe" fill-opacity="0.32" stroke="#60a5fa" stroke-width="1.4"/><circle cx="210.6" cy="283.1" r="33.6" fill="#e0f2fe" fill-opacity="0.32" stroke="#60a5fa" stroke-width="1.4"/>
+
+  <!-- Compact support supp g -->
+  <path d="M 282.8 264.6 L 282.7 262.7 L 282.3 260.8 L 281.6 258.9 L 280.6 256.9 L 279.4 254.9 L 278.0 252.8 L 276.2 250.7 L 274.3 248.6 L 272.1 246.4 L 269.6 244.1 L 267.0 241.9 L 264.1 239.6 L 261.1 237.4 L 257.8 235.2 L 254.4 233.1 L 250.8 231.0 L 247.1 229.1 L 243.2 227.3 L 239.3 225.7 L 235.2 224.3 L 231.0 223.1 L 226.8 222.2 L 222.6 221.5 L 218.2 221.1 L 213.9 221.0 L 209.6 221.1 L 205.3 221.5 L 201.0 222.2 L 196.8 223.1 L 192.6 224.3 L 188.6 225.7 L 184.6 227.3 L 180.7 229.1 L 177.0 231.0 L 173.4 233.1 L 170.0 235.2 L 166.8 237.4 L 163.7 239.6 L 160.8 241.9 L 158.2 244.1 L 155.8 246.4 L 153.6 248.6 L 151.6 250.7 L 149.9 252.8 L 148.4 254.9 L 147.2 256.9 L 146.3 258.9 L 145.6 260.8 L 145.2 262.7 L 145.0 264.6 L 145.2 266.5 L 145.6 268.5 L 146.3 270.4 L 147.2 272.4 L 148.4 274.4 L 149.9 276.4 L 151.6 278.6 L 153.6 280.7 L 155.8 282.9 L 158.2 285.1 L 160.8 287.4 L 163.7 289.7 L 166.8 291.9 L 170.0 294.1 L 173.4 296.2 L 177.0 298.3 L 180.7 300.2 L 184.6 302.0 L 188.6 303.6 L 192.6 305.0 L 196.8 306.1 L 201.0 307.1 L 205.3 307.8 L 209.6 308.2 L 213.9 308.3 L 218.2 308.2 L 222.6 307.8 L 226.8 307.1 L 231.0 306.1 L 235.2 305.0 L 239.3 303.6 L 243.2 302.0 L 247.1 300.2 L 250.8 298.3 L 254.4 296.2 L 257.8 294.1 L 261.1 291.9 L 264.1 289.7 L 267.0 287.4 L 269.6 285.1 L 272.1 282.9 L 274.3 280.7 L 276.2 278.6 L 278.0 276.4 L 279.4 274.4 L 280.6 272.4 L 281.6 270.4 L 282.3 268.5 L 282.7 266.5 Z" fill="#fde68a" fill-opacity="0.62" stroke="#d97706" stroke-width="2.2"/>
+
+  <!-- Highlighted doubled-radius ball B(t_l, 2*delta_l) -->
+  <circle cx="247.5" cy="263.8" r="70.6" fill="#eff6ff" fill-opacity="0.22" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="7,4"/>
+
+  <!-- Highlighted small ball B(t_l, delta_l) -->
+  <circle cx="247.5" cy="263.8" r="35.3" fill="#bfdbfe" fill-opacity="0.30" stroke="#2563eb" stroke-width="2.0"/>
+
+  <!-- Highlighted grid cells I_i and I_j -->
+  <polygon points="247.5,268.0 271.0,268.0 271.0,244.5 247.5,244.5" fill="#93c5fd" fill-opacity="0.74" stroke="#1d4ed8" stroke-width="2.2"/>
+  <polygon points="271.0,268.0 294.6,268.0 294.6,244.5 271.0,244.5" fill="#a7f3d0" fill-opacity="0.76" stroke="#047857" stroke-width="2.2"/>
+
+  <!-- Center t_l -->
+  <circle cx="247.5" cy="263.8" r="4" fill="#1e40af"/>
+  <text x="237.5" y="279.8" text-anchor="end" class="math" fill="#1e40af">t<tspan dy="4" class="sub" fill="#1e40af">ℓ</tspan></text>
+
+  <!-- Cell labels -->
+  <text x="259.3" y="261.2" text-anchor="middle" class="math" fill="#1e3a8a" style="font-size:16px; font-weight:700;">I<tspan dy="3" class="sub" fill="#1e3a8a">i</tspan></text>
+  <text x="282.8" y="261.2" text-anchor="middle" class="math" fill="#065f46" style="font-size:16px; font-weight:700;">I<tspan dy="3" class="sub" fill="#065f46">j</tspan></text>
+
+  <!-- Ball labels on left (with clean leader lines & matching colors) -->
+  <line x1="330" y1="164" x2="291.0" y2="208.2" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <rect x="268" y="136" width="146" height="28" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#e9d5ff" stroke-width="1"/>
+  <text x="341" y="156" text-anchor="middle" class="math" fill="#6d28d9">D<tspan dy="4" class="sub" fill="#6d28d9">t</tspan><tspan dy="-8" class="sub" fill="#6d28d9">(ℓ)</tspan><tspan dy="4" class="math-up" fill="#6d28d9"> = </tspan><tspan class="math" fill="#6d28d9">B</tspan><tspan class="math-up" fill="#6d28d9">(</tspan>t<tspan dy="4" class="sub" fill="#6d28d9">ℓ</tspan><tspan dy="-4" class="math-up" fill="#6d28d9">, 2</tspan>δ<tspan dy="4" class="sub" fill="#6d28d9">ℓ</tspan><tspan dy="-4" class="math-up" fill="#6d28d9">)</tspan></text>
+
+  <line x1="102" y1="362" x2="158" y2="276" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="158" cy="276" r="3" fill="#d97706"/>
+  <rect x="46" y="362" width="76" height="26" rx="5" fill="#fef3c7" fill-opacity="0.96" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="84" y="380" text-anchor="middle" class="txt-bold" fill="#92400e">supp <tspan class="math" fill="#92400e">g</tspan></text>
+
+  <line x1="336" y1="364" x2="266.2" y2="293.7" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="304" y="362" width="102" height="26" rx="5" fill="#ffffff" fill-opacity="0.95" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="355" y="380" text-anchor="middle" class="math" fill="#1d4ed8">B<tspan class="math-up" fill="#1d4ed8">(</tspan>t<tspan dy="4" class="sub" fill="#1d4ed8">ℓ</tspan><tspan dy="-4" class="math-up" fill="#1d4ed8">, </tspan>δ<tspan dy="4" class="sub" fill="#1d4ed8">ℓ</tspan><tspan dy="-4" class="math-up" fill="#1d4ed8">)</tspan></text>
+
+  <!-- Left bottom badge -->
+  <rect x="34" y="406" width="384" height="36" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="226" y="430" text-anchor="middle" class="txt">块 <tspan class="math" fill="#0f172a">I</tspan><tspan dy="4" class="sub" fill="#0f172a">j</tspan><tspan dy="-4"> 碰到小圆但超出它；diam(</tspan><tspan class="math" fill="#0f172a">I</tspan><tspan dy="4" class="sub" fill="#0f172a">j</tspan><tspan dy="-4">) &lt; </tspan><tspan class="math" fill="#0f172a">δ</tspan><tspan dy="4" class="sub" fill="#0f172a">ℓ</tspan><tspan dy="-4"> ⇒ 仍含于双倍球</tspan></text>
+
+  <!-- Center arrow -->
+  <path d="M 436 254 Q 480 232 522 254" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <text x="480" y="220" text-anchor="middle" class="math" fill="#1d4ed8" style="font-size:20px;">φ</text>
+  <text x="480" y="278" text-anchor="middle" class="txt" fill="#475569">局部可拆</text>
+  <text x="480" y="298" text-anchor="middle" class="txt" fill="#475569">为初等复合</text>
+
+  <!-- Right panel -->
+  <rect x="532" y="84" width="404" height="372" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="734" y="114" text-anchor="middle" class="panel-title" fill="#047857">局部像域 <tspan class="math" fill="#047857">D</tspan><tspan dy="4" class="sub" fill="#047857">x</tspan><tspan dy="-8" class="sub" fill="#047857">(ℓ)</tspan><tspan dy="4" fill="#047857"> 内的相邻像块</tspan></text>
+
+  <!-- Image of doubled ball D_x^(l) -->
+  <path d="M 836.1 259.5 L 836.9 254.1 L 837.4 248.7 L 837.5 243.4 L 837.2 238.2 L 836.7 233.0 L 835.7 227.9 L 834.5 223.0 L 832.8 218.2 L 830.9 213.5 L 828.5 209.0 L 825.9 204.6 L 822.9 200.5 L 819.5 196.5 L 815.9 192.7 L 811.9 189.1 L 807.6 185.8 L 803.0 182.6 L 798.1 179.7 L 792.9 177.1 L 787.5 174.7 L 781.9 172.6 L 776.0 170.8 L 769.9 169.2 L 763.7 168.0 L 757.3 167.0 L 750.8 166.3 L 744.3 166.0 L 737.6 165.9 L 730.9 166.2 L 724.3 166.8 L 717.6 167.8 L 711.0 169.1 L 704.5 170.7 L 698.1 172.6 L 691.9 174.9 L 685.9 177.5 L 680.0 180.4 L 674.4 183.6 L 669.1 187.2 L 664.0 191.0 L 659.3 195.2 L 654.9 199.6 L 650.8 204.3 L 647.1 209.2 L 643.8 214.3 L 640.9 219.7 L 638.4 225.2 L 636.3 230.9 L 634.7 236.8 L 633.5 242.7 L 632.8 248.8 L 632.5 254.9 L 632.7 261.0 L 633.3 267.2 L 634.4 273.3 L 635.9 279.3 L 637.8 285.3 L 640.2 291.1 L 642.9 296.9 L 646.1 302.4 L 649.6 307.7 L 653.6 312.8 L 657.8 317.7 L 662.4 322.2 L 667.3 326.5 L 672.4 330.4 L 677.8 334.0 L 683.4 337.3 L 689.3 340.2 L 695.3 342.6 L 701.4 344.7 L 707.7 346.4 L 714.0 347.7 L 720.4 348.6 L 726.9 349.0 L 733.3 349.0 L 739.7 348.7 L 746.1 347.9 L 752.3 346.7 L 758.5 345.2 L 764.6 343.2 L 770.5 340.9 L 776.3 338.3 L 781.8 335.3 L 787.2 332.0 L 792.4 328.4 L 797.3 324.6 L 802.0 320.5 L 806.4 316.2 L 810.6 311.6 L 814.5 306.9 L 818.2 302.0 L 821.5 297.0 L 824.5 291.8 L 827.2 286.6 L 829.7 281.2 L 831.8 275.8 L 833.6 270.4 L 835.0 265.0 Z" fill="#f5f3ff" fill-opacity="0.52" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="7,4"/>
+  <!-- Image of small ball -->
+  <path d="M 786.8 260.5 L 787.2 257.7 L 787.3 254.9 L 787.4 252.2 L 787.2 249.4 L 786.8 246.7 L 786.3 244.1 L 785.5 241.5 L 784.6 238.9 L 783.5 236.5 L 782.2 234.1 L 780.7 231.8 L 779.0 229.6 L 777.2 227.5 L 775.3 225.5 L 773.1 223.6 L 770.9 221.9 L 768.4 220.2 L 765.9 218.7 L 763.2 217.4 L 760.4 216.2 L 757.5 215.1 L 754.5 214.2 L 751.5 213.5 L 748.3 212.9 L 745.1 212.5 L 741.9 212.2 L 738.6 212.2 L 735.3 212.2 L 732.1 212.5 L 728.8 212.9 L 725.5 213.5 L 722.3 214.3 L 719.1 215.2 L 716.0 216.3 L 713.0 217.6 L 710.0 219.0 L 707.2 220.6 L 704.5 222.3 L 701.9 224.2 L 699.4 226.2 L 697.1 228.3 L 695.0 230.6 L 693.0 233.0 L 691.2 235.5 L 689.6 238.1 L 688.2 240.7 L 687.0 243.5 L 686.0 246.3 L 685.2 249.2 L 684.6 252.1 L 684.2 255.0 L 684.1 258.0 L 684.2 261.0 L 684.4 263.9 L 684.9 266.9 L 685.6 269.8 L 686.5 272.6 L 687.7 275.4 L 689.0 278.1 L 690.5 280.8 L 692.2 283.3 L 694.0 285.7 L 696.1 288.1 L 698.3 290.2 L 700.6 292.3 L 703.1 294.2 L 705.8 295.9 L 708.5 297.5 L 711.3 298.9 L 714.3 300.2 L 717.3 301.2 L 720.4 302.1 L 723.5 302.7 L 726.7 303.2 L 729.9 303.5 L 733.1 303.6 L 736.4 303.5 L 739.6 303.2 L 742.8 302.7 L 745.9 302.1 L 749.0 301.2 L 752.1 300.2 L 755.1 299.0 L 758.0 297.7 L 760.8 296.1 L 763.5 294.5 L 766.1 292.7 L 768.6 290.7 L 771.0 288.7 L 773.2 286.5 L 775.3 284.2 L 777.2 281.8 L 779.0 279.3 L 780.6 276.8 L 782.1 274.2 L 783.4 271.5 L 784.5 268.8 L 785.4 266.0 L 786.2 263.3 Z" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Image tiles E_i and E_j -->
+  <path d="M 735.1 263.4 L 736.8 263.6 L 738.5 263.7 L 740.2 263.8 L 741.9 263.9 L 743.6 264.0 L 745.3 264.2 L 747.0 264.3 L 748.7 264.4 L 750.4 264.5 L 752.1 264.6 L 753.8 264.7 L 755.5 264.8 L 757.2 264.9 L 758.9 264.9 L 760.6 265.0 L 762.3 265.1 L 764.0 265.2 L 765.7 265.2 L 767.4 265.3 L 769.1 265.4 L 769.3 263.9 L 769.6 262.4 L 769.8 260.9 L 770.1 259.4 L 770.3 257.9 L 770.6 256.4 L 770.9 254.9 L 771.1 253.4 L 771.4 251.9 L 771.7 250.5 L 771.9 249.0 L 772.2 247.5 L 772.5 246.0 L 772.8 244.5 L 773.1 243.0 L 773.4 241.5 L 773.7 240.0 L 774.0 238.5 L 774.3 237.0 L 774.6 235.5 L 772.9 235.4 L 771.2 235.4 L 769.5 235.3 L 767.8 235.2 L 766.1 235.1 L 764.5 235.0 L 762.8 234.8 L 761.1 234.7 L 759.4 234.6 L 757.7 234.5 L 756.0 234.4 L 754.3 234.2 L 752.6 234.1 L 750.9 234.0 L 749.2 233.8 L 747.5 233.7 L 745.7 233.5 L 744.0 233.4 L 742.3 233.2 L 740.6 233.1 L 740.3 234.6 L 740.0 236.1 L 739.7 237.6 L 739.4 239.1 L 739.1 240.7 L 738.8 242.2 L 738.5 243.7 L 738.3 245.2 L 738.0 246.7 L 737.7 248.2 L 737.4 249.8 L 737.2 251.3 L 736.9 252.8 L 736.6 254.3 L 736.4 255.8 L 736.1 257.3 L 735.9 258.9 L 735.6 260.4 L 735.4 261.9 Z" fill="#93c5fd" fill-opacity="0.74" stroke="#1d4ed8" stroke-width="2.3"/>
+  <path d="M 769.1 265.4 L 770.8 265.4 L 772.5 265.5 L 774.1 265.5 L 775.8 265.6 L 777.5 265.6 L 779.2 265.7 L 780.9 265.7 L 782.5 265.7 L 784.2 265.7 L 785.9 265.8 L 787.6 265.8 L 789.2 265.8 L 790.9 265.8 L 792.6 265.8 L 794.2 265.8 L 795.9 265.8 L 797.5 265.8 L 799.2 265.8 L 800.9 265.8 L 802.5 265.8 L 802.8 264.3 L 803.0 262.9 L 803.3 261.4 L 803.5 259.9 L 803.8 258.5 L 804.0 257.0 L 804.3 255.5 L 804.6 254.1 L 804.8 252.6 L 805.1 251.1 L 805.4 249.7 L 805.7 248.2 L 806.0 246.7 L 806.2 245.3 L 806.5 243.8 L 806.8 242.3 L 807.1 240.9 L 807.4 239.4 L 807.7 237.9 L 808.0 236.5 L 806.4 236.5 L 804.7 236.4 L 803.1 236.4 L 801.4 236.4 L 799.7 236.4 L 798.1 236.3 L 796.4 236.3 L 794.7 236.3 L 793.1 236.2 L 791.4 236.2 L 789.7 236.1 L 788.0 236.1 L 786.4 236.0 L 784.7 236.0 L 783.0 235.9 L 781.3 235.8 L 779.7 235.8 L 778.0 235.7 L 776.3 235.6 L 774.6 235.5 L 774.3 237.0 L 774.0 238.5 L 773.7 240.0 L 773.4 241.5 L 773.1 243.0 L 772.8 244.5 L 772.5 246.0 L 772.2 247.5 L 771.9 249.0 L 771.7 250.5 L 771.4 251.9 L 771.1 253.4 L 770.9 254.9 L 770.6 256.4 L 770.3 257.9 L 770.1 259.4 L 769.8 260.9 L 769.6 262.4 L 769.3 263.9 Z" fill="#a7f3d0" fill-opacity="0.76" stroke="#047857" stroke-width="2.3"/>
+
+  <!-- Shared zero-measure boundary curve in red -->
+  <path d="M 769.1 265.4 L 769.3 263.9 L 769.6 262.4 L 769.8 260.9 L 770.1 259.4 L 770.3 257.9 L 770.6 256.4 L 770.9 254.9 L 771.1 253.4 L 771.4 251.9 L 771.7 250.5 L 771.9 249.0 L 772.2 247.5 L 772.5 246.0 L 772.8 244.5 L 773.1 243.0 L 773.4 241.5 L 773.7 240.0 L 774.0 238.5 L 774.3 237.0 L 774.6 235.5" fill="none" stroke="#dc2626" stroke-width="3.6"/>
+
+  <!-- Top label cleanly ABOVE the purple oval -->
+  <text x="734" y="148" text-anchor="middle" class="math" fill="#6d28d9" style="font-size:18px;">D<tspan dy="4" class="sub" fill="#6d28d9">x</tspan><tspan dy="-8" class="sub" fill="#6d28d9">(ℓ)</tspan><tspan dy="4" class="math-up" fill="#6d28d9"> = </tspan>φ<tspan class="math-up" fill="#6d28d9">(</tspan>D<tspan dy="4" class="sub" fill="#6d28d9">t</tspan><tspan dy="-8" class="sub" fill="#6d28d9">(ℓ)</tspan><tspan dy="4" class="math-up" fill="#6d28d9">)</tspan></text>
+
+  <text x="754.7" y="254.5" text-anchor="middle" class="math" fill="#1e3a8a" style="font-size:17px; font-weight:700;">E<tspan dy="4" class="sub" fill="#1e3a8a">i</tspan></text>
+  <text x="788.5" y="256.0" text-anchor="middle" class="math" fill="#065f46" style="font-size:17px; font-weight:700;">E<tspan dy="4" class="sub" fill="#065f46">j</tspan></text>
+
+  <!-- Pointer and pill cleanly BELOW the purple oval -->
+  <line x1="766" y1="364" x2="770.1" y2="272.4" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="652" y="365" width="212" height="28" rx="5" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="758" y="384" text-anchor="middle" class="txt-bold" fill="#b91c1c">交界 μ(<tspan class="math" fill="#b91c1c">E</tspan><tspan dy="4" class="sub" fill="#b91c1c">i</tspan><tspan dy="-4" fill="#b91c1c"> ∩ </tspan><tspan class="math" fill="#b91c1c">E</tspan><tspan dy="4" class="sub" fill="#b91c1c">j</tspan><tspan dy="-4" fill="#b91c1c">) = 0</tspan></text>
+
+  <!-- Right bottom badge -->
+  <rect x="552" y="406" width="364" height="36" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3"/>
+  <text x="734" y="430" text-anchor="middle" class="txt">每块 <tspan class="math" fill="#0f172a">E</tspan><tspan dy="4" class="sub" fill="#0f172a">i</tspan><tspan dy="-4"> 单独套局部公式，按零测交界直接相加</tspan></text>
+</svg>
