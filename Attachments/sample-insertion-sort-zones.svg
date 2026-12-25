@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="760" height="344" role="img" aria-label="插入排序第 j 轮开始前后的数组分区示意图">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#808892"/>
+    </marker>
+    <style>
+      .stage { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 16px; fill: #808892; font-weight: 700; }
+      .label { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; fill: #808892; font-weight: 500; }
+      .label-key { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; fill: #C6621D; font-weight: 600; }
+      .mono { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 15px; fill: #808892; font-weight: 600; }
+      .mono-stage { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 16px; fill: #808892; font-weight: 700; }
+      .mono-key { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 15px; fill: #C6621D; font-weight: 700; }
+      .bar-text { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 16px; fill: #FFFFFF; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+      .bar-mono { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 16px; fill: #FFFFFF; font-weight: 700; }
+      .sorted { fill: #287A72; }
+      .current { fill: #C6621D; }
+      .untouched { fill: #6C7075; }
+      .step-arrow { fill: none; stroke: #808892; stroke-width: 2; marker-end: url(#arrow-muted); }
+    </style>
+  </defs>
+
+  <!-- Top stage: before pass j -->
+  <text x="16" y="24" class="stage">第 <tspan class="mono-stage">j</tspan> 轮开始前</text>
+
+  <!-- Top index ticks -->
+  <text x="16" y="52" class="mono" text-anchor="start">1</text>
+  <text x="326" y="52" class="mono" text-anchor="end">j - 1</text>
+  <text x="382" y="52" class="mono-key" text-anchor="middle">j</text>
+  <text x="440" y="52" class="mono" text-anchor="start">j + 1</text>
+  <text x="744" y="52" class="mono" text-anchor="end">n</text>
+
+  <!-- Top three-part bar: [16..326] (310), gap 12, [338..426] (88), gap 14, [440..744] (304) -->
+  <rect x="16" y="62" width="310" height="48" rx="6" class="sorted"/>
+  <text x="171" y="86" class="bar-text">已排好 <tspan class="bar-mono">A[1..j-1]</tspan></text>
+
+  <rect x="338" y="62" width="88" height="48" rx="6" class="current"/>
+  <text x="382" y="86" class="bar-text"><tspan class="bar-mono">A[j]</tspan></text>
+
+  <rect x="440" y="62" width="304" height="48" rx="6" class="untouched"/>
+  <text x="592" y="86" class="bar-text">还没动过 <tspan class="bar-mono">A[j+1..n]</tspan></text>
+
+  <!-- Captions under top bar -->
+  <text x="171" y="132" class="label" text-anchor="middle">原来这些位置的元素，已排好</text>
+  <text x="382" y="132" class="label-key" text-anchor="middle">当前牌 <tspan class="mono-key">key</tspan></text>
+  <text x="592" y="132" class="label" text-anchor="middle">桌上还没动过的牌</text>
+
+  <!-- Transition arrow with generous vertical breathing room -->
+  <line x1="36" y1="154" x2="36" y2="188" class="step-arrow"/>
+  <text x="54" y="177" class="label">把 <tspan class="mono-key">A[j]</tspan> 插进左侧，有序区向右多出一格</text>
+
+  <!-- Bottom stage: after pass j -->
+  <text x="16" y="222" class="stage">第 <tspan class="mono-stage">j</tspan> 轮结束后</text>
+
+  <!-- Bottom index ticks (clean 18px separation between j and j + 1) -->
+  <text x="16" y="250" class="mono" text-anchor="start">1</text>
+  <text x="424" y="250" class="mono" text-anchor="end">j</text>
+  <text x="442" y="250" class="mono" text-anchor="start">j + 1</text>
+  <text x="744" y="250" class="mono" text-anchor="end">n</text>
+
+  <!-- Bottom two-part bar: [16..426] (410 = 310 + 12 + 88), gap 14, [440..744] (304) -->
+  <rect x="16" y="260" width="410" height="48" rx="6" class="sorted"/>
+  <text x="221" y="284" class="bar-text">已排好 <tspan class="bar-mono">A[1..j]</tspan></text>
+
+  <rect x="440" y="260" width="304" height="48" rx="6" class="untouched"/>
+  <text x="592" y="284" class="bar-text">还没动过 <tspan class="bar-mono">A[j+1..n]</tspan></text>
+
+  <!-- Captions under bottom bar -->
+  <text x="221" y="330" class="label" text-anchor="middle">下一轮 <tspan class="mono">j</tspan> 加 1 后，这里成为新的 <tspan class="mono">A[1..j-1]</tspan></text>
+  <text x="592" y="330" class="label" text-anchor="middle">未改动</text>
+</svg>

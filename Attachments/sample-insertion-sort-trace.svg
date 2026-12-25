@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" role="img" aria-label="插入排序对数组 [5, 2, 4, 6, 1, 3] 的逐轮执行过程">
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C6621D"/>
+    </marker>
+    <style>
+      .label { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; fill: #808892; font-weight: 500; }
+      .header { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; fill: #808892; font-weight: 600; }
+      .mono { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 15px; fill: #808892; font-weight: 600; }
+      .mono-key { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 15px; fill: #C6621D; font-weight: 700; }
+      .cell-num { font-family: "JetBrains Mono", "Noto Sans Mono CJK SC", "DejaVu Sans Mono", monospace; font-size: 20px; fill: #FFFFFF; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .sorted { fill: #287A72; }
+      .current { fill: #C6621D; }
+      .untouched { fill: #6C7075; }
+      .move { fill: none; stroke: #C6621D; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-orange); }
+      .dot { fill: #C6621D; }
+      .rule { stroke: #808892; stroke-width: 1; opacity: 0.35; }
+    </style>
+  </defs>
+
+  <!-- Legend + state convention (no big title, transparent background) -->
+  <rect x="12" y="10" width="15" height="15" rx="3" class="sorted"/>
+  <text x="34" y="23" class="label">已排好</text>
+
+  <rect x="102" y="10" width="15" height="15" rx="3" class="current"/>
+  <text x="124" y="23" class="label">本轮落位的 <tspan class="mono-key">key</tspan></text>
+
+  <rect x="272" y="10" width="15" height="15" rx="3" class="untouched"/>
+  <text x="294" y="23" class="label">未处理</text>
+
+  <text x="748" y="23" class="label" text-anchor="end">每行画的是该轮结束后的数组</text>
+
+  <!-- Column headers -->
+  <text x="12" y="60" class="header">轮次</text>
+  <text x="82" y="60" class="header">当前牌</text>
+  <text x="223" y="60" class="mono" text-anchor="middle">A[1]</text>
+  <text x="287" y="60" class="mono" text-anchor="middle">A[2]</text>
+  <text x="351" y="60" class="mono" text-anchor="middle">A[3]</text>
+  <text x="415" y="60" class="mono" text-anchor="middle">A[4]</text>
+  <text x="479" y="60" class="mono" text-anchor="middle">A[5]</text>
+  <text x="543" y="60" class="mono" text-anchor="middle">A[6]</text>
+  <text x="592" y="60" class="header">本轮右移</text>
+  <line x1="12" y1="71" x2="748" y2="71" class="rule"/>
+
+  <!-- Row 0: 初始 [5, 2, 4, 6, 1, 3] -->
+  <g transform="translate(0, 84)">
+    <text x="12" y="26" class="header">初始</text>
+    <text x="82" y="26" class="label">—</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="sorted"/><text x="223" y="20" class="cell-num">5</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="untouched"/><text x="287" y="20" class="cell-num">2</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="untouched"/><text x="351" y="20" class="cell-num">4</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="untouched"/><text x="415" y="20" class="cell-num">6</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="untouched"/><text x="479" y="20" class="cell-num">1</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="untouched"/><text x="543" y="20" class="cell-num">3</text>
+    <text x="592" y="26" class="label"><tspan class="mono">A[1]</tspan> 已有序</text>
+  </g>
+
+  <!-- Arrow 0 -> 1: col 2 (287) -> col 1 (223) -->
+  <circle cx="287" cy="129" r="3" class="dot"/>
+  <path d="M 287 129 L 287 135 Q 287 141 281 141 L 229 141 Q 223 141 223 147 L 223 153" class="move"/>
+
+  <!-- Row 1: j = 2, key = 2 -> [2, 5, 4, 6, 1, 3] -->
+  <g transform="translate(0, 158)">
+    <text x="12" y="26" class="mono">j = 2</text>
+    <text x="82" y="26" class="mono-key">key = 2</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="current"/><text x="223" y="20" class="cell-num">2</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="sorted"/><text x="287" y="20" class="cell-num">5</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="untouched"/><text x="351" y="20" class="cell-num">4</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="untouched"/><text x="415" y="20" class="cell-num">6</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="untouched"/><text x="479" y="20" class="cell-num">1</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="untouched"/><text x="543" y="20" class="cell-num">3</text>
+    <text x="592" y="26" class="label">右移 <tspan class="mono">1</tspan> 次</text>
+  </g>
+
+  <!-- Arrow 1 -> 2: col 3 (351) -> col 2 (287) -->
+  <circle cx="351" cy="203" r="3" class="dot"/>
+  <path d="M 351 203 L 351 209 Q 351 215 345 215 L 293 215 Q 287 215 287 221 L 287 227" class="move"/>
+
+  <!-- Row 2: j = 3, key = 4 -> [2, 4, 5, 6, 1, 3] -->
+  <g transform="translate(0, 232)">
+    <text x="12" y="26" class="mono">j = 3</text>
+    <text x="82" y="26" class="mono-key">key = 4</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="sorted"/><text x="223" y="20" class="cell-num">2</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="current"/><text x="287" y="20" class="cell-num">4</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="sorted"/><text x="351" y="20" class="cell-num">5</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="untouched"/><text x="415" y="20" class="cell-num">6</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="untouched"/><text x="479" y="20" class="cell-num">1</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="untouched"/><text x="543" y="20" class="cell-num">3</text>
+    <text x="592" y="26" class="label">右移 <tspan class="mono">1</tspan> 次</text>
+  </g>
+
+  <!-- Arrow 2 -> 3: col 4 (415) -> col 4 (415) in-place -->
+  <circle cx="415" cy="277" r="3" class="dot"/>
+  <path d="M 415 277 L 415 301" class="move"/>
+
+  <!-- Row 3: j = 4, key = 6 -> [2, 4, 5, 6, 1, 3] -->
+  <g transform="translate(0, 306)">
+    <text x="12" y="26" class="mono">j = 4</text>
+    <text x="82" y="26" class="mono-key">key = 6</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="sorted"/><text x="223" y="20" class="cell-num">2</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="sorted"/><text x="287" y="20" class="cell-num">4</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="sorted"/><text x="351" y="20" class="cell-num">5</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="current"/><text x="415" y="20" class="cell-num">6</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="untouched"/><text x="479" y="20" class="cell-num">1</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="untouched"/><text x="543" y="20" class="cell-num">3</text>
+    <text x="592" y="26" class="label">右移 <tspan class="mono">0</tspan> 次（原地）</text>
+  </g>
+
+  <!-- Arrow 3 -> 4: col 5 (479) -> col 1 (223) -->
+  <circle cx="479" cy="351" r="3" class="dot"/>
+  <path d="M 479 351 L 479 357 Q 479 363 473 363 L 229 363 Q 223 363 223 369 L 223 375" class="move"/>
+
+  <!-- Row 4: j = 5, key = 1 -> [1, 2, 4, 5, 6, 3] -->
+  <g transform="translate(0, 380)">
+    <text x="12" y="26" class="mono">j = 5</text>
+    <text x="82" y="26" class="mono-key">key = 1</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="current"/><text x="223" y="20" class="cell-num">1</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="sorted"/><text x="287" y="20" class="cell-num">2</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="sorted"/><text x="351" y="20" class="cell-num">4</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="sorted"/><text x="415" y="20" class="cell-num">5</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="sorted"/><text x="479" y="20" class="cell-num">6</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="untouched"/><text x="543" y="20" class="cell-num">3</text>
+    <text x="592" y="26" class="label">右移 <tspan class="mono">4</tspan> 次</text>
+  </g>
+
+  <!-- Arrow 4 -> 5: col 6 (543) -> col 3 (351) -->
+  <circle cx="543" cy="425" r="3" class="dot"/>
+  <path d="M 543 425 L 543 431 Q 543 437 537 437 L 357 437 Q 351 437 351 443 L 351 449" class="move"/>
+
+  <!-- Row 5: j = 6, key = 3 -> [1, 2, 3, 4, 5, 6] -->
+  <g transform="translate(0, 454)">
+    <text x="12" y="26" class="mono">j = 6</text>
+    <text x="82" y="26" class="mono-key">key = 3</text>
+    <rect x="196" y="0" width="54" height="40" rx="6" class="sorted"/><text x="223" y="20" class="cell-num">1</text>
+    <rect x="260" y="0" width="54" height="40" rx="6" class="sorted"/><text x="287" y="20" class="cell-num">2</text>
+    <rect x="324" y="0" width="54" height="40" rx="6" class="current"/><text x="351" y="20" class="cell-num">3</text>
+    <rect x="388" y="0" width="54" height="40" rx="6" class="sorted"/><text x="415" y="20" class="cell-num">4</text>
+    <rect x="452" y="0" width="54" height="40" rx="6" class="sorted"/><text x="479" y="20" class="cell-num">5</text>
+    <rect x="516" y="0" width="54" height="40" rx="6" class="sorted"/><text x="543" y="20" class="cell-num">6</text>
+    <text x="592" y="26" class="label">右移 <tspan class="mono">3</tspan> 次</text>
+  </g>
+
+  <!-- Total shifts -->
+  <line x1="592" y1="506" x2="748" y2="506" class="rule"/>
+  <text x="592" y="528" class="header">共右移 <tspan class="mono">9</tspan> 次</text>
+</svg>
