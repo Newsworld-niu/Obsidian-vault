@@ -6,7 +6,7 @@ areas:
 course:
   - "[[数学分析（多元）]]"
 order: 8
-chapter: "Chapitre 12 (3/3)"
+chapter: "Chapitre 12 (3/4)"
 topics:
   - "[[Multivariable Calculus]]"
   - "[[Integral Calculus]]"
@@ -19,7 +19,7 @@ last_reviewed:
 # 12-03 Fubini 定理
 
 > [!info] 本篇定位
-> - **系列导航**：[[12-02-可求积集与Jordan测度及积分性质|← 第 7 篇：可求积集与 Jordan 测度]] ｜ **第 8 篇（本文）**
+> - **系列导航**：[[12-02-可求积集与Jordan测度及积分性质|← 第 7 篇：可求积集与 Jordan 测度]] ｜ **第 8 篇（本文）** ｜ 12-04 重积分的变量替换公式（待写）
 > - **课程页**：[[数学分析（多元）]]
 > - **前置**：[[12-01-多元Riemann积分与Lebesgue可积判据#4.1 振幅和判据|第 6 篇振幅和判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|Darboux 判据]]、[[12-02-可求积集与Jordan测度及积分性质#3.3 可求积集上的 Lebesgue 可积判据|第 7 篇可求积集判据]]、[[12-02-可求积集与Jordan测度及积分性质#5.2 非负函数积分为零推几乎处处为零|第 7 篇非负积分为零引理]]
 
@@ -540,11 +540,288 @@ $$
 
 ---
 
-## 5 全系列脉络与自测
+## 5 推广到 n 维：逐层积分与截面体积
 
-到这里，多元微积分的八篇内容全部接通：从 [[11-01-多元函数的微分与基本性质|11-01 多元微分与中值定理]] 出发，用 [[11-02-高阶Frechet微分与多元Taylor公式|11-02 高阶微分与 Taylor 公式]] 与 [[11-03-多元函数极值与曲面切平面|11-03 极值与切平面]] 刻画局部形状，再借 [[11-04-隐函数定理-二元与多元及证明|11-04 隐函数定理]] 与 [[11-05-局部逆映射定理与微分同胚|11-05 局部逆映射定理与微分同胚]] 解决局部反解与坐标变换；随后进入积分篇，由 [[12-01-多元Riemann积分与Lebesgue可积判据|12-01 闭盒积分与 Lebesgue 判据]] 判定可积性，由 [[12-02-可求积集与Jordan测度及积分性质|12-02 可求积集与 Jordan 测度]] 把积分推广到弯曲区域，最后由本篇的 Fubini 定理把重积分拆成可算的累次积分。
+想算一个半径为 $R$ 的三维球的体积，[[#4.1 连续曲线围成区域上的累次积分|§4.1]] 用不上：那里只管平面上连续曲线围成的区域，而且要求被积函数连续。还缺两样东西：一般 $n$ 维上的逐层积分，以及「把立体切成薄片、把薄片面积沿高度加起来」的依据。[[#^th-12-2-2|Th 12.2.2]] 本身已经对任意维数的闭盒 $I\times J$ 成立，直接就能用来把 §4.1 的平面版本推到高维、并导出切片公式；而连续夹层立体本身的可求积性，则要靠边界零测来确立。
 
-这套讲义尚未讲到多元积分的**变量替换公式**（例如极坐标、球坐标换元），后续学习它时会直接接回 [[11-05-局部逆映射定理与微分同胚|11-05]] 建立的微分同胚与雅可比行列式。
+### 5.1 n 维闭盒上的逐层积分
+
+把 [[#^th-12-2-2|Th 12.2.2]] 反复用在 $n$ 维闭盒上，每次剥出一维变量，就得到 $n$ 重逐层积分公式。
+
+> [!info] 📐 Cor 12.2.3（n 维闭盒上的逐层积分）
+> 设 $I=\prod_{i=1}^n[a_i,b_i]\subset\mathbb{R}^n$ 为有界闭盒（允许退化），$f:I\to\mathbb{R}$ **有界**且 $f\in R(I)$（当 $I$ 非退化时，有界性由 [[12-01-多元Riemann积分与Lebesgue可积判据#^prop-12-1-5|第 6 篇 Prop 12.1.5]] 自动推出）。则
+>
+> $$
+> \begin{aligned}
+> \int_I f(x)\,dx &= \int_{a_n}^{b_n}\!\left(\cdots\int_{a_2}^{b_2}\!\left(\int_{a_1}^{b_1} f(x_1,\dots,x_n)\,dx_1\right)dx_2\cdots\right)dx_n \\
+> &= \int_{a_n}^{b_n}\!\cdots\int_{a_1}^{b_1} f(x_1,\dots,x_n)\,dx_1\cdots dx_n,
+> \end{aligned}
+> $$
+>
+> 其中每一层内积分均按 [[#^not-12-2-1|Notation 12.2.1]] 理解（在零测的坏截面点处取下 Darboux 积分，或取下、上 Darboux 积分之间的任意值）。
+
+^cor-12-2-3
+
+**证明.** 对维数 $n\ge 1$ 归纳。当 $n=1$ 时，$I=[a_1,b_1]$，结论平凡成立。
+
+设结论对 $n-1$ 维闭盒成立（$n\ge 2$）。将 $I$ 拆成乘积闭盒 $I_1\times I''$，其中 $I_1:=[a_1,b_1]\subset\mathbb{R}$，$I'':=\prod_{i=2}^n[a_i,b_i]\subset\mathbb{R}^{n-1}$。对每个 $x''=(x_2,\dots,x_n)\in I''$，按 [[#^not-12-2-1|Notation 12.2.1]] 定义外函数 $G_1(x''):=\underline{\int_{a_1}^{b_1}}f(x_1,x'')\,dx_1$。
+
+因为 $f$ 在 $I$ 上有界，不妨设 $\lvert f\rvert\le M$，于是 $\lvert G_1(x'')\rvert\le M(b_1-a_1)$，$G_1$ 在 $I''$ 上处处有定义且有界。对 $I_1\times I''$ 上的 $f$ 调用 [[#^th-12-2-2|Th 12.2.2]]，得几乎所有 $x''\in I''$ 使 $x_1\mapsto f(x_1,x'')$ 属于 $R(I_1)$，且 $G_1\in R(I'')$ 与 $\int_I f(x)\,dx=\int_{I''} G_1(x'')\,dx_2\cdots dx_n$（结合 [[#3.2 证明外函数可积与累次积分相等|§3.2]]，坏点处改取下、上 Darboux 积分间的任意值时，$G_1$ 同样有界可积且积分不变）。再对有界可积函数 $G_1\in R(I'')$ 套用 $(n-1)$ 维归纳假设，即得逐层积分公式。$\blacksquare$
+
+把 $n$ 个坐标按任意排列重排，不会改变各子闭盒的体积（边长之积）、欧氏直径与分割步长，也不会改变带点 Riemann 和，因此重排坐标后的函数在新闭盒上仍有界可积，且重积分仍等于 $\int_I f(x)\,dx$。再对重排后的函数套用一次 [[#^cor-12-2-3|Cor 12.2.3]]，即知按任意一种变量顺序逐层积分，结果都等于 $\int_I f(x)\,dx$。
+
+### 5.2 一般夹层区域的累次积分与可求积性
+
+回到非盒状区域。如果已经知道被积函数 $f$ 在夹层区域 $E$ 上可积，那么连 $E$ 是否可求积、上下边界函数是否连续都不必提前要求，只需要底区域和上下边界函数有界。
+
+> [!info] 📐 Cor 12.2.4（一般夹层区域上的累次积分）
+> 设 $n\ge 2$，$D\subset\mathbb{R}^{n-1}$ **有界**，$\varphi_1,\varphi_2:D\to\mathbb{R}$ **有界**且对一切 $x\in D$ 满足 $\varphi_1(x)\le\varphi_2(x)$。记夹层区域
+>
+> $$
+> E := \bigl\{(x,y)\in\mathbb{R}^{n-1}\times\mathbb{R} : x\in D,\; \varphi_1(x)\le y\le \varphi_2(x)\bigr\}.
+> $$
+>
+> 若 $f\in R(E)$，则外函数 $x\mapsto\int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)\,dy$ 属于 $R(D)$，且
+>
+> $$
+> \int_E f(x,y)\,dx\,dy = \int_D\left(\int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)\,dy\right)dx,
+> $$
+>
+> 其中几乎所有 $x\in D$ 使 $y\mapsto f(x,y)$ 在 $[\varphi_1(x),\varphi_2(x)]$ 上可积；在其余零测的 $x\in D$ 处，内层积分理解为 $\underline{\int_{\varphi_1(x)}^{\varphi_2(x)}} f(x,y)\,dy$（或取下、上 Darboux 积分之间的任意值）。
+
+^cor-12-2-4
+
+先按三步骨架自己试着写一遍，卡住了再展开核对：
+- 第 1 步：把夹层区域 $E$ 装进一个非退化乘积闭盒 $I\times J$，将 $f$ 在 $E$ 外补 $0$ 得到零延拓 $f\mathbf{1}_E\in R(I\times J)$。
+- 第 2 步：对 $I\times J$ 上的 $f\mathbf{1}_E$ 用 [[#^th-12-2-2|Th 12.2.2]]，得到外函数 $F\in R(I)$，再借 $F$ 在 $I\setminus D$ 上恒为 $0$ 推出 $F\vert_D\in R(D)$ 与 $\int_I F=\int_D F$。
+- 第 3 步：对每个 $x\in D$，把竖线 $J$ 上的内层积分缩回到 $[\varphi_1(x),\varphi_2(x)]$，并核对个别坏点处的下、上 Darboux 积分在两端区间上相等。
+
+> [!note]- 折叠证明：Cor 12.2.4（外盒零延拓与坏点下积分核对）
+> 若 $D=\varnothing$，则 $E=\varnothing$，两端积分皆为 $0$。下设 $D\ne\varnothing$。因 $D$ 与 $\varphi_1,\varphi_2$ 均有界，可取包含 $D$ 的**非退化**闭盒 $I\subset\mathbb{R}^{n-1}$，再取满足 $c<\inf_D\varphi_1$ 与 $d>\sup_D\varphi_2$ 的闭区间 $J=[c,d]\subset\mathbb{R}$，于是 $E\subseteq I\times J$ 且 $I\times J$ 非退化。
+>
+> **第 1 步（装进外盒并补 $0$）**：由 $f\in R(E)$ 及 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-24|第 7 篇 Déf 12.1.24]]（有界集上积分由非退化外盒上的零延拓定义），存在某个非退化外盒使 $f\mathbf{1}_E$ 在其上可积；由 [[12-01-多元Riemann积分与Lebesgue可积判据#^prop-12-1-5|第 6 篇 Prop 12.1.5]]（非退化闭盒上可积必有界）知 $f\mathbf{1}_E$（从而 $f$）有界。再由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-25|第 7 篇 Prop 12.1.25]]（外包闭盒无关性），得 $f\mathbf{1}_E\in R(I\times J)$ 且 $\int_E f=\int_{I\times J} f\mathbf{1}_E$。
+>
+> **第 2 步（套用 Fubini 并缩回底区域 $D$）**：对 $I\times J$ 上的有界可积函数 $f\mathbf{1}_E$ 应用 [[#^th-12-2-2|Th 12.2.2]]，记 $F(x):=\underline{\int_J}(f\mathbf{1}_E)_x(y)\,dy$，则几乎所有 $x\in I$ 使 $(f\mathbf{1}_E)_x\in R(J)$，$F\in R(I)$，且 $\int_E f=\int_I F(x)\,dx$。当 $x\in I\setminus D$ 时，$(f\mathbf{1}_E)(x,y)=0$ 对一切 $y\in J$ 成立，故 $F(x)=0$。由此 $F$ 在 $I$ 上等于 $(F\vert_D)\mathbf{1}_D$；结合 $I\supset D$ 非退化，按 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-24|Déf 12.1.24]] 立得 $F\vert_D\in R(D)$ 与 $\int_I F(x)\,dx=\int_D F(x)\,dx$。
+>
+> **第 3 步（好点处的竖线缩回）**：固定 $x\in D$，简记 $f_x(y):=f(x,y)$，则 $(f\mathbf{1}_E)_x=f_x\mathbf{1}_{[\varphi_1(x),\varphi_2(x)]}$。因 $f_x$ 有界，由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-25|Prop 12.1.25]]（同时适用退化与非退化闭区间），$(f\mathbf{1}_E)_x\in R(J)$ 当且仅当 $f_x\in R([\varphi_1(x),\varphi_2(x)])$，且可积时 $F(x)=\int_J(f\mathbf{1}_E)_x=\int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)\,dy$。
+>
+> **坏点处的下、上积分核对**：对个别坏点 $x\in D$（此时必有 $c<\varphi_1(x)<\varphi_2(x)<d$，否则退化闭区间上自动可积），先证 $\underline{\int_J}(f\mathbf{1}_E)_x\le\underline{\int_{\varphi_1(x)}^{\varphi_2(x)}}f_x$：在 $J$ 的任意分割中添入分点 $\varphi_1(x),\varphi_2(x)$ 后下和不减；落在 $[c,\varphi_1(x)]$ 与 $[\varphi_2(x),d]$ 内的每个正长度闭子段都包含区间外取 $0$ 的点（即使沾到端点 $\varphi_i(x)$ 处函数值可能为负），故其上 $\inf(f\mathbf{1}_E)_x\le 0$（退化子段长度为 $0$，贡献为 $0$），略去这些非正项即得该方向不等式。
+>
+> 再证反方向 $\underline{\int_J}(f\mathbf{1}_E)_x\ge\underline{\int_{\varphi_1(x)}^{\varphi_2(x)}}f_x$：设 $\lvert f\mathbf{1}_E\rvert\le M$，任取 $[\varphi_1(x),\varphi_2(x)]$ 的分割 $Q_0$ 和满足 $0<\delta<\min\bigl(\varphi_1(x)-c,\,d-\varphi_2(x)\bigr)$ 的正数，添入分点 $\varphi_1(x)-\delta$ 与 $\varphi_2(x)+\delta$（以及 $c,d$）扩成 $J$ 的分割 $Q_\delta$。贴着端点的两段缓冲闭区间 $[\varphi_1(x)-\delta,\varphi_1(x)]$、$[\varphi_2(x),\varphi_2(x)+\delta]$ 对下和贡献至少为 $-2M\delta$，而彻底脱离 $[\varphi_1(x),\varphi_2(x)]$ 的外侧闭段 $[c,\varphi_1(x)-\delta]$ 与 $[\varphi_2(x)+\delta,d]$ 上函数恒为 $0$，故 $\underline{\int_J}(f\mathbf{1}_E)_x\ge s((f\mathbf{1}_E)_x,Q_\delta)\ge s(f_x,Q_0)-2M\delta$；先令 $\delta\to 0^+$，再对 $Q_0$ 取上确界，即得反向不等式。
+>
+> 合起来有 $\underline{\int_J}(f\mathbf{1}_E)_x=\underline{\int_{\varphi_1(x)}^{\varphi_2(x)}}f_x$；以 $-f$ 代 $f$ 得上积分亦相等。结合 [[#3.2 证明外函数可积与累次积分相等|§3.2]] 的夹逼论证，坏点处可在下、上积分之间任取值（同时保持 $I\setminus D$ 上取 $0$），外函数仍属于 $R(D)$ 且外积分不变。$\blacksquare$
+
+> [!note] 📘 注记：为什么不需要 $E$ 可求积
+> 上述推论并不要求 $E$（甚至底区域 $D$）可求积，因为前提 $f\in R(E)$ 已经直接保证了零延拓 $f\mathbf{1}_E\in R(I\times J)$。例如取 $D=\mathbb{Q}\cap[0,1]$、$\varphi_1\equiv 0$、$\varphi_2\equiv 1$，则 $E=(\mathbb{Q}\cap[0,1])\times[0,1]$ 与 $D$ 都不可求积（边界分别为 $[0,1]^2$ 与 $[0,1]$）；但对 $E$ 上的函数 $f(x,y)=T(x)$（Thomae 函数），其零延拓在 $[0,1]^2$ 上处处等于 $T(x)$，由 [[12-01-多元Riemann积分与Lebesgue可积判据#^ex-4-6-a|第 6 篇 §4.5 例题]] 知 $f\mathbf{1}_E\in R([0,1]^2)$，故 $f\in R(E)$，推论依然成立且两端同为 $0$。
+
+然而，若想计算区域 $E$ 本身的体积 $\mu(E)=\int_E 1$，就必须先确认 $1\in R(E)$，也就是先确认 $E$ 可求积。当底面可求积、上下边界有界且连续时，$E$ 自动可求积，体积也随之化成高度差的积分。
+
+> [!tip] 💡 直白讲：连续顶底封住的可求积底面，体积就是高度差的积分
+> 设 $n\ge 2$，底区域 $D\subset\mathbb{R}^{n-1}$ **可求积**，$\varphi_1\le\varphi_2$ 是 $D$ 上两个**有界且连续**的函数。把 $E$ 想象成竖立在底面 $D$ 上方、由底盖 $y=\varphi_1(x)$ 和顶盖 $y=\varphi_2(x)$ 夹出的柱状立体。
+>
+> 它的边界只会落在两处：底面边界 $\partial D$ 正上方的一圈侧面，以及底面内部 $\operatorname{int}D$ 正上方的两张连续曲面。侧面和两张连续曲面在 $\mathbb{R}^n$ 中都是零测集，因此 $E$ 自动可求积；再把常函数 $1$ 沿每根竖条从 $\varphi_1(x)$ 积到 $\varphi_2(x)$，总体积就等于把高度差 $\varphi_2(x)-\varphi_1(x)$ 沿底面 $D$ 积分。注意「$D$ 可求积」「$\varphi_1,\varphi_2$ 有界」「$\varphi_1,\varphi_2$ 连续」三条缺一都可能让 $E$ 失去可求积性（例子见证明之后）。
+
+> [!info] 📐 Cor 12.2.5（连续夹层区域的可求积性与体积公式）
+> 设 $n\ge 2$，$D\subseteq\mathbb{R}^{n-1}$ 可求积（即 Jordan 可测），$\varphi_1,\varphi_2:D\to\mathbb{R}$ **有界且连续**，并满足 $\varphi_1\le\varphi_2$。令
+>
+> $$
+> E := \bigl\{(x,y)\in\mathbb{R}^{n-1}\times\mathbb{R} : x\in D,\; y\in[\varphi_1(x),\varphi_2(x)]\bigr\}.
+> $$
+>
+> 则：
+> - **a)** $E$ 在 $\mathbb{R}^n$ 中可求积（Jordan 可测）；
+> - **b)** $E$ 的 $n$ 维 Jordan 测度为
+>
+> $$
+> \mu(E) = \int_D\bigl(\varphi_2(x) - \varphi_1(x)\bigr)\,dx.
+> $$
+
+^cor-12-2-5
+
+> [!question] 🧭 入手
+> - **最自然的想法**：要证 $E$ 可求积，按 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-20|第 7 篇 Déf 12.1.20]] 就是证 $E$ 有界且 $\operatorname{Leb}_{\mathbb{R}^n}(\partial E)=0$。先把 $\partial E$ 拆成底面内部上方的两张图像 $\Gamma(\varphi_i\vert_{\operatorname{int}D})$ 与底面边界上方的侧面 $\partial D\times J$，分别证明它们零测。确立 $E$ 可求积后即有 $1\in R(E)$，再对常函数 $1$ 套用 [[#^cor-12-2-4|Cor 12.2.4]] 算出体积。
+> - **为什么会这么想**：手里已有的工具是 [[12-01-多元Riemann积分与Lebesgue可积判据#^prop-12-1-9|第 6 篇 Prop 12.1.9]]（闭盒上连续函数的图像零测）和 $\operatorname{Leb}_{\mathbb{R}^{n-1}}(\partial D)=0$。$\operatorname{int}D$ 是 $\mathbb{R}^{n-1}$ 中的开集，非空时不可能是闭盒，但可以写成至多可数个有理端点闭盒之并；于是在每块闭盒上套用图像零测，再取可数并即可。对侧面 $\partial D\times J$，把覆盖 $\partial D$ 的 $(n-1)$ 维小盒全部乘上 $J$，总体积乘上常数 $\lvert J\rvert$，同样可以压到任意小。
+> - **为什么不选别的路**：不能像 [[#4.1 连续曲线围成区域上的累次积分|§4.1]] 那样直接对整个 $D$ 或闭包 $\overline{D}$ 套用闭盒版图像零测。原因有两点：$D$ 只假设可求积，未必是闭盒甚至未必是闭集（如 $D=\,]0,1[$）；并且 $D$ 上的有界连续函数未必一致连续，也未必能连续延拓到 $\overline{D}$（如 $D=\,]0,1[$ 上的 $\sin(1/x)$ 在 $0$ 附近振荡，无法补全成 $[0,1]$ 上的连续函数）。把 $D$ 按 $\operatorname{int}D$ 与 $D\cap\partial D$ 分开处理，前者用可数个内含闭盒铺满，后者直接收进 $\partial D\times J$，就不需要把 $\varphi_1,\varphi_2$ 延拓到边界。
+
+整理成三步，先按骨架自己试写一遍，再展开核对：
+- 第 1 步：利用 $E\subseteq\overline{D}\times J$ 和 $\varphi_1,\varphi_2$ 在 $\operatorname{int}D$ 上的连续性，把边界 $\partial E$ 包进 $\Gamma(\varphi_1\vert_{\operatorname{int}D})\cup\Gamma(\varphi_2\vert_{\operatorname{int}D})\cup(\partial D\times J)$。
+- 第 2 步：把开集 $\operatorname{int}D$ 写成至多可数个有理端点闭盒之并，用闭盒图像零测与可数并性质证两片图像零测，再由 $\partial D$ 的覆盖乘以 $J$ 证侧面 $\partial D\times J$ 零测，从而得 $E$ 可求积。
+- 第 3 步：由 $E$ 可求积得 $1\in R(E)$，对常函数 $1$ 应用 [[#^cor-12-2-4|Cor 12.2.4]] 即得体积公式。
+
+> [!note]- 折叠证明：Cor 12.2.5（边界分解 + 开内部可数闭盒覆盖 + 柱面零测）
+> 若 $D=\varnothing$，则 $E=\varnothing$ 平凡可求积且 $\mu(E)=0=\int_\varnothing(\varphi_2-\varphi_1)\,dx$。下设 $D\ne\varnothing$。
+>
+> 由 $D$ 可求积知 $D$ 有界（[[12-02-可求积集与Jordan测度及积分性质#^def-12-1-20|第 7 篇 Déf 12.1.20]]）；又 $\varphi_1,\varphi_2$ 在 $D$ 上有界，记 $c:=\inf_D\varphi_1$、$d:=\sup_D\varphi_2$ 与闭区间 $J:=[c,d]$（允许 $c=d$）。显然 $E\subseteq D\times J$，故 $E$ 在 $\mathbb{R}^n$ 中有界。
+>
+> **第 1 步（边界分解）**：因为 $\overline{D}\times J$ 是闭集且包含 $E$，所以 $\partial E\subseteq\overline{E}\subseteq\overline{D}\times J$。任取 $(x_0,y_0)\in\partial E$，则 $y_0\in J$ 且 $x_0\in\overline{D}=\operatorname{int}D\cup\partial D$。
+> - 若 $x_0\in\partial D$，则 $(x_0,y_0)\in\partial D\times J$。
+> - 若 $x_0\in\operatorname{int}D$，则 $x_0\in D$。我们验证必有 $y_0=\varphi_1(x_0)$ 或 $y_0=\varphi_2(x_0)$：
+>   - 假设 $y_0<\varphi_1(x_0)$，取 $\eta:=\frac12(\varphi_1(x_0)-y_0)>0$。由 $x_0\in\operatorname{int}D$ 及 $\varphi_1$ 在 $x_0$ 处连续，存在开球 $B(x_0,r)\subseteq\operatorname{int}D$，使该球内处处有 $\varphi_1(x)>\varphi_1(x_0)-\eta=y_0+\eta$。此时开邻域 $B(x_0,r)\times\,]y_0-\eta,y_0+\eta[$ 与 $E$ 不相交，矛盾于 $(x_0,y_0)\in\overline{E}$。
+>   - 对称地，假设 $y_0>\varphi_2(x_0)$ 同样导出 $(x_0,y_0)\notin\overline{E}$，矛盾。
+>   - 假设 $\varphi_1(x_0)<y_0<\varphi_2(x_0)$，取 $\eta:=\frac12\min\bigl(y_0-\varphi_1(x_0),\,\varphi_2(x_0)-y_0\bigr)>0$。由 $\varphi_1,\varphi_2$ 在 $x_0$ 处连续，存在开球 $B(x_0,r)\subseteq\operatorname{int}D$，使该球内同时有 $\varphi_1(x)<y_0-\eta$ 与 $\varphi_2(x)>y_0+\eta$。此时开邻域 $B(x_0,r)\times\,]y_0-\eta,y_0+\eta[\subseteq E$，即 $(x_0,y_0)\in\operatorname{int}E$，矛盾于 $(x_0,y_0)\in\partial E=\overline{E}\setminus\operatorname{int}E$。
+>
+> 记 $\Gamma(\varphi_i\vert_{\operatorname{int}D}):=\{(x,\varphi_i(x)):x\in\operatorname{int}D\}$（$i=1,2$），由此得到
+>
+> $$
+> \partial E \subseteq \Gamma(\varphi_1\vert_{\operatorname{int}D}) \cup \Gamma(\varphi_2\vert_{\operatorname{int}D}) \cup (\partial D\times J).
+> $$
+>
+> **第 2 步（三块集合在 $\mathbb{R}^n$ 中均零测）**：
+> - **两片图像**：收集所有含于 $\operatorname{int}D$ 的有理端点闭盒：
+>   $$
+>   \mathcal{K} := \left\{\prod_{j=1}^{n-1}[p_j,q_j] \subseteq \operatorname{int}D : p_j,q_j\in\mathbb{Q},\; p_j\le q_j\right\}.
+>   $$
+>   每个闭盒由 $2(n-1)$ 个有理数唯一决定，而 $\mathbb{Q}^{2(n-1)}$ 可数，故 $\mathcal{K}$ 至多可数。另一方面，对任意 $x=(x_1,\dots,x_{n-1})\in\operatorname{int}D$，由开集性质存在 $\delta>0$ 使 $\prod_{j=1}^{n-1}]x_j-\delta,x_j+\delta[\subseteq\operatorname{int}D$；由 $\mathbb{Q}$ 在 $\mathbb{R}$ 中稠密，对每个 $j$ 选有理数 $p_j\in\,]x_j-\delta,x_j[$ 与 $q_j\in\,]x_j,x_j+\delta[$，则 $x\in\prod_{j=1}^{n-1}[p_j,q_j]\in\mathcal{K}$。于是 $\operatorname{int}D=\bigcup_{K\in\mathcal{K}} K$，进而 $\Gamma(\varphi_i\vert_{\operatorname{int}D})=\bigcup_{K\in\mathcal{K}}\Gamma(\varphi_i\vert_K)$。
+>
+>   对每个 $K\in\mathcal{K}$，$\varphi_i\vert_K$ 是闭盒 $K\subset\mathbb{R}^{n-1}$ 上的连续函数，由 [[12-01-多元Riemann积分与Lebesgue可积判据#^prop-12-1-9|第 6 篇 Prop 12.1.9]] 知 $\Gamma(\varphi_i\vert_K)$ 在 $\mathbb{R}^n$ 中零测；再由 [[12-01-多元Riemann积分与Lebesgue可积判据#^lem-12-1-7|第 6 篇 Lemme 12.1.7]]（可数个零测集之并仍零测）得 $\operatorname{Leb}_{\mathbb{R}^n}(\Gamma(\varphi_i\vert_{\operatorname{int}D}))=0$（$i=1,2$）。
+> - **侧面 $\partial D\times J$**：由 $D$ 可求积知 $\operatorname{Leb}_{\mathbb{R}^{n-1}}(\partial D)=0$。任给 $\varepsilon>0$，按 [[12-01-多元Riemann积分与Lebesgue可积判据#^def-12-1-6|第 6 篇 Déf 12.1.6]] 取至多可数个 $(n-1)$ 维闭盒 $\{B_k\}$，满足 $\partial D\subseteq\bigcup_k B_k$ 且 $\sum_k\lvert B_k\rvert<\frac{\varepsilon}{1+\lvert J\rvert}$（其中 $\lvert J\rvert=d-c\ge 0$，分母恒 $\ge 1$）。则 $\{B_k\times J\}$ 是至多可数个 $n$ 维闭盒，覆盖 $\partial D\times J$，且总体积满足
+>   $$
+>   \sum_k \lvert B_k\times J\rvert = \sum_k \lvert B_k\rvert\cdot\lvert J\rvert \le \lvert J\rvert\cdot\frac{\varepsilon}{1+\lvert J\rvert} < \varepsilon.
+>   $$
+>   故 $\operatorname{Leb}_{\mathbb{R}^n}(\partial D\times J)=0$。
+>
+> 再由 [[12-01-多元Riemann积分与Lebesgue可积判据#^lem-12-1-7|Lemme 12.1.7]]（有限并与子集零测），得 $\operatorname{Leb}_{\mathbb{R}^n}(\partial E)=0$。结合 $E$ 有界，按 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-20|第 7 篇 Déf 12.1.20]] 得 $E$ 可求积（由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-32|第 7 篇 Prop 12.1.32]] 亦即 Jordan 可测）。
+>
+> **第 3 步（体积公式）**：由 $E$ 可求积及 [[12-02-可求积集与Jordan测度及积分性质#^cor-12-1-27|第 7 篇 Cor 12.1.27]]（可求积推常函数 $1$ 可积）与 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-28|Déf 12.1.28]]（体积定义），有 $1\in R(E)$ 且 $\mu(E)=\int_E 1\,dx\,dy$。对常函数 $1$ 应用 [[#^cor-12-2-4|Cor 12.2.4]]，每个 $x\in D$ 上内层积分 $\int_{\varphi_1(x)}^{\varphi_2(x)} 1\,dy=\varphi_2(x)-\varphi_1(x)$ 均无例外地存在，于是
+>
+> $$
+> \mu(E) = \int_E 1\,dx\,dy = \int_D\left(\int_{\varphi_1(x)}^{\varphi_2(x)} 1\,dy\right)dx = \int_D\bigl(\varphi_2(x) - \varphi_1(x)\bigr)\,dx. \qquad \blacksquare
+> $$
+
+三个前提去掉哪一条都可能出问题：去掉「$\varphi_i$ 有界」（取 $D=\,]0,1[$、$\varphi_1\equiv 0$、$\varphi_2(x)=1/x$）会使 $E$ 无界而不可求积；去掉「$\varphi_i$ 连续」（取 $D=[0,1]$、$\varphi_1\equiv 0$、$\varphi_2=\mathbf{1}_{\mathbb{Q}\cap[0,1]}$）会使 $\partial E=[0,1]^2$ 不是零测集，从而 $E$ 不可求积；去掉「$D$ 可求积」（取 $D=\mathbb{Q}\cap[0,1]$、$\varphi_1\equiv 0$、$\varphi_2\equiv 1$）同样使 $\partial E=[0,1]^2$ 不是零测集，从而 $E$ 不可求积。
+
+同时记住，「$\varphi_1,\varphi_2$ 连续」只是保证 $E$ 可求积的充分条件，而非必要条件。例如在 $D=[0,1]$ 上取分段常值函数 $\varphi_1\equiv 0$、$\varphi_2=\mathbf{1}_{[1/2,1]}$，它在 $x=\frac12$ 处间断，但围出的 $E$ 依然可求积且面积为 $\frac12$。
+
+### 5.3 截面求体积与 Cavalieri 原理
+
+[[#^cor-12-2-5|Cor 12.2.5]] 是按 $(n-1)$ 维底面把竖直高度差积分成体积；把视角换过来，沿着一维高度方向把可求积立体切成一叠 $(n-1)$ 维水平薄片，把截面积沿高度积分也能得到总体积。
+
+> [!tip] 💡 直白讲：沿高度水平切片，把截面积加起来
+> 上一条 [[#^cor-12-2-5|Cor 12.2.5]] 只适用于每根竖线至多切出一段、能由可求积底面上的两张有界连续曲面夹出的立体。如果有些竖线穿过立体时会切出两段或多段（如带内部空腔的球壳，或中间细、两头粗的沙漏形立体），就不能整块直接套用。
+>
+> 换一种切法，就像沿高度做水平扫描：只要 $n$ 维立体 $E$（$n\ge 2$）本身**可求积**（有界且边界零测），按高度一层层水平切开，除掉一个一维零测的高度集外，其余各层薄片都在 $\mathbb{R}^{n-1}$ 中可求积，把各层 $(n-1)$ 维截面测度沿高度积分起来就是总体积。
+
+> [!info] 📐 Cor 12.2.6（截面求体积公式）
+> 设 $n\ge 2$，$E\subset\mathbb{R}^n$ 可求积（Jordan 可测），$I\subset\mathbb{R}^{n-1}$ 为 $(n-1)$ 维闭盒，$J\subset\mathbb{R}$ 为一维闭区间，且 $E\subseteq I\times J$。对每个 $y\in J$ 记水平截面
+>
+> $$
+> E_y := \bigl\{x\in I : (x,y)\in E\bigr\}.
+> $$
+>
+> 则对几乎所有 $y\in J$，集合 $E_y$ 在 $\mathbb{R}^{n-1}$ 中可求积（Jordan 可测），且
+>
+> $$
+> \mu(E) = \int_J \mu(E_y)\,dy.
+> $$
+>
+> 对个别不可求积的切片 $E_y$，可给 $\mu(E_y)$ 赋 $\displaystyle\underline{\int_I}\mathbf{1}_{E_y}(x)\,dx$ 与 $\displaystyle\overline{\int_I}\mathbf{1}_{E_y}(x)\,dx$ 之间的任意实数值，所得外函数仍属于 $R(J)$ 且积分值不变。
+
+^cor-12-2-6
+
+> [!question] 🧭 入手
+> - **最自然的想法**：把体积 $\mu(E)$ 写成指示函数在闭盒 $I\times J$ 上的重积分 $\int_{I\times J}\mathbf{1}_E$，再对 $\mathbf{1}_E$ 调用 [[#^th-12-2-2|Th 12.2.2]]。固定高度 $y$ 后，水平截面 $(\mathbf{1}_E)^y$ 正是切片 $E_y$ 在 $I$ 上的指示函数 $\mathbf{1}_{E_y}\vert_I$。于是「水平截面几乎处处可积」就对应「切片几乎处处可求积」，内层积分 $\int_I\mathbf{1}_{E_y}$ 正是截面测度 $\mu(E_y)$。
+> - **为什么会这么想**：本课程的可求积集与体积（[[12-02-可求积集与Jordan测度及积分性质#^rq-12-1-19|第 7 篇 §1.2 注记]] 与 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-28|Déf 12.1.28]]）本来就是用指示函数 $\mathbf{1}_E$ 在外盒上的可积性与积分来刻画的。另外，[[#3.2 证明外函数可积与累次积分相等|§3.2]] 已经把夹在下、上 Darboux 积分之间的任意外函数一次证完，顺带给出例外切片可以放心取值的一个范围（下、上 Darboux 积分之间）。
+> - **为什么不选别的路**：不能指望把一般可求积集 $E$ 整块改写成 [[#^cor-12-2-5|Cor 12.2.5]] 那种上下两张连续函数夹出的区域。一般可求积集可以带内部空腔、分岔或零测毛刺，有些竖线与它的交可能断开成多段，某些高度上还可能切出不可求积的切片。直接对指示函数 $\mathbf{1}_E$ 用 Fubini 不依赖边界的解析形状，也能自动把坏切片归进零测例外集。
+
+**证明.** 因为 $E$ 在 $\mathbb{R}^n$ 中可求积，由 [[12-02-可求积集与Jordan测度及积分性质#^cor-12-1-27|第 7 篇 Cor 12.1.27]]（常函数 $1$ 可积）、[[12-02-可求积集与Jordan测度及积分性质#^def-12-1-28|Déf 12.1.28]]（体积定义）与 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-25|Prop 12.1.25]]（外包闭盒无关性，允许退化闭盒），知有界函数 $\mathbf{1}_E\vert_{I\times J}\in R(I\times J)$ 且 $\mu(E)=\int_{I\times J}\mathbf{1}_E(x,y)\,dx\,dy$。
+
+固定任意 $y\in J$（集合截面按惯例用下标 $E_y$ 以免与补集或乘幂混淆，函数的水平截面仍按 [[#1.1 截面函数|§1.1]] 记作上标），指示函数的水平截面 $(\mathbf{1}_E)^y$ 就是 $\mathbf{1}_{E_y}\vert_I$。因为 $E_y\subseteq I$ 有界，由 [[12-02-可求积集与Jordan测度及积分性质#^rq-12-1-19|第 7 篇 §1.2 注记]]（对退化与非退化闭盒均成立）与 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-20|Déf 12.1.20]]，有
+
+$$
+(\mathbf{1}_E)^y\in R(I) \iff \operatorname{Leb}_{\mathbb{R}^{n-1}}(\partial E_y)=0 \iff E_y\text{ 在 }\mathbb{R}^{n-1}\text{ 中可求积}.
+$$
+
+当 $E_y$ 可求积时，再由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-25|Prop 12.1.25]] 与 [[12-02-可求积集与Jordan测度及积分性质#^def-12-1-28|Déf 12.1.28]]，得 $\int_I(\mathbf{1}_E)^y(x)\,dx=\int_I\mathbf{1}_{E_y}(x)\,dx=\mu(E_y)$（此时由 [[12-01-多元Riemann积分与Lebesgue可积判据#^th-12-1-17|第 6 篇 Th 12.1.17]]，下、上 Darboux 积分均等于 $\mu(E_y)$）。
+
+对 $I\times J$ 上的 $\mathbf{1}_E$ 应用 [[#^th-12-2-2|Th 12.2.2]]，先得 $\{y\in J:(\mathbf{1}_E)^y\notin R(I)\}$ 在 $\mathbb{R}$ 中零测，即几乎所有 $y\in J$ 使 $E_y$ 在 $\mathbb{R}^{n-1}$ 中可求积。再令 $\Psi:J\to\mathbb{R}$ 在好切片处取 $\mu(E_y)$、在坏切片处任取 $\bigl[\underline{\int_I}\mathbf{1}_{E_y},\,\overline{\int_I}\mathbf{1}_{E_y}\bigr]$ 内的实数值，则 $\Psi$ 处处夹在 $\underline{\int_I}(\mathbf{1}_E)^y$ 与 $\overline{\int_I}(\mathbf{1}_E)^y$ 之间。由 [[#3.2 证明外函数可积与累次积分相等|§3.2]] 的夹逼论证（交换 $I$ 与 $J$ 的角色），立得 $\Psi\in R(J)$ 且 $\int_J\Psi(y)\,dy=\int_{I\times J}\mathbf{1}_E=\mu(E)$。$\blacksquare$
+
+应用这条公式时留意两点：等式左端的 $\mu(E)$ 是 $n$ 维体积，右端被积函数 $\mu(E_y)$ 是 $(n-1)$ 维截面测度；此外，「几乎所有 $y$」不能加强成「所有 $y$」。例如在 $\mathbb{R}^2$ 中取 $E=(\mathbb{Q}\cap[0,1])\times\{\frac12\}\subseteq[0,1]^2$，它含于闭的零测线段 $[0,1]\times\{\frac12\}$，故边界零测从而可求积（$\mu(E)=0$），但在 $y=\frac12$ 处的切片 $E_{1/2}=\mathbb{Q}\cap[0,1]$ 在 $\mathbb{R}$ 中边界为 $[0,1]$，不可求积。
+
+如果两个可求积立体在每个高度上的截面积都一样，把 [[#^cor-12-2-6|Cor 12.2.6]] 对两边各用一次，就得到经典的三维 Cavalieri 原理（中文里称为祖暅原理）。
+
+> [!info] 📐 Cor 12.2.7（Cavalieri 原理 / 祖暅原理，*principe de Cavalieri*）
+> 设 $A,B\subset\mathbb{R}^3$ 为两个可求积集（即三维体积存在，Jordan 可测）。对每个 $c\in\mathbb{R}$，定义高度 $c$ 处的水平截面
+>
+> $$
+> A_c := \bigl\{(x,y)\in\mathbb{R}^2 : (x,y,c)\in A\bigr\}, \qquad B_c := \bigl\{(x,y)\in\mathbb{R}^2 : (x,y,c)\in B\bigr\}.
+> $$
+>
+> 若对一切 $c\in\mathbb{R}$，$A_c$ 与 $B_c$ 均有面积（在 $\mathbb{R}^2$ 中可求积）且 $\mu(A_c)=\mu(B_c)$，则 $\mu(A)=\mu(B)$。
+
+^cor-12-2-7
+
+**证明.** 因为 $A,B$ 均可求积，两者有界，故 $A\cup B$ 有界。取公共二维闭盒 $I\subset\mathbb{R}^2$ 与一维闭区间 $J\subset\mathbb{R}$ 使 $A\cup B\subseteq I\times J$。对任意 $c\in J$，因 $A,B\subseteq I\times J$，有 $A_c=\{(x,y)\in I:(x,y,c)\in A\}$ 与 $B_c=\{(x,y)\in I:(x,y,c)\in B\}$。对 $A$ 与 $B$ 分别套用 [[#^cor-12-2-6|Cor 12.2.6]]，得
+
+$$
+\mu(A) = \int_J \mu(A_c)\,dc = \int_J \mu(B_c)\,dc = \mu(B). \qquad \blacksquare
+$$
+
+上述条件还可以再放宽：因为 $A,B$ 可求积本身已由 [[#^cor-12-2-6|Cor 12.2.6]] 自动保证对几乎所有 $c\in\mathbb{R}$ 都有 $A_c,B_c$ 可求积，所以只需在这些可求积高度上满足 $\mu(A_c)=\mu(B_c)$ 几乎处处成立。记两者的截面测度外函数为 $\Psi_A,\Psi_B\in R(J)$，由线性性（[[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-36-40|第 7 篇 Prop 12.1.36]]）与 [[12-02-可求积集与Jordan测度及积分性质#^lem-12-1-35-ad|Lemme 12.1.35]]（几乎处处为零的可积函数积分为零），同样有 $\int_J(\Psi_A-\Psi_B)\,dc=0$，结论不变。同一证明对任意维数 $\mathbb{R}^n$（$n\ge 2$）也照样成立。
+
+### 5.4 例题：用截面法与祖暅原理求球体体积
+
+回到开头那个半径为 $R$ 的球：现在既有截面求体积公式，又有祖暅原理，可以直接算出它的体积，再和「圆柱挖去双锥」逐层比截面。
+
+![[analyse-fubini-cavalieri-sphere.svg|780]]
+
+看上面那张图：左边的球体与右边同高的「圆柱挖去双锥」摆在同一高度区间 $[-R,R]$ 内，沿其中任意高度 $z=c$ 水平切一刀，左边截出一个半径 $\sqrt{R^2-c^2}$ 的圆盘，右边截出一个外半径 $R$、内半径 $\lvert c\rvert$ 的圆环，两者面积同为 $\pi(R^2-c^2)$。
+
+> [!example] 📝 例题（用截面法与祖暅原理求球体体积）
+> 设 $R>0$，记半径为 $R$ 的三维闭球为 $A:=\{(x,y,z)\in\mathbb{R}^3 : x^2+y^2+z^2\le R^2\}$。证明 $A$ 可求积并计算其体积 $\mu(A)$，再借 [[#^cor-12-2-7|Cor 12.2.7]]（祖暅原理）与「底半径 $R$、高 $2R$ 的圆柱挖去上下对顶双锥」互验。
+
+> [!success]- 提示与答案
+> **答案速览**：$\mu(A)=\dfrac{4}{3}\pi R^3$。先用 [[#^cor-12-2-5|Cor 12.2.5]] 确认闭圆盘、闭球 $A$ 与圆柱挖去双锥 $B$ 均可求积；在高度 $z=c\in[-R,R]$ 处，球体截面圆盘与 $B$ 的截面圆环面积同为 $\pi(R^2-c^2)$，既可直接由 [[#^cor-12-2-6|Cor 12.2.6]] 对 $c$ 积分得 $\frac{4}{3}\pi R^3$，也可由 [[#^cor-12-2-7|Cor 12.2.7]] 化为圆柱体积减双锥体积 $2\pi R^3-\frac{2}{3}\pi R^3=\frac{4}{3}\pi R^3$。
+>
+> **第 1 步（先证各立体可求积，并算圆盘面积）**：对任意 $r\ge 0$，记二维闭圆盘 $D_r:=\{(x,y)\in\mathbb{R}^2:x^2+y^2\le r^2\}$，它可写成夹层区域 $\{x\in[-r,r],\;-\sqrt{r^2-x^2}\le y\le\sqrt{r^2-x^2}\}$。底区间 $[-r,r]$ 可求积，上下边界 $\pm\sqrt{r^2-x^2}$ 有界连续，由 [[#^cor-12-2-5|Cor 12.2.5]] 知 $D_r$ 在 $\mathbb{R}^2$ 中可求积，且面积（$r>0$ 时作一元换元 $x=r\sin\theta$）为
+>
+> $$
+> \mu(D_r) = \int_{-r}^{r} 2\sqrt{r^2-x^2}\,dx = \pi r^2
+> $$
+>
+> （$r=0$ 时 $D_0=\{(0,0)\}$，面积为 $0=\pi\cdot 0^2$）。简记 $D:=D_R$。现在把闭球 $A$、圆柱 $C$、上下双锥 $K=K_+\cup K_-$ 与圆柱挖去双锥 $B$ 均写成底面 $D$ 上的连续夹层区域：
+> - 闭球 $A=\{(x,y,z):(x,y)\in D,\;-\sqrt{R^2-x^2-y^2}\le z\le\sqrt{R^2-x^2-y^2}\}$；
+> - 圆柱 $C=D\times[-R,R]$；顶点在原点、底面在 $z=\pm R$ 的上下圆锥面方程为 $z=\pm\sqrt{x^2+y^2}$，故上锥 $K_+=\{(x,y,z):(x,y)\in D,\;\sqrt{x^2+y^2}\le z\le R\}$，下锥 $K_-=\{(x,y,z):(x,y)\in D,\;-R\le z\le-\sqrt{x^2+y^2}\}$；
+> - 圆柱挖去双锥内部（保留公共锥面，与 $C\setminus K$ 只差零测集，见第 4 步）所得立体为 $B=\{(x,y,z):(x,y)\in D,\;-\sqrt{x^2+y^2}\le z\le\sqrt{x^2+y^2}\}$。
+>
+> 上述上下边界函数在可求积底面 $D$ 上全部有界连续，由 [[#^cor-12-2-5|Cor 12.2.5]] 立得 $A,B,C,K_+,K_-$ 均在 $\mathbb{R}^3$ 中可求积；再由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-22|第 7 篇 Prop 12.1.22]]（有限并保可求积）知双锥 $K=K_+\cup K_-$ 也可求积。
+>
+> **第 2 步（核对每个高度 $c\in\mathbb{R}$ 的截面积）**：
+> - 当 $\lvert c\rvert>R$ 时，$A_c=B_c=\varnothing$，两者可求积且面积同为 $0$。
+> - 当 $\lvert c\rvert\le R$ 时，球体截面 $A_c=\{x^2+y^2\le R^2-c^2\}=D_{\sqrt{R^2-c^2}}$ 是闭圆盘，可求积且 $\mu(A_c)=\pi(R^2-c^2)$。
+> - 右侧截面 $B_c=\{c^2\le x^2+y^2\le R^2\}=(D_R\setminus D_{\lvert c\rvert})\cup\partial D_{\lvert c\rvert}$。因 $D_R,D_{\lvert c\rvert}$ 可求积且 $\partial D_{\lvert c\rvert}$ 零测（本身可求积、面积为 $0$），由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-22|Prop 12.1.22]] 知 $B_c$ 可求积；又 $D_R=B_c\cup D_{\lvert c\rvert}$ 且交集 $B_c\cap D_{\lvert c\rvert}=\partial D_{\lvert c\rvert}$ 面积为 $0$，由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-38|第 7 篇 Prop 12.1.38]]（交集零体积时的有限可加性）得
+>
+> $$
+> \mu(B_c) = \mu(D_R) - \mu(D_{\lvert c\rvert}) = \pi R^2 - \pi c^2 = \pi(R^2 - c^2) = \mu(A_c).
+> $$
+>
+> **第 3 步（解法一：直接截面积分）**：取外包闭盒 $[-R,R]^2\times[-R,R]\supseteq A$，由 [[#^cor-12-2-6|Cor 12.2.6]] 得
+>
+> $$
+> \mu(A) = \int_{-R}^{R} \mu(A_c)\,dc = \int_{-R}^{R} \pi(R^2 - c^2)\,dc = \pi\left[R^2 c - \frac{c^3}{3}\right]_{-R}^{R} = \frac{4}{3}\pi R^3.
+> $$
+>
+> **第 4 步（解法二：用祖暅原理互验）**：第 2 步已验证对一切 $c\in\mathbb{R}$ 均有 $\mu(A_c)=\mu(B_c)$，由 [[#^cor-12-2-7|Cor 12.2.7]] 得 $\mu(A)=\mu(B)$。另一方面，$C=B\cup K$，交集 $B\cap K$ 是底面 $D$ 上两张连续锥面 $S_\pm:=\{(x,y,\pm\sqrt{x^2+y^2}):(x,y)\in D\}$ 之并。对每张锥面取 $\varphi_1=\varphi_2=\pm\sqrt{x^2+y^2}$ 套用 [[#^cor-12-2-5|Cor 12.2.5]]，知 $S_+,S_-$ 均在 $\mathbb{R}^3$ 中可求积且体积均为 $\int_D 0\,dx\,dy=0$；两锥面只交于原点（体积为 $0$），由 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-22|Prop 12.1.22]] 与 [[12-02-可求积集与Jordan测度及积分性质#^prop-12-1-38|Prop 12.1.38]] 得 $B\cap K$ 可求积且 $\mu(B\cap K)=0$（由 [[12-02-可求积集与Jordan测度及积分性质#^lem-12-1-35-e|第 7 篇 Lemme 12.1.35 e)]] 亦知其零测），进而 $\mu(B)=\mu(C)-\mu(K)$。
+>
+> 圆柱体积由 [[#^cor-12-2-5|Cor 12.2.5]] 给出 $\mu(C)=\int_D 2R\,dx\,dy=2R\mu(D)=2\pi R^3$。上锥 $K_+$ 在高度 $z\in[0,R]$ 处的截面是半径为 $z$ 的圆盘 $D_z$，由 [[#^cor-12-2-6|Cor 12.2.6]] 得 $\mu(K_+)=\int_0^R\pi z^2\,dz=\frac13\pi R^3$；同理 $\mu(K_-)=\frac13\pi R^3$，且两锥仅交于原点（体积为 $0$），故 $\mu(K)=\frac23\pi R^3$。相减得
+>
+> $$
+> \mu(A) = \mu(B) = 2\pi R^3 - \frac{2}{3}\pi R^3 = \frac{4}{3}\pi R^3.
+> $$
+
+> [!summary] 🔁 总结
+> - **核心手法**：高维闭盒靠维数归纳逐层剥离；夹层区域靠非退化外盒上的零延拓接回 [[#^th-12-2-2|Th 12.2.2]]；证连续夹层可求积时，把开内部拆成可数个有理端点闭盒来接上闭盒图像零测；求立体体积时，对指示函数 $\mathbf{1}_E$ 用 Fubini 把问题化为截面测度积分。
+> - **什么时候想到它**：
+>   - 看到多维矩形区域上的积分，用 [[#^cor-12-2-3|Cor 12.2.3]] 挑好算的坐标顺序；
+>   - 看到底面可求积、上下边界有界、由两张连续曲面夹出的立体，用 [[#^cor-12-2-5|Cor 12.2.5]] 一次得到可求积性与体积；
+>   - 看到旋转体、球体、锥体，或两个等高截面积容易对齐的立体，沿轴切片用 [[#^cor-12-2-6|Cor 12.2.6]] 与 [[#^cor-12-2-7|Cor 12.2.7]]。
+
+---
+
+## 6 全系列脉络与自测
+
+到这里，第 11 章与第 12 章前三篇的主线连成一体：从 [[11-01-多元函数的微分与基本性质|11-01 多元微分与中值定理]] 出发，用 [[11-02-高阶Frechet微分与多元Taylor公式|11-02 高阶微分与 Taylor 公式]] 与 [[11-03-多元函数极值与曲面切平面|11-03 极值与切平面]] 刻画局部形状，再借 [[11-04-隐函数定理-二元与多元及证明|11-04 隐函数定理]] 与 [[11-05-局部逆映射定理与微分同胚|11-05 局部逆映射定理与微分同胚]] 解决局部反解与坐标变换；随后进入积分篇，由 [[12-01-多元Riemann积分与Lebesgue可积判据|12-01 闭盒积分与 Lebesgue 判据]] 判定可积性，由 [[12-02-可求积集与Jordan测度及积分性质|12-02 可求积集与 Jordan 测度]] 把积分推广到弯曲区域，最后由本篇把重积分拆成累次积分，并推广到 $n$ 维逐层积分与截面求体积。
+
+多元积分的**变量替换公式**（例如极坐标、球坐标换元）放在下一篇 12-04 重积分的变量替换公式（待写）中展开，它会直接接回 [[11-05-局部逆映射定理与微分同胚|11-05]] 建立的微分同胚与雅可比行列式。
 
 > [!example] ✍️ 自测（判断题，先自己作答再展开答案）
 > 1. 设 $f:[0,1]^2\to\mathbb{R}$ 有界。如果每条竖直截面 $f_x$ 都可积，并且先对 $y$ 后对 $x$ 的累次积分 $\int_0^1\bigl(\int_0^1 f(x,y)\,dy\bigr)dx$ 存在，那么按 [[#^not-12-2-1|Notation 12.2.1]] 用下积分定义的另一侧外积分 $\int_0^1 G(y)\,dy$ 若存在，也一定与它相等。

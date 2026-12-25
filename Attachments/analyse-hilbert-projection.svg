@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-style: normal; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-style: normal; font-weight: 700; }
+      .math { font-family: "Times New Roman", "Noto Serif CJK SC", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", "Noto Serif CJK SC", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sub-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+      .sup-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
+</style>
+    
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+
+  </defs>
+
+  <!-- Title -->
+  <text x="440" y="38" text-anchor="middle" class="title">Hilbert 空间中的正交投影与最佳逼近</text>
+  <text x="440" y="64" text-anchor="middle" class="subtitle">垂足 <tspan class="math" fill="#475569">x</tspan><tspan dy="3" class="sub" fill="#475569">P</tspan><tspan dy="-3"> 使 (</tspan><tspan class="math" fill="#475569">x</tspan> − <tspan class="math" fill="#475569">x</tspan><tspan dy="3" class="sub" fill="#475569">P</tspan><tspan dy="-3">) ⊥ </tspan><tspan class="math" fill="#475569">P</tspan>，任意 <tspan class="math" fill="#475569">y</tspan> ∈ <tspan class="math" fill="#475569">P</tspan> 都与 <tspan class="math" fill="#475569">x</tspan>、<tspan class="math" fill="#475569">x</tspan><tspan dy="3" class="sub" fill="#475569">P</tspan><tspan dy="-3"> 围成直角三角形</tspan></text>
+
+  <!-- Main card -->
+  <rect x="24" y="82" width="832" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Closed subspace P (parallelogram) -->
+  <polygon points="84,382 712,382 816,246 188,246" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- Subspace P label positioned well inside parallelogram; overline anchored cleanly over span -->
+  <text x="530" y="366" text-anchor="start" class="txt-bold" fill="#1e40af">闭子空间 <tspan class="math" style="fill:#1e40af">P</tspan> =</text>
+  <text x="618" y="366" text-anchor="start" class="math-up" style="fill:#1e40af" font-weight="700">span</text>
+  <line x1="617" y1="349" x2="653" y2="349" stroke="#1e40af" stroke-width="1.8"/>
+  <text x="655" y="366" text-anchor="start" class="txt-bold" fill="#1e40af">{<tspan class="math" style="fill:#1e40af">f</tspan><tspan dy="3" class="sub" style="fill:#1e40af">n</tspan><tspan dy="-3">}</tspan></text>
+
+  <!-- Right triangle highlight fill -->
+  <polygon points="420,128 420,304 210,304" fill="#fef2f2" fill-opacity="0.58"/>
+
+  <!-- Right angle mark at x_P -->
+  <polyline points="402,304 402,286 420,286" fill="none" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- Hypotenuse y -> x -->
+  <line x1="210" y1="304" x2="416" y2="132" stroke="#475569" stroke-width="2.6"/>
+  <rect x="234" y="191" width="66" height="24" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="267" y="209" text-anchor="middle" class="math">x<tspan class="math-up"> − </tspan>y</text>
+
+  <!-- Base leg y -> x_P -->
+  <line x1="210" y1="304" x2="412" y2="304" stroke="#7c3aed" stroke-width="2.8" marker-end="url(#arr-violet)"/>
+  <text x="310" y="335" text-anchor="middle" class="math" fill="#6d28d9">x<tspan dy="4" class="sub" fill="#6d28d9">P</tspan><tspan dy="-4" class="math-up" fill="#6d28d9"> − </tspan>y</text>
+
+  <!-- Perpendicular leg x_P -> x -->
+  <line x1="420" y1="304" x2="420" y2="136" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-red)"/>
+  <rect x="434" y="194" width="128" height="28" rx="5" fill="#fff1f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="498" y="214" text-anchor="middle" class="txt-bold" fill="#b91c1c"><tspan class="math" fill="#b91c1c">x</tspan> − <tspan class="math" fill="#b91c1c">x</tspan><tspan dy="4" class="sub" fill="#b91c1c">P</tspan><tspan dy="-4"> ⊥ </tspan><tspan class="math" fill="#b91c1c">P</tspan></text>
+
+  <!-- Partial sum trajectory S1 -> S2 -> S3 -> x_P inside P -->
+  <path d="M 685 284 Q 637 278 597 291" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <path d="M 590 292 Q 552 288 519 297" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <path d="M 512 298 Q 468 296 429 303" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+  <!-- Sequence dots -->
+  <circle cx="685" cy="284" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="590" cy="292" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="512" cy="298" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="685" y="310" text-anchor="middle" class="math" fill="#047857">S<tspan dy="4" class="sub-up" fill="#047857">1</tspan></text>
+  <text x="590" y="318" text-anchor="middle" class="math" fill="#047857">S<tspan dy="4" class="sub-up" fill="#047857">2</tspan></text>
+  <text x="512" y="324" text-anchor="middle" class="math" fill="#047857">S<tspan dy="4" class="sub-up" fill="#047857">3</tspan></text>
+
+  <!-- Partial sum convergence label -->
+  <rect x="572" y="212" width="212" height="30" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="678" y="233" text-anchor="middle" class="txt-bold" fill="#065f46">有限步投影 <tspan class="math" fill="#065f46">S</tspan><tspan dy="4" class="sub" fill="#065f46">n</tspan><tspan dy="-4"> → </tspan><tspan class="math" fill="#065f46">x</tspan><tspan dy="4" class="sub" fill="#065f46">P</tspan></text>
+
+  <!-- Main vertices x, x_P, y -->
+  <circle cx="420" cy="128" r="6.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="420" y="114" text-anchor="middle" class="math">x</text>
+
+  <circle cx="420" cy="304" r="7" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+  <text x="430" y="335" text-anchor="middle" class="txt-bold" fill="#1d4ed8"><tspan class="math" fill="#1d4ed8">x</tspan><tspan dy="4" class="sub" fill="#1d4ed8">P</tspan><tspan dy="-4">（唯一最近点）</tspan></text>
+
+  <circle cx="210" cy="304" r="6.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="200" y="334" text-anchor="middle" class="txt-bold" fill="#6d28d9"><tspan class="math" fill="#6d28d9">y</tspan> ∈ <tspan class="math" fill="#6d28d9">P</tspan></text>
+
+  <!-- Concise Pythagoras badge at top-left -->
+  <rect x="44" y="102" width="332" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="210" y="126" text-anchor="middle" class="txt-bold" fill="#0f172a">‖<tspan class="math">x</tspan> − <tspan class="math">y</tspan>‖² = ‖<tspan class="math">x</tspan> − <tspan class="math">x</tspan><tspan dy="4" class="sub">P</tspan><tspan dy="-4">‖² + ‖</tspan><tspan class="math">x</tspan><tspan dy="4" class="sub">P</tspan><tspan dy="-4"> − </tspan><tspan class="math">y</tspan>‖²</text>
+</svg>

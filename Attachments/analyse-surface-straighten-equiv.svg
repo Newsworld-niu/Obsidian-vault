@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Liberation Sans", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Liberation Sans", Arial, sans-serif; font-size: 16.5px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Liberation Sans", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Liberation Sans", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .math { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
+      .math-up { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 18px; font-style: normal; fill: #0f172a; }
+      .math-sm { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 16px; font-style: italic; fill: #0f172a; }
+      .math-sm-up { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 16px; font-style: normal; fill: #0f172a; }
+      .sub { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 15px; font-style: italic; }
+      .sub-up { font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 15px; font-style: normal; }
+
+    </style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+
+  </defs>
+  <text x="490" y="36" text-anchor="middle" class="title">Prop 13.1.5：局部拉直与满秩参数化的等价构造</text>
+  <rect x="20" y="58" width="460" height="402" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="250" y="88" text-anchor="middle" class="panel-title" fill="#1d4ed8">拉直定义：把弯曲曲面片压平进立方体</text>
+  <circle cx="122.0" cy="248.0" r="74.0" fill="#eff6ff" fill-opacity="0.85" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+  <path d="M 38 268 Q 118 216 210 250" fill="none" stroke="#fca5a5" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <path d="M 52 259 Q 120 220 193 244 L 188 270 Q 118 244 58 281 Z" fill="#fecaca" fill-opacity="0.72" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M 55 270 Q 119 232 190 257" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="88" y1="243.8" x2="85" y2="268.8" stroke="#b91c1c" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="122" y1="238.0" x2="119" y2="263.0" stroke="#b91c1c" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="156" y1="243.8" x2="153" y2="268.8" stroke="#b91c1c" stroke-width="1.2" stroke-opacity="0.7"/>
+  <circle cx="122.0" cy="248.0" r="5" fill="#0f172a"/>
+  <text x="130.0" y="224.0" class="math-sm">x<tspan dy="4" class="sub-up">0</tspan></text>
+  <text x="122" y="158" text-anchor="middle" class="txt-bold" fill="#1d4ed8">开邻域 U(x₀) ⊂ ℝⁿ</text>
+  <text x="122" y="348" text-anchor="middle" class="txt-bold" fill="#b91c1c">S ∩ U(x₀)</text>
+  <path d="M 206 234 Q 246 212 286 234" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <text x="246" y="212" text-anchor="middle" class="math" fill="#1d4ed8">Φ</text>
+  <path d="M 286 268 Q 246 290 206 268" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+  <text x="246" y="304" text-anchor="middle" class="math-sm" fill="#475569">Φ⁻¹</text>
+  <line x1="362.8" y1="270.2" x2="305.6" y2="304.5" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="362.8" y1="270.2" x2="454.4" y2="291.6" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="362.8" y1="270.2" x2="362.8" y2="170.1" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <path d="M 362.82 220.13 L 305.59 254.44 L 397.18 275.87 L 454.41 241.56 Z" fill="#fecaca" fill-opacity="0.78" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="348.5" y1="228.7" x2="440.1" y2="250.1" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="385.7" y1="225.5" x2="328.5" y2="259.8" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="334.2" y1="237.3" x2="425.8" y2="258.7" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="408.6" y1="230.8" x2="351.4" y2="265.2" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="319.9" y1="245.9" x2="411.5" y2="267.3" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="431.5" y1="236.2" x2="374.3" y2="270.5" stroke="#dc2626" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line x1="305.6" y1="304.5" x2="397.2" y2="325.9" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="454.4" y1="291.6" x2="397.2" y2="325.9" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="305.6" y1="304.5" x2="305.6" y2="204.4" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="397.2" y1="325.9" x2="397.2" y2="225.8" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="454.4" y1="291.6" x2="454.4" y2="191.5" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="362.8" y1="170.1" x2="305.6" y2="204.4" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="305.6" y1="204.4" x2="397.2" y2="225.8" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="397.2" y1="225.8" x2="454.4" y2="191.5" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="454.4" y1="191.5" x2="362.8" y2="170.1" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="380.0" cy="248.0" r="4.5" fill="#0f172a"/>
+  <text x="380.0" y="238.0" text-anchor="middle" class="math-sm-up">0</text>
+  <text x="380" y="158" text-anchor="middle" class="txt-bold" fill="#1d4ed8">标准立方体 Iⁿ</text>
+  <text x="380" y="348" text-anchor="middle" class="txt-bold" fill="#b91c1c">平面片 Iᵏ × {0}ⁿ⁻ᵏ</text>
+  <text x="250" y="426" text-anchor="middle" class="txt">正方向：取 <tspan class="math-sm">t</tspan> ↦ <tspan class="math-sm">Φ</tspan>⁻¹(<tspan class="math-sm">t</tspan>, 0) 即得满秩参数化</text>
+  <rect x="500" y="58" width="460" height="402" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="730" y="88" text-anchor="middle" class="panel-title" fill="#0f172a">反方向：投影求逆，并用 W₀ 隔开别支</text>
+  <path d="M 718 148 Q 818 118 914 146" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="7,4"/>
+  <text x="820" y="120" text-anchor="middle" class="txt-bold" fill="#b45309">S 的远处另一支</text>
+  <ellipse cx="816" cy="212" rx="102" ry="44" fill="#ecfdf5" fill-opacity="0.58" stroke="#059669" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="920" y="170" text-anchor="middle" class="txt-bold" fill="#047857">W₀</text>
+  <path d="M 738 216 Q 814 188 892 212 Q 868 234 816 236 Q 762 238 738 216 Z" fill="#dbeafe" fill-opacity="0.88" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="816" cy="214" r="4.8" fill="#0f172a"/>
+  <text x="827" y="223" class="math-sm">x<tspan dy="4" class="sub-up">0</tspan></text>
+  <text x="816" y="274" text-anchor="middle" class="math-sm" fill="#047857">S <tspan class="math-sm-up">∩ </tspan>W<tspan dy="4" class="sub-up">0</tspan><tspan dy="-4" class="math-sm-up"> = </tspan>φ<tspan class="math-sm-up">(</tspan>I<tspan dy="4" class="sub">ε</tspan><tspan dy="-10" class="sub">k</tspan><tspan dy="6" class="math-sm-up">)</tspan></text>
+  <ellipse cx="816" cy="348" rx="76" ry="25" fill="#ede9fe" fill-opacity="0.85" stroke="#4f46e5" stroke-width="2"/>
+  <circle cx="816" cy="348" r="4.5" fill="#0f172a"/>
+  <text x="827" y="352" class="math-sm">x<tspan dy="4" class="sub-up">0</tspan></text>
+  <path d="M 826.8 340.7 L 831.0 336.3 L 835.2 340.7" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="786" y="396" text-anchor="end" class="math-sm" fill="#4338ca">V <tspan class="math-sm-up">= </tspan></text>
+  <text x="794" y="396" text-anchor="middle" class="math-sm" fill="#4338ca">φ</text>
+  <path d="M 789.0 382.2 Q 791.5 378.8 794.0 381.0 T 799.0 379.8" fill="none" stroke="#4338ca" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="802" y="396" text-anchor="start" class="math-sm-up" fill="#4338ca">(<tspan class="math-sm">I</tspan><tspan dy="4" class="sub">ε</tspan><tspan dy="-10" class="sub">k</tspan><tspan dy="6">) ⊂ ℝ</tspan><tspan dy="-6" class="sub">k</tspan></text>
+  <line x1="740" y1="220" x2="740" y2="346" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="892" y1="216" x2="892" y2="346" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="816" y1="282" x2="816" y2="317" stroke="#64748b" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="826" y="304" class="txt" fill="#475569">前 k 坐标投影</text>
+  <rect x="530" y="236" width="84" height="84" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <circle cx="572" cy="278" r="4.5" fill="#0f172a"/>
+  <text x="582" y="284" class="math-sm-up">0</text>
+  <text x="572" y="346" text-anchor="middle" class="math-sm">I<tspan dy="4" class="sub">ε</tspan><tspan dy="-10" class="sub">k</tspan></text>
+  <path d="M 618 250 Q 672 204 728 212" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="668" y="204" text-anchor="middle" class="math" fill="#1d4ed8">φ</text>
+  <path d="M 620 302 Q 674 338 732 346" fill="none" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <text x="676" y="356" text-anchor="middle" class="math" fill="#4338ca">φ</text>
+  <path d="M 670.8 341.7 Q 673.4 338.3 676.0 340.5 T 681.2 339.3" fill="none" stroke="#4338ca" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M 736 328 Q 684 294 624 278" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="684" y="284" text-anchor="end" class="math-sm" fill="#b91c1c">ψ <tspan class="math-sm-up">= </tspan></text>
+  <text x="692" y="284" text-anchor="middle" class="math-sm" fill="#b91c1c">φ</text>
+  <path d="M 687.2 270.7 Q 689.6 267.3 692.0 269.5 T 696.8 268.3" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="699" y="284" text-anchor="start" class="math-sm-up" fill="#b91c1c">⁻¹</text>
+  <text x="730" y="426" text-anchor="middle" class="txt">同胚确保存在 W₀，将邻域与 W₀ 相交才不会混入别支</text>
+</svg>
