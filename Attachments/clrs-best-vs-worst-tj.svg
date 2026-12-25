@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="496" viewBox="0 0 920 496">
+  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .panel-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #1d4ed8; }
+      .panel-orange { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #c2410c; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
+      .axis-lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
+      .bar-num-blue { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1d4ed8; }
+      .bar-num-orange { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #c2410c; }
+      .sum-blue { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1e40af; }
+      .sum-orange { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #9a3412; }
+      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #334155; }
+      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
+    </style>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="title">最好与最坏情况下的内层 while 测试次数对比（n = 6）</text>
+  <text x="460" y="62" text-anchor="middle" class="subtitle">外层固定跑 n − 1 轮，随输入顺序变化的量只有 t<tspan dy="4" class="sub">j</tspan><tspan dy="-4">（第 6、7 行次数 t</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-4"> − 1 随之确定）：水平带 vs 直角三角形</tspan></text>
+
+  <!-- ==================== LEFT PANEL: BEST CASE ==================== -->
+  <rect x="24" y="80" width="424" height="394" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="236" y="110" text-anchor="middle" class="panel-blue">最好情况：不降序列（线性）</text>
+  <text x="236" y="135" text-anchor="middle" class="txt">例：⟨1, 2, 2, 4, 5, 6⟩，每轮仅测 1 次就退出</text>
+
+  <!-- Horizontal gridlines (left, y_base = 368, unit = 28) -->
+  <line x1="78" y1="340" x2="366" y2="340" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="78" y1="312" x2="366" y2="312" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="78" y1="284" x2="366" y2="284" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="78" y1="256" x2="366" y2="256" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="78" y1="228" x2="366" y2="228" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="78" y1="200" x2="366" y2="200" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Legend box inside open upper space of left chart -->
+  <rect x="96" y="168" width="320" height="72" rx="8" fill="#f8fafc" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="112" y="181" width="22" height="18" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="144" y="195" class="txt">退出测试（每轮必多测的 +1 次）</text>
+  <rect x="112" y="210" width="22" height="18" rx="3" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="144" y="224" class="txt">右移测试（进入循环体的 t<tspan dy="4" class="sub">j</tspan><tspan dy="-4"> − 1 次）</tspan></text>
+
+  <!-- Y axis (left, identical 0..6 scale) -->
+  <line x1="78" y1="368" x2="78" y2="172" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+  <text x="68" y="172" text-anchor="end" class="math">t<tspan dy="4" class="sub">j</tspan></text>
+  <text x="68" y="373" text-anchor="end" class="axis-lbl">0</text>
+  <text x="68" y="345" text-anchor="end" class="axis-lbl">1</text>
+  <text x="68" y="317" text-anchor="end" class="axis-lbl">2</text>
+  <text x="68" y="289" text-anchor="end" class="axis-lbl">3</text>
+  <text x="68" y="261" text-anchor="end" class="axis-lbl">4</text>
+  <text x="68" y="233" text-anchor="end" class="axis-lbl">5</text>
+  <text x="68" y="205" text-anchor="end" class="axis-lbl">6</text>
+
+  <!-- X axis (left) -->
+  <line x1="78" y1="368" x2="416" y2="368" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+  <text x="418" y="392" text-anchor="end" class="axis-lbl">轮次 j</text>
+
+  <!-- Left bars: j=2..6, x = 96, 150, 204, 258, 312 -->
+  <rect x="96" y="340" width="40" height="28" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="150" y="340" width="40" height="28" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="204" y="340" width="40" height="28" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="258" y="340" width="40" height="28" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="312" y="340" width="40" height="28" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/>
+
+  <!-- Top numbers (left) -->
+  <text x="116" y="331" text-anchor="middle" class="bar-num-blue">1</text>
+  <text x="170" y="331" text-anchor="middle" class="bar-num-blue">1</text>
+  <text x="224" y="331" text-anchor="middle" class="bar-num-blue">1</text>
+  <text x="278" y="331" text-anchor="middle" class="bar-num-blue">1</text>
+  <text x="332" y="331" text-anchor="middle" class="bar-num-blue">1</text>
+
+  <!-- X ticks (left) -->
+  <text x="116" y="390" text-anchor="middle" class="axis-lbl">2</text>
+  <text x="170" y="390" text-anchor="middle" class="axis-lbl">3</text>
+  <text x="224" y="390" text-anchor="middle" class="axis-lbl">4</text>
+  <text x="278" y="390" text-anchor="middle" class="axis-lbl">5</text>
+  <text x="332" y="390" text-anchor="middle" class="axis-lbl">6</text>
+
+  <!-- Left Summary Box -->
+  <rect x="44" y="406" width="384" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="236" y="428" text-anchor="middle" class="sum-blue">测试总数 Σ t<tspan dy="4" class="sub">j</tspan><tspan dy="-4"> = n − 1 = 5（右移 0 次）</tspan></text>
+  <text x="236" y="450" text-anchor="middle" class="txt">矩形面积随 n 线性增长 → Θ(n)</text>
+
+  <!-- ==================== RIGHT PANEL: WORST CASE ==================== -->
+  <rect x="472" y="80" width="424" height="394" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="684" y="110" text-anchor="middle" class="panel-orange">最坏情况：严格递减（二次）</text>
+  <text x="684" y="135" text-anchor="middle" class="txt">例：⟨6, 5, 4, 3, 2, 1⟩，第 j 轮测满 j 次</text>
+
+  <!-- Horizontal gridlines (right, y_base = 368, unit = 28) -->
+  <line x1="526" y1="340" x2="814" y2="340" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="526" y1="312" x2="814" y2="312" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="526" y1="284" x2="814" y2="284" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="526" y1="256" x2="814" y2="256" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="526" y1="228" x2="814" y2="228" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="526" y1="200" x2="814" y2="200" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Y axis (right) -->
+  <line x1="526" y1="368" x2="526" y2="172" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+  <text x="516" y="172" text-anchor="end" class="math">t<tspan dy="4" class="sub">j</tspan></text>
+  <text x="516" y="373" text-anchor="end" class="axis-lbl">0</text>
+  <text x="516" y="345" text-anchor="end" class="axis-lbl">1</text>
+  <text x="516" y="317" text-anchor="end" class="axis-lbl">2</text>
+  <text x="516" y="289" text-anchor="end" class="axis-lbl">3</text>
+  <text x="516" y="261" text-anchor="end" class="axis-lbl">4</text>
+  <text x="516" y="233" text-anchor="end" class="axis-lbl">5</text>
+  <text x="516" y="205" text-anchor="end" class="axis-lbl">6</text>
+
+  <!-- X axis (right) -->
+  <line x1="526" y1="368" x2="864" y2="368" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-axis)"/>
+  <text x="866" y="392" text-anchor="end" class="axis-lbl">轮次 j</text>
+
+  <!-- Dashed triangular hypotenuse touching exact top-left corners of all 5 bars (no overlap with bars or numbers) -->
+  <line x1="544" y1="312" x2="760" y2="200" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,4"/>
+
+  <!-- Right stacked bars: x = 544, 598, 652, 706, 760 -->
+  <!-- j = 2: 1 orange + 1 blue (total 2) -->
+  <rect x="544" y="340" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="544" y="312" width="40" height="28" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- j = 3: 2 orange + 1 blue (total 3) -->
+  <rect x="598" y="340" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="598" y="312" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="598" y="284" width="40" height="28" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- j = 4: 3 orange + 1 blue (total 4) -->
+  <rect x="652" y="340" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="652" y="312" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="652" y="284" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="652" y="256" width="40" height="28" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- j = 5: 4 orange + 1 blue (total 5) -->
+  <rect x="706" y="340" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="706" y="312" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="706" y="284" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="706" y="256" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="706" y="228" width="40" height="28" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- j = 6: 5 orange + 1 blue (total 6) -->
+  <rect x="760" y="340" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="760" y="312" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="760" y="284" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="760" y="256" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="760" y="228" width="40" height="28" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="760" y="200" width="40" height="28" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+
+  <!-- Top numbers placed cleanly above the dashed hypotenuse line -->
+  <text x="564" y="294" text-anchor="middle" class="bar-num-orange">2</text>
+  <text x="618" y="266" text-anchor="middle" class="bar-num-orange">3</text>
+  <text x="672" y="238" text-anchor="middle" class="bar-num-orange">4</text>
+  <text x="726" y="210" text-anchor="middle" class="bar-num-orange">5</text>
+  <text x="780" y="188" text-anchor="middle" class="bar-num-orange">6</text>
+
+  <!-- X ticks (right) -->
+  <text x="564" y="390" text-anchor="middle" class="axis-lbl">2</text>
+  <text x="618" y="390" text-anchor="middle" class="axis-lbl">3</text>
+  <text x="672" y="390" text-anchor="middle" class="axis-lbl">4</text>
+  <text x="726" y="390" text-anchor="middle" class="axis-lbl">5</text>
+  <text x="780" y="390" text-anchor="middle" class="axis-lbl">6</text>
+
+  <!-- Right Summary Box -->
+  <rect x="492" y="406" width="384" height="54" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="684" y="428" text-anchor="middle" class="sum-orange">测试总数 Σ t<tspan dy="4" class="sub">j</tspan><tspan dy="-4"> = n(n+1)/2 − 1 = 20（右移 15 次）</tspan></text>
+  <text x="684" y="450" text-anchor="middle" class="txt">三角形面积随 n² 二次增长 → Θ(n²)</text>
+</svg>
