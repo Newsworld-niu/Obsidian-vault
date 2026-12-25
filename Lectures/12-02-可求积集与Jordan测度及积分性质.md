@@ -5,8 +5,8 @@ areas:
   - "[[Math]]"
 course:
   - "[[数学分析（多元）]]"
-order: 7
-chapter: "Chapitre 12 (2/3)"
+order: 1202
+chapter: "Chapitre 12 (2/4)"
 topics:
   - "[[Multivariable Calculus]]"
   - "[[Integral Calculus]]"
@@ -19,7 +19,7 @@ last_reviewed:
 # 12-02 可求积集、Jordan 测度与多元积分性质
 
 > [!info] 本篇定位
-> - **系列导航**：[[12-01-多元Riemann积分与Lebesgue可积判据|← 第 6 篇：多元 Riemann 积分与 Lebesgue 判据]] ｜ **第 7 篇（本文）** ｜ [[12-03-Fubini定理|第 8 篇：Fubini 定理 →]]
+> - **系列导航**：[[12-01-多元Riemann积分与Lebesgue可积判据|← 12-01：多元 Riemann 积分与 Lebesgue 判据]] ｜ **12-02（本文）** ｜ [[12-03-Fubini定理|12-03：Fubini 定理 →]]
 > - **课程页**：[[数学分析（多元）]]
 > - **前置**：[[12-01-多元Riemann积分与Lebesgue可积判据#4.2 Lebesgue 可积判据|第 6 篇 Lebesgue 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#5.3 Darboux 可积判据|Darboux 判据]]、[[12-01-多元Riemann积分与Lebesgue可积判据#6 复合函数可积性与代数封闭性|复合与乘积封闭]]、[[11-01-多元函数的微分与基本性质#3.2 区域连通性与零微分推常数|第 1 篇连通性]]、[[11-02-高阶Frechet微分与多元Taylor公式#2.1 赋范空间上的 Fréchet 可微|第 2 篇赋范空间]]
 
