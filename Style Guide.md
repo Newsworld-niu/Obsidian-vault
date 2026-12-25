@@ -69,7 +69,7 @@ GitHub 收藏笔记（`Repos/`）除通用属性外，还用下面这些。完�
 
 ## Review Properties
 
-复习面板 `Review.base` 靠下面这些属性工作，复习完要手动更新。
+复习面板 `Review.base` 靠下面这些属性工作。跟 Notes 对话复习后，由 Notes 列出建议值，你同意后代填；自己闭卷重做的，仍要手动更新。
 
 ### 错题（Problems）
 
