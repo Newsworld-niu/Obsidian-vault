@@ -5,9 +5,9 @@ categories:
 areas:
   - "[[Algorithm]]"
 aliases:
-  - "Introduction to Algorithms"
-  - "CLRS"
-  - "算法导论"
+  - Introduction to Algorithms
+  - CLRS
+  - 算法导论
 author:
   - "[[Thomas H. Cormen]]"
 topics:
@@ -16,6 +16,7 @@ status: learning
 pdf: "[[Introduction to Algorithms 4th Edition.pdf]]"
 created: 2026-04-14
 updated: 2026-12-06
+year:
 ---
 
 ## Overview
