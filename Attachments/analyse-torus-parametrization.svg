@@ -1638,7 +1638,7 @@
   <text x="431.7" y="282.7" text-anchor="middle" class="math-sm" fill="#b91c1c">ψ</text>
   <text x="297" y="466" text-anchor="middle" class="txt">水平中心圆半径为 a（橙色），竖直截面圆半径为 b（蓝色）</text>
   <rect x="593" y="58" width="337" height="426" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="761" y="86" text-anchor="middle" class="panel-title" fill="#1d4ed8">方位角 φ 处的竖直截面</text>
+  <text x="761" y="86" text-anchor="middle" class="panel-title" fill="#1d4ed8">竖直截面示意（尺寸、角度另取）</text>
   <line x1="630.0" y1="382" x2="630.0" y2="116" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
   <line x1="612" y1="278.0" x2="914" y2="278.0" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
   <text x="640.0" y="124" class="math">z</text>
