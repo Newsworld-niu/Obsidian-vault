@@ -85,5 +85,5 @@
   <text x="655" y="309" text-anchor="middle" class="txt-bold" fill="#dc2626">½y′² = ½y⁴ 剧烈增长</text>
   <line x1="738" y1="304" x2="798" y2="266" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
 
-  <text x="678" y="456" text-anchor="middle" class="txt-bold" fill="#dc2626">势能下坠过快 ⇒ t₊ = 1 爆破</text>
+  <text x="678" y="456" text-anchor="middle" class="txt-bold" fill="#dc2626">取 y′(0) = 1：t₊ = 1 爆破</text>
 </svg>

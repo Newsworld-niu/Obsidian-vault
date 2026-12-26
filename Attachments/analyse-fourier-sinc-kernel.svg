@@ -46,8 +46,8 @@
   <circle cx="384.00" cy="150.51" r="4.5" fill="#2563eb"/>
   <circle cx="384.00" cy="311.34" r="4.2" fill="#64748b"/>
   <text x="368.00" y="155.51" text-anchor="end" class="txt-b" fill="#1d4ed8">A = 8（峰高 8/π）</text>
-  <rect x="78" y="192" width="218" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="187" y="215" text-anchor="middle" class="txt-b" fill="#1e40af">对任意 A &gt; 0，总面积 = 1</text>
+  <rect x="48" y="192" width="278" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="187" y="215" text-anchor="middle" class="txt-b" fill="#1e40af">对任意 A &gt; 0，积分 = 1（正负相抵）</text>
   <text x="187" y="236" text-anchor="middle" class="txt" fill="#1e3a8a">主峰高 A/π，零点 ±π/A</text>
   <text x="314.18" y="284.95" text-anchor="end" class="txt-b" fill="#475569">A = 2（峰高 2/π，虚线）</text>
   <line x1="317.09" y1="287.47" x2="293.82" y2="320.06" stroke="#94a3b8" stroke-width="1.3"/>
