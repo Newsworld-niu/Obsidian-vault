@@ -32,12 +32,13 @@
   <rect x="44" y="178" width="272" height="46" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
   <text x="180" y="207" text-anchor="middle" class="node-title" fill="#5b21b6">D²f(a) 存在</text>
 
-  <rect x="594" y="178" width="290" height="46" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-  <text x="739" y="207" text-anchor="middle" class="node-title" fill="#065f46">单侧 Schwarz（∂ⱼ∂ᵢf 在 a 连续）</text>
+  <rect x="594" y="178" width="290" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="739" y="199" text-anchor="middle" class="node-title" style="font-size:14px" fill="#065f46">a 附近 ∂ᵢf、∂ⱼf、∂ⱼ∂ᵢf 存在</text>
+  <text x="739" y="219" text-anchor="middle" class="node-title" style="font-size:14px" fill="#065f46">且 ∂ⱼ∂ᵢf 在 a 连续（Schwarz）</text>
 
   <!-- Mutual non-implication between FR and SW -->
   <line x1="320" y1="191" x2="586" y2="191" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
-  <text x="455" y="182" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ g(x+y)（不连续）</text>
+  <text x="455" y="182" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ g(x+y) 的混合偏导不连续</text>
 
   <line x1="590" y1="213" x2="324" y2="213" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
   <text x="455" y="242" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ |x|<tspan dy="-4">3/2</tspan><tspan dy="4">（缺 ∂ₓₓ）</tspan></text>
@@ -59,8 +60,8 @@
   <text x="112" y="264" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ x²y²/(x²+y²)</text>
 
   <!-- Between Row 2R and Row 3R -->
-  <line x1="740" y1="224" x2="740" y2="285" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
-  <text x="752" y="261" class="txt-bold" fill="#334155">Th 11.3.10</text>
+  <line x1="740" y1="230" x2="740" y2="285" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="752" y="263" class="txt-bold" fill="#334155">Th 11.3.10</text>
 
   <!-- Row 3L -> Row 3R -->
   <line x1="316" y1="315" x2="596" y2="315" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>

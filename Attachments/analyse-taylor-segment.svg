@@ -56,7 +56,7 @@
   <!-- Curves -->
   <line x1="102" y1="350" x2="340" y2="318" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
   <path d="M 102 350 Q 221 334, 340 298" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="7,4"/>
-  <path d="M 102 350 C 180 338, 260 322, 340 282" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <path d="M 102 350 C 181.333333 339.333333, 260.666667 322, 340 282" fill="none" stroke="#2563eb" stroke-width="2.8"/>
 
   <!-- Remainder gap at t=1 -->
   <line x1="340" y1="282" x2="340" y2="298" stroke="#dc2626" stroke-width="2.6"/>
