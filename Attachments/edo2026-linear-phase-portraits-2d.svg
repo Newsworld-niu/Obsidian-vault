@@ -11,7 +11,7 @@
   </defs>
 
   <text x="28" y="38" class="title">二维线性系统 x′ = Ax 的五类实相异特征值相图（λ₁ &lt; λ₂）</text>
-  <text x="28" y="64" class="subtitle">双箭头标出特征直线运动方向；结点处轨线沿绝对值较小特征方向切向进出原点；零特征值出现平衡点直线 ker A</text>
+  <text x="28" y="64" class="subtitle">双箭头标出特征直线运动方向；结点处，除快特征线上的以外，轨线都切于慢方向进出原点；零特征值出现平衡点直线 ker A</text>
 
   <rect x="24" y="82" width="300" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
   <line x1="46.0" y1="202.0" x2="302.0" y2="202.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
