@@ -636,6 +636,14 @@ $$
 
 ![[edo2026-picard-iterations.svg|760]]
 
+拖动区间半径 $R$ 和迭代次数 $n$，看 $[-R,R]$ 上的最大误差：$R$ 超过 $1$ 以后仍然能压到任意小，只是需要更大的 $n$。
+
+```widget
+src: Attachments/widgets/edo2026-picard-growth.html
+static: Attachments/edo2026-picard-growth.svg
+title: Picard 迭代：区间越宽，需要越多步
+```
+
 ---
 
 ## 7. 本篇自测

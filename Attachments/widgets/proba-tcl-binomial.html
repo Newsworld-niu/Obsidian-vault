@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二项分布标准化：何时贴近正态曲线</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-primary-fill: rgba(37, 99, 235, 0.24);
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+  }
+
+  :root[data-theme="dark"] {
+    --c-primary: #60a5fa;
+    --c-primary-fill: rgba(96, 165, 250, 0.28);
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-primary-fill: rgba(96, 165, 250, 0.28);
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-glue { white-space: nowrap; }
+  .nw-sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .title-block { min-width: 0; flex: 1 1 240px; }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .hero-strip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .hero-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hero-label {
+    font-size: 14px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .hero-number {
+    font-family: var(--nw-mono);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .hero-number.is-primary { color: var(--c-primary); }
+  .hero-number.is-pos { color: var(--c-pos); }
+  .hero-number.is-neg { color: var(--c-neg); }
+
+  .hero-aside {
+    display: flex;
+    align-items: baseline;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--nw-text-muted);
+  }
+
+  .aside-item { white-space: nowrap; }
+
+  .aside-val {
+    font-family: var(--nw-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .aside-val.is-pos { color: var(--c-pos); }
+  .aside-val.is-neg { color: var(--c-neg); }
+  .aside-val.is-accent { color: var(--nw-accent); }
+
+  .rule-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--c-chip);
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .rule-tag.is-pos { color: var(--c-pos); }
+  .rule-tag.is-neg { color: var(--c-neg); }
+  .rule-tag.is-accent { color: var(--nw-accent); }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--nw-text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .legend-bar {
+    display: inline-block;
+    width: 12px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--c-primary-fill);
+    border: 1.5px solid var(--c-primary);
+    flex-shrink: 0;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .plot-wrap {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .plot-svg {
+    width: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: visible;
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 26px;
+  }
+
+  .slider-name {
+    font-size: 14px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+  .conclusion-line {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--nw-text);
+  }
+
+  @media (max-width: 560px) {
+    .widget-card { padding: 12px 12px 12px; }
+    .header-row { gap: 8px; margin-bottom: 8px; }
+    .hero-strip { gap: 4px 12px; margin-bottom: 6px; }
+    .hero-number { font-size: 30px; }
+    .legend-row { gap: 4px 10px; }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .slider-row { grid-template-columns: 66px minmax(0, 1fr) 66px; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="g1d66af" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"/><path id="gdb515f" d="M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z"/><path id="geef6ee" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/><path id="g56e15e" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="g00ccdb" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="gbe852c" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="g09fa20" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"/><path id="gc45d5b" d="M312 622Q310 623 307 625T303 629T297 631T286 634T270 635T246 636T211 637H184V683H196Q220 680 361 680T526 683H538V637H511Q468 637 447 635T422 631T411 622V533L425 531Q525 519 595 466T665 342Q665 301 642 267T583 209T506 172T425 152L411 150V61Q417 55 421 53T447 48T511 46H538V0H526Q502 3 361 3T196 0H184V46H211Q231 46 245 46T270 47T286 48T297 51T303 54T307 57T312 61V150H310Q309 151 289 153T232 166T160 195Q149 201 136 210T103 238T69 284T56 342Q56 414 128 467T294 530Q309 532 310 533H312V622ZM170 342Q170 207 307 188H312V495H309Q301 495 282 491T231 469T186 423Q170 389 170 342ZM415 188Q487 199 519 236T551 342Q551 384 539 414T507 459T470 481T434 491T415 495H410V188H415Z"/><path id="gb54e68" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"/><path id="gf95308" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="g2cbb6b" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="gb95002" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="g1aeadf" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="g324d73" d="M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"/><path id="g2f6e98" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="gc6e44e" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"/><path id="g2e8137" d="M55 217Q55 305 111 373T254 442Q342 442 419 381Q457 350 493 303L507 284L514 294Q618 442 747 442Q833 442 888 374T944 214Q944 128 889 59T743 -11Q657 -11 580 50Q542 81 506 128L492 147L485 137Q381 -11 252 -11Q166 -11 111 57T55 217ZM907 217Q907 285 869 341T761 397Q740 397 720 392T682 378T648 359T619 335T594 310T574 285T559 263T548 246L543 238L574 198Q605 158 622 138T664 94T714 61T765 51Q827 51 867 100T907 217ZM92 214Q92 145 131 89T239 33Q357 33 456 193L425 233Q364 312 334 337Q285 380 233 380Q171 380 132 331T92 214Z"/></defs><symbol id="m-n" viewBox="-0.5 -7 9.4 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g></g></g></g></g></symbol><symbol id="m-p" viewBox="-0.5 -7 8.04 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gdb515f"/></g></g></g></g></g></symbol><symbol id="m-bnp" viewBox="-0.5 -11 44.19 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#geef6ee"/></g><g transform="translate(759,0)"><use href="#g56e15e"/></g><g transform="translate(1148,0)"><use href="#g1d66af"/></g><g transform="translate(1748,0)"><use href="#g00ccdb"/></g><g transform="translate(2192.7,0)"><use href="#gdb515f"/></g><g transform="translate(2695.7,0)"><use href="#gbe852c"/></g></g></g></g></g></symbol><symbol id="m-Fn" viewBox="-0.5 -11 17.1 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#g09fa20"/></g><g transform="translate(676,-150) scale(0.707)"><use href="#g1d66af"/></g></g></g></g></g></g></symbol><symbol id="m-Phi" viewBox="-0.5 -11 11.11 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gc45d5b"/></g></g></g></g></g></symbol><symbol id="m-sup" viewBox="-0.5 -11 75.53 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gb54e68"/><path d="M383 58Q327 -10 256 -10H249Q124 -10 105 89Q104 96 103 226Q102 335 102 348T96 369Q86 385 36 385H25V408Q25 431 27 431L38 432Q48 433 67 434T105 436Q122 437 142 438T172 441T184 442H187V261Q188 77 190 64Q193 49 204 40Q224 26 264 26Q290 26 311 35T343 58T363 90T375 120T379 144Q379 145 379 161T380 201T380 248V315Q380 361 370 372T320 385H302V431Q304 431 378 436T457 442H464V264Q464 84 465 81Q468 61 479 55T524 46H542V0Q540 0 467 -5T390 -11H383V58Z" transform="translate(394,0)"/><path d="M36 -148H50Q89 -148 97 -134V-126Q97 -119 97 -107T97 -77T98 -38T98 6T98 55T98 106Q98 140 98 177T98 243T98 296T97 335T97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 61 434T98 436Q115 437 135 438T165 441T176 442H179V416L180 390L188 397Q247 441 326 441Q407 441 464 377T522 216Q522 115 457 52T310 -11Q242 -11 190 33L182 40V-45V-101Q182 -128 184 -134T195 -145Q216 -148 244 -148H260V-194H252L228 -193Q205 -192 178 -192T140 -191Q37 -191 28 -194H20V-148H36ZM424 218Q424 292 390 347T305 402Q234 402 182 337V98Q222 26 294 26Q345 26 384 80T424 218Z" transform="translate(950,0)"/></g><g transform="translate(1506,0)"><g/></g><g transform="translate(1673,0) translate(0 -0.5)"><use href="#gf95308"/></g><g transform="translate(1951,0)"><g><use href="#g09fa20"/></g><g transform="translate(676,-150) scale(0.707)"><use href="#g1d66af"/></g></g><g transform="translate(3323.5,0)"><use href="#g2cbb6b"/></g><g transform="translate(4323.7,0)"><use href="#gc45d5b"/></g><g transform="translate(5045.7,0) translate(0 -0.5)"><use href="#gf95308"/></g></g></g></g></g></symbol><symbol id="m-npEq" viewBox="-0.5 -9 31.22 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g><g transform="translate(600,0)"><use href="#gdb515f"/></g><g transform="translate(1380.8,0)"><use href="#gb95002"/></g></g></g></g></g></symbol><symbol id="m-nqEq" viewBox="-0.5 -11 66.23 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g><g transform="translate(600,0)"><use href="#g56e15e"/></g><g transform="translate(989,0)"><use href="#g1aeadf"/></g><g transform="translate(1711.2,0)"><use href="#g2cbb6b"/></g><g transform="translate(2711.4,0)"><use href="#gdb515f"/></g><g transform="translate(3214.4,0)"><use href="#gbe852c"/></g><g transform="translate(3881.2,0)"><use href="#gb95002"/></g></g></g></g></g></symbol><symbol id="m-np" viewBox="-0.5 -7 16.44 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g><g transform="translate(600,0)"><use href="#gdb515f"/></g></g></g></g></g></symbol><symbol id="m-nq" viewBox="-0.5 -11 51.45 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g><g transform="translate(600,0)"><use href="#g56e15e"/></g><g transform="translate(989,0)"><use href="#g1aeadf"/></g><g transform="translate(1711.2,0)"><use href="#g2cbb6b"/></g><g transform="translate(2711.4,0)"><use href="#gdb515f"/></g><g transform="translate(3214.4,0)"><use href="#gbe852c"/></g></g></g></g></g></symbol><symbol id="m-ge20" viewBox="-0.5 -10 29.78 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g324d73"/></g><g transform="translate(1055.8,0)"><use href="#g2f6e98"/><path d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"/></g></g></g></g></g></symbol><symbol id="m-ninf" viewBox="-0.5 -8 45.18 9"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#g1d66af"/></g><g transform="translate(877.8,0)"><use href="#gc6e44e"/></g><g transform="translate(2155.6,0)"><use href="#g2e8137"/></g></g></g></g></g></symbol></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">二项分布标准化：何时贴近正态曲线</h2>
+        <span class="drag-badge"><span class="drag-badge-dot" aria-hidden="true"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">拖动 <svg class="tex" width="0.671em" height="0.571em" style="vertical-align:-0.071em" role="img" aria-label="n"><use href="#m-n"/></svg> 和 <span class="nw-glue"><svg class="tex" width="0.574em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="p"><use href="#m-p"/></svg>，</span>看标准化 <svg class="tex" width="3.156em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="B(n, p)"><use href="#m-bnp"/></svg> 柱状图怎样贴近标准正态密度。</p>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-label="两条分布函数的最大差距与经验阈值读数">
+    <div class="hero-metric">
+      <span class="hero-label">两条分布函数的最大差距<span class="nw-glue">（<svg class="tex" width="1.222em" height="1em" style="vertical-align:-0.214em" role="img" aria-label="F_n"><use href="#m-Fn"/></svg> 与 <svg class="tex" width="0.793em" height="0.857em" style="vertical-align:-0.071em" role="img" aria-label="\Phi"><use href="#m-Phi"/></svg>）</span></span>
+      <span class="hero-number" id="hero-value">0.072</span>
+    </div>
+    <div class="hero-aside">
+      <span class="aside-item"><svg class="tex" width="2.23em" height="0.929em" style="vertical-align:-0.286em" role="img" aria-label="np ="><use href="#m-npEq"/></svg> <span class="aside-val" id="aside-np">15.00</span></span>
+      <span class="aside-item"><svg class="tex" width="4.731em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="n(1-p) ="><use href="#m-nqEq"/></svg> <span class="aside-val" id="aside-nq">15.00</span></span>
+      <span class="rule-tag" id="rule-tag">未满 20</span>
+    </div>
+  </section>
+
+  <div class="legend-row" aria-label="图例">
+    <span class="legend-item"><span class="legend-bar"></span><span>标准化 <svg class="tex" width="3.156em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="B(n, p)"><use href="#m-bnp"/></svg> 柱状图（面积 1）</span></span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--c-neg);"></span><span>标准正态密度</span></span>
+  </div>
+
+  <section class="plot-wrap" id="plot-wrap">
+    <svg class="plot-svg" id="plot-svg" viewBox="0 0 680 246" role="img" aria-label="标准化二项分布柱状图与标准正态密度曲线对比图">
+      <defs>
+        <clipPath id="plot-clip">
+          <rect id="plot-clip-rect" x="44" y="14" width="620" height="202"></rect>
+        </clipPath>
+      </defs>
+      <g id="layer-grid"></g>
+      <g id="layer-bars" clip-path="url(#plot-clip)"></g>
+      <g id="layer-curve" clip-path="url(#plot-clip)"></g>
+      <g id="clip-badge" style="display: none;"></g>
+    </svg>
+  </section>
+
+  <section class="controls-area" aria-label="样本量与成功率控制">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="preset-skew">偏斜 <svg class="tex" width="0.574em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="p"><use href="#m-p"/></svg>=0.05</button>
+      <button type="button" class="preset-btn" id="preset-thresh">阈值 20</button>
+      <button type="button" class="preset-btn" id="preset-large"><svg class="tex" width="0.671em" height="0.571em" style="vertical-align:-0.071em" role="img" aria-label="n"><use href="#m-n"/></svg> = 200</button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-name" for="slider-n">次数 <svg class="tex" width="0.671em" height="0.571em" style="vertical-align:-0.071em" role="img" aria-label="n"><use href="#m-n"/></svg></label>
+        <input class="slider-input" id="slider-n" data-nw-drag="n" type="range" min="1" max="200" step="1" value="30" aria-label="试验次数 n">
+        <span class="slider-val" id="val-n">30</span>
+      </div>
+      <div class="slider-row">
+        <label class="slider-name" for="slider-p">概率 <svg class="tex" width="0.574em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="p"><use href="#m-p"/></svg></label>
+        <input class="slider-input" id="slider-p" data-nw-drag="p" type="range" min="0.02" max="0.98" step="0.01" value="0.50" aria-label="单次成功概率 p">
+        <span class="slider-val" id="val-p">0.50</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="conclusion-line" id="conclusion-text" aria-live="polite"></p>
+</main>
+
+<script id="nw-model">
+(function (root) {
+  'use strict';
+
+  var SQRT_2 = Math.SQRT2;
+  var INV_SQRT_2PI = 1 / Math.sqrt(2 * Math.PI);
+  var TWO_OVER_SQRT_PI = 2 / Math.sqrt(Math.PI);
+  var EMPIRICAL_THRESHOLD = 20;
+
+  var limits = {
+    n: { min: 1, max: 200, step: 1 },
+    p: { min: 0.02, max: 0.98, step: 0.01 }
+  };
+
+  var defaults = {
+    n: 30,
+    p: 0.50
+  };
+
+  var LOG_FACT = new Array(201);
+  LOG_FACT[0] = 0;
+  for (var i = 1; i <= 200; i++) {
+    LOG_FACT[i] = LOG_FACT[i - 1] + Math.log(i);
+  }
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function clampState(raw) {
+    var src = raw || {};
+    var nRaw = Number(src.n);
+    var pRaw = Number(src.p);
+    var n = Number.isFinite(nRaw) ? Math.round(clamp(nRaw, limits.n.min, limits.n.max)) : defaults.n;
+    var p = Number.isFinite(pRaw) ? clamp(pRaw, limits.p.min, limits.p.max) : defaults.p;
+    p = Math.round(p * 100) / 100;
+    return { n: n, p: p };
+  }
+
+  function normalPdf(z) { return INV_SQRT_2PI * Math.exp(-0.5 * z * z); }
+
+  function erfcNonNeg(x) {
+    if (x === 0) return 1;
+    if (x < 3.5) {
+      var x2 = x * x;
+      var term = x;
+      var sum = term;
+      for (var m = 1; m <= 80; m++) {
+        term = (term * 2 * x2) / (2 * m + 1);
+        sum += term;
+        if (term <= sum * 1e-16) break;
+      }
+      var erfVal = TWO_OVER_SQRT_PI * Math.exp(-x2) * sum;
+      return Math.max(0, 1 - erfVal);
+    }
+    var cf = 0;
+    for (var k = 30; k >= 1; k--) cf = (0.5 * k) / (x + cf);
+    return (Math.exp(-x * x) / Math.sqrt(Math.PI)) / (x + cf);
+  }
+
+  function normalCdf(z) {
+    if (z >= 0) return 1 - 0.5 * erfcNonNeg(z / SQRT_2);
+    return 0.5 * erfcNonNeg(-z / SQRT_2);
+  }
+
+  function logBinomPmf(n, p, k) {
+    return LOG_FACT[n] - LOG_FACT[k] - LOG_FACT[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p);
+  }
+
+  function toSuperscript(expStr) {
+    var map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    var out = '';
+    for (var idx = 0; idx < expStr.length; idx++) out += map[expStr[idx]] || expStr[idx];
+    return out;
+  }
+
+  function formatMetric(v, digits) {
+    var d = digits === undefined ? 3 : digits;
+    if (!Number.isFinite(v)) return '—';
+    var av = Math.abs(v);
+    if (av === 0) return '0';
+    if (av < Math.pow(10, -d)) {
+      var exp = Math.floor(Math.log10(av));
+      var mant = v / Math.pow(10, exp);
+      return mant.toFixed(2) + '×10' + toSuperscript(String(exp));
+    }
+    return v.toFixed(d);
+  }
+
+  // 统一显示两位小数，避免 19.98 进成 20.0 或 0.02 进成 0.0
+  function formatTwoDec(v) {
+    return v.toFixed(2);
+  }
+
+  function describeSkew(p, skew) {
+    if (Math.abs(p - 0.5) < 1e-9) return '';
+    var a = Math.abs(skew);
+    if (a < 0.10) return '接近对称';
+    var dir = skew > 0 ? '右偏' : '左偏';
+    if (a >= 0.45) return '明显' + dir;
+    if (a >= 0.22) return '轻度' + dir;
+    return '略微' + dir;
+  }
+
+  function buildConclusionTemplate(s, np, nq, sigma, supDiff) {
+    var supStr = formatMetric(supDiff, 3);
+    var minSide = Math.min(np, nq);
+    var skew = (1 - 2 * s.p) / sigma;
+    var isSymHalf = Math.abs(s.p - 0.5) < 1e-9;
+    var skewDesc = describeSkew(s.p, skew);
+    var isEvenHalf = isSymHalf && (s.n % 2 === 0);
+    var sent2 = isEvenHalf
+      ? '最大差距 ' + supStr + ' 正好是中间那根柱子概率的一半；{{p}} 固定、{{ninf}} 时，标准化后的分布函数在每一点都趋于 {{Phi}}。'
+      : '当前最大差距为 ' + supStr + '；{{p}} 固定、{{ninf}} 时，标准化后的分布函数在每一点都趋于 {{Phi}}。';
+
+    if (Math.abs(minSide - EMPIRICAL_THRESHOLD) < 1e-6) {
+      var bSkew = skewDesc ? '，分布' + skewDesc : '';
+      return '{{np}} 与 {{nq}} 恰好落在经验阈值 20 上' + bSkew + '（这是经验规则而非定理界限）。' + sent2;
+    }
+    if (np > EMPIRICAL_THRESHOLD && nq > EMPIRICAL_THRESHOLD) {
+      var pSkew = isSymHalf ? '，分布对称' : ('，分布' + skewDesc);
+      return '{{np}} 和 {{nq}} 均已达到 20' + pSkew + '，符合讲义 P.79 的经验规则。' + sent2;
+    }
+    var lowSkew = skewDesc ? '，分布' + skewDesc : '';
+    return '{{np}} 和 {{nq}} 没有都达到 20' + lowSkew + '，按讲义 P.79 的经验规则不宜直接套用高斯近似。' + sent2;
+  }
+
+  var PLAIN_MAP = {
+    np: 'np', nq: 'n(1−p)', ge20: '≥ 20', Fn: 'F_n', Phi: 'Φ', p: 'p', ninf: 'n → ∞'
+  };
+
+  function stripTemplate(tpl) {
+    return tpl.replace(/\{\{([a-z0-9]+)\}\}/gi, function (_, k) { return PLAIN_MAP[k] || k; });
+  }
+
+  function evaluate(rawState) {
+    var s = clampState(rawState);
+    var n = s.n;
+    var p = s.p;
+    var q = 1 - p;
+    var np = n * p;
+    var nq = n * q;
+    var sigma = Math.sqrt(np * q);
+    var barWidth = 1 / sigma;
+
+    var bars = [];
+    var cdf = 0;
+    var supDiff = 0;
+    var supAt = { k: 0, z: 0, side: 'right' };
+    var clippedOutside = false;
+
+    for (var k = 0; k <= n; k++) {
+      var lp = logBinomPmf(n, p, k);
+      var pk = lp < -740 ? 0 : Math.exp(lp);
+      var zk = (k - np) / sigma;
+      var phiZ = normalCdf(zk);
+
+      var diffLeft = Math.abs(cdf - phiZ);
+      if (diffLeft > supDiff) { supDiff = diffLeft; supAt = { k: k, z: zk, side: 'left' }; }
+      cdf = Math.min(1, cdf + pk);
+      var diffRight = Math.abs(cdf - phiZ);
+      if (diffRight > supDiff) { supDiff = diffRight; supAt = { k: k, z: zk, side: 'right' }; }
+
+      var height = pk * sigma;
+      var zLeft = zk - 0.5 * barWidth;
+      var zRight = zk + 0.5 * barWidth;
+      if (pk > 1e-4 && (zLeft < -4.2 || zRight > 4.2)) clippedOutside = true;
+      if (pk > 1e-7 && zRight >= -4.2 && zLeft <= 4.2) {
+        bars.push({ k: k, z: zk, zLeft: zLeft, zRight: zRight, height: height, prob: pk });
+      }
+    }
+
+    var minSide = Math.min(np, nq);
+    var ruleStatus = Math.abs(minSide - EMPIRICAL_THRESHOLD) < 1e-6 ? 'boundary'
+      : (np > EMPIRICAL_THRESHOLD && nq > EMPIRICAL_THRESHOLD ? 'pass' : 'below');
+    var tpl = buildConclusionTemplate(s, np, nq, sigma, supDiff);
+
+    return {
+      state: s,
+      np: np,
+      nq: nq,
+      sigma: sigma,
+      skewness: (1 - 2 * p) / sigma,
+      barWidth: barWidth,
+      supDiff: supDiff,
+      supAt: supAt,
+      bars: bars,
+      clippedOutside: clippedOutside,
+      ruleStatus: ruleStatus,
+      conclusionTemplate: tpl,
+      conclusion: stripTemplate(tpl)
+    };
+  }
+
+  function sampleNormal(zMin, zMax, count) {
+    var steps = count || 240;
+    var pts = [];
+    for (var j = 0; j <= steps; j++) {
+      var z = zMin + ((zMax - zMin) * j) / steps;
+      pts.push({ z: z, y: normalPdf(z) });
+    }
+    return pts;
+  }
+
+  root.NW_MODEL = {
+    EMPIRICAL_THRESHOLD: EMPIRICAL_THRESHOLD,
+    limits: limits,
+    defaults: defaults,
+    clamp: clamp,
+    clampState: clampState,
+    normalPdf: normalPdf,
+    normalCdf: normalCdf,
+    logBinomPmf: logBinomPmf,
+    sampleNormal: sampleNormal,
+    formatMetric: formatMetric,
+    formatTwoDec: formatTwoDec,
+    evaluate: evaluate
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var M = window.NW_MODEL;
+  var TEX = {"n":{"wEm":"0.671em","hEm":"0.571em","vaEm":"-0.071em","w":9.4,"h":7,"d":1,"H":8,"ref":14,"tex":"n"},"p":{"wEm":"0.574em","hEm":"0.786em","vaEm":"-0.286em","w":8.04,"h":7,"d":4,"H":11,"ref":14,"tex":"p"},"bnp":{"wEm":"3.156em","hEm":"1.071em","vaEm":"-0.286em","w":44.19,"h":11,"d":4,"H":15,"ref":14,"tex":"B(n, p)"},"Fn":{"wEm":"1.222em","hEm":"1em","vaEm":"-0.214em","w":17.1,"h":11,"d":3,"H":14,"ref":14,"tex":"F_n"},"Phi":{"wEm":"0.793em","hEm":"0.857em","vaEm":"-0.071em","w":11.11,"h":11,"d":1,"H":12,"ref":14,"tex":"\\Phi"},"sup":{"wEm":"5.395em","hEm":"1.071em","vaEm":"-0.286em","w":75.53,"h":11,"d":4,"H":15,"ref":14,"tex":"\\sup\\,\\lvert F_n - \\Phi \\rvert"},"npEq":{"wEm":"2.23em","hEm":"0.929em","vaEm":"-0.286em","w":31.22,"h":9,"d":4,"H":13,"ref":14,"tex":"np ="},"nqEq":{"wEm":"4.731em","hEm":"1.071em","vaEm":"-0.286em","w":66.23,"h":11,"d":4,"H":15,"ref":14,"tex":"n(1-p) ="},"np":{"wEm":"1.174em","hEm":"0.786em","vaEm":"-0.286em","w":16.44,"h":7,"d":4,"H":11,"ref":14,"tex":"np"},"nq":{"wEm":"3.675em","hEm":"1.071em","vaEm":"-0.286em","w":51.45,"h":11,"d":4,"H":15,"ref":14,"tex":"n(1-p)"},"ge20":{"wEm":"2.127em","hEm":"0.929em","vaEm":"-0.214em","w":29.78,"h":10,"d":3,"H":13,"ref":14,"tex":"\\ge 20"},"ninf":{"wEm":"3.227em","hEm":"0.643em","vaEm":"-0.071em","w":45.18,"h":8,"d":1,"H":9,"ref":14,"tex":"n \\to \\infty"}};
+
+  var Z_MIN = -4.2;
+  var Z_MAX = 4.2;
+  var Y_MIN = 0;
+  var Y_MAX = 0.48;
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) node.setAttribute(k, String(attrs[k]));
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function makeHtmlTex(id) {
+    var m = TEX[id];
+    var s = svgEl('svg', {
+      class: 'tex', width: m.wEm, height: m.hEm, style: 'vertical-align:' + m.vaEm,
+      role: 'img', 'aria-label': m.tex
+    });
+    s.appendChild(svgEl('use', { href: '#m-' + id }));
+    return s;
+  }
+
+  function appendTextWithSci(container, str) {
+    var re = /(×10)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g;
+    var rev = { '⁻': '−', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+    var last = 0, m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) container.appendChild(document.createTextNode(str.slice(last, m.index)));
+      container.appendChild(document.createTextNode(m[1]));
+      var sup = document.createElement('sup');
+      sup.className = 'nw-sup';
+      var exp = '';
+      for (var k = 0; k < m[2].length; k++) exp += rev[m[2][k]] || m[2][k];
+      sup.textContent = exp;
+      container.appendChild(sup);
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) container.appendChild(document.createTextNode(str.slice(last)));
+  }
+
+  function setMetricDom(el, text) {
+    clearNode(el);
+    appendTextWithSci(el, String(text));
+  }
+
+  function renderRichTemplate(container, tpl) {
+    clearNode(container);
+    var tokens = tpl.split(/(\{\{[a-z0-9]+\}\})/gi);
+    var i = 0;
+    while (i < tokens.length) {
+      var cur = tokens[i];
+      if (!cur) { i++; continue; }
+      var m = cur.match(/^\{\{([a-z0-9]+)\}\}$/i);
+      if (m && TEX[m[1]]) {
+        var next = tokens[i + 1] || '';
+        var pMatch = next.match(/^([，。、；：）]+)/);
+        if (pMatch) {
+          var span = document.createElement('span');
+          span.className = 'nw-glue';
+          span.appendChild(makeHtmlTex(m[1]));
+          span.appendChild(document.createTextNode(pMatch[1]));
+          container.appendChild(span);
+          tokens[i + 1] = next.slice(pMatch[1].length);
+        } else {
+          container.appendChild(makeHtmlTex(m[1]));
+        }
+        i++;
+      } else {
+        var openMatch = cur.match(/([（(]+)$/);
+        var nextTok = tokens[i + 1] || '';
+        var nextM = nextTok.match(/^\{\{([a-z0-9]+)\}\}$/i);
+        if (openMatch && nextM && TEX[nextM[1]]) {
+          var prefix = cur.slice(0, cur.length - openMatch[1].length);
+          if (prefix) appendTextWithSci(container, prefix);
+          var gSpan = document.createElement('span');
+          gSpan.className = 'nw-glue';
+          gSpan.appendChild(document.createTextNode(openMatch[1]));
+          gSpan.appendChild(makeHtmlTex(nextM[1]));
+          var after = tokens[i + 2] || '';
+          var pAfter = after.match(/^([，。、；：）]+)/);
+          if (pAfter) {
+            gSpan.appendChild(document.createTextNode(pAfter[1]));
+            tokens[i + 2] = after.slice(pAfter[1].length);
+          }
+          container.appendChild(gSpan);
+          i += 2;
+        } else {
+          appendTextWithSci(container, cur);
+          i++;
+        }
+      }
+    }
+  }
+
+  function cssVar(name) { return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function getPalette() {
+    return {
+      bg: cssVar('--nw-bg') || '#ffffff',
+      border: cssVar('--nw-border') || '#e1e4ea',
+      text: cssVar('--nw-text') || '#1b1f24',
+      muted: cssVar('--nw-text-muted') || '#57606a',
+      accent: cssVar('--nw-accent') || '#cf7530',
+      primary: cssVar('--c-primary') || '#2563eb',
+      primaryFill: cssVar('--c-primary-fill') || 'rgba(37,99,235,0.24)',
+      pos: cssVar('--c-pos') || '#047857',
+      neg: cssVar('--c-neg') || '#b91c1c',
+      grid: cssVar('--c-grid') || 'rgba(15,23,42,0.08)',
+      axis: cssVar('--c-axis') || 'rgba(15,23,42,0.42)'
+    };
+  }
+
+  var elRoot = document.getElementById('widget-root');
+  var elTitle = document.getElementById('widget-title');
+  var elHeroVal = document.getElementById('hero-value');
+  var elAsideNp = document.getElementById('aside-np');
+  var elAsideNq = document.getElementById('aside-nq');
+  var elRuleTag = document.getElementById('rule-tag');
+  var elClipBadge = document.getElementById('clip-badge');
+  var elConcl = document.getElementById('conclusion-text');
+
+  var plotWrap = document.getElementById('plot-wrap');
+  var plotSvg = document.getElementById('plot-svg');
+  var plotClipRect = document.getElementById('plot-clip-rect');
+  var layerGrid = document.getElementById('layer-grid');
+  var layerBars = document.getElementById('layer-bars');
+  var layerCurve = document.getElementById('layer-curve');
+
+  var sliderN = document.getElementById('slider-n');
+  var sliderP = document.getElementById('slider-p');
+  var valN = document.getElementById('val-n');
+  var valP = document.getElementById('val-p');
+  var btnSkew = document.getElementById('preset-skew');
+  var btnThresh = document.getElementById('preset-thresh');
+  var btnLarge = document.getElementById('preset-large');
+  var btnReset = document.getElementById('btn-reset');
+
+  var state = M.clampState(M.defaults);
+  var activePreset = '';
+  var normalPts = M.sampleNormal(Z_MIN, Z_MAX, 240);
+  var geom = { W: 680, H: 246, left: 44, right: 664, top: 14, bottom: 216 };
+
+  function computeGeom() {
+    var rawW = plotWrap.clientWidth || 680;
+    var W = Math.round(M.clamp(rawW, 310, 920));
+    var narrow = W < 440;
+    var H = narrow ? 222 : (W <= 720 ? 246 : Math.min(292, Math.round(246 + (W - 720) * 0.23)));
+    var left = narrow ? 38 : 44;
+    var right = W - (narrow ? 12 : 16);
+    var top = 14;
+    var bottom = H - 28;
+    geom = { W: W, H: H, left: left, right: right, top: top, bottom: bottom };
+  }
+
+  function toX(z) { return geom.left + ((z - Z_MIN) / (Z_MAX - Z_MIN)) * (geom.right - geom.left); }
+  function toY(y) { return geom.bottom - ((y - Y_MIN) / (Y_MAX - Y_MIN)) * (geom.bottom - geom.top); }
+
+  var lastReportedH = 0;
+  function reportHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(elRoot.getBoundingClientRect().height);
+    if (h > 0 && h !== lastReportedH) {
+      lastReportedH = h;
+      try { window.parent.postMessage({ type: 'note-widget:resize', height: h }, '*'); } catch (e) {}
+    }
+  }
+
+  function setSideColor(el, val) {
+    el.classList.remove('is-pos', 'is-neg', 'is-accent');
+    if (Math.abs(val - M.EMPIRICAL_THRESHOLD) < 1e-6) el.classList.add('is-accent');
+    else if (val > M.EMPIRICAL_THRESHOLD) el.classList.add('is-pos');
+    else el.classList.add('is-neg');
+  }
+
+  function render() {
+    computeGeom();
+    plotSvg.setAttribute('viewBox', '0 0 ' + geom.W + ' ' + geom.H);
+    plotSvg.setAttribute('height', String(geom.H));
+    plotClipRect.setAttribute('x', String(geom.left));
+    plotClipRect.setAttribute('y', String(geom.top));
+    plotClipRect.setAttribute('width', String(geom.right - geom.left));
+    plotClipRect.setAttribute('height', String(geom.bottom - geom.top));
+
+    var pal = getPalette();
+    var res = M.evaluate(state);
+    var s = res.state;
+    var narrow = geom.W < 440;
+
+    setMetricDom(elHeroVal, M.formatMetric(res.supDiff, 3));
+    elHeroVal.classList.remove('is-pos', 'is-neg', 'is-primary');
+    if (res.ruleStatus === 'pass' && res.supDiff < 0.06) elHeroVal.classList.add('is-pos');
+    else if (res.supDiff >= 0.10) elHeroVal.classList.add('is-neg');
+    else elHeroVal.classList.add('is-primary');
+
+    elAsideNp.textContent = M.formatTwoDec(res.np);
+    elAsideNq.textContent = M.formatTwoDec(res.nq);
+    setSideColor(elAsideNp, res.np);
+    setSideColor(elAsideNq, res.nq);
+
+    elRuleTag.classList.remove('is-pos', 'is-neg', 'is-accent');
+    clearNode(elRuleTag);
+    if (res.ruleStatus === 'pass') {
+      elRuleTag.appendChild(document.createTextNode('均 '));
+      elRuleTag.appendChild(makeHtmlTex('ge20'));
+      elRuleTag.classList.add('is-pos');
+    } else if (res.ruleStatus === 'boundary') {
+      elRuleTag.textContent = '恰在 20 边界';
+      elRuleTag.classList.add('is-accent');
+    } else {
+      elRuleTag.textContent = '未满 20';
+      elRuleTag.classList.add('is-neg');
+    }
+
+    sliderN.value = String(s.n);
+    sliderP.value = s.p.toFixed(2);
+    sliderN.setAttribute('aria-valuetext', 'n = ' + s.n);
+    sliderP.setAttribute('aria-valuetext', 'p = ' + s.p.toFixed(2));
+    valN.textContent = String(s.n);
+    valP.textContent = s.p.toFixed(2);
+
+    btnSkew.classList.toggle('is-active', activePreset === 'skew');
+    btnThresh.classList.toggle('is-active', activePreset === 'thresh');
+    btnLarge.classList.toggle('is-active', activePreset === 'large');
+
+    clearNode(layerGrid);
+    var yTicks = [0, 0.1, 0.2, 0.3, 0.4];
+    for (var i = 0; i < yTicks.length; i++) {
+      var yv = yTicks[i];
+      var py = toY(yv);
+      layerGrid.appendChild(svgEl('line', {
+        x1: geom.left, y1: py, x2: geom.right, y2: py,
+        stroke: yv === 0 ? pal.axis : pal.grid, 'stroke-width': yv === 0 ? '1.4' : '1'
+      }));
+      var yLbl = svgEl('text', {
+        x: geom.left - 8, y: py + 4, 'text-anchor': 'end', 'font-size': '12',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.muted
+      });
+      yLbl.textContent = yv === 0 ? '0' : yv.toFixed(1);
+      layerGrid.appendChild(yLbl);
+    }
+
+    var xTicks = narrow ? [-4, -2, 0, 2, 4] : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+    for (var j = 0; j < xTicks.length; j++) {
+      var zv = xTicks[j];
+      var px = toX(zv);
+      layerGrid.appendChild(svgEl('line', {
+        x1: px, y1: geom.top, x2: px, y2: geom.bottom,
+        stroke: zv === 0 ? pal.axis : pal.grid, 'stroke-width': zv === 0 ? '1.2' : '1',
+        'stroke-dasharray': zv === 0 ? '4 4' : ''
+      }));
+      var xLbl = svgEl('text', {
+        x: px, y: geom.bottom + 18, 'text-anchor': 'middle', 'font-size': '12.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.muted
+      });
+      xLbl.textContent = zv < 0 ? ('−' + Math.abs(zv)) : String(zv);
+      layerGrid.appendChild(xLbl);
+    }
+
+    clearNode(layerBars);
+    var bars = res.bars;
+    var strokeW = bars.length > 50 ? '0.8' : '1.3';
+    for (var b = 0; b < bars.length; b++) {
+      var bar = bars[b];
+      var x1 = toX(bar.zLeft);
+      var x2 = toX(bar.zRight);
+      var yTop = toY(bar.height);
+      var hPx = geom.bottom - yTop;
+      if (hPx < 0.3) continue;
+      layerBars.appendChild(svgEl('rect', {
+        x: x1.toFixed(2), y: yTop.toFixed(2), width: Math.max(0.8, x2 - x1).toFixed(2), height: hPx.toFixed(2),
+        fill: pal.primaryFill, stroke: pal.primary, 'stroke-width': strokeW
+      }));
+    }
+
+    clearNode(elClipBadge);
+    if (res.clippedOutside) {
+      elClipBadge.style.display = '';
+      var cStr = narrow ? '超出 ±4.2 尾柱已裁' : '横轴截于 [−4.2, 4.2]，超出尾柱已裁去';
+      var cW = narrow ? 116 : 226;
+      var cx = s.p <= 0.5 ? (geom.right - cW - 6) : (geom.left + 6);
+      var cy = geom.top + 4;
+      elClipBadge.appendChild(svgEl('rect', {
+        x: cx, y: cy, width: cW, height: 22, rx: '5',
+        fill: pal.bg, 'fill-opacity': '0.92', stroke: pal.border, 'stroke-width': '1'
+      }));
+      var cTxt = svgEl('text', { x: cx + cW / 2, y: cy + 15, 'text-anchor': 'middle', 'font-size': '12', fill: pal.muted });
+      cTxt.textContent = cStr;
+      elClipBadge.appendChild(cTxt);
+    } else {
+      elClipBadge.style.display = 'none';
+    }
+
+    clearNode(layerCurve);
+    var dParts = [];
+    for (var p = 0; p < normalPts.length; p++) {
+      dParts.push((p === 0 ? 'M' : 'L') + toX(normalPts[p].z).toFixed(2) + ',' + toY(normalPts[p].y).toFixed(2));
+    }
+    layerCurve.appendChild(svgEl('path', {
+      d: dParts.join(' '), fill: 'none', stroke: pal.neg, 'stroke-width': '2.3', 'stroke-linejoin': 'round'
+    }));
+
+    renderRichTemplate(elConcl, res.conclusionTemplate);
+    reportHeight();
+  }
+
+  sliderN.addEventListener('input', function () { activePreset = ''; state = M.clampState({ n: Number(sliderN.value), p: state.p }); render(); });
+  sliderP.addEventListener('input', function () { activePreset = ''; state = M.clampState({ n: state.n, p: Number(sliderP.value) }); render(); });
+  btnSkew.addEventListener('click', function () { activePreset = 'skew'; state = M.clampState({ n: 50, p: 0.05 }); render(); });
+  btnThresh.addEventListener('click', function () { activePreset = 'thresh'; state = M.clampState({ n: 40, p: 0.50 }); render(); });
+  btnLarge.addEventListener('click', function () { activePreset = 'large'; state = M.clampState({ n: 200, p: 0.50 }); render(); });
+  btnReset.addEventListener('click', function () { activePreset = ''; state = M.clampState(M.defaults); render(); });
+
+  var cfg = window.__NW_CONFIG__;
+  if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) elTitle.textContent = cfg.title.trim();
+  window.addEventListener('nw-theme-change', render);
+
+  if (typeof ResizeObserver === 'function') {
+    var lastPlotW = 0;
+    var ro = new ResizeObserver(function () {
+      var cw = Math.round(plotWrap.clientWidth || 0);
+      if (cw > 0 && cw !== lastPlotW) { lastPlotW = cw; render(); } else { reportHeight(); }
+    });
+    ro.observe(elRoot);
+  }
+  window.addEventListener('load', reportHeight);
+
+  window.__nw = {
+    getState: function () { return Object.assign({}, state); },
+    setState: function (partial) { activePreset = ''; state = M.clampState(Object.assign({}, state, partial)); render(); return Object.assign({}, state); },
+    limits: M.limits
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
