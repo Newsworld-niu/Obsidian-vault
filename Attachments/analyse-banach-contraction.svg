@@ -83,7 +83,7 @@
 
   <!-- ==================== RIGHT PANEL: COMPLETE METRIC SPACE ==================== -->
   <rect x="482" y="84" width="434" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="699" y="114" text-anchor="middle" class="panel-title" fill="#5b21b6">完备空间：闭域逐层套缩</text>
+  <text x="699" y="114" text-anchor="middle" class="panel-title" fill="#5b21b6">完备且有界：像集逐层套缩</text>
 
   <!-- Outer label cleanly above outer ellipse -->
   <text x="699" y="142" text-anchor="middle" class="txt-bold" fill="#334155">X（完备，T(X) ⊂ X）</text>
