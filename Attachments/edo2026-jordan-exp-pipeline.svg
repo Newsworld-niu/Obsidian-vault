@@ -1,186 +1,214 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="474" viewBox="0 0 1020 474">
-  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <defs>
-    <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
-      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
-      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
-      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
-      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
-      .box-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
-    </style>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
-    </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
-    </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
-    </marker>
-    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
-    </marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="502" viewBox="0 0 880 502" role="img" aria-labelledby="title desc" lang="zh-CN" stroke-linecap="round" stroke-linejoin="round"><defs id="tex-glyphs"><path id="tgddb3ab6" d="M39 168Q39 225 58 272T107 350T174 402T244 433T307 442H310Q355 442 388 420T421 355Q421 265 310 237Q261 224 176 223Q139 223 138 221Q138 219 132 186T125 128Q125 81 146 54T209 26T302 45T394 111Q403 121 406 121Q410 121 419 112T429 98T420 82T390 55T344 24T281 -1T205 -11Q126 -11 83 42T39 168ZM373 353Q367 405 305 405Q272 405 244 391T199 357T170 316T154 280T149 261Q149 260 169 260Q282 260 327 284T373 353Z"/><path id="tge0dbf95" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"/><path id="tg4296408" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/><path id="tgb95002c" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="tg11eaa0f" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/><path id="tg9acd4a0" d="M447 625Q447 637 354 637H329Q323 642 323 645T325 664Q329 677 335 683H352Q393 681 498 681Q541 681 568 681T605 682T619 682Q633 682 633 672Q633 670 630 658Q626 642 623 640T604 637Q552 637 545 623Q541 610 483 376Q420 128 419 127Q397 64 333 21T195 -22Q137 -22 97 8T57 88Q57 130 80 152T132 174Q177 174 182 130Q182 98 164 80T123 56Q115 54 115 53T122 44Q148 15 197 15Q235 15 271 47T324 130Q328 142 387 380T447 625Z"/><path id="tg2cbb6b4" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="tg1aeadfc" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="tg4436d12" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/><path id="tg00ccdbb" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="tgac66e27" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/><path id="tg6a2c18b" d="M166 673Q166 685 183 694H202Q292 691 316 644Q322 629 373 486T474 207T524 67Q531 47 537 34T546 15T551 6T555 2T556 -2T550 -11H482Q457 3 450 18T399 152L354 277L340 262Q327 246 293 207T236 141Q211 112 174 69Q123 9 111 -1T83 -12Q47 -12 47 20Q47 37 61 52T199 187Q229 216 266 252T321 306L338 322Q338 323 288 462T234 612Q214 657 183 657Q166 657 166 673Z"/><path id="tgf4e6705" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z"/><path id="tgc08a7fa" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="tgfaf9d5d" d="M234 637Q231 637 226 637Q201 637 196 638T191 649Q191 676 202 682Q204 683 299 683Q376 683 387 683T401 677Q612 181 616 168L670 381Q723 592 723 606Q723 633 659 637Q635 637 635 648Q635 650 637 660Q641 676 643 679T653 683Q656 683 684 682T767 680Q817 680 843 681T873 682Q888 682 888 672Q888 650 880 642Q878 637 858 637Q787 633 769 597L620 7Q618 0 599 0Q585 0 582 2Q579 5 453 305L326 604L261 344Q196 88 196 79Q201 46 268 46H278Q284 41 284 38T282 19Q278 6 272 0H259Q228 2 151 2Q123 2 100 2T63 2T46 1Q31 1 31 10Q31 14 34 26T39 40Q41 46 62 46Q130 49 150 85Q154 91 221 362L289 634Q287 635 234 637Z"/><path id="tg66f231e" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="tg081b2ac" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/><path id="tg2f6e988" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="tga5cf993" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"/><path id="tg51b05ce" d="M78 661Q78 682 96 699T138 716T180 700T199 661Q199 654 179 432T158 206Q156 198 139 198Q121 198 119 206Q118 209 98 431T78 661ZM79 61Q79 89 97 105T141 121Q164 119 181 104T198 61Q198 31 181 16T139 1Q114 1 97 16T79 61Z"/><path id="tg1cfb8da" d="M837 1154Q843 1148 843 1145Q843 1141 818 1106T753 1002T667 841T574 604T494 299Q417 -84 417 -609Q417 -641 416 -647T411 -654Q409 -655 366 -655Q299 -655 297 -654Q292 -652 292 -643T291 -583Q293 -400 304 -242T347 110T432 470T574 813T785 1136Q787 1139 790 1142T794 1147T796 1150T799 1152T802 1153T807 1154T813 1154H819H837Z"/><path id="tg4519375" d="M843 -635Q843 -638 837 -644H820Q801 -644 800 -643Q792 -635 785 -626Q684 -503 605 -363T473 -75T385 216T330 518T302 809T291 1093Q291 1144 291 1153T296 1164Q298 1165 366 1165Q409 1165 411 1164Q415 1163 416 1157T417 1119Q417 529 517 109T833 -617Q843 -631 843 -635Z"/><path id="tg5a82c0c" d="M413 -9Q412 -9 407 -9T388 -10T354 -10Q300 -10 297 -9Q294 -8 293 -5Q291 5 291 127V300Q291 602 292 605L296 609Q298 610 366 610Q382 610 392 610T407 610T412 609Q416 609 416 592T417 473V127Q417 -9 413 -9Z"/><path id="tg2ddd7ea" d="M31 1143Q31 1154 49 1154H59Q72 1154 75 1152T89 1136Q190 1013 269 873T401 585T489 294T544 -8T572 -299T583 -583Q583 -634 583 -643T577 -654Q575 -655 508 -655Q465 -655 463 -654Q459 -653 458 -647T457 -609Q457 -58 371 340T100 1037Q87 1059 61 1098T31 1143Z"/><path id="tg4803f18" d="M56 -644H50Q31 -644 31 -635Q31 -632 37 -622Q69 -579 100 -527Q286 -228 371 170T457 1119Q457 1161 462 1164Q464 1165 520 1165Q575 1165 577 1164Q582 1162 582 1153T583 1093Q581 910 570 752T527 400T442 40T300 -303T89 -626Q78 -640 75 -642T61 -644H56Z"/><path id="tgce0abb5" d="M579 -9Q578 -9 573 -9T554 -10T520 -10Q466 -10 463 -9Q460 -8 459 -5Q457 5 457 127V300Q457 602 458 605L462 609Q464 610 532 610Q548 610 558 610T573 610T578 609Q582 609 582 592T583 473V127Q583 -9 579 -9Z"/></defs>
+<title id="title">换到 Jordan 基，矩阵指数可以逐块计算</title>
+<desc id="desc">左边小格示意一例五阶矩阵在 t=1 时的非零位置。先变到三阶和二阶块组成的 Jordan 型，取块指数，再换回去。右边放大三阶块，每右乘一次 N，这排 1 就往右上方推一格，N 的三次幂已经为零。橙、红分别对应一次和二次项。</desc>
+<defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif}
+</style>
 
-  <!-- Header -->
-  <text x="26" y="38" class="title">通过 Jordan 化简计算矩阵指数 exp(tA)：换基回路与幂零截断</text>
-  <text x="26" y="64" class="subtitle">左：先换基把耦合矩阵拆成独立 Jordan 块，逐块求指数后再换回原基；右：幂零移位矩阵 N 有限步归零，无穷级数自然截断</text>
-
-  <!-- ==================== LEFT PANEL: Conjugation Loop ==================== -->
-  <rect x="24" y="84" width="474" height="366" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="24" y="84" width="474" height="40" rx="10" fill="#eff6ff"/>
-  <rect x="24" y="114" width="474" height="10" fill="#eff6ff"/>
-  <line x1="24" y1="124" x2="498" y2="124" stroke="#dbeafe" stroke-width="1.5"/>
-  <text x="261" y="110" text-anchor="middle" class="panel-title" fill="#1e3a8a">① 换基共轭回路（化耦合为分块）</text>
-
-  <!-- Top-left node: A -->
-  <rect x="44" y="156" width="144" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
-  <text x="116" y="186" text-anchor="middle" class="box-title" fill="#1d4ed8">原矩阵 A</text>
-  <text x="116" y="212" text-anchor="middle" class="txt" fill="#475569">一般耦合矩阵</text>
-
-  <!-- Top-right node: exp(tA) -->
-  <rect x="334" y="156" width="144" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
-  <text x="406" y="186" text-anchor="middle" class="box-title" fill="#047857">目标 exp(tA)</text>
-  <text x="406" y="212" text-anchor="middle" class="txt" fill="#475569">所求矩阵指数</text>
-
-  <!-- Dashed top arrow -->
-  <line x1="194" y1="192" x2="326" y2="192" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arr-red)"/>
-  <rect x="200" y="156" width="122" height="26" rx="5" fill="#fff1f2" stroke="#fecaca"/>
-  <text x="261" y="174" text-anchor="middle" class="txt-bold" fill="#b91c1c">级数难直算</text>
-
-  <!-- Bottom-left node: J -->
-  <rect x="44" y="328" width="154" height="76" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
-  <text x="121" y="358" text-anchor="middle" class="box-title" fill="#5b21b6">Jordan 型 J</text>
-  <text x="121" y="384" text-anchor="middle" class="txt" fill="#475569">分块对角 Jᵢ,ₖ</text>
-
-  <!-- Bottom-right node: exp(tJ) -->
-  <rect x="324" y="328" width="154" height="76" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
-  <text x="401" y="358" text-anchor="middle" class="box-title" fill="#b45309">块指数 exp(tJ)</text>
-  <text x="401" y="384" text-anchor="middle" class="txt" fill="#475569">逐块有限项</text>
-
-  <!-- Left downward arrow -->
-  <line x1="116" y1="234" x2="116" y2="320" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr-violet)"/>
-  <rect x="124" y="264" width="114" height="28" rx="5" fill="#f5f3ff" stroke="#ddd6fe"/>
-  <text x="181" y="283" text-anchor="middle" class="txt-bold" fill="#5b21b6">换基 P⁻¹AP</text>
-
-  <!-- Bottom rightward arrow -->
-  <line x1="204" y1="366" x2="316" y2="366" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
-  <rect x="206" y="406" width="110" height="26" rx="5" fill="#fffbeb" stroke="#fde68a"/>
-  <text x="261" y="424" text-anchor="middle" class="txt-bold" fill="#b45309">逐块求指数</text>
-
-  <!-- Right upward arrow -->
-  <line x1="406" y1="322" x2="406" y2="236" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-green)"/>
-  <rect x="276" y="264" width="122" height="28" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
-  <text x="337" y="283" text-anchor="middle" class="txt-bold" fill="#047857">换回 P(·)P⁻¹</text>
-
-  <!-- ==================== RIGHT PANEL: 3x3 Nilpotent Truncation ==================== -->
-  <rect x="514" y="84" width="482" height="366" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="514" y="84" width="482" height="40" rx="10" fill="#fffbeb"/>
-  <rect x="514" y="114" width="482" height="10" fill="#fffbeb"/>
-  <line x1="514" y1="124" x2="996" y2="124" stroke="#fde68a" stroke-width="1.5"/>
-  <text x="755" y="110" text-anchor="middle" class="panel-title" fill="#92400e">② 单个 3×3 Jordan 块的有限步截断</text>
-
-  <!-- Commuting split pill -->
-  <rect x="540" y="138" width="430" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="755" y="159" text-anchor="middle" class="txt-bold" fill="#0f172a">J = λI + N 可交换 ⇒ exp(tJ) = e<tspan dy="-4" font-size="15">λt</tspan><tspan dy="4"> · (I + tN + ½t²N²)</tspan></text>
-
-  <!-- 3x3 grid matrices N, N^2, N^3 = 0 -->
-  <text x="595.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#b45309">N</text>
-  <rect x="540" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="546" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="561.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="580" y="200" width="30" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="595.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#b45309">1</text>
-  <rect x="614" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="629.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="546" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="561.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="580" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="595.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="614" y="234" width="30" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="629.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#b45309">1</text>
-  <rect x="546" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="561.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="580" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="595.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="614" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="629.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <line x1="656" y1="249" x2="684" y2="249" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
-  <text x="745.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#b91c1c">N²</text>
-  <rect x="690" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="696" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="711.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="730" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="745.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="764" y="200" width="30" height="30" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.4"/>
-  <text x="779.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#b91c1c">1</text>
-  <rect x="696" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="711.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="730" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="745.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="764" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="779.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="696" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="711.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="730" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="745.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="764" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="779.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <line x1="806" y1="249" x2="834" y2="249" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
-  <text x="895.0" y="188.0" text-anchor="middle" class="txt-bold" fill="#64748b">N³ = 0</text>
-  <rect x="840" y="194" width="110" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="846" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="861.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="880" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="895.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="914" y="200" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="929.0" y="221.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="846" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="861.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="880" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="895.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="914" y="234" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="929.0" y="255.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="846" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="861.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="880" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="895.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-  <rect x="914" y="268" width="30" height="30" rx="5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.4"/>
-  <text x="929.0" y="289.0" text-anchor="middle" class="txt-bold" fill="#94a3b8">0</text>
-
-  <!-- Caption centered cleanly inside Right Panel -->
-  <text x="755" y="328" text-anchor="middle" class="txt" fill="#475569">每次相乘把 1 往右上推一格，第 3 步全部推出界外</text>
-
-  <!-- Downward arrow into final matrix -->
-  <line x1="755" y1="336" x2="755" y2="354" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
-
-  <!-- Final 3x3 truncated exponential box -->
-  <rect x="544" y="358" width="422" height="80" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-  <text x="636" y="405" text-anchor="middle" class="box-title" fill="#047857">exp(tJ) = e<tspan dy="-4" font-size="15">λt</tspan></text>
-
-  <!-- Clean matrix brackets -->
-  <path d="M 718 368 Q 708 398 718 428" fill="none" stroke="#0f172a" stroke-width="2.2"/>
-  <path d="M 936 368 Q 946 398 936 428" fill="none" stroke="#0f172a" stroke-width="2.2"/>
-
-  <!-- Row 1 -->
-  <text x="748" y="383" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
-  <rect x="794" y="366" width="48" height="22" rx="4" fill="#fef3c7"/>
-  <text x="818" y="383" text-anchor="middle" class="txt-bold" fill="#b45309">t</text>
-  <rect x="866" y="366" width="58" height="22" rx="4" fill="#fee2e2"/>
-  <text x="895" y="383" text-anchor="middle" class="txt-bold" fill="#b91c1c">t²/2</text>
-
-  <!-- Row 2 -->
-  <text x="748" y="405" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
-  <text x="818" y="405" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
-  <rect x="866" y="388" width="58" height="22" rx="4" fill="#fef3c7"/>
-  <text x="895" y="405" text-anchor="middle" class="txt-bold" fill="#b45309">t</text>
-
-  <!-- Row 3 -->
-  <text x="748" y="427" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
-  <text x="818" y="427" text-anchor="middle" class="txt" fill="#94a3b8">0</text>
-  <text x="895" y="427" text-anchor="middle" class="txt-bold" fill="#0f172a">1</text>
+</defs>
+<rect x="0.8" y="0.8" width="878.4" height="500.4" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="24" y="37" font-size="24" fill="#0f172a" font-weight="700" text-anchor="start">换到 Jordan 基，矩阵指数可以逐块计算</text>
+<g data-tex="e^{tA}=P e^{tJ}P^{-1}" data-x="854" data-y="37" data-size="24" fill="#1d4ed8" data-anchor="end" data-box="698.9 16.1 155.1 22.8"><g transform="translate(698.86 37)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tg4296408"/></g></g></g><g transform="translate(1612.4,0)"><use href="#tgb95002c"/></g><g transform="translate(2668.2,0)"><use href="#tg11eaa0f"/></g><g transform="translate(3419.2,0)"><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tg9acd4a0"/></g></g></g><g transform="translate(4671,0)"><g><use href="#tg11eaa0f"/></g><g transform="translate(839.5,363) scale(0.707)"><g><use href="#tg2cbb6b4"/></g><g transform="translate(778,0)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g></g></g>
+<rect x="14" y="55" width="852" height="433" rx="11" fill="#fff" stroke="#dce5f0" stroke-width="1.2"/>
+<path d="M395,73L395,469" fill="none" stroke="#dce5f0" stroke-width="1.4"/>
+<g id="pattern-0">
+<rect x="53.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="66.7" y="117.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="80.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="93.7" y="117.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="107.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="53.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="66.7" y="130.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="80.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="93.7" y="130.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="107.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="53.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="66.7" y="144.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="80.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="93.7" y="144.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="107.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="53.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="66.7" y="157.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="80.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="93.7" y="157.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="107.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="53.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="66.7" y="171.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="80.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="93.7" y="171.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+<rect x="107.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#2563eb"/>
+</g>
+<g data-tex="A" data-x="86" data-y="102" data-size="24" fill="#1d4ed8" data-anchor="middle" data-box="77 84.8 18 17.2"><g transform="translate(77 102)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><use href="#tg4296408"/></g></g></g></g></g></g></g>
+<g id="pattern-1">
+<rect x="292.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="305.7" y="117.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="319.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="332.7" y="117.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="346.2" y="117.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="292.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="305.7" y="130.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="319.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="332.7" y="130.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="346.2" y="130.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="292.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="305.7" y="144.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="319.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="332.7" y="144.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="346.2" y="144.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="292.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="305.7" y="157.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="319.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="332.7" y="157.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="346.2" y="157.7" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="292.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="305.7" y="171.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="319.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="332.7" y="171.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+<rect x="346.2" y="171.2" width="11.6" height="11.6" rx="2" fill="#059669"/>
+</g>
+<g data-tex="e^{tA}" data-x="325" data-y="102" data-size="24" fill="#047857" data-anchor="middle" data-box="309 81.1 32 21.1"><g transform="translate(308.98 102)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tg4296408"/></g></g></g></g></g></g></g></g></g>
+<g id="pattern-2">
+<rect x="53.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="66.7" y="291.2" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="80.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="93.7" y="291.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="107.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="53.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="66.7" y="304.7" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="80.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="93.7" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="107.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="53.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="66.7" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="80.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="93.7" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="107.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="53.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="66.7" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="80.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="93.7" y="331.7" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="107.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="53.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="66.7" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="80.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="93.7" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="107.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#7c3aed"/>
+<rect x="50" y="288" width="44" height="44" rx="4" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+<rect x="90.5" y="328.5" width="31.5" height="31.5" rx="4" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+</g>
+<g data-tex="J" data-x="86" data-y="389" data-size="24" fill="#6d28d9" data-anchor="middle" data-box="78.4 372.6 15.2 16.9"><g transform="translate(78.4 389)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<g id="pattern-3">
+<rect x="292.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="305.7" y="291.2" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="319.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#dc2626"/>
+<rect x="332.7" y="291.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="346.2" y="291.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="292.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="305.7" y="304.7" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="319.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="332.7" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="346.2" y="304.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="292.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="305.7" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="319.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="332.7" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="346.2" y="318.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="292.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="305.7" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="319.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="332.7" y="331.7" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="346.2" y="331.7" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="292.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="305.7" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="319.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="332.7" y="345.2" width="11.6" height="11.6" rx="2" fill="#ebf0f7"/>
+<rect x="346.2" y="345.2" width="11.6" height="11.6" rx="2" fill="#d97706"/>
+<rect x="289" y="288" width="44" height="44" rx="4" fill="none" stroke="#b45309" stroke-width="1.5"/>
+<rect x="329.5" y="328.5" width="31.5" height="31.5" rx="4" fill="none" stroke="#b45309" stroke-width="1.5"/>
+</g>
+<g data-tex="e^{tJ}" data-x="325" data-y="389" data-size="24" fill="#b45309" data-anchor="middle" data-box="310 368.7 30 20.6"><g transform="translate(309.98 389)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tg9acd4a0"/></g></g></g></g></g></g></g></g></g>
+<g data-tex="色格表示非零项（取 $t=1$）" data-x="205" data-y="446" data-size="18.5" fill="#475569" data-anchor="middle" data-box="95.5 431 218.9 17.4"><g transform="translate(95.53 446)"><text x="0" y="0" font-size="17.39" textLength="156.51" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="start">色格表示非零项（取</text><g transform="translate(160.95 0)"><g transform="translate(0 0) scale(0.0185)"><g transform="scale(1,-1)"><g><g><use href="#tge0dbf95"/></g><g transform="translate(638.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1694.6,0)"><use href="#tg1aeadfc"/></g></g></g></g></g><text x="201.55" y="0" font-size="17.39" textLength="17.39" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="start">）</text></g></g>
+<path d="M135,150L267,150" fill="none" stroke="#94a3b8" stroke-width="1.9" stroke-dasharray="5 5"/>
+<path d="M274,150 264,154.1 265.5,150 264,145.9Z" fill="#94a3b8"/>
+<text x="205" y="137" font-size="18" fill="#475569" font-weight="400" text-anchor="middle">直接求和较难</text>
+<path d="M86,199L86,264.9" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<path d="M86,274 80.67,261 86,262.95 91.33,261Z" fill="#7c3aed"/>
+<path d="M325,274L325,208.1" fill="none" stroke="#059669" stroke-width="3"/>
+<path d="M325,199 330.33,212 325,210.05 319.67,212Z" fill="#059669"/>
+<text x="107" y="228" font-size="18.5" fill="#6d28d9" font-weight="500" text-anchor="start">换基</text>
+<g data-tex="P^{-1}AP" data-x="107" data-y="257" data-size="20" fill="#6d28d9" data-anchor="start" data-box="107 240.3 65.9 16.7"><g transform="translate(107 257)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg11eaa0f"/></g><g transform="translate(839.5,363) scale(0.707)"><g><use href="#tg2cbb6b4"/></g><g transform="translate(778,0)"><use href="#tg1aeadfc"/></g></g></g><g transform="translate(1793.1,0)"><use href="#tg4296408"/></g><g transform="translate(2543.1,0)"><use href="#tg11eaa0f"/></g></g></g></g></g></g></g>
+<text x="305" y="228" font-size="18.5" fill="#047857" font-weight="500" text-anchor="end">换回原基</text>
+<g data-tex="Pe^{tJ}P^{-1}" data-x="305" data-y="257" data-size="20" fill="#047857" data-anchor="end" data-box="229.1 240.1 75.9 17.1"><g transform="translate(229.08 257)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg11eaa0f"/></g><g transform="translate(751,0)"><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tg9acd4a0"/></g></g></g><g transform="translate(2002.9,0)"><g><use href="#tg11eaa0f"/></g><g transform="translate(839.5,363) scale(0.707)"><g><use href="#tg2cbb6b4"/></g><g transform="translate(778,0)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g></g></g>
+<path d="M137,324L264.9,324" fill="none" stroke="#d97706" stroke-width="3"/>
+<path d="M274,324 261,329.33 262.95,324 261,318.67Z" fill="#d97706"/>
+<text x="205" y="311" font-size="19" fill="#b45309" font-weight="500" text-anchor="middle">逐块求指数</text>
+<g data-tex="三阶块 $J_{i,k}=\lambda_i I+N$，两项可交换" data-x="630" data-y="89" data-size="20" fill="#0f172a" data-weight="500" data-anchor="middle" data-box="480 72.8 300.1 21.9"><g transform="translate(479.95 89)"><text x="0" y="0" font-size="18.8" textLength="56.4" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">三阶块</text><g transform="translate(61.2 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg9acd4a0"/></g><g transform="translate(588,-150) scale(0.707)"><g><use href="#tg4436d12"/></g><g transform="translate(345,0)"><use href="#tg00ccdbb"/></g><g transform="translate(623,0)"><use href="#tgac66e27"/></g></g></g><g transform="translate(1724.7,0)"><use href="#tgb95002c"/></g><g transform="translate(2780.5,0)"><g><use href="#tg6a2c18b"/></g><g transform="translate(616,-150) scale(0.707)"><use href="#tg4436d12"/></g></g><g transform="translate(3690.4,0)"><use href="#tgf4e6705"/></g><g transform="translate(4416.7,0)"><use href="#tgc08a7fa"/></g><g transform="translate(5416.9,0)"><use href="#tgfaf9d5d"/></g></g></g></g></g><text x="187.3" y="0" font-size="18.8" textLength="112.8" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">，两项可交换</text></g></g>
+<g data-tex="N" data-x="479" data-y="124" data-size="22" fill="#b45309" data-anchor="middle" data-box="469.2 109 19.5 15"><g transform="translate(469.23 124)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><use href="#tgfaf9d5d"/></g></g></g></g></g></g></g>
+<rect x="435.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="449" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="444.5 142.5 9 12.4"><g transform="translate(444.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="465.5" y="134.5" width="27" height="27" rx="4" fill="#ffedc6" stroke="#d97706" stroke-width="1.45"/>
+<g data-tex="1" data-x="479" data-y="154.5" data-size="20" fill="#b45309" data-anchor="middle" data-box="474 141.2 10 13.3"><g transform="translate(474 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg1aeadfc"/></g></g></g></g></g></g></g>
+<rect x="495.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="509" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="504.5 142.5 9 12.4"><g transform="translate(504.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="435.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="449" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="444.5 172.5 9 12.4"><g transform="translate(444.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="465.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="479" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="474.5 172.5 9 12.4"><g transform="translate(474.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="495.5" y="164.5" width="27" height="27" rx="4" fill="#ffedc6" stroke="#d97706" stroke-width="1.45"/>
+<g data-tex="1" data-x="509" data-y="184.5" data-size="20" fill="#b45309" data-anchor="middle" data-box="504 171.2 10 13.3"><g transform="translate(504 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg1aeadfc"/></g></g></g></g></g></g></g>
+<rect x="435.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="449" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="444.5 202.5 9 12.4"><g transform="translate(444.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="465.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="479" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="474.5 202.5 9 12.4"><g transform="translate(474.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="495.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="509" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="504.5 202.5 9 12.4"><g transform="translate(504.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<path d="M530,178L572,178" fill="none" stroke="#475569" stroke-width="2.1"/>
+<path d="M579,178 569,182.1 570.5,178 569,173.9Z" fill="#475569"/>
+<g data-tex="\times N" data-x="555" data-y="165" data-size="18.5" fill="#475569" data-anchor="middle" data-box="539.6 152.4 30.8 12.6"><g transform="translate(539.59 165)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0185)"><g transform="scale(1,-1)"><g><g><use href="#tg081b2ac"/></g><g transform="translate(778,0)"><use href="#tgfaf9d5d"/></g></g></g></g></g></g></g>
+<g data-tex="N^2" data-x="630" data-y="124" data-size="22" fill="#b91c1c" data-anchor="middle" data-box="614.8 105.7 30.3 18.3"><g transform="translate(614.83 124)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><g><use href="#tgfaf9d5d"/></g><g transform="translate(975.3,363) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g></g></g>
+<rect x="586.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="600" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="595.5 142.5 9 12.4"><g transform="translate(595.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="616.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="630" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="625.5 142.5 9 12.4"><g transform="translate(625.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="646.5" y="134.5" width="27" height="27" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.45"/>
+<g data-tex="1" data-x="660" data-y="154.5" data-size="20" fill="#b91c1c" data-anchor="middle" data-box="655 141.2 10 13.3"><g transform="translate(655 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg1aeadfc"/></g></g></g></g></g></g></g>
+<rect x="586.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="600" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="595.5 172.5 9 12.4"><g transform="translate(595.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="616.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="630" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="625.5 172.5 9 12.4"><g transform="translate(625.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="646.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="660" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="655.5 172.5 9 12.4"><g transform="translate(655.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="586.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="600" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="595.5 202.5 9 12.4"><g transform="translate(595.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="616.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="630" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="625.5 202.5 9 12.4"><g transform="translate(625.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="646.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="660" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="655.5 202.5 9 12.4"><g transform="translate(655.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<path d="M681,178L723,178" fill="none" stroke="#475569" stroke-width="2.1"/>
+<path d="M730,178 720,182.1 721.5,178 720,173.9Z" fill="#475569"/>
+<g data-tex="\times N" data-x="706" data-y="165" data-size="18.5" fill="#475569" data-anchor="middle" data-box="690.6 152.4 30.8 12.6"><g transform="translate(690.59 165)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0185)"><g transform="scale(1,-1)"><g><g><use href="#tg081b2ac"/></g><g transform="translate(778,0)"><use href="#tgfaf9d5d"/></g></g></g></g></g></g></g>
+<g data-tex="N^3=0" data-x="781" data-y="124" data-size="22" fill="#475569" data-anchor="middle" data-box="745.7 105.7 70.7 20.1"><g transform="translate(745.66 124)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><g><use href="#tgfaf9d5d"/></g><g transform="translate(975.3,363) scale(0.707)"><use href="#tga5cf993"/></g></g><g transform="translate(1656.6,0)"><use href="#tgb95002c"/></g><g transform="translate(2712.4,0)"><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="737.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="751" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="746.5 142.5 9 12.4"><g transform="translate(746.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="767.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="781" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="776.5 142.5 9 12.4"><g transform="translate(776.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="797.5" y="134.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="811" data-y="154.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="806.5 142.5 9 12.4"><g transform="translate(806.5 154.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="737.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="751" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="746.5 172.5 9 12.4"><g transform="translate(746.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="767.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="781" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="776.5 172.5 9 12.4"><g transform="translate(776.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="797.5" y="164.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="811" data-y="184.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="806.5 172.5 9 12.4"><g transform="translate(806.5 184.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="737.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="751" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="746.5 202.5 9 12.4"><g transform="translate(746.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="767.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="781" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="776.5 202.5 9 12.4"><g transform="translate(776.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<rect x="797.5" y="194.5" width="27" height="27" rx="4" fill="#f1f5f9"/>
+<g data-tex="0" data-x="811" data-y="214.5" data-size="18" fill="#8293a9" data-anchor="middle" data-box="806.5 202.5 9 12.4"><g transform="translate(806.5 214.5)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<g data-tex="每右乘一次 $N$，这排 $1$ 就往右上方推一格" data-x="630" data-y="248" data-size="18.5" fill="#334155" data-anchor="middle" data-box="471.4 233 317.2 17.4"><g transform="translate(471.38 248)"><text x="0" y="0" font-size="17.39" textLength="86.95" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="start">每右乘一次</text><g transform="translate(91.39 0)"><g transform="translate(0 0) scale(0.0185)"><g transform="scale(1,-1)"><g><g><use href="#tgfaf9d5d"/></g></g></g></g></g><text x="107.82" y="0" font-size="17.39" textLength="52.17" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="start">，这排</text><g transform="translate(164.43 0)"><g transform="translate(0 0) scale(0.0185)"><g transform="scale(1,-1)"><g><g><use href="#tg1aeadfc"/></g></g></g></g></g><text x="178.12" y="0" font-size="17.39" textLength="139.12" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" text-anchor="start">就往右上方推一格</text></g></g>
+<g data-tex="e^{tN}=I+\textcolor{#b45309}{tN}+\textcolor{#b91c1c}{\dfrac{t^2}{2!}N^2}" data-x="630" data-y="294" data-size="21.5" fill="#334155" data-anchor="middle" data-box="527 261.5 206 47.2"><g transform="translate(527.01 294)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0215)"><g transform="scale(1,-1)"><g><g><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tgfaf9d5d"/></g></g></g><g transform="translate(1710,0)"><use href="#tgb95002c"/></g><g transform="translate(2765.7,0)"><use href="#tgf4e6705"/></g><g transform="translate(3492,0)"><use href="#tgc08a7fa"/></g><g fill="#b45309" transform="translate(4492.2,0)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><use href="#tgfaf9d5d"/></g></g><g transform="translate(5963.4,0)"><use href="#tgc08a7fa"/></g><g fill="#b91c1c" transform="translate(6963.6,0)"><g><g><g transform="translate(220,676)"><g><use href="#tge0dbf95"/></g><g transform="translate(394,363) scale(0.707)"><use href="#tg2f6e988"/></g></g><g transform="translate(229.8,-686)"><g><use href="#tg2f6e988"/></g><g transform="translate(500,0)"><use href="#tg51b05ce"/></g></g><rect width="997.6" height="60" x="120" y="220"/></g></g><g transform="translate(1237.6,0)"><g><use href="#tgfaf9d5d"/></g><g transform="translate(975.3,363) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g></g></g></g>
+<path d="M420,333L841,333" fill="none" stroke="#dce5f0" stroke-width="1.1"/>
+<g data-tex="e^{tJ_{i,k}}=e^{t\lambda_i}\begin{pmatrix}1&amp;\textcolor{#b45309}{t}&amp;\textcolor{#b91c1c}{\dfrac{t^2}{2!}}\\[0.18em]0&amp;1&amp;\textcolor{#b45309}{t}\\0&amp;0&amp;1\end{pmatrix}" data-x="630" data-y="415.75" data-size="21" fill="#0f172a" data-anchor="middle" data-box="517 356.2 226 108.7"><g transform="translate(516.99 415.75)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><g><use href="#tg9acd4a0"/></g><g transform="translate(588,-150) scale(0.707)"><g><use href="#tg4436d12"/></g><g transform="translate(345,0)"><use href="#tg00ccdbb"/></g><g transform="translate(623,0)"><use href="#tgac66e27"/></g></g></g></g></g><g transform="translate(2105.2,0)"><use href="#tgb95002c"/></g><g transform="translate(3161,0)"><g><use href="#tgddb3ab6"/></g><g transform="translate(499,363) scale(0.707)"><g><use href="#tge0dbf95"/></g><g transform="translate(361,0)"><g><use href="#tg6a2c18b"/></g><g transform="translate(616,-150) scale(0.707)"><use href="#tg4436d12"/></g></g></g></g><g transform="translate(4775.3,0)"><g><use href="#tg1cfb8da" transform="translate(0,1684)"/><use href="#tg4519375" transform="translate(0,-1694)"/><svg width="875" height="1757.9" y="-629" x="0" viewBox="0 397 875 1757.9"><use href="#tg5a82c0c" transform="scale(1,4.253)"/></svg></g><g transform="translate(875,0)"><g transform="translate(0,1328)"><g><g><use href="#tg1aeadfc"/></g></g><g transform="translate(1569.5,0)"><g fill="#b45309"><g><use href="#tge0dbf95"/></g></g></g><g transform="translate(3000,0)"><g fill="#b91c1c"><g><g><g transform="translate(220,676)"><g><use href="#tge0dbf95"/></g><g transform="translate(394,363) scale(0.707)"><use href="#tg2f6e988"/></g></g><g transform="translate(229.8,-686)"><g><use href="#tg2f6e988"/></g><g transform="translate(500,0)"><use href="#tg51b05ce"/></g></g><rect width="997.6" height="60" x="120" y="220"/></g></g></g></g></g><g transform="translate(0,-688)"><g><g><use href="#tg66f231e"/></g></g><g transform="translate(1500,0)"><g><use href="#tg1aeadfc"/></g></g><g transform="translate(3438.3,0)"><g fill="#b45309"><g><use href="#tge0dbf95"/></g></g></g></g><g transform="translate(0,-2088)"><g><g><use href="#tg66f231e"/></g></g><g transform="translate(1500,0)"><g><use href="#tg66f231e"/></g></g><g transform="translate(3368.8,0)"><g><use href="#tg1aeadfc"/></g></g></g></g><g transform="translate(5112.6,0)"><use href="#tg2ddd7ea" transform="translate(0,1684)"/><use href="#tg4803f18" transform="translate(0,-1694)"/><svg width="875" height="1757.9" y="-629" x="0" viewBox="0 397 875 1757.9"><use href="#tgce0abb5" transform="scale(1,4.253)"/></svg></g></g></g></g></g></g></g></g>
 </svg>
