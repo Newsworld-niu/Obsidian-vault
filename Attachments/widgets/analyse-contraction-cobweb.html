@@ -745,7 +745,7 @@
         var ep = y0Type === 'zero' ? '0' : '{{twopi}}';
         return '现在 {{y0Eq}} ' + ep + '，因为 {{siny0}}，第 1 步就直接落到不动点 {{pi}}；{{lam}} 是 {{T}} 的最佳 Lipschitz 常数（{{absTp}} 在 {{pi}} 处取到 {{lam}}），这里 {{lamLt1}}，把 {{y0}} 拖离端点后误差仍受先验误差界控制。';
       }
-      var slowConv = errK > 0.1 || (errors[0] > 0 && errK / errors[0] > 0.10);
+      var slowConv = errK > 0.1 || (errors[1] > 0 && errK / errors[1] > 0.10);
       var convPhrase = slowConv ? '很慢地收拢到' : '收拢到';
       return '现在折线' + convPhrase + '唯一不动点 {{pi}}，第 ' + REPORT_K + ' 步误差 ' + errStr + ' 不超过先验误差界 ' + formatMetric(boundK, 3) + '（{{absTp}} 在 {{pi}} 处取到最佳 Lipschitz 常数 {{lam}}，{{lamLt1}} 满足压缩映射原理）；继续把 {{lam}} 调大到 1 以上，除落到 {{pi}} 的初值外，迭代会不再收敛到 {{pi}}。';
     }
@@ -767,13 +767,13 @@
       var ep2 = y0Type === 'zero' ? '0' : '{{twopi}}';
       return '现在 {{lamGt1}} 超出正文压缩条件，{{y0Eq}} ' + ep2 + ' 处 {{siny0}} 令第 1 步落到 {{pi}}；把 {{y0}} 拖离端点后，轨道不再收敛到 {{pi}}，继续迭代会停在 {{pipm}} ' + ampStr + ' 附近来回跳（正文未证明）。';
     }
-    var farFromCycle = Math.abs(errK - amp) > 0.015 * Math.max(amp, 0.1);
+    var farFromCycle = Math.abs(errK - amp) > 0.05 * Math.max(amp, 0.1);
     var stillDec = errK < errPrev - 1e-12;
     if (farFromCycle && stillDec) {
       return '前 ' + REPORT_K + ' 步误差还在下降，光看图和 {{lamEq1}} 分不出来；继续迭代会停在 {{pipm}} ' + ampStr + ' 附近来回跳，不收敛到 {{pi}}（正文未证明）。';
     }
     if (farFromCycle) {
-      return '现在 {{lamGt1}} 超出正文压缩映射原理的条件，误差正在离开 {{pi}} 增大（第 ' + REPORT_K + ' 步为 ' + errStr + '）；继续迭代会停在 {{pipm}} ' + ampStr + ' 附近来回跳，不收敛到 {{pi}}（正文未证明）。';
+      return '现在 {{lamGt1}} 超出正文压缩映射原理的条件，轨道正在离开 {{pi}}，误差在增大（第 ' + REPORT_K + ' 步为 ' + errStr + '）；继续迭代会停在 {{pipm}} ' + ampStr + ' 附近来回跳，不收敛到 {{pi}}（正文未证明）。';
     }
     return '现在 {{lamGt1}} 超出正文压缩映射原理的条件，图上可见折线不再收敛到 {{pi}}，而是在 {{pipm}} ' + ampStr + ' 附近来回跳（正文未证明）；把 {{lam}} 拖回 1 以下，迭代就会重新收敛到 {{pi}}。';
   }
@@ -1385,6 +1385,46 @@
     var errBelow = false;
     var errExactZeroFrom1 = res.errors[1] === 0;
 
+    // Precompute actual error polyline & visible dots so all overlay labels can avoid them
+    var eParts = [];
+    var errDots = [];
+    for (var je = 0; je <= M.REPORT_K; je++) {
+      var ev = res.errors[je];
+      if (ev > 0) {
+        var le = Math.log10(ev);
+        if (le < M.ERR_LOG_MIN) errBelow = true;
+        var ex = errToX(je);
+        var ey = errToY(le);
+        eParts.push((eParts.length === 0 ? 'M' : 'L') + ex.toFixed(2) + ',' + ey.toFixed(2));
+        if (le >= M.ERR_LOG_MIN && le <= M.ERR_LOG_MAX) {
+          errDots.push({ j: je, x: ex, y: ey, r: je === M.REPORT_K ? 5.2 : 3.2 });
+        }
+      }
+    }
+
+    var placedBoxes = [];
+    function boxHitsDots(bx, by, bw, bh, pad) {
+      var p = pad === undefined ? 3 : pad;
+      for (var di = 0; di < errDots.length; di++) {
+        var dpt = errDots[di];
+        var rr = dpt.r + p;
+        if (dpt.x + rr >= bx && dpt.x - rr <= bx + bw && dpt.y + rr >= by && dpt.y - rr <= by + bh) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function boxHitsPlaced(bx, by, bw, bh, pad) {
+      var p = pad === undefined ? 3 : pad;
+      for (var pi = 0; pi < placedBoxes.length; pi++) {
+        var pb = placedBoxes[pi];
+        if (!(bx + bw + p < pb.x || bx - p > pb.x + pb.w || by + bh + p < pb.y || by - p > pb.y + pb.h)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     // A priori error bound (dashed blue) when lambda < 1 and lambda > 0 and firstStep > 0
     if (res.regime === 'contract' && res.state.lambda > 0 && res.firstStep > 0) {
       var bParts = [];
@@ -1403,51 +1443,49 @@
           'stroke-dasharray': '5 4'
         }));
       }
-      // Inline reference label "先验误差界" placed strictly inside [top + 4, bottom - 4] (never touches header)
+      // Inline reference label "先验误差界" avoiding BOTH header (top + 4) AND all error dots
       var bBoxW = 68;
       var bBoxH = 17;
-      var bPlaced = null;
-      var aboveKs = [11, 13, 15, 17, 9, 7];
+      var bCands = [];
+      var aboveKs = [11, 13, 15, 17, 9, 7, 5, 3];
       for (var ai = 0; ai < aboveKs.length; ai++) {
         var ka = aboveKs[ai];
         var bva = res.bounds[ka];
         if (!(bva > 0)) continue;
         var lba = Math.log10(bva);
-        if (lba <= M.ERR_LOG_MIN + 0.5 || lba >= M.ERR_LOG_MAX - 0.15) continue;
+        if (lba <= M.ERR_LOG_MIN + 0.3 || lba >= M.ERR_LOG_MAX - 0.1) continue;
         var yBa = errToY(lba);
-        var bxA = M.clamp(errToX(ka) - bBoxW / 2, left + 4, right - bBoxW - 4);
-        var rectTopA = yBa - 23;
-        if (rectTopA >= top + 4 && rectTopA + bBoxH <= bottom - 4) {
-          bPlaced = { x: bxA, top: rectTopA };
+        bCands.push({ x: M.clamp(errToX(ka) - bBoxW / 2, left + 4, right - bBoxW - 4), y: yBa - 23 });
+        // Also try right of steep bound curves (e.g. lambda=0.2)
+        bCands.push({ x: M.clamp(errToX(ka) + 10, left + 4, right - bBoxW - 4), y: yBa - 10 });
+      }
+      var belowKs = [11, 14, 16, 8, 18, 6, 4];
+      for (var bi = 0; bi < belowKs.length; bi++) {
+        var kb = belowKs[bi];
+        var bvb = res.bounds[kb];
+        if (!(bvb > 0)) continue;
+        var lbb = Math.log10(bvb);
+        if (lbb <= M.ERR_LOG_MIN + 0.3 || lbb >= M.ERR_LOG_MAX) continue;
+        var yBb = errToY(lbb);
+        bCands.push({ x: M.clamp(errToX(kb) - bBoxW / 2, left + 4, right - bBoxW - 4), y: Math.max(top + 4, yBb + 5) });
+      }
+      var bPlaced = null;
+      for (var ci = 0; ci < bCands.length; ci++) {
+        var cand = bCands[ci];
+        if (cand.y < top + 4 || cand.y + bBoxH > bottom - 4) continue;
+        if (!boxHitsDots(cand.x, cand.y, bBoxW, bBoxH, 3)) {
+          bPlaced = cand;
           break;
         }
       }
-      if (!bPlaced) {
-        var belowKs = [11, 14, 16, 8, 18];
-        for (var bi = 0; bi < belowKs.length; bi++) {
-          var kb = belowKs[bi];
-          var bvb = res.bounds[kb];
-          if (!(bvb > 0)) continue;
-          var lbb = Math.log10(bvb);
-          if (lbb <= M.ERR_LOG_MIN + 0.5 || lbb >= M.ERR_LOG_MAX) continue;
-          var yBb = errToY(lbb);
-          var bxB = M.clamp(errToX(kb) - bBoxW / 2, left + 4, right - bBoxW - 4);
-          var rectTopB = Math.max(top + 4, yBb + 5);
-          var evb = res.errors[kb];
-          var yEb = evb > 0 ? errToY(Math.log10(evb)) : bottom;
-          if (rectTopB + bBoxH <= Math.min(bottom - 4, yEb - 4)) {
-            bPlaced = { x: bxB, top: rectTopB };
-            break;
-          }
-        }
-      }
       if (bPlaced) {
+        placedBoxes.push({ x: bPlaced.x, y: bPlaced.y, w: bBoxW, h: bBoxH });
         errOverlay.appendChild(svgEl('rect', {
-          x: bPlaced.x.toFixed(1), y: bPlaced.top.toFixed(1), width: bBoxW, height: bBoxH, rx: '3',
+          x: bPlaced.x.toFixed(1), y: bPlaced.y.toFixed(1), width: bBoxW, height: bBoxH, rx: '3',
           fill: pal.bg, 'fill-opacity': '0.90'
         }));
         var bLbl = svgEl('text', {
-          x: (bPlaced.x + bBoxW / 2).toFixed(1), y: (bPlaced.top + 13).toFixed(1),
+          x: (bPlaced.x + bBoxW / 2).toFixed(1), y: (bPlaced.y + 13).toFixed(1),
           'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600',
           fill: pal.primary
         });
@@ -1456,7 +1494,7 @@
       }
     }
 
-    // 2-cycle amplitude reference line + explicit label BELOW dashed line (never covers points k=14..19)
+    // 2-cycle amplitude reference line + explicit label BELOW dashed line (avoiding all data points)
     if (res.regime === 'cycle' && !errExactZeroFrom1 && res.twoCycleAmp > 0) {
       var ampY = errToY(Math.log10(res.twoCycleAmp));
       errSeries.appendChild(svgEl('line', {
@@ -1467,27 +1505,42 @@
       var apW = texWidth('approx', 12);
       var numW = ampStr.length * 7.2;
       var totalW = 58 + 3 + apW + 3 + numW;
-      var boxX = right - totalW - 8;
+      var pillW = totalW + 8;
       var pillH = 18;
-      var pillTop = Math.min(bottom - pillH - 4, ampY + 5);
-      // Only flip above if a data point sits inside the below-line pill AND above-line is free
-      var hitsBelow = false;
-      for (var kc = 10; kc <= M.REPORT_K; kc++) {
-        var ek = res.errors[kc];
-        if (ek > 0) {
-          var kx = errToX(kc), ky = errToY(Math.log10(ek));
-          if (kx >= boxX - 4 && kx <= boxX + totalW + 12 && ky >= pillTop - 4 && ky <= pillTop + pillH + 4) {
-            hitsBelow = true;
-            break;
-          }
+      var xRight = right - pillW - 4;
+      var xLeft = left + 8;
+      var xMid = Math.round((left + right - pillW) / 2);
+      var yBelow = Math.min(bottom - pillH - 4, ampY + 5);
+      var yAbove = ampY - pillH - 4;
+      var yLower = Math.min(bottom - pillH - 4, ampY + 26);
+      var yBottom = bottom - pillH - 6;
+      var ampCands = [
+        { x: xRight, y: yBelow },
+        { x: xLeft, y: yBelow },
+        { x: xMid, y: yBelow },
+        { x: xRight, y: yAbove },
+        { x: xLeft, y: yAbove },
+        { x: xMid, y: yAbove },
+        { x: xRight, y: yLower },
+        { x: xLeft, y: yLower },
+        { x: xRight, y: yBottom },
+        { x: xLeft, y: yBottom }
+      ];
+      var chosenAmp = { x: xRight, y: yBelow };
+      for (var ac = 0; ac < ampCands.length; ac++) {
+        var acd = ampCands[ac];
+        if (acd.y < top + 2 || acd.y + pillH > bottom - 3) continue;
+        if (!boxHitsDots(acd.x, acd.y, pillW, pillH, 3)) {
+          chosenAmp = acd;
+          break;
         }
       }
-      if (hitsBelow && ampY - 5 - pillH >= top + 4) {
-        pillTop = ampY - 5 - pillH;
-      }
+      var boxX = chosenAmp.x;
+      var pillTop = chosenAmp.y;
       var ampLblY = pillTop + 13;
+      placedBoxes.push({ x: boxX, y: pillTop, w: pillW, h: pillH });
       errOverlay.appendChild(svgEl('rect', {
-        x: boxX.toFixed(1), y: pillTop.toFixed(1), width: (totalW + 8).toFixed(1), height: pillH, rx: '4',
+        x: boxX.toFixed(1), y: pillTop.toFixed(1), width: pillW.toFixed(1), height: pillH, rx: '4',
         fill: pal.bg, 'fill-opacity': '0.90'
       }));
       var tAmp = svgEl('text', {
@@ -1506,23 +1559,6 @@
       });
       tNum.textContent = ampStr;
       errOverlay.appendChild(tNum);
-    }
-
-    // Actual error polyline & dots
-    var eParts = [];
-    var errDots = [];
-    for (var je = 0; je <= M.REPORT_K; je++) {
-      var ev = res.errors[je];
-      if (ev > 0) {
-        var le = Math.log10(ev);
-        if (le < M.ERR_LOG_MIN) errBelow = true;
-        var ex = errToX(je);
-        var ey = errToY(le);
-        eParts.push((eParts.length === 0 ? 'M' : 'L') + ex.toFixed(2) + ',' + ey.toFixed(2));
-        if (le >= M.ERR_LOG_MIN && le <= M.ERR_LOG_MAX) {
-          errDots.push({ j: je, x: ex, y: ey });
-        }
-      }
     }
 
     if (eParts.length > 1) {
@@ -1544,7 +1580,7 @@
       }));
     }
 
-    // Status / clipping pill rendered with MathJax segments
+    // Status / clipping pill rendered with MathJax segments (corner-avoiding dots & labels)
     var pillSegs = null;
     if (errExactZeroFrom1) {
       pillSegs = [{ text: res.y0Type === 'fixed' ? '误差恒为 0（对数图不显示 0）' : '第 1 步起误差为 0（对数图不显示 0）' }];
@@ -1571,10 +1607,31 @@
         segW += sg.w + (si > 0 ? 2 : 0);
       }
       var noteW = Math.min(right - left - 8, Math.ceil(segW) + 18);
-      var noteX = right - noteW - 4;
-      var noteY = (res.regime === 'contract' && errBelow && !boundAbove) ? (top + 6) : (bottom - 28);
+      var noteH = 22;
+      var preferTop = (res.regime === 'contract' && errBelow && !boundAbove);
+      var noteCands = preferTop ? [
+        { x: right - noteW - 4, y: top + 6 },
+        { x: right - noteW - 4, y: bottom - noteH - 6 },
+        { x: left + 6, y: top + 6 },
+        { x: left + 6, y: bottom - noteH - 6 }
+      ] : [
+        { x: right - noteW - 4, y: bottom - noteH - 6 },
+        { x: right - noteW - 4, y: top + 6 },
+        { x: left + 6, y: bottom - noteH - 6 },
+        { x: left + 6, y: top + 6 }
+      ];
+      var chosenNote = noteCands[0];
+      for (var nc = 0; nc < noteCands.length; nc++) {
+        var ncd = noteCands[nc];
+        if (!boxHitsDots(ncd.x, ncd.y, noteW, noteH, 3) && !boxHitsPlaced(ncd.x, ncd.y, noteW, noteH, 3)) {
+          chosenNote = ncd;
+          break;
+        }
+      }
+      var noteX = chosenNote.x;
+      var noteY = chosenNote.y;
       errOverlay.appendChild(svgEl('rect', {
-        x: noteX.toFixed(1), y: noteY.toFixed(1), width: noteW, height: 22, rx: '5',
+        x: noteX.toFixed(1), y: noteY.toFixed(1), width: noteW, height: noteH, rx: '5',
         fill: pal.bg, 'fill-opacity': '0.92',
         stroke: pal.border, 'stroke-width': '1'
       }));

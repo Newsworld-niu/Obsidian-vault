@@ -642,12 +642,16 @@
     var skewDesc = describeSkew(s.p, skew);
     var isEvenHalf = isSymHalf && (s.n % 2 === 0);
     var sent2 = isEvenHalf
-      ? '最大差距 ' + supStr + ' 正好是中间那根柱子概率的一半；{{p}} 固定、{{ninf}} 时，标准化后的分布函数在每一点都趋于 {{Phi}}。'
-      : '当前最大差距为 ' + supStr + '；{{p}} 固定、{{ninf}} 时，标准化后的分布函数在每一点都趋于 {{Phi}}。';
+      ? '最大差距 ' + supStr + ' 正好是中间那根柱子概率的一半；{{p}} 固定、{{ninf}} 时，标准化后的分布函数 {{Fn}} 在每一点都趋于 {{Phi}}。'
+      : '当前最大差距为 ' + supStr + '；{{p}} 固定、{{ninf}} 时，标准化后的分布函数 {{Fn}} 在每一点都趋于 {{Phi}}。';
 
     if (Math.abs(minSide - EMPIRICAL_THRESHOLD) < 1e-6) {
+      var bothAt20 = Math.abs(np - EMPIRICAL_THRESHOLD) < 1e-6 && Math.abs(nq - EMPIRICAL_THRESHOLD) < 1e-6;
+      if (bothAt20) {
+        return '{{np}} 与 {{nq}} 恰好落在经验阈值 20 上（这是经验规则而非定理界限）。' + sent2;
+      }
       var bSkew = skewDesc ? '，分布' + skewDesc : '';
-      return '{{np}} 与 {{nq}} 恰好落在经验阈值 20 上' + bSkew + '（这是经验规则而非定理界限）。' + sent2;
+      return '{{np}} 与 {{nq}} 两者中较小的恰好是 20，刚好满足经验规则' + bSkew + '。' + sent2;
     }
     if (np > EMPIRICAL_THRESHOLD && nq > EMPIRICAL_THRESHOLD) {
       var pSkew = isSymHalf ? '，分布对称' : ('，分布' + skewDesc);

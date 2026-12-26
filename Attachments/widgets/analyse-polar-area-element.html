@@ -502,7 +502,7 @@
     <span class="legend-item"><span class="legend-box" style="background: rgba(37,99,235,0.24); border: 1.5px solid var(--c-primary);"></span><span>方块 <svg class="tex" width="0.862em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="Q"><use href="#m-Q"/></svg></span></span>
     <span class="legend-item"><span class="legend-box" style="background: rgba(4,120,87,0.24); border: 1.5px solid var(--c-pos);"></span><span>它的像 <svg class="tex" width="2.362em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="\Phi(Q)"><use href="#m-phiQ"/></svg></span></span>
     <span class="legend-item"><span class="legend-swatch is-dashed" style="color: var(--c-neg);"></span><span>线性近似平行四边形</span></span>
-    <span class="legend-item" id="legend-ref-item"><span class="legend-box" style="background: rgba(148,163,184,0.16); border: 1.5px dashed var(--nw-text-faint);"></span><span>同样大小的方块放在 <svg class="tex" width="1.579em" height="0.786em" style="vertical-align:-0.143em" role="img" aria-label="r ="><use href="#m-rEq"/></svg> <span id="legend-ref-r">0.25</span> 处，供比较</span></span>
+    <span class="legend-item" id="legend-ref-item"><span class="legend-box" style="background: rgba(148,163,184,0.16); border: 1.5px dashed var(--nw-text-faint);"></span><span>同样大小的方块放在 <svg class="tex" width="1.579em" height="0.786em" style="vertical-align:-0.143em" role="img" aria-label="r ="><use href="#m-rEq"/></svg> <span id="legend-ref-r" style="font-variant-numeric: tabular-nums;">0.25</span> 处，供比较</span></span>
     <span class="legend-item"><span class="legend-dot" style="background: var(--nw-accent);"></span><span>可拖角点 <svg class="tex" width="2.214em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="(r,\theta)"><use href="#m-rth"/></svg></span></span>
   </div>
 
@@ -669,7 +669,7 @@
   function buildConclusionTemplate(s, ratio, det, diff, nearR0, nearThSlit) {
     var rStr = s.r.toFixed(2);
     var hStr = s.h.toFixed(2);
-    var multStr = ratio.toFixed(2);
+    var multStr = ratio.toFixed(3);
     var ratioStr = ratio.toFixed(3);
     var detStr = det.toFixed(3);
     var diffStr = diff.toFixed(3);
@@ -711,7 +711,7 @@
     var diff = ratio - det;
     var para = tangentParallelogram(s.r, s.theta, s.h);
     var rRef = referenceRadius(s.r, s.h);
-    var nearR0 = s.r <= limits.r.min + 0.03;
+    var nearR0 = s.r <= limits.r.min + 1e-6;
     var nearThSlit = s.theta + s.h >= PI - THETA_MARGIN - 0.05;
     var nearSlit = nearR0 || nearThSlit;
     var conclusionTemplate = buildConclusionTemplate(s, ratio, det, diff, nearR0, nearThSlit);
@@ -1273,10 +1273,12 @@
     elAsideDet.textContent = res.det.toFixed(3);
     elAsideDiff.textContent = res.diff.toFixed(3);
     if (res.refR !== null) {
-      elLegendRefItem.style.display = '';
+      elLegendRefItem.style.visibility = 'visible';
+      elLegendRefItem.setAttribute('aria-hidden', 'false');
       elLegendRefR.textContent = res.refR.toFixed(2);
     } else {
-      elLegendRefItem.style.display = 'none';
+      elLegendRefItem.style.visibility = 'hidden';
+      elLegendRefItem.setAttribute('aria-hidden', 'true');
     }
 
     sliderR.value = String(s.r);
