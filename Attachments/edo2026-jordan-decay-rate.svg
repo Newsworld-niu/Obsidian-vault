@@ -22,8 +22,8 @@
   </defs>
 
   <!-- Header -->
-  <text x="26" y="38" class="title">为何有 Jordan 块时衰减率必须严格取 α &lt; a（Th 3.9）</text>
-  <text x="26" y="64" class="subtitle">二阶块 λ = −1（a = 1）的解含 t e<tspan dy="-4" font-size="15">−t</tspan><tspan dy="4">：临界包络 0.6 e</tspan><tspan dy="-4" font-size="15">−t</tspan><tspan dy="4"> 在 t = 0.6 处即被超过，退一步取 α = 0.38 &lt; 1 才全程压住</tspan></text>
+  <text x="26" y="38" class="title">实部为 −a 的特征值带高阶 Jordan 块时，衰减率必须取 α &lt; a（Th 3.9）</text>
+  <text x="26" y="64" class="subtitle">二阶块 λ = −1（a = 1）的解含 t e<tspan dy="-4" font-size="15">−t</tspan><tspan dy="4">：临界包络 0.6 e</tspan><tspan dy="-4" font-size="15">−t</tspan><tspan dy="4"> 过了 t = 0.6 就被超过，退一步取 α = 0.38 &lt; 1 才全程压住</tspan></text>
 
   <!-- Main plot card -->
   <rect x="24" y="82" width="812" height="354" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
