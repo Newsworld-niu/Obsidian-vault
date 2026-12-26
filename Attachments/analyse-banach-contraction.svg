@@ -1,126 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450">
-  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <defs>
-    <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
-      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
-      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
-      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
-      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15.5px; font-weight: 700; }
-      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
-      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: normal; fill: #0f172a; }
-      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
-    </style>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
-    </marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-
-  <!-- Title -->
-  <text x="470" y="38" text-anchor="middle" class="title">压缩映射原理：一维迭代与完备空间逐层收缩</text>
-  <text x="470" y="64" text-anchor="middle" class="subtitle">每步把任意两点的距离至少缩小为 λ 倍（0 ≤ λ &lt; 1），迭代在完备空间内收敛到唯一不动点 u*</text>
-
-  <!-- ==================== LEFT PANEL: 1D COBWEB ==================== -->
-  <rect x="24" y="84" width="434" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="241" y="114" text-anchor="middle" class="panel-title" fill="#1d4ed8">一维示意：沿 v = u 与 v = T(u) 逐次逼近</text>
-
-  <!-- Axes: origin at (84, 330), scale 260 px per unit -->
-  <line x1="72" y1="330" x2="404" y2="330" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-  <line x1="84" y1="340" x2="84" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
-  <text x="418" y="335" class="math">u</text>
-  <text x="70" y="142" text-anchor="end" class="math">v</text>
-
-  <!-- Diagonal v = u from (84, 330) to (279, 135) (u=v=0.75) -->
-  <line x1="84" y1="330" x2="279" y2="135" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <!-- Label v = u placed cleanly to top-left of diagonal end -->
-  <text x="228" y="146" text-anchor="middle" class="math" fill="#475569">v<tspan class="math-up"> = </tspan>u</text>
-
-  <!-- Curve v = T(u) = 0.28 + 0.62*u - 0.12*u^2 for u in [0, 0.95] -->
-  <path d="M 84 257.2 Q 207.5 180.6 331 132.2" fill="none" stroke="#059669" stroke-width="3"/>
-  <!-- Label v = T(u) placed cleanly to the right of curve end -->
-  <text x="384" y="144" text-anchor="middle" class="math" fill="#059669">v<tspan class="math-up"> = </tspan>T<tspan class="math-up">(</tspan>u<tspan class="math-up">)</tspan></text>
-
-  <!-- Vertical drop lines to u-axis -->
-  <line x1="164.8" y1="249.2" x2="164.8" y2="330" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="3,3"/>
-  <line x1="203.9" y1="210.1" x2="203.9" y2="330" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="3,3"/>
-  <line x1="246.5" y1="167.5" x2="246.5" y2="330" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-  <!-- Staircase cobweb arrows -->
-  <line x1="97.0" y1="330" x2="97.0" y2="256" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <line x1="97.0" y1="249.2" x2="158" y2="249.2" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <line x1="164.8" y1="249.2" x2="164.8" y2="216" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <line x1="164.8" y1="210.1" x2="198" y2="210.1" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <line x1="203.9" y1="210.1" x2="203.9" y2="194" stroke="#2563eb" stroke-width="2"/>
-  <line x1="203.9" y1="189.5" x2="224.5" y2="189.5" stroke="#2563eb" stroke-width="2"/>
-  <line x1="224.5" y1="189.5" x2="224.5" y2="179" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="224.5" y1="179" x2="236" y2="179" stroke="#2563eb" stroke-width="1.8"/>
-
-  <!-- Fixed point dot -->
-  <circle cx="246.5" cy="167.5" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="97.0" cy="330" r="4" fill="#0f172a"/>
-  <circle cx="164.8" cy="330" r="3.5" fill="#2563eb"/>
-  <circle cx="203.9" cy="330" r="3.5" fill="#2563eb"/>
-  <circle cx="246.5" cy="330" r="4" fill="#dc2626"/>
-
-  <!-- u-axis labels -->
-  <text x="97" y="352" text-anchor="middle" class="math">u<tspan dy="4" class="sub">0</tspan></text>
-  <text x="165" y="352" text-anchor="middle" class="math" fill="#1d4ed8">u<tspan dy="4" class="sub">1</tspan></text>
-  <text x="204" y="352" text-anchor="middle" class="math" fill="#1d4ed8">u<tspan dy="4" class="sub">2</tspan></text>
-  <text x="247" y="352" text-anchor="middle" class="math" fill="#dc2626">u*</text>
-
-  <!-- Slope annotation in open space -->
-  <text x="348" y="238" text-anchor="middle" class="txt" fill="#059669">斜率绝对值 ≤ λ &lt; 1</text>
-
-  <!-- Bottom summary badge (left) -->
-  <rect x="44" y="368" width="394" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="241" y="396" text-anchor="middle" class="txt-bold" fill="#1e40af">折线步步收敛到交点 u* = T(u*)</text>
-
-  <!-- ==================== RIGHT PANEL: COMPLETE METRIC SPACE ==================== -->
-  <rect x="482" y="84" width="434" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="699" y="114" text-anchor="middle" class="panel-title" fill="#5b21b6">完备且有界：像集逐层套缩</text>
-
-  <!-- Outer label cleanly above outer ellipse -->
-  <text x="699" y="142" text-anchor="middle" class="txt-bold" fill="#334155">X（完备，T(X) ⊂ X）</text>
-
-  <!-- Outer closed complete space X: cy=238, ry=84 -> y in [154, 322] -->
-  <ellipse cx="699" cy="238" rx="174" ry="84" fill="#f8fafc" stroke="#475569" stroke-width="2.2"/>
-
-  <!-- Nested T(X): cy=240, ry=58 -> y in [182, 298] -->
-  <ellipse cx="732" cy="240" rx="116" ry="58" fill="#dbeafe" fill-opacity="0.58" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="798" y="206" text-anchor="middle" class="math" fill="#1d4ed8">T<tspan class="math-up">(</tspan>X<tspan class="math-up">)</tspan></text>
-
-  <!-- Nested T^2(X): cy=246, ry=36 -> y in [210, 282] -->
-  <ellipse cx="754" cy="246" rx="64" ry="36" fill="#ede9fe" fill-opacity="0.78" stroke="#7c3aed" stroke-width="2"/>
-  <text x="774" y="232" text-anchor="middle" class="math" fill="#5b21b6">T<tspan class="math-up">²(</tspan>X<tspan class="math-up">)</tspan></text>
-
-  <!-- Iterates u0 -> u1 -> u2 -> u* -->
-  <path d="M 578 258 Q 612 222 648 228" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
-  <path d="M 660 232 Q 686 258 712 252" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
-  <path d="M 724 252 Q 740 248 756 248" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
-
-  <!-- Dots & non-overlapping labels -->
-  <circle cx="574" cy="262" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.3"/>
-  <text x="574" y="284" text-anchor="middle" class="math">u<tspan dy="4" class="sub">0</tspan></text>
-
-  <circle cx="656" cy="228" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
-  <text x="668" y="216" text-anchor="middle" class="math" fill="#1d4ed8">u<tspan dy="4" class="sub">1</tspan></text>
-
-  <circle cx="720" cy="252" r="5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
-  <text x="714" y="238" text-anchor="middle" class="math" fill="#5b21b6">u<tspan dy="4" class="sub">2</tspan></text>
-
-  <circle cx="766" cy="248" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="786" y="264" text-anchor="middle" class="math" fill="#dc2626">u*</text>
-
-  <!-- Decay formula cleanly below outer ellipse (y=322 -> y=348) -->
-  <text x="699" y="348" text-anchor="middle" class="math" fill="#991b1b">d<tspan class="math-up">(</tspan>u<tspan dy="4" class="sub">k+1</tspan><tspan dy="-4" class="math-up">, </tspan>u<tspan dy="4" class="sub">k</tspan><tspan dy="-4" class="math-up">) ≤ λ</tspan><tspan dy="-5" class="sub">k</tspan><tspan dy="5"> d</tspan><tspan class="math-up">(</tspan>u<tspan dy="4" class="sub">1</tspan><tspan dy="-4" class="math-up">, </tspan>u<tspan dy="4" class="sub">0</tspan><tspan dy="-4" class="math-up">)</tspan></text>
-
-  <!-- Bottom summary badge (right) -->
-  <rect x="502" y="368" width="394" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
-  <text x="699" y="396" text-anchor="middle" class="txt-bold" fill="#5b21b6">几何衰减得 Cauchy 列，完备保证 u* ∈ X</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="426" viewBox="0 0 800 426" lang="zh-CN" role="img" aria-labelledby="title desc" stroke-linecap="round" stroke-linejoin="round"><defs id="tex-glyphs"><path id="tg66f231e" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="tgccce2c8" d="M674 636Q682 636 688 630T694 615T687 601Q686 600 417 472L151 346L399 228Q687 92 691 87Q694 81 694 76Q694 58 676 56H670L382 192Q92 329 90 331Q83 336 83 348Q84 359 96 365Q104 369 382 500T665 634Q669 636 674 636ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"/><path id="tg6a2c18b" d="M166 673Q166 685 183 694H202Q292 691 316 644Q322 629 373 486T474 207T524 67Q531 47 537 34T546 15T551 6T555 2T556 -2T550 -11H482Q457 3 450 18T399 152L354 277L340 262Q327 246 293 207T236 141Q211 112 174 69Q123 9 111 -1T83 -12Q47 -12 47 20Q47 37 61 52T199 187Q229 216 266 252T321 306L338 322Q338 323 288 462T234 612Q214 657 183 657Q166 657 166 673Z"/><path id="tg14013ba" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"/><path id="tg1aeadfc" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="tg5bc915f" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/><path id="tg50c63c8" d="M173 380Q173 405 154 405Q130 405 104 376T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Q21 294 29 316T53 368T97 419T160 441Q202 441 225 417T249 361Q249 344 246 335Q246 329 231 291T200 202T182 113Q182 86 187 69Q200 26 250 26Q287 26 319 60T369 139T398 222T409 277Q409 300 401 317T383 343T365 361T357 383Q357 405 376 424T417 443Q436 443 451 425T467 367Q467 340 455 284T418 159T347 40T241 -11Q177 -11 139 22Q102 54 102 117Q102 148 110 181T151 298Q173 362 173 380Z"/><path id="tgb95002c" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="tg41587b3" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"/><path id="tg56e15e7" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="tgbe852c0" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="tg2f6e988" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="tgcc3745d" d="M229 286Q216 420 216 436Q216 454 240 464Q241 464 245 464T251 465Q263 464 273 456T283 436Q283 419 277 356T270 286L328 328Q384 369 389 372T399 375Q412 375 423 365T435 338Q435 325 425 315Q420 312 357 282T289 250L355 219L425 184Q434 175 434 161Q434 146 425 136T401 125Q393 125 383 131T328 171L270 213Q283 79 283 63Q283 53 276 44T250 35Q231 35 224 44T216 63Q216 80 222 143T229 213L171 171Q115 130 110 127Q106 124 100 124Q87 124 76 134T64 161Q64 166 64 169T67 175T72 181T81 188T94 195T113 204T138 215T170 230T210 250L74 315Q65 324 65 338Q65 353 74 363T98 374Q106 374 116 368T171 328L229 286Z"/><path id="tgf953088" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="tg0ac3d7a" d="M79 43Q73 43 52 49T30 61Q30 68 85 293T146 528Q161 560 198 560Q218 560 240 545T262 501Q262 496 260 486Q259 479 173 263T84 45T79 43Z"/><path id="tg202c8e2" d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z"/><path id="tgac66e27" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/><path id="tgc08a7fa" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="tg00ccdbb" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="tgcfc3b1f" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/><path id="tg08464e9" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z"/><path id="tg0d48c69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"/><path id="tgc098725" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"/><path id="tg0075219" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"/></defs>
+<title id="title">非空完备空间上的压缩自映射有唯一不动点，迭代收敛到它</title>
+<desc id="desc">左侧一维示例以蓝折线在绿色函数图像和灰虚线之间反复投影。每一步先读出函数值，再把它作为下一个输入，红点为唯一交点。右图为完备且有界的闭椭圆盘示例，黑、蓝、紫三点属于相应各层，红点为不动点。无界时仍有迭代收敛，像集直径不一定缩小。</desc>
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}</style>
+</defs>
+<rect x="0.8" y="0.8" width="798.4" height="424.4" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="14" y="56" width="772" height="356" rx="11" fill="#ffffff" stroke="#dce5f0" stroke-width="1.2"/>
+<text x="25" y="37" font-size="22.8" fill="#0f172a" font-weight="700" text-anchor="start">非空完备空间上，压缩自映射的迭代收敛到唯一不动点</text>
+<g data-tex="0\le\lambda&lt;1" data-x="770" data-y="37" data-size="22" data-anchor="end" fill="#334155" data-box="676.5 21.7 93.5 18.3"><g transform="translate(676.5 37)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><use href="#tg66f231e"/></g><g transform="translate(777.8,0)"><use href="#tgccce2c8"/></g><g transform="translate(1833.6,0)"><use href="#tg6a2c18b"/></g><g transform="translate(2694.3,0)"><use href="#tg14013ba"/></g><g transform="translate(3750.1,0)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g>
+<path d="M400,74L400,394" fill="none" stroke="#dce5f0" stroke-width="1.4"/>
+<text x="207" y="91" font-size="19" fill="#1d4ed8" font-weight="700" text-anchor="middle">一维迭代：折线逐步逼近交点</text>
+<text x="593" y="91" font-size="19" fill="#6d28d9" font-weight="700" text-anchor="middle" id="image-set-title">完备且有界：像集逐层套缩</text>
+<path d="M44,324L357.6,324" fill="none" stroke="#64748b" stroke-width="1.65"/>
+<path d="M365,324 355,328.2 356.45,324 355,319.8Z" fill="#64748b"/>
+<path d="M57,334L57,118.4" fill="none" stroke="#64748b" stroke-width="1.65"/>
+<path d="M57,111 61.2,121 57,119.55 52.8,121Z" fill="#64748b"/>
+<g data-tex="u" data-x="376" data-y="330" data-size="21" data-anchor="middle" fill="#334155" data-box="370 320.7 12 9.5"><g transform="translate(369.99 330)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg5bc915f"/></g></g></g></g></g></g></g>
+<g data-tex="v" data-x="39" data-y="126" data-size="21" data-anchor="middle" fill="#334155" data-box="33.9 116.7 10.2 9.5"><g transform="translate(33.91 126)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg50c63c8"/></g></g></g></g></g></g></g>
+<path d="M57,324L267.058,113.942" fill="none" stroke="#64748b" stroke-width="1.9" stroke-dasharray="6 5" id="diagonal"/>
+<g data-tex="v=u" data-x="184" data-y="131" data-size="21" data-anchor="middle" fill="#475569" data-box="158.9 118.8 50.2 14"><g transform="translate(158.9 131)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg50c63c8"/></g><g transform="translate(762.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1818.6,0)"><use href="#tg5bc915f"/></g></g></g></g></g></g></g>
+<path d="M57,252.88Q175.999,179.1006 294.998,132.0817" fill="none" stroke="#059669" stroke-width="3.9" id="map"/>
+<g data-tex="v=T(u)" data-x="304" data-y="139" data-size="20" data-anchor="start" fill="#047857" data-box="304 124 77.5 20"><g transform="translate(304 139)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg50c63c8"/></g><g transform="translate(762.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1818.6,0)"><use href="#tg41587b3"/></g><g transform="translate(2522.6,0)"><use href="#tg56e15e7"/></g><g transform="translate(2911.6,0)"><use href="#tg5bc915f"/></g><g transform="translate(3483.6,0)"><use href="#tgbe852c0"/></g></g></g></g></g></g></g>
+<g data-tex="u_0" data-x="78.59" data-y="350" data-size="21" data-anchor="middle" fill="#0f172a" data-box="68 340.7 21.2 12.8"><g transform="translate(68 350)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg66f231e"/></g></g></g></g></g></g></g></g>
+<path d="M141.2856,324L141.2856,239.7144" fill="none" stroke="#ccdaf0" stroke-width="1.55" stroke-dasharray="4 5"/>
+<g data-tex="u_1" data-x="141.2856" data-y="350" data-size="21" data-anchor="middle" fill="#1d4ed8" data-box="130.7 340.7 21.2 12.4"><g transform="translate(130.7 350)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g></g>
+<path d="M177.0208,324L177.0208,203.9792" fill="none" stroke="#ccdaf0" stroke-width="1.55" stroke-dasharray="4 5"/>
+<g data-tex="u_2" data-x="177.0208" data-y="350" data-size="21" data-anchor="middle" fill="#1d4ed8" data-box="166.4 340.7 21.2 12.4"><g transform="translate(166.43 350)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g></g></g>
+<path d="M213.6494,324L213.6494,167.3506" fill="none" stroke="#f8a5a5" stroke-width="1.55" stroke-dasharray="4 5"/>
+<g data-tex="u^*" data-x="213.6494" data-y="350" data-size="21" data-anchor="middle" fill="#b91c1c" data-box="203.1 335.5 21.2 14.8"><g transform="translate(203.06 350)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,363) scale(0.707)"><use href="#tgcc3745d"/></g></g></g></g></g></g></g></g>
+<path d="M78.59,324 78.59,239.7144 141.2856,239.7144 141.2856,203.9792 177.0208,203.9792 177.0208,185.2726 195.7274,185.2726 195.7274,175.9613 205.0387,175.9613 205.0387,171.4498 209.5502,171.4498 209.5502,169.2933 211.7067,169.2933" fill="none" stroke="#2563eb" stroke-width="2.6" id="stair"/>
+<path d="M78.59,271.7429 83.21,282.7429 78.59,281.1479 73.97,282.7429Z" fill="#2563eb"/>
+<path d="M117.4613,239.7144 106.4613,244.3344 108.0563,239.7144 106.4613,235.0944Z" fill="#2563eb"/>
+<path d="M141.2856,217.5586 145.2756,227.0586 141.2856,225.6811 137.2956,227.0586Z" fill="#2563eb"/>
+<path d="M163.4414,203.9792 153.9414,207.9692 155.3189,203.9792 153.9414,199.9892Z" fill="#2563eb"/>
+<path d="M177.0208,192.3811 179.9608,199.3811 177.0208,198.3661 174.0808,199.3811Z" fill="#2563eb"/>
+<path d="M188.6189,185.2726 181.6189,188.2126 182.6339,185.2726 181.6189,182.3326Z" fill="#2563eb"/>
+<circle cx="78.59" cy="324" r="4.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.4" id="iterate-0"/>
+<circle cx="141.2856" cy="324" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.4" id="iterate-1"/>
+<circle cx="177.0208" cy="324" r="4.6" fill="#2563eb" stroke="#ffffff" stroke-width="1.4" id="iterate-2"/>
+<circle cx="213.6494" cy="324" r="4.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.4" id="iterate-3"/>
+<circle cx="213.6494" cy="167.3506" r="6.4" fill="#dc2626" stroke="#ffffff" stroke-width="1.7" id="fixed"/>
+<g data-tex="\lvert T'(u)\rvert\le\lambda" data-x="302" data-y="246" data-size="21" data-anchor="middle" fill="#047857" data-box="251 230.1 102.1 21.2"><g transform="translate(250.97 246)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g transform="translate(0 -0.5)"><use href="#tgf953088"/></g><g transform="translate(278,0)"><g><use href="#tg41587b3"/></g><g transform="translate(793,363) scale(0.707)"><use href="#tg0ac3d7a"/></g></g><g transform="translate(1315.5,0)"><use href="#tg56e15e7"/></g><g transform="translate(1704.5,0)"><use href="#tg5bc915f"/></g><g transform="translate(2276.5,0)"><use href="#tgbe852c0"/></g><g transform="translate(2665.5,0) translate(0 -0.5)"><use href="#tgf953088"/></g><g transform="translate(3221.2,0)"><use href="#tgccce2c8"/></g><g transform="translate(4277,0)"><use href="#tg6a2c18b"/></g></g></g></g></g></g></g>
+<g data-tex="T(u^*)=u^*" data-x="302" data-y="283" data-size="21" data-anchor="middle" fill="#b91c1c" data-box="251.3 267.3 101.5 21"><g transform="translate(251.26 283)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg41587b3"/></g><g transform="translate(704,0)"><use href="#tg56e15e7"/></g><g transform="translate(1093,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,363) scale(0.707)"><use href="#tgcc3745d"/></g></g><g transform="translate(2101.6,0)"><use href="#tgbe852c0"/></g><g transform="translate(2768.3,0)"><use href="#tgb95002c"/></g><g transform="translate(3824.1,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,363) scale(0.707)"><use href="#tgcc3745d"/></g></g></g></g></g></g></g></g>
+<g data-tex="d(u_{k+1},u_k)\le\lambda^k\,d(u_1,u_0)" data-x="207" data-y="392" data-size="22" data-anchor="middle" fill="#1d4ed8" data-box="86.1 373.2 241.7 24.3"><g transform="translate(86.13 392)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><use href="#tg202c8e2"/></g><g transform="translate(520,0)"><use href="#tg56e15e7"/></g><g transform="translate(909,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><g><use href="#tgac66e27"/></g><g transform="translate(521,0)"><use href="#tgc08a7fa"/></g><g transform="translate(1299,0)"><use href="#tg1aeadfc"/></g></g></g><g transform="translate(2836.1,0)"><use href="#tg00ccdbb"/></g><g transform="translate(3280.8,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tgac66e27"/></g></g><g transform="translate(4304.2,0)"><use href="#tgbe852c0"/></g><g transform="translate(4970.9,0)"><use href="#tgccce2c8"/></g><g transform="translate(6026.7,0)"><g><use href="#tg6a2c18b"/></g><g transform="translate(616,363) scale(0.707)"><use href="#tgac66e27"/></g></g><g transform="translate(7061.1,0)"><g/></g><g transform="translate(7228.1,0)"><use href="#tg202c8e2"/></g><g transform="translate(7748.1,0)"><use href="#tg56e15e7"/></g><g transform="translate(8137.1,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg1aeadfc"/></g></g><g transform="translate(9145.7,0)"><use href="#tg00ccdbb"/></g><g transform="translate(9590.3,0)"><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg66f231e"/></g></g><g transform="translate(10598.9,0)"><use href="#tgbe852c0"/></g></g></g></g></g></g></g>
+<ellipse cx="593" cy="230" rx="168" ry="108" fill="#f8fafc" stroke="#475569" stroke-width="2.35" id="image-0"/>
+<ellipse cx="628.6" cy="230" rx="100.8" ry="64.8" fill="#deedff" stroke="#2563eb" stroke-width="2.35" stroke-dasharray="7 5" id="image-1"/>
+<ellipse cx="649.96" cy="230" rx="60.48" ry="38.88" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.35" id="image-2"/>
+<g data-tex="X" data-x="506" data-y="172" data-size="24" data-anchor="middle" fill="#334155" data-box="495.8 155.6 20.4 16.4"><g transform="translate(495.78 172)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><use href="#tgcfc3b1f"/></g></g></g></g></g></g></g>
+<g data-tex="T(X)" data-x="629" data-y="153" data-size="21" data-anchor="middle" fill="#1d4ed8" data-box="604.5 137.3 49 21"><g transform="translate(604.49 153)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg41587b3"/></g><g transform="translate(704,0)"><use href="#tg56e15e7"/></g><g transform="translate(1093,0)"><use href="#tgcfc3b1f"/></g><g transform="translate(1945,0)"><use href="#tgbe852c0"/></g></g></g></g></g></g></g>
+<g data-tex="T^2(X)" data-x="648.5" data-y="214" data-size="20.5" data-anchor="middle" fill="#6d28d9" data-box="619.5 196.9 57.9 22.2"><g transform="translate(619.53 214)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0205)"><g transform="scale(1,-1)"><g><g><g><use href="#tg41587b3"/></g><g transform="translate(793,363) scale(0.707)"><use href="#tg2f6e988"/></g></g><g transform="translate(1196.6,0)"><use href="#tg56e15e7"/></g><g transform="translate(1585.6,0)"><use href="#tgcfc3b1f"/></g><g transform="translate(2437.6,0)"><use href="#tgbe852c0"/></g></g></g></g></g></g></g>
+<path d="M494,230L555.8,230" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M563.2,230 553.2,234.2 554.65,230 553.2,225.8Z" fill="#dc2626"/>
+<path d="M569.2,230L600.92,230" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M608.32,230 598.32,234.2 599.77,230 598.32,225.8Z" fill="#dc2626"/>
+<path d="M614.32,230L629.472,230" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M635.392,230 627.392,233.36 628.552,230 627.392,226.64Z" fill="#dc2626"/>
+<path d="M641.392,230L682,230" fill="none" stroke="#dc2626" stroke-width="2.7" stroke-dasharray="1.5 5"/>
+<circle cx="494" cy="230" r="5.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.7" id="orbit-0"/>
+<g data-tex="u_0" data-x="494" data-y="253" data-size="20" data-anchor="middle" fill="#0f172a" data-box="483.9 244.2 20.2 12.2"><g transform="translate(483.91 253)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg66f231e"/></g></g></g></g></g></g></g></g>
+<circle cx="569.2" cy="230" r="5.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.7" id="orbit-1"/>
+<g data-tex="u_1" data-x="569.2" data-y="253" data-size="20" data-anchor="middle" fill="#1d4ed8" data-box="559.1 244.2 20.2 11.8"><g transform="translate(559.11 253)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g></g>
+<circle cx="614.32" cy="230" r="5.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.7" id="orbit-2"/>
+<g data-tex="u_2" data-x="618.32" data-y="253" data-size="20" data-anchor="middle" fill="#6d28d9" data-box="608.2 244.2 20.2 11.8"><g transform="translate(608.23 253)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g></g></g>
+<circle cx="641.392" cy="230" r="3.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.25" id="orbit-3"/>
+<circle cx="682" cy="230" r="6.6" fill="#dc2626" stroke="#ffffff" stroke-width="1.7" id="limit"/>
+<g data-tex="u^*" data-x="678" data-y="253" data-size="21" data-anchor="middle" fill="#b91c1c" data-box="667.4 238.5 21.2 14.8"><g transform="translate(667.41 253)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><g><use href="#tg5bc915f"/></g><g transform="translate(605,363) scale(0.707)"><use href="#tgcc3745d"/></g></g></g></g></g></g></g></g>
+<g data-tex="\operatorname{diam}T^k(X)\le\lambda^k\,\operatorname{diam}X" data-x="593" data-y="392" data-size="21.5" data-anchor="middle" fill="#6d28d9" data-box="474.1 373.6 237.8 23.7"><g transform="translate(474.08 392)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0215)"><g transform="scale(1,-1)"><g><g><use href="#tg08464e9"/><use href="#tg0d48c69" transform="translate(556,0)"/><use href="#tgc098725" transform="translate(834,0)"/><use href="#tg0075219" transform="translate(1334,0)"/></g><g transform="translate(2333.7,0)"><g><use href="#tg41587b3"/></g><g transform="translate(793,363) scale(0.707)"><use href="#tgac66e27"/></g></g><g transform="translate(3545.1,0)"><use href="#tg56e15e7"/></g><g transform="translate(3934.1,0)"><use href="#tgcfc3b1f"/></g><g transform="translate(4786.1,0)"><use href="#tgbe852c0"/></g><g transform="translate(5452.8,0)"><use href="#tgccce2c8"/></g><g transform="translate(6508.6,0)"><g><use href="#tg6a2c18b"/></g><g transform="translate(616,363) scale(0.707)"><use href="#tgac66e27"/></g></g><g transform="translate(7543,0)"><g/></g><g transform="translate(7876.7,0)"><use href="#tg08464e9"/><use href="#tg0d48c69" transform="translate(556,0)"/><use href="#tgc098725" transform="translate(834,0)"/><use href="#tg0075219" transform="translate(1334,0)"/></g><g transform="translate(10210.4,0)"><use href="#tgcfc3b1f"/></g></g></g></g></g></g></g>
 </svg>
