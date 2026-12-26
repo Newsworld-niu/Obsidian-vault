@@ -1,119 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448">
-  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <defs>
-    <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
-      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
-      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
-      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
-      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
-      .math { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
-      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: normal; fill: #0f172a; }
-      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
-      .sub-up { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: normal; }
-    </style>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
-    </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-
-  <text x="460" y="36" text-anchor="middle" class="title">两个外包闭盒的公共网格延拓（Prop 12.1.25）</text>
-  <text x="460" y="61" text-anchor="middle" class="subtitle">交盒 J = I₁ ∩ I₂ 上沿用同一网格与标记，外围新增块统一取块中心以避开共面边界 ∂J</text>
-
-  <!-- LEFT PANEL -->
-  <rect x="24" y="80" width="424" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="236" y="109" text-anchor="middle" class="panel-title" fill="#1d4ed8">两外盒相交：E ⊂ J = I₁ ∩ I₂</text>
-
-  <rect x="66" y="134" width="210" height="144" fill="#eff6ff" stroke="none"/>
-  <rect x="166" y="194" width="240" height="144" fill="#f5f3ff" stroke="none"/>
-  <rect x="166" y="194" width="110" height="84" fill="#ffffff" stroke="none"/>
-  <line x1="116" y1="134" x2="116" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="166" y1="134" x2="166" y2="194" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="203" y1="134" x2="203" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="240" y1="134" x2="240" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="66" y1="164" x2="276" y2="164" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="66" y1="194" x2="166" y2="194" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="66" y1="222" x2="276" y2="222" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="66" y1="250" x2="276" y2="250" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="203" y1="194" x2="203" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="240" y1="194" x2="240" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="276" y1="278" x2="276" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="320" y1="194" x2="320" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="363" y1="194" x2="363" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="166" y1="222" x2="406" y2="222" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="166" y1="250" x2="406" y2="250" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="276" y1="278" x2="406" y2="278" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="166" y1="308" x2="406" y2="308" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <line x1="203" y1="194" x2="203" y2="278" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
-  <line x1="240" y1="194" x2="240" y2="278" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
-  <line x1="166" y1="222" x2="276" y2="222" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
-  <line x1="166" y1="250" x2="276" y2="250" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
-
-  <path d="M 184 242 C 182 214, 212 204, 240 210 C 264 216, 266 248, 250 264 C 230 276, 186 266, 184 242 Z" fill="#bfdbfe" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="2.2"/>
-  <text x="224" y="244" text-anchor="middle" class="math" fill="#1e3a8a" font-weight="700">E</text>
-
-  <rect x="66" y="134" width="210" height="144" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-  <rect x="166" y="194" width="240" height="144" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
-  <rect x="166" y="194" width="110" height="84" fill="none" stroke="#0f172a" stroke-width="2.2"/>
-
-  <rect x="74" y="140" width="32" height="24" rx="4" fill="#eff6ff" fill-opacity="0.92"/>
-  <text x="80" y="158" class="txt-bold" fill="#1d4ed8">I<tspan dy="4" class="sub-up" fill="#1d4ed8">1</tspan></text>
-
-  <rect x="372" y="308" width="28" height="24" rx="4" fill="#f5f3ff" fill-opacity="0.92"/>
-  <text x="386" y="326" text-anchor="middle" class="txt-bold" fill="#6d28d9">I<tspan dy="4" class="sub-up" fill="#6d28d9">2</tspan></text>
-
-  <rect x="76" y="218" width="76" height="26" rx="5" fill="#ffffff" fill-opacity="0.92" stroke="#bfdbfe"/>
-  <text x="114" y="236" text-anchor="middle" class="txt-bold" fill="#1d4ed8">f̃ = 0</text>
-
-  <rect x="304" y="226" width="76" height="26" rx="5" fill="#ffffff" fill-opacity="0.92" stroke="#ddd6fe"/>
-  <text x="342" y="244" text-anchor="middle" class="txt-bold" fill="#6d28d9">f̃ = 0</text>
-
-  <rect x="290" y="156" width="118" height="26" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="349" y="174" text-anchor="middle" class="txt-bold" fill="#0f172a">J = I₁ ∩ I₂</text>
-  <line x1="290" y1="176" x2="276" y2="194" stroke="#0f172a" stroke-width="1.6"/>
-
-  <rect x="44" y="362" width="384" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="236" y="390" text-anchor="middle" class="txt-bold" fill="#1e40af">仅 J 内可能有非零值，余段按同一上限细分</text>
-
-  <!-- RIGHT PANEL -->
-  <rect x="472" y="80" width="424" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="684" y="109" text-anchor="middle" class="panel-title" fill="#065f46">另例：E 接触 ∂J 时如何选标记</text>
-
-  <!-- Left half: inside J with E touching ∂J (y=130..324) -->
-  <rect x="494" y="130" width="136" height="194" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-  <path d="M 520 162 C 550 144, 608 156, 630 188 L 630 282 C 606 302, 542 304, 518 268 C 502 242, 502 178, 520 162 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-  <text x="556" y="232" text-anchor="middle" class="math" fill="#1e3a8a" font-weight="700">E</text>
-  <text x="512" y="152" class="txt-bold" fill="#1d4ed8">J</text>
-
-  <!-- Right half: outside J -->
-  <rect x="630" y="130" width="244" height="194" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.2"/>
-  <text x="862" y="152" text-anchor="end" class="txt-bold" fill="#6d28d9">I₂ \ J</text>
-
-  <!-- Highlighted new adjacent cell [630, 728] x [178, 272] -->
-  <rect x="630" y="178" width="98" height="94" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
-  <text x="679" y="168" text-anchor="middle" class="txt-bold" fill="#6d28d9">新增闭块</text>
-
-  <!-- Shared wall ∂J -->
-  <line x1="630" y1="126" x2="630" y2="328" stroke="#0f172a" stroke-width="3.0"/>
-  <text x="630" y="348" text-anchor="middle" class="txt-bold" fill="#0f172a">共面 ∂J</text>
-
-  <!-- Good mark: cell center (679, 225) -->
-  <circle cx="679" cy="225" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="752" y1="200" x2="689" y2="222" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
-  <rect x="752" y="174" width="114" height="48" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
-  <text x="809" y="194" text-anchor="middle" class="txt-bold" fill="#065f46">块中心 ∉ J</text>
-  <text x="809" y="214" text-anchor="middle" class="txt-bold" fill="#059669">f̃ = 0 ✓</text>
-
-  <!-- Bad mark: on shared wall (630, 254) -->
-  <circle cx="630" cy="254" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="742" y1="286" x2="641" y2="258" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-red)"/>
-  <rect x="742" y="264" width="124" height="48" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
-  <text x="804" y="284" text-anchor="middle" class="txt-bold" fill="#991b1b">踩在共面 ∂J</text>
-  <text x="804" y="304" text-anchor="middle" class="txt-bold" fill="#dc2626">f̃ 可能 ≠ 0 ✗</text>
-
-  <rect x="492" y="362" width="384" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
-  <text x="684" y="390" text-anchor="middle" class="txt-bold" fill="#065f46">外围块取块中心 ⇒ 贡献恒为 0，三和相等</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="415" viewBox="0 0 780 415" role="img" aria-labelledby="title desc" lang="zh-CN" stroke-linecap="round" stroke-linejoin="round"><defs id="tex-glyphs"><path id="tg9acd4a0" d="M447 625Q447 637 354 637H329Q323 642 323 645T325 664Q329 677 335 683H352Q393 681 498 681Q541 681 568 681T605 682T619 682Q633 682 633 672Q633 670 630 658Q626 642 623 640T604 637Q552 637 545 623Q541 610 483 376Q420 128 419 127Q397 64 333 21T195 -22Q137 -22 97 8T57 88Q57 130 80 152T132 174Q177 174 182 130Q182 98 164 80T123 56Q115 54 115 53T122 44Q148 15 197 15Q235 15 271 47T324 130Q328 142 387 380T447 625Z"/><path id="tgb95002c" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="tgf4e6705" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z"/><path id="tg1aeadfc" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="tga41d5d6" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"/><path id="tg2f6e988" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="tg11eaa0f" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/><path id="tg0b735b7" d="M21 287Q22 293 24 303T36 341T56 388T88 425T132 442T175 435T205 417T221 395T229 376L231 369Q231 367 232 367L243 378Q303 442 384 442Q401 442 415 440T441 433T460 423T475 411T485 398T493 385T497 373T500 364T502 357L510 367Q573 442 659 442Q713 442 746 415T780 336Q780 285 742 178T704 50Q705 36 709 31T724 26Q752 26 776 56T815 138Q818 149 821 151T837 153Q857 153 857 145Q857 144 853 130Q845 101 831 73T785 17T716 -10Q669 -10 648 17T627 73Q627 92 663 193T700 345Q700 404 656 404H651Q565 404 506 303L499 291L466 157Q433 26 428 16Q415 -11 385 -11Q372 -11 364 -4T353 8T350 18Q350 29 384 161L420 307Q423 322 423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 181Q151 335 151 342Q154 357 154 369Q154 405 129 405Q107 405 92 377T69 316T57 280Q55 278 41 278H27Q21 284 21 287Z"/><path id="tg3a6fcf3" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"/><path id="tg36f5e85" d="M202 508Q179 508 169 520T158 547Q158 557 164 577T185 624T230 675T301 710L333 715H345Q378 715 384 714Q447 703 489 661T549 568T566 457Q566 362 519 240T402 53Q321 -22 223 -22Q123 -22 73 56Q42 102 42 148V159Q42 276 129 370T322 465Q383 465 414 434T455 367L458 378Q478 461 478 515Q478 603 437 639T344 676Q266 676 223 612Q264 606 264 572Q264 547 246 528T202 508ZM430 306Q430 372 401 400T333 428Q270 428 222 382Q197 354 183 323T150 221Q132 149 132 116Q132 21 232 21Q244 21 250 22Q327 35 374 112Q389 137 409 196T430 306Z"/><path id="tg942add0" d="M84 250Q84 372 166 450T360 539Q361 539 370 539T395 539T430 540T475 540T524 540H679Q694 532 694 520Q694 511 681 501L522 500H470H441Q366 500 338 496T266 472Q244 461 224 446T179 404T139 337T124 250V245Q124 157 185 89Q244 25 328 7Q348 2 366 2T522 0H681Q694 -10 694 -20Q694 -32 679 -40H526Q510 -40 480 -40T434 -41Q350 -41 289 -25T172 45Q84 127 84 250Z"/><path id="tg92ea660" d="M56 731Q56 740 62 745T75 750Q85 750 92 740Q96 733 270 255T444 -231Q444 -239 438 -244T424 -250Q414 -250 407 -240Q404 -236 230 242T56 731Z"/><path id="tga2b562d" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"/><path id="tg8af0b43" d="M179 251Q164 251 151 245T131 234T111 215L97 227L83 238Q83 239 95 253T121 283T142 304Q165 318 187 318T253 300T320 282Q335 282 348 288T368 299T388 318L402 306L416 295Q375 236 344 222Q330 215 313 215Q292 215 248 233T179 251Z"/><path id="tg66f231e" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="tg6e7b1cf" d="M268 632Q268 704 296 704Q314 704 314 687Q314 682 311 664T308 635T309 620V616H315Q342 619 360 619Q443 619 443 586Q439 548 358 546H344Q326 546 317 549T290 566Q257 550 226 505T195 405Q195 381 201 364T211 342T218 337Q266 347 298 347Q375 347 375 314Q374 297 359 288T327 277T280 275Q234 275 208 283L195 286Q149 260 119 214T88 130Q88 116 90 108Q101 79 129 63T229 20Q238 17 243 15Q337 -21 354 -33Q383 -53 383 -94Q383 -137 351 -171T273 -205Q240 -205 202 -190T158 -167Q156 -163 156 -159Q156 -151 161 -146T176 -140Q182 -140 189 -143Q232 -168 274 -168Q286 -168 292 -165Q313 -151 313 -129Q313 -112 301 -104T232 -75Q214 -68 204 -64Q198 -62 171 -52T136 -38T107 -24T78 -8T56 12T36 37T26 66T21 103Q21 149 55 206T145 301L154 307L148 313Q141 319 136 323T124 338T111 358T103 382T99 413Q99 471 143 524T259 602L271 607Q268 618 268 632Z"/></defs>
+<title id="title">零延拓后，交盒共用标记，外围取块中心，三个黎曼和相等</title>
+<desc id="desc">二维非退化交盒示意。蓝、紫两套乘积网格在黑框 J 内共用九个块及其标记。外围的三十七个绿点都是新增闭块的中心，必在 J 外。右侧另取一个贴着 J 右边的集合 E，红点在 E 与新增闭块的公共边上，零延拓在该点可能非零。</desc>
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}</style>
+</defs>
+<rect x="0.8" y="0.8" width="778.4" height="413.4" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="24" y="37" font-size="23" fill="#0f172a" font-weight="700" text-anchor="start">零延拓后，交盒共用标记，外围取块中心，三个黎曼和相等</text>
+<rect x="14" y="56" width="752" height="345" rx="11" fill="#ffffff" stroke="#dce5f0" stroke-width="1.15"/>
+<path d="M389,73L389,378" fill="none" stroke="#dce5f0" stroke-width="1.25"/>
+<g data-tex="在 $J=I_1\cap I_2$ 上共用网格 $P_m$" data-x="201" data-y="90" data-size="20" data-anchor="middle" data-weight="500" fill="#0f172a" data-box="75.6 73.8 250.7 19.3"><g transform="translate(75.63 90)"><text x="0" y="0" font-size="18.8" textLength="18.8" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">在</text><g transform="translate(23.6 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg9acd4a0"/></g><g transform="translate(910.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1966.6,0)"><g><use href="#tgf4e6705"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#tg1aeadfc"/></g></g><g transform="translate(3065.3,0)"><use href="#tga41d5d6"/></g><g transform="translate(3954.6,0)"><g><use href="#tgf4e6705"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g><text x="125.02" y="0" font-size="18.8" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">上共用网格</text><g transform="translate(223.82 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tg11eaa0f"/></g><g transform="translate(675,-150) scale(0.707)"><use href="#tg0b735b7"/></g></g></g></g></g></g></g></g>
+<g data-tex="另例（$E$ 贴着 $\partial J$）" data-x="577" data-y="90" data-size="20" data-anchor="middle" data-weight="500" fill="#0f172a" data-box="496.2 73.8 161.7 18.8"><g transform="translate(496.17 90)"><text x="0" y="0" font-size="18.8" textLength="56.4" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">另例（</text><g transform="translate(56.4 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg3a6fcf3"/></g></g></g></g></g><text x="76.48" y="0" font-size="18.8" textLength="37.6" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">贴着</text><g transform="translate(118.88 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><use href="#tg36f5e85"/></g><g transform="translate(566,0)"><use href="#tg9acd4a0"/></g></g></g></g></g><text x="142.86" y="0" font-size="18.8" textLength="18.8" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">）</text></g></g>
+<rect x="60" y="117" width="190" height="150" fill="#eff6ff"/>
+<rect x="136" y="177" width="228" height="150" fill="#f5f3ff"/>
+<rect x="136" y="177" width="114" height="90" fill="#ffffff"/>
+<ellipse cx="193" cy="222" rx="49" ry="37.5" fill="#c5e1ff" stroke="#1d4ed8" stroke-width="2.15" id="E-inside"/>
+<path d="M98,117L98,267" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-vert-1"/>
+<path d="M136,117L136,177" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-vert-2"/>
+<path d="M174,117L174,177" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-vert-3"/>
+<path d="M212,117L212,177" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-vert-4"/>
+<path d="M60,147L250,147" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-horiz-1"/>
+<path d="M60,177L136,177" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-horiz-2"/>
+<path d="M60,207L136,207" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-horiz-3"/>
+<path d="M60,237L136,237" fill="none" stroke="#93bff5" stroke-width="1.3" stroke-dasharray="4 3" id="one-horiz-4"/>
+<path d="M174,267L174,327" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-vert-3"/>
+<path d="M212,267L212,327" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-vert-4"/>
+<path d="M250,267L250,327" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-vert-5"/>
+<path d="M288,177L288,327" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-vert-6"/>
+<path d="M326,177L326,327" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-vert-7"/>
+<path d="M250,207L364,207" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-horiz-3"/>
+<path d="M250,237L364,237" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-horiz-4"/>
+<path d="M250,267L364,267" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-horiz-5"/>
+<path d="M136,297L364,297" fill="none" stroke="#bda8f4" stroke-width="1.3" stroke-dasharray="4 3" id="two-horiz-6"/>
+<path d="M174,177L174,267" fill="none" stroke="#7188a3" stroke-width="1.1" stroke-dasharray="3 3" id="common-vert-3"/>
+<path d="M136,207L250,207" fill="none" stroke="#7188a3" stroke-width="1.1" stroke-dasharray="3 3" id="common-horiz-3"/>
+<path d="M212,177L212,267" fill="none" stroke="#7188a3" stroke-width="1.1" stroke-dasharray="3 3" id="common-vert-4"/>
+<path d="M136,237L250,237" fill="none" stroke="#7188a3" stroke-width="1.1" stroke-dasharray="3 3" id="common-horiz-4"/>
+<rect x="60" y="117" width="190" height="150" fill="none" stroke="#2563eb" stroke-width="2.8" id="I1"/>
+<rect x="136" y="177" width="228" height="150" fill="none" stroke="#7c3aed" stroke-width="2.8" id="I2"/>
+<rect x="136" y="177" width="114" height="90" fill="none" stroke="#0f172a" stroke-width="3" id="J"/>
+<circle cx="79" cy="132" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-0-0"/>
+<circle cx="117" cy="132" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-1-0"/>
+<circle cx="155" cy="132" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-2-0"/>
+<circle cx="193" cy="132" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-3-0"/>
+<circle cx="231" cy="132" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-4-0"/>
+<circle cx="79" cy="162" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-0-1"/>
+<circle cx="117" cy="162" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-1-1"/>
+<circle cx="155" cy="162" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-2-1"/>
+<circle cx="193" cy="162" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-3-1"/>
+<circle cx="231" cy="162" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-4-1"/>
+<circle cx="79" cy="192" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-0-2"/>
+<circle cx="117" cy="192" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-1-2"/>
+<circle cx="148.16" cy="187.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-2-2"/>
+<circle cx="191.1" cy="196.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-3-2"/>
+<circle cx="237.84" cy="187.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-4-2"/>
+<circle cx="269" cy="192" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-5-2"/>
+<circle cx="307" cy="192" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-6-2"/>
+<circle cx="345" cy="192" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-7-2"/>
+<circle cx="79" cy="222" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-0-3"/>
+<circle cx="117" cy="222" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-1-3"/>
+<circle cx="160.7" cy="223.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-2-3"/>
+<circle cx="181.22" cy="213.9" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-3-3"/>
+<circle cx="225.3" cy="220.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-4-3"/>
+<circle cx="269" cy="222" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-5-3"/>
+<circle cx="307" cy="222" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-6-3"/>
+<circle cx="345" cy="222" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-7-3"/>
+<circle cx="79" cy="252" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-0-4"/>
+<circle cx="117" cy="252" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-1-4"/>
+<circle cx="148.16" cy="256.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-2-4"/>
+<circle cx="194.9" cy="247.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-3-4"/>
+<circle cx="237.84" cy="256.5" r="3.35" fill="#0f172a" stroke="#ffffff" stroke-width="0.9" id="same-4-4"/>
+<circle cx="269" cy="252" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-5-4"/>
+<circle cx="307" cy="252" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-6-4"/>
+<circle cx="345" cy="252" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-7-4"/>
+<circle cx="155" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-2-5"/>
+<circle cx="193" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-3-5"/>
+<circle cx="231" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-4-5"/>
+<circle cx="269" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-5-5"/>
+<circle cx="307" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-6-5"/>
+<circle cx="345" cy="282" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-7-5"/>
+<circle cx="155" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-2-6"/>
+<circle cx="193" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-3-6"/>
+<circle cx="231" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-4-6"/>
+<circle cx="269" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-5-6"/>
+<circle cx="307" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-6-6"/>
+<circle cx="345" cy="312" r="2.8" fill="#059669" stroke="#ffffff" stroke-width="0.9" id="center-7-6"/>
+<g data-tex="I_1" data-x="38" data-y="143" data-size="23" data-anchor="middle" data-weight="500" fill="#1d4ed8" data-box="27.9 127.3 20.2 19.2"><g transform="translate(27.92 143)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.023)"><g transform="scale(1,-1)"><g><g><g><use href="#tgf4e6705"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#tg1aeadfc"/></g></g></g></g></g></g></g></g>
+<g data-tex="I_2" data-x="343" data-y="352" data-size="23" data-anchor="middle" data-weight="500" fill="#6d28d9" data-box="332.9 336.3 20.2 19.2"><g transform="translate(332.92 352)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.023)"><g transform="scale(1,-1)"><g><g><g><use href="#tgf4e6705"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#tg2f6e988"/></g></g></g></g></g></g></g></g>
+<g data-tex="E" data-x="197" data-y="232" data-size="22" data-anchor="middle" data-weight="500" fill="#1e40af" data-box="188.6 217 16.8 15"><g transform="translate(188.6 232)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><use href="#tg3a6fcf3"/></g></g></g></g></g></g></g>
+<path d="M252,175L289,147" fill="none" stroke="#334155" stroke-width="1.5"/>
+<g data-tex="J" data-x="302" data-y="148" data-size="24" data-anchor="middle" data-weight="500" fill="#0f172a" data-box="294.4 131.6 15.2 16.9"><g transform="translate(294.4 148)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<g data-tex="E\subset J" data-x="94" data-y="315" data-size="19.5" data-anchor="middle" fill="#1e40af" data-box="67.4 301.7 53.2 14.1"><g transform="translate(67.38 315)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0195)"><g transform="scale(1,-1)"><g><g><use href="#tg3a6fcf3"/></g><g transform="translate(1041.8,0)"><use href="#tg942add0"/></g><g transform="translate(2097.6,0)"><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<rect x="411" y="119" width="115" height="205" fill="#eff6ff" stroke="#b7d8ff" stroke-width="1.15"/>
+<rect x="526" y="119" width="218" height="205" fill="#f8f5ff" stroke="#ded4fb" stroke-width="1.15"/>
+<path d="M526,153.9578A76 76 0 1 0 526,296.0422Z" fill="#c5e1ff" stroke="#1d4ed8" stroke-width="2.25" id="E-touch"/>
+<g data-tex="J" data-x="431" data-y="147" data-size="22" data-anchor="middle" data-weight="500" fill="#0f172a" data-box="424 132 13.9 15.5"><g transform="translate(424.04 147)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.022)"><g transform="scale(1,-1)"><g><g><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<g data-tex="E" data-x="471" data-y="234" data-size="24" data-anchor="middle" data-weight="500" fill="#1e40af" data-box="461.8 217.7 18.3 16.3"><g transform="translate(461.83 234)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.024)"><g transform="scale(1,-1)"><g><g><use href="#tg3a6fcf3"/></g></g></g></g></g></g></g>
+<g data-tex="I_2\setminus J" data-x="702" data-y="147" data-size="20" data-anchor="middle" fill="#6d28d9" data-box="677.5 132 49.1 20"><g transform="translate(677.46 147)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.02)"><g transform="scale(1,-1)"><g><g><g><use href="#tgf4e6705"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#tg2f6e988"/></g></g><g transform="translate(1098.8,0)"><use href="#tg92ea660"/></g><g transform="translate(1821,0)"><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<text x="582" y="147" font-size="17" fill="#6d28d9" font-weight="500" text-anchor="middle">新增闭块</text>
+<rect x="526" y="163" width="110" height="112" fill="#ffffff" stroke="#7c3aed" stroke-width="2.6" id="added"/>
+<path d="M526,114L526,329" fill="none" stroke="#0f172a" stroke-width="3.35" id="wall"/>
+<g data-tex="\partial J" data-x="526" data-y="350" data-size="21" data-anchor="middle" fill="#0f172a" data-box="513.4 335 25.2 15.5"><g transform="translate(513.41 350)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.021)"><g transform="scale(1,-1)"><g><g><use href="#tg36f5e85"/></g><g transform="translate(566,0)"><use href="#tg9acd4a0"/></g></g></g></g></g></g></g>
+<path d="M648,186L598.5395,210.2964" fill="none" stroke="#059669" stroke-width="2"/>
+<path d="M591,214 598.1017,205.7764 598.5395,210.2964 601.8494,213.4056Z" fill="#059669"/>
+<path d="M638,282L545.1903,260.8651" fill="none" stroke="#dc2626" stroke-width="2"/>
+<path d="M537,259 547.694,257.0765 545.1903,260.8651 545.8067,265.3643Z" fill="#dc2626"/>
+<circle cx="581" cy="219" r="7" fill="#059669" stroke="#ffffff" stroke-width="2" id="good"/>
+<circle cx="526" cy="256" r="7.4" fill="#dc2626" stroke="#ffffff" stroke-width="2" id="bad"/>
+<text x="692" y="183" font-size="17.5" fill="#047857" font-weight="600" text-anchor="middle">块中心</text>
+<g data-tex="\tilde f=0" data-x="692" data-y="215" data-size="20.5" data-anchor="middle" fill="#047857" data-box="667.6 194.2 48.9 25"><g transform="translate(667.57 215)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0205)"><g transform="scale(1,-1)"><g><g><g><g><use href="#tga2b562d"/></g><g transform="translate(457,595) translate(-250 0)"><use href="#tg8af0b43"/></g></g></g><g transform="translate(827.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1883.6,0)"><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<text x="692" y="265" font-size="17.5" fill="#b91c1c" font-weight="600" text-anchor="middle">公共边上</text>
+<g data-tex="$\tilde f$ 可能非零" data-x="692" data-y="298" data-size="17.5" data-anchor="middle" data-weight="500" fill="#b91c1c" data-box="652.2 280.3 79.6 21.3"><g transform="translate(652.19 298)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.0175)"><g transform="scale(1,-1)"><g><g><g><g><use href="#tga2b562d"/></g><g transform="translate(457,595) translate(-250 0)"><use href="#tg8af0b43"/></g></g></g></g></g></g></g><text x="13.83" y="0" font-size="16.45" textLength="65.8" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">可能非零</text></g></g>
+<circle cx="42" cy="368" r="4.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+<g data-tex="沿用标记 $\xi_m$" data-x="53" data-y="375" data-size="18" data-anchor="start" data-weight="500" fill="#334155" data-box="53 360.4 92.6 18.2"><g transform="translate(53 375)"><text x="0" y="0" font-size="16.92" textLength="67.68" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">沿用标记</text><g transform="translate(72 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><g><use href="#tg6e7b1cf"/></g><g transform="translate(471,-150) scale(0.707)"><use href="#tg0b735b7"/></g></g></g></g></g></g></g></g>
+<circle cx="185" cy="368" r="4.6" fill="#059669" stroke="#ffffff" stroke-width="1.6"/>
+<g data-tex="新增块中心 $\tilde f=0$" data-x="197" data-y="375" data-size="18" data-anchor="start" data-weight="500" fill="#047857" data-box="197 356.8 131.8 21.9"><g transform="translate(197 375)"><text x="0" y="0" font-size="16.92" textLength="84.6" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">新增块中心</text><g transform="translate(88.92 0)"><g transform="translate(0 0) scale(0.018)"><g transform="scale(1,-1)"><g><g><g><g><use href="#tga2b562d"/></g><g transform="translate(457,595) translate(-250 0)"><use href="#tg8af0b43"/></g></g></g><g transform="translate(827.8,0)"><use href="#tgb95002c"/></g><g transform="translate(1883.6,0)"><use href="#tg66f231e"/></g></g></g></g></g></g></g>
+<g data-tex="块中心一定在 $J$ 外" data-x="577" data-y="379" data-size="19" data-anchor="middle" data-weight="500" fill="#047857" data-box="503.9 363.6 146.2 17.9"><g transform="translate(503.92 379)"><text x="0" y="0" font-size="17.86" textLength="107.16" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">块中心一定在</text><g transform="translate(111.72 0)"><g transform="translate(0 0) scale(0.019)"><g transform="scale(1,-1)"><g><g><use href="#tg9acd4a0"/></g></g></g></g></g><text x="128.31" y="0" font-size="17.86" textLength="17.86" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="500" text-anchor="start">外</text></g></g>
 </svg>
