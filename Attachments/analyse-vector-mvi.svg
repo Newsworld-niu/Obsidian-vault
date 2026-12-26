@@ -40,7 +40,7 @@
   <text x="118" y="140" text-anchor="middle" class="math">v</text>
 
   <!-- Semicubical parabola (t^2, t^3) from t=-1 (288,348) through (118,258) to t=1 (288,168) -->
-  <path d="M 288 348 C 228 296, 160 258, 118 258 C 160 258, 228 220, 288 168" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+  <path d="M 288 348 C 174.667 258, 118 258, 118 258 C 118 258, 174.667 258, 288 168" fill="none" stroke="#0f172a" stroke-width="2.8"/>
 
   <!-- Total displacement w = (0, 2) -->
   <line x1="288" y1="348" x2="288" y2="176" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
@@ -52,12 +52,12 @@
   <text x="300" y="242" class="math" fill="#1d4ed8">= (0, 2)</text>
 
   <!-- Tangent vectors -->
-  <circle cx="190" cy="283" r="4.5" fill="#dc2626"/>
-  <line x1="190" y1="283" x2="140" y2="251" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <circle cx="193.556" cy="284.667" r="4.5" fill="#dc2626"/>
+  <line x1="193.556" y1="284.667" x2="142.556" y2="257.667" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
   <text x="174" y="330" text-anchor="middle" class="txt-bold" fill="#dc2626">切向量 f'(t)</text>
 
-  <circle cx="190" cy="233" r="4.5" fill="#dc2626"/>
-  <line x1="190" y1="233" x2="240" y2="201" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <circle cx="193.556" cy="231.333" r="4.5" fill="#dc2626"/>
+  <line x1="193.556" y1="231.333" x2="244.556" y2="204.333" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
 
   <!-- Cusp point -->
   <circle cx="118" cy="258" r="5" fill="#dc2626"/>

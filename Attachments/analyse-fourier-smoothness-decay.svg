@@ -24,7 +24,7 @@
 
   <!-- Title -->
   <text x="460" y="36" text-anchor="middle" class="title">光滑性与无穷远衰减的交叉互换（Prop 10.46 与 Prop 10.47）</text>
-  <text x="460" y="62" text-anchor="middle" class="subtitle">求导变乘 iξ、乘 x 变求导：空间域与频域的「光滑」和「衰减」交叉对应</text>
+  <text x="460" y="62" text-anchor="middle" class="subtitle">求导变乘 iξ、乘 x 变 i d/dξ：空间域与频域的「光滑」和「衰减」交叉对应</text>
 
   <!-- ==================== TOP PANEL: CROSS-SWAP DIAGRAM ==================== -->
   <rect x="24" y="80" width="872" height="232" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -62,7 +62,7 @@
   <text x="460" y="117" text-anchor="middle" class="txt-b" fill="#1d4ed8">蓝线：求导 ↦ 乘 iξ（10.46）</text>
 
   <rect x="344" y="268" width="232" height="32" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-  <text x="460" y="289" text-anchor="middle" class="txt-b" fill="#047857">绿线：乘 x ↦ 求导（10.47）</text>
+  <text x="460" y="289" text-anchor="middle" class="txt-b" fill="#047857">绿线：乘 x ↦ i d/dξ（10.47）</text>
 
   <!-- ==================== BOTTOM-LEFT PANEL: CUSP VS RATIONAL ==================== -->
   <rect x="24" y="328" width="426" height="318" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -95,7 +95,7 @@
 
   <!-- Highlight slow tail -->
   <line x1="345.33" y1="550.56" x2="339.47" y2="500.51" stroke="#d97706" stroke-width="1.4"/>
-  <text x="339.47" y="492.71" text-anchor="middle" class="txt-b" fill="#b45309">慢尾巴 ~ 1/ξ²</text>
+  <text x="339.47" y="492.71" text-anchor="middle" class="txt-b" fill="#b45309">慢尾巴：1/ξ² 量级</text>
 
   <!-- Legend top-left -->
   <line x1="42" y1="402" x2="68" y2="402" stroke="#2563eb" stroke-width="2.8"/>

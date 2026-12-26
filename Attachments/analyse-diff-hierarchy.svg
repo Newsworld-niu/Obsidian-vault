@@ -102,5 +102,5 @@
   <text x="628" y="384" class="txt-bold" fill="#334155">+ 定义域凸且 <tspan class="norm">‖</tspan>Df<tspan class="norm">‖</tspan><tspan dy="3" style="font-size:15px">op</tspan><tspan dy="-3"> ≤ M</tspan></text>
   <rect x="626" y="394" width="252" height="44" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
   <text x="752" y="422" text-anchor="middle" class="node-title" fill="#5b21b6">全局 M-Lipschitz 估计</text>
-  <text x="752" y="462" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ 缺凸性：割平面极角 θ</text>
+  <text x="752" y="462" text-anchor="middle" class="txt-bold" fill="#b91c1c">✗ 缺凸性：割平面 r &gt; 1/2 处的极角 θ</text>
 </svg>

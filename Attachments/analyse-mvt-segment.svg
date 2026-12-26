@@ -20,7 +20,7 @@
 
   <!-- Title -->
   <text x="460" y="36" text-anchor="middle" class="title">标量中值定理（Th 11.3.1）与线段条件</text>
-  <text x="460" y="61" text-anchor="middle" class="subtitle">把整条线段 [x, x+h] ⊂ G 压成一元剖面 φ(t) = f(x+th)；非凸开集需沿折线绕行</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">把整条线段 [x, x+h] ⊂ G 压成一元剖面 φ(t) = f(x+th)；直连线出界时，在同一连通分支内可走折线</text>
 
   <!-- ==================== LEFT PANEL: SEGMENT -> 1D PROFILE ==================== -->
   <rect x="24" y="80" width="424" height="336" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -33,10 +33,10 @@
   <!-- Segment [x, x+h] -->
   <line x1="120" y1="194" x2="352" y2="160" stroke="#2563eb" stroke-width="3"/>
   <circle cx="120" cy="194" r="5.5" fill="#1d4ed8"/>
-  <circle cx="246" cy="175.5" r="5.5" fill="#7c3aed"/>
+  <circle cx="236" cy="177" r="5.5" fill="#7c3aed"/>
   <circle cx="352" cy="160" r="5.5" fill="#1d4ed8"/>
   <text x="120" y="218" text-anchor="middle" class="math">x</text>
-  <text x="246" y="160" text-anchor="middle" class="math" fill="#6d28d9">ξ<tspan class="math-up" fill="#6d28d9"> = </tspan>x<tspan class="math-up" fill="#6d28d9">+</tspan>θh</text>
+  <text x="236" y="160" text-anchor="middle" class="math" fill="#6d28d9">ξ<tspan class="math-up" fill="#6d28d9"> = </tspan>x<tspan class="math-up" fill="#6d28d9">+</tspan>θh</text>
   <text x="352" y="186" text-anchor="middle" class="math">x<tspan class="math-up">+</tspan>h</text>
 
   <!-- Arrow down -->
