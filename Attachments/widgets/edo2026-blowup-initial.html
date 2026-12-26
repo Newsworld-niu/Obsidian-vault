@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初值越大，解越早冲向无穷</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-band: rgba(37, 99, 235, 0.065);
+    --c-band-pos: rgba(4, 120, 87, 0.065);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-bg-curve: rgba(15, 23, 42, 0.18);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+  }
+
+  :root[data-theme="dark"] {
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-band: rgba(96, 165, 250, 0.09);
+    --c-band-pos: rgba(52, 211, 153, 0.09);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-bg-curve: rgba(255, 255, 255, 0.17);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-band: rgba(96, 165, 250, 0.09);
+      --c-band-pos: rgba(52, 211, 153, 0.09);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-bg-curve: rgba(255, 255, 255, 0.17);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-glue { white-space: nowrap; }
+  .nw-sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .title-block { min-width: 0; flex: 1 1 240px; }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  /* 固定高度防止拖动中主图上边缘跳动 */
+  .hero-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+    min-height: 40px;
+    margin-bottom: 6px;
+  }
+
+  .hero-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    height: 40px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+
+  .hero-label {
+    font-size: 15px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .hero-number {
+    font-family: var(--nw-mono);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .hero-number.is-text {
+    font-family: var(--nw-font);
+    font-size: 26px;
+    letter-spacing: 0;
+  }
+
+  .hero-number.is-primary { color: var(--c-primary); }
+  .hero-number.is-pos { color: var(--c-pos); }
+  .hero-number.is-neg { color: var(--c-neg); }
+
+  .hero-aside {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    min-height: 22px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--nw-text-muted);
+  }
+
+  .aside-item { white-space: nowrap; }
+
+  .aside-val {
+    font-family: var(--nw-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--nw-text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch.is-dashed {
+    width: 22px;
+    height: 2px;
+    border-radius: 0;
+    background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px);
+  }
+
+  .legend-band {
+    display: inline-block;
+    width: 16px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--c-primary);
+    opacity: 0.45;
+    flex-shrink: 0;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .plot-wrap {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .plot-svg {
+    width: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    overflow: visible;
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 26px;
+  }
+
+  .slider-name {
+    font-size: 14px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+  .conclusion-line {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    min-height: 44px;
+    color: var(--nw-text);
+  }
+
+  @media (max-width: 560px) {
+    .widget-card { padding: 12px 12px 12px; }
+    .header-row { gap: 8px; margin-bottom: 8px; }
+    .hero-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      height: 62px;
+      margin-bottom: 6px;
+    }
+    .hero-metric { height: 36px; line-height: 36px; }
+    .hero-number { font-size: 28px; }
+    .hero-number.is-text { font-size: 24px; }
+    .hero-aside { height: 22px; line-height: 22px; gap: 4px 10px; }
+    .legend-row { gap: 4px 10px; }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .slider-row { grid-template-columns: 66px minmax(0, 1fr) 66px; gap: 8px; }
+    .conclusion-line { min-height: 88px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="gecf10a" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/><path id="g0ac3d7" d="M79 43Q73 43 52 49T30 61Q30 68 85 293T146 528Q161 560 198 560Q218 560 240 545T262 501Q262 496 260 486Q259 479 173 263T84 45T79 43Z"/><path id="gb95002" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="g2f6e98" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="g56e15e" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="ge0dbf9" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"/><path id="g66f231" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="gbe852c" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="g567aa2" d="M56 444Q56 457 70 464H707Q722 456 722 444Q722 430 706 424H72Q56 429 56 444ZM56 237T56 250T70 270H707Q722 262 722 250T707 230H70Q56 237 56 250ZM56 56Q56 71 72 76H706Q722 70 722 56Q722 44 707 36H70Q56 43 56 56Z"/><path id="gcc3745" d="M229 286Q216 420 216 436Q216 454 240 464Q241 464 245 464T251 465Q263 464 273 456T283 436Q283 419 277 356T270 286L328 328Q384 369 389 372T399 375Q412 375 423 365T435 338Q435 325 425 315Q420 312 357 282T289 250L355 219L425 184Q434 175 434 161Q434 146 425 136T401 125Q393 125 383 131T328 171L270 213Q283 79 283 63Q283 53 276 44T250 35Q231 35 224 44T216 63Q216 80 222 143T229 213L171 171Q115 130 110 127Q106 124 100 124Q87 124 76 134T64 161Q64 166 64 169T67 175T72 181T81 188T94 195T113 204T138 215T170 230T210 250L74 315Q65 324 65 338Q65 353 74 363T98 374Q106 374 116 368T171 328L229 286Z"/><path id="g1aeadf" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="gfc0b59" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"/><path id="gc08a7f" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="g2cbb6b" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="g74bce4" d="M17 665Q17 672 28 683H221Q415 681 439 677Q461 673 481 667T516 654T544 639T566 623T584 607T597 592T607 578T614 565T618 554L621 548Q626 530 626 497Q626 447 613 419Q578 348 473 326L455 321Q462 310 473 292T517 226T578 141T637 72T686 35Q705 30 705 16Q705 7 693 -1H510Q503 6 404 159L306 310H268V183Q270 67 271 59Q274 42 291 38Q295 37 319 35Q344 35 353 28Q362 17 353 3L346 -1H28Q16 5 16 16Q16 35 55 35Q96 38 101 52Q106 60 106 341T101 632Q95 645 55 648Q17 648 17 665ZM241 35Q238 42 237 45T235 78T233 163T233 337V621L237 635L244 648H133Q136 641 137 638T139 603T141 517T141 341Q141 131 140 89T134 37Q133 36 133 35H241ZM457 496Q457 540 449 570T425 615T400 634T377 643Q374 643 339 648Q300 648 281 635Q271 628 270 610T268 481V346H284Q327 346 375 352Q421 364 439 392T457 496ZM492 537T492 496T488 427T478 389T469 371T464 361Q464 360 465 360Q469 360 497 370Q593 400 593 495Q593 592 477 630L457 637L461 626Q474 611 488 561Q492 537 492 496ZM464 243Q411 317 410 317Q404 317 401 315Q384 315 370 312H346L526 35H619L606 50Q553 109 464 243Z"/></defs><symbol id="m-ode" viewBox="-0.5 -13 45.68 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gecf10a"/></g><g transform="translate(605,363) scale(0.707)"><use href="#g0ac3d7"/></g></g><g transform="translate(1127.2,0)"><use href="#gb95002"/></g><g transform="translate(2183,0)"><g><use href="#gecf10a"/></g><g transform="translate(605,363) scale(0.707)"><use href="#g2f6e98"/></g></g></g></g></g></g></symbol><symbol id="m-ic" viewBox="-0.5 -11 63.86 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gecf10a"/></g><g transform="translate(572,0)"><use href="#g56e15e"/></g><g transform="translate(961,0)"><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#g66f231"/></g></g><g transform="translate(1758.6,0)"><use href="#gbe852c"/></g><g transform="translate(2425.3,0)"><use href="#gb95002"/></g><g transform="translate(3481.1,0)"><g><use href="#gecf10a"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#g66f231"/></g></g></g></g></g></g></symbol><symbol id="m-t0zero" viewBox="-0.5 -10 37.84 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#g66f231"/></g></g><g transform="translate(1075.3,0)"><use href="#gb95002"/></g><g transform="translate(2131.1,0)"><use href="#g66f231"/></g></g></g></g></g></symbol><symbol id="m-t0" viewBox="-0.5 -10 12.17 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#g66f231"/></g></g></g></g></g></g></symbol><symbol id="m-x0" viewBox="-0.5 -7 15.12 10"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gecf10a"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#g66f231"/></g></g></g></g></g></g></symbol><symbol id="m-x0Eq" viewBox="-0.5 -9 29.9 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gecf10a"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#g66f231"/></g></g><g transform="translate(1286.3,0)"><use href="#gb95002"/></g></g></g></g></g></symbol><symbol id="m-xt" viewBox="-0.5 -11 24.95 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gecf10a"/></g><g transform="translate(572,0)"><use href="#g56e15e"/></g><g transform="translate(961,0)"><use href="#ge0dbf9"/></g><g transform="translate(1322,0)"><use href="#gbe852c"/></g></g></g></g></g></symbol><symbol id="m-x2" viewBox="-0.5 -13 15.12 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gecf10a"/></g><g transform="translate(605,363) scale(0.707)"><use href="#g2f6e98"/></g></g></g></g></g></g></symbol><symbol id="m-xeq0" viewBox="-0.5 -11 50.62 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gecf10a"/></g><g transform="translate(572,0)"><use href="#g56e15e"/></g><g transform="translate(961,0)"><use href="#ge0dbf9"/></g><g transform="translate(1322,0)"><use href="#gbe852c"/></g><g transform="translate(1988.8,0)"><use href="#g567aa2"/></g><g transform="translate(3044.6,0)"><use href="#g66f231"/></g></g></g></g></g></symbol><symbol id="m-tstar" viewBox="-0.5 -11 58.96 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,363) scale(0.707)"><use href="#gcc3745"/></g></g><g transform="translate(1075.3,0)"><use href="#gb95002"/></g><g transform="translate(2131.1,0)"><use href="#g1aeadf"/></g><g transform="translate(2631.1,0)"><g><use href="#gfc0b59"/></g></g><g transform="translate(3131.1,0)"><g><use href="#gecf10a"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#g66f231"/></g></g></g></g></g></g></symbol><symbol id="m-tp" viewBox="-0.5 -10 14.92 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#gc08a7f"/></g></g></g></g></g></g></symbol><symbol id="m-tm" viewBox="-0.5 -10 14.92 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#g2cbb6b"/></g></g></g></g></g></g></symbol><symbol id="m-tpEq" viewBox="-0.5 -10 29.7 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#gc08a7f"/></g></g><g transform="translate(1271.9,0)"><use href="#gb95002"/></g></g></g></g></g></symbol><symbol id="m-tmEq" viewBox="-0.5 -10 29.7 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#ge0dbf9"/></g><g transform="translate(394,-150) scale(0.707)"><use href="#g2cbb6b"/></g></g><g transform="translate(1271.9,0)"><use href="#gb95002"/></g></g></g></g></g></symbol><symbol id="m-R" viewBox="-0.5 -11 11.11 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#g74bce4"/></g></g></g></g></g></g></symbol><symbol id="m-t" viewBox="-0.5 -10 6.05 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#ge0dbf9"/></g></g></g></g></g></symbol><symbol id="m-x" viewBox="-0.5 -7 9.01 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gecf10a"/></g></g></g></g></g></symbol></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">初值越大，解越早冲向无穷</h2>
+        <span class="drag-badge"><span class="drag-badge-dot" aria-hidden="true"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">对 <span class="nw-glue"><svg class="tex" width="3.263em" height="1.071em" style="vertical-align:-0.143em" role="img" aria-label="x' = x^2"><use href="#m-ode"/></svg>、</span><svg class="tex" width="4.561em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="x(t_0) = x_0"><use href="#m-ic"/></svg>（取 <span class="nw-glue"><svg class="tex" width="2.703em" height="0.929em" style="vertical-align:-0.214em" role="img" aria-label="t_0 = 0"><use href="#m-t0zero"/></svg>，</span>一般 <svg class="tex" width="0.869em" height="0.929em" style="vertical-align:-0.214em" role="img" aria-label="t_0"><use href="#m-t0"/></svg> 只左右平移），拖 <svg class="tex" width="2.703em" height="0.929em" style="vertical-align:-0.214em" role="img" aria-label="t_0 = 0"><use href="#m-t0zero"/></svg> 竖线上的橙点改 <span class="nw-glue"><svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg>，</span>看何时爆破。</p>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-label="爆破时刻与最大存在区间">
+    <div class="hero-metric">
+      <span class="hero-label" id="hero-label">右端 <svg class="tex" width="2.121em" height="1em" style="vertical-align:-0.286em" role="img" aria-label="t_+ ="><use href="#m-tpEq"/></svg></span>
+      <span class="hero-number" id="hero-value">1.00</span>
+    </div>
+    <div class="hero-aside">
+      <span class="aside-item"><svg class="tex" width="2.136em" height="0.857em" style="vertical-align:-0.214em" role="img" aria-label="x_0 ="><use href="#m-x0Eq"/></svg> <span class="aside-val" id="aside-x0">1.00</span></span>
+      <span class="aside-item">最大区间 <span class="aside-val" id="aside-interval">]−∞, 1.00[</span></span>
+    </div>
+  </section>
+
+  <div class="legend-row" aria-label="图例">
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--c-primary);"></span><span>最大解 <svg class="tex" width="1.782em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="x(t)"><use href="#m-xt"/></svg></span></span>
+    <span class="legend-item"><span class="legend-swatch is-dashed" style="color: var(--c-neg);"></span><span>爆破渐近线 <svg class="tex" width="4.211em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="t^* = 1/x_0"><use href="#m-tstar"/></svg></span></span>
+    <span class="legend-item"><span class="legend-band"></span><span>最大存在区间</span></span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--c-bg-curve); height: 2px;"></span><span>其他初值的解</span></span>
+    <span class="legend-item"><span class="legend-dot" style="background: var(--nw-accent);"></span><span>可拖初值 <svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg></span></span>
+  </div>
+
+  <section class="plot-wrap" id="plot-wrap">
+    <svg class="plot-svg" id="plot-svg" viewBox="0 0 680 260" role="img" aria-label="x'=x^2 过 (0, x0) 的最大解与爆破渐近线 t*=1/x0，可拖动 t=0 竖线上的橙点改变 x0">
+      <defs>
+        <clipPath id="plot-clip">
+          <rect id="plot-clip-rect" x="40" y="24" width="622" height="206"></rect>
+        </clipPath>
+      </defs>
+      <g id="layer-band"></g>
+      <g id="layer-grid"></g>
+      <g id="layer-bg-curves" clip-path="url(#plot-clip)"></g>
+      <g id="layer-asym"></g>
+      <g id="layer-curve" clip-path="url(#plot-clip)"></g>
+      <g id="layer-badges"></g>
+      <g id="drag-x0" data-nw-drag="x0" style="cursor: grab;" role="slider" aria-label="拖动 t=0 竖线上的初值 x0"></g>
+    </svg>
+  </section>
+
+  <section class="controls-area" aria-label="初值控制">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="preset-pos"><svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg> = 1</button>
+      <button type="button" class="preset-btn" id="preset-zero"><svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg> = 0</button>
+      <button type="button" class="preset-btn" id="preset-neg"><svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg> = −1</button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-name" for="slider-x0">初值 <svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg></label>
+        <input class="slider-input" id="slider-x0" data-nw-drag="x0" type="range" min="-3" max="3" step="0.01" value="1" aria-label="初值 x0">
+        <span class="slider-val" id="val-x0">1.00</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="conclusion-line" id="conclusion-text" aria-live="polite"></p>
+</main>
+
+<script id="nw-model">
+(function (root) {
+  'use strict';
+
+  var T_MIN = -4.2;
+  var T_MAX = 4.2;
+  var Y_MIN = -6.5;
+  var Y_MAX = 6.5;
+  var BG_INITIALS = [-2, -1, -0.5, 0.5, 1, 2];
+
+  var limits = {
+    x0: { min: -3.0, max: 3.0, step: 0.01 }
+  };
+
+  var defaults = {
+    x0: 1.0
+  };
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function clampState(raw) {
+    var src = raw || {};
+    var v = Number(src.x0);
+    var x0 = Number.isFinite(v) ? clamp(v, limits.x0.min, limits.x0.max) : defaults.x0;
+    x0 = Math.round(x0 * 100) / 100;
+    if (Math.abs(x0) < 1e-9) x0 = 0;
+    return { x0: x0 };
+  }
+
+  // 最大解 x(t) = x0 / (1 - x0 * t)，仅在其包含 t0=0 的最大存在区间上有定义
+  function solutionAt(x0, t) {
+    if (x0 === 0) return 0;
+    var denom = 1 - x0 * t;
+    if (denom <= 0) return NaN;
+    return x0 / denom;
+  }
+
+  function toSuperscript(expStr) {
+    var map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    var out = '';
+    for (var i = 0; i < expStr.length; i++) out += map[expStr[i]] || expStr[i];
+    return out;
+  }
+
+  function formatSigned(v, digits) {
+    var d = digits === undefined ? 2 : digits;
+    if (!Number.isFinite(v)) return '—';
+    if (Math.abs(v) < 0.5 * Math.pow(10, -d)) return '0.' + new Array(d + 1).join('0');
+    return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+  }
+
+  // 非零极小值自动切科学记数且进位（不会出现 10.00×10⁻⁵）
+  function formatMetric(v, digits) {
+    var d = digits === undefined ? 2 : digits;
+    if (!Number.isFinite(v)) return '—';
+    var av = Math.abs(v);
+    if (av === 0) return '0';
+    if (av < Math.pow(10, -d)) {
+      var exp = Math.floor(Math.log10(av));
+      var mant = av / Math.pow(10, exp);
+      if (Number(mant.toFixed(2)) >= 10) { mant /= 10; exp += 1; }
+      return (v < 0 ? '−' : '') + mant.toFixed(2) + '×10' + toSuperscript(String(exp));
+    }
+    if (av >= 100) return (v < 0 ? '−' : '') + av.toFixed(0);
+    if (av >= 10) return (v < 0 ? '−' : '') + av.toFixed(1);
+    return (v < 0 ? '−' : '') + av.toFixed(d);
+  }
+
+  // 解析截断采样：只采包含 t0=0 的那一支，且在出画边界 y=±Y_MAX 精确停下，绝不跨过渐近线
+  function sampleMaximalBranch(x0, tMin, tMax, yMin, yMax, count) {
+    var loT = tMin === undefined ? T_MIN : tMin;
+    var hiT = tMax === undefined ? T_MAX : tMax;
+    var loY = yMin === undefined ? Y_MIN : yMin;
+    var hiY = yMax === undefined ? Y_MAX : yMax;
+    var steps = count || 220;
+
+    if (x0 === 0) {
+      return { pts: [{ t: loT, y: 0 }, { t: hiT, y: 0 }], clipped: false, tExit: null };
+    }
+
+    var tStar = 1 / x0;
+    var pts = [];
+    if (x0 > 0) {
+      // x(t) = yMax <=> t = 1/x0 - 1/yMax
+      var tExit = tStar - 1 / hiY;
+      var tEnd = Math.min(hiT, tExit);
+      var clipped = tExit < hiT;
+      if (tEnd <= loT) return { pts: [], clipped: clipped, tExit: tExit };
+      // 在贴近 tEnd 一侧加密采样，曲线陡升段无折角
+      for (var i = 0; i <= steps; i++) {
+        var u = i / steps;
+        var s = 1 - Math.pow(1 - u, 1.8);
+        var t = loT + s * (tEnd - loT);
+        pts.push({ t: t, y: solutionAt(x0, t) });
+      }
+      if (clipped) pts[pts.length - 1] = { t: tExit, y: hiY };
+      return { pts: pts, clipped: clipped, tExit: tExit };
+    }
+
+    // x0 < 0: x(t) = yMin (<0) <=> t = 1/x0 - 1/yMin
+    var tExitNeg = tStar - 1 / loY;
+    var tStart = Math.max(loT, tExitNeg);
+    var clippedNeg = tExitNeg > loT;
+    if (tStart >= hiT) return { pts: [], clipped: clippedNeg, tExit: tExitNeg };
+    for (var j = 0; j <= steps; j++) {
+      var v = j / steps;
+      var q = Math.pow(v, 1.8);
+      var tn = tStart + q * (hiT - tStart);
+      pts.push({ t: tn, y: solutionAt(x0, tn) });
+    }
+    if (clippedNeg) pts[0] = { t: tExitNeg, y: loY };
+    return { pts: pts, clipped: clippedNeg, tExit: tExitNeg };
+  }
+
+  function buildConclusionTemplate(x0, tStar, inView) {
+    if (x0 === 0) {
+      return '当 {{x0}} = 0 时，常值解 {{xeq0}} 定义在整条实轴 {{R}} 上，不会爆破；只要 {{x0}} 稍微偏离 0，解就在有限时间冲向无穷，正的往将来爆破，负的往过去爆破。';
+    }
+    var tStr = formatMetric(tStar, 2);
+    if (x0 > 0) {
+      if (inView) {
+        return '右端 {{x2}} 处处光滑，但 {{x0}} > 0 时最大解只活在 ]−∞, ' + tStr + '[ 上，往将来在 {{tp}} = ' + tStr + ' 处冲向 +∞，往过去趋于 0；{{x0}} 越大，爆破越早。';
+      }
+      return '{{x0}} 很接近 0，爆破时刻落在画外，但解仍在有限时刻 {{tp}} = ' + tStr + ' 处冲向 +∞（最大区间 ]−∞, ' + tStr + '[），并非全局存在；调大 {{x0}} 爆破会迅速提前。';
+    }
+    if (inView) {
+      return '右端 {{x2}} 处处光滑，但 {{x0}} < 0 时最大解只活在 ]' + tStr + ', +∞[ 上，在过去 {{tm}} = ' + tStr + ' 处冲向 −∞；往将来一直存在，并单调递增趋于 0。';
+    }
+    return '{{x0}} 很接近 0，爆破时刻落在画外，但解仍在过去时刻 {{tm}} = ' + tStr + ' 处冲向 −∞（最大区间 ]' + tStr + ', +∞[）；往将来一直存在并趋于 0，并非全局解。';
+  }
+
+  var PLAIN_MAP = {
+    x0: 'x₀', x2: 'x²', xeq0: 'x(t) ≡ 0', R: 'ℝ', tp: 't₊', tm: 't₋'
+  };
+
+  function stripTemplate(tpl) {
+    return tpl.replace(/\{\{([a-z0-9]+)\}\}/gi, function (_, k) { return PLAIN_MAP[k] || k; });
+  }
+
+  function evaluate(rawState) {
+    var s = clampState(rawState);
+    var x0 = s.x0;
+    var regime = x0 === 0 ? 'zero' : (x0 > 0 ? 'pos' : 'neg');
+    var tMinus = x0 < 0 ? 1 / x0 : -Infinity;
+    var tPlus = x0 > 0 ? 1 / x0 : Infinity;
+    var tStar = x0 === 0 ? null : 1 / x0;
+    var blowupInView = tStar !== null && tStar >= T_MIN && tStar <= T_MAX;
+    var branch = sampleMaximalBranch(x0, T_MIN, T_MAX, Y_MIN, Y_MAX, 220);
+
+    var intervalText = x0 === 0
+      ? ']−∞, +∞['
+      : (x0 > 0 ? ']−∞, ' + formatMetric(tPlus, 2) + '[' : ']' + formatMetric(tMinus, 2) + ', +∞[');
+
+    var tpl = buildConclusionTemplate(x0, tStar, blowupInView);
+
+    return {
+      state: s,
+      regime: regime,
+      tMinus: tMinus,
+      tPlus: tPlus,
+      tStar: tStar,
+      blowupInView: blowupInView,
+      heroText: x0 === 0 ? '整条实轴' : formatMetric(tStar, 2),
+      intervalText: intervalText,
+      branch: branch,
+      conclusionTemplate: tpl,
+      conclusion: stripTemplate(tpl)
+    };
+  }
+
+  root.NW_MODEL = {
+    T_MIN: T_MIN,
+    T_MAX: T_MAX,
+    Y_MIN: Y_MIN,
+    Y_MAX: Y_MAX,
+    BG_INITIALS: BG_INITIALS,
+    limits: limits,
+    defaults: defaults,
+    clamp: clamp,
+    clampState: clampState,
+    solutionAt: solutionAt,
+    sampleMaximalBranch: sampleMaximalBranch,
+    formatSigned: formatSigned,
+    formatMetric: formatMetric,
+    evaluate: evaluate
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var M = window.NW_MODEL;
+  var TEX = {"ode":{"wEm":"3.263em","hEm":"1.071em","vaEm":"-0.143em","w":45.68,"h":13,"d":2,"H":15,"ref":14,"tex":"x' = x^2"},"ic":{"wEm":"4.561em","hEm":"1.071em","vaEm":"-0.286em","w":63.86,"h":11,"d":4,"H":15,"ref":14,"tex":"x(t_0) = x_0"},"t0zero":{"wEm":"2.703em","hEm":"0.929em","vaEm":"-0.214em","w":37.84,"h":10,"d":3,"H":13,"ref":14,"tex":"t_0 = 0"},"t0":{"wEm":"0.869em","hEm":"0.929em","vaEm":"-0.214em","w":12.17,"h":10,"d":3,"H":13,"ref":14,"tex":"t_0"},"x0":{"wEm":"1.08em","hEm":"0.714em","vaEm":"-0.214em","w":15.12,"h":7,"d":3,"H":10,"ref":14,"tex":"x_0"},"x0Eq":{"wEm":"2.136em","hEm":"0.857em","vaEm":"-0.214em","w":29.9,"h":9,"d":3,"H":12,"ref":14,"tex":"x_0 ="},"xt":{"wEm":"1.782em","hEm":"1.071em","vaEm":"-0.286em","w":24.95,"h":11,"d":4,"H":15,"ref":14,"tex":"x(t)"},"x2":{"wEm":"1.08em","hEm":"1em","vaEm":"-0.071em","w":15.12,"h":13,"d":1,"H":14,"ref":14,"tex":"x^2"},"xeq0":{"wEm":"3.616em","hEm":"1.071em","vaEm":"-0.286em","w":50.62,"h":11,"d":4,"H":15,"ref":14,"tex":"x(t) \\equiv 0"},"tstar":{"wEm":"4.211em","hEm":"1.071em","vaEm":"-0.286em","w":58.96,"h":11,"d":4,"H":15,"ref":14,"tex":"t^* = 1/x_0"},"tp":{"wEm":"1.066em","hEm":"1em","vaEm":"-0.286em","w":14.92,"h":10,"d":4,"H":14,"ref":14,"tex":"t_+"},"tm":{"wEm":"1.066em","hEm":"1em","vaEm":"-0.286em","w":14.92,"h":10,"d":4,"H":14,"ref":14,"tex":"t_-"},"tpEq":{"wEm":"2.121em","hEm":"1em","vaEm":"-0.286em","w":29.7,"h":10,"d":4,"H":14,"ref":14,"tex":"t_+ ="},"tmEq":{"wEm":"2.121em","hEm":"1em","vaEm":"-0.286em","w":29.7,"h":10,"d":4,"H":14,"ref":14,"tex":"t_- ="},"R":{"wEm":"0.793em","hEm":"0.857em","vaEm":"-0.071em","w":11.11,"h":11,"d":1,"H":12,"ref":14,"tex":"\\mathbb{R}"},"t":{"wEm":"0.432em","hEm":"0.786em","vaEm":"-0.071em","w":6.05,"h":10,"d":1,"H":11,"ref":14,"tex":"t"},"x":{"wEm":"0.643em","hEm":"0.571em","vaEm":"-0.071em","w":9.01,"h":7,"d":1,"H":8,"ref":14,"tex":"x"}};
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) node.setAttribute(k, String(attrs[k]));
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function makeHtmlTex(id) {
+    var m = TEX[id];
+    var s = svgEl('svg', {
+      class: 'tex', width: m.wEm, height: m.hEm, style: 'vertical-align:' + m.vaEm,
+      role: 'img', 'aria-label': m.tex
+    });
+    s.appendChild(svgEl('use', { href: '#m-' + id }));
+    return s;
+  }
+
+  function makePlotTex(id, x, yBase, fontSize, anchor, fill) {
+    var m = TEX[id];
+    var k = fontSize / m.ref;
+    var w = m.w * k;
+    var H = m.H * k;
+    var left = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    var top = yBase - m.h * k;
+    return svgEl('use', {
+      href: '#m-' + id, x: left.toFixed(2), y: top.toFixed(2), width: w.toFixed(2), height: H.toFixed(2), fill: fill
+    });
+  }
+
+  function appendTextWithSci(container, str) {
+    var re = /(×10)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g;
+    var rev = { '⁻': '−', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+    var last = 0, m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) container.appendChild(document.createTextNode(str.slice(last, m.index)));
+      container.appendChild(document.createTextNode(m[1]));
+      var sup = document.createElement('sup');
+      sup.className = 'nw-sup';
+      var exp = '';
+      for (var k = 0; k < m[2].length; k++) exp += rev[m[2][k]] || m[2][k];
+      sup.textContent = exp;
+      container.appendChild(sup);
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) container.appendChild(document.createTextNode(str.slice(last)));
+  }
+
+  function renderRichTemplate(container, tpl) {
+    clearNode(container);
+    var tokens = tpl.split(/(\{\{[a-z0-9]+\}\})/gi);
+    var i = 0;
+    while (i < tokens.length) {
+      var cur = tokens[i];
+      if (!cur) { i++; continue; }
+      var m = cur.match(/^\{\{([a-z0-9]+)\}\}$/i);
+      if (m && TEX[m[1]]) {
+        var next = tokens[i + 1] || '';
+        var pMatch = next.match(/^([，。、；：）]+)/);
+        if (pMatch) {
+          var span = document.createElement('span');
+          span.className = 'nw-glue';
+          span.appendChild(makeHtmlTex(m[1]));
+          span.appendChild(document.createTextNode(pMatch[1]));
+          container.appendChild(span);
+          tokens[i + 1] = next.slice(pMatch[1].length);
+        } else {
+          container.appendChild(makeHtmlTex(m[1]));
+        }
+        i++;
+      } else {
+        var openMatch = cur.match(/([（(]+)$/);
+        var nextTok = tokens[i + 1] || '';
+        var nextM = nextTok.match(/^\{\{([a-z0-9]+)\}\}$/i);
+        if (openMatch && nextM && TEX[nextM[1]]) {
+          var prefix = cur.slice(0, cur.length - openMatch[1].length);
+          if (prefix) appendTextWithSci(container, prefix);
+          var gSpan = document.createElement('span');
+          gSpan.className = 'nw-glue';
+          gSpan.appendChild(document.createTextNode(openMatch[1]));
+          gSpan.appendChild(makeHtmlTex(nextM[1]));
+          var after = tokens[i + 2] || '';
+          var pAfter = after.match(/^([，。、；：）]+)/);
+          if (pAfter) {
+            gSpan.appendChild(document.createTextNode(pAfter[1]));
+            tokens[i + 2] = after.slice(pAfter[1].length);
+          }
+          container.appendChild(gSpan);
+          i += 2;
+        } else {
+          appendTextWithSci(container, cur);
+          i++;
+        }
+      }
+    }
+  }
+
+  function cssVar(name) { return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function getPalette() {
+    return {
+      bg: cssVar('--nw-bg') || '#ffffff',
+      border: cssVar('--nw-border') || '#e1e4ea',
+      text: cssVar('--nw-text') || '#1b1f24',
+      muted: cssVar('--nw-text-muted') || '#57606a',
+      accent: cssVar('--nw-accent') || '#cf7530',
+      primary: cssVar('--c-primary') || '#2563eb',
+      pos: cssVar('--c-pos') || '#047857',
+      neg: cssVar('--c-neg') || '#b91c1c',
+      band: cssVar('--c-band') || 'rgba(37,99,235,0.065)',
+      bandPos: cssVar('--c-band-pos') || 'rgba(4,120,87,0.065)',
+      grid: cssVar('--c-grid') || 'rgba(15,23,42,0.08)',
+      axis: cssVar('--c-axis') || 'rgba(15,23,42,0.42)',
+      bgCurve: cssVar('--c-bg-curve') || 'rgba(15,23,42,0.18)'
+    };
+  }
+
+  function updateDragHandle(g, pal, x, y) {
+    g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
+    var halo = g.querySelector('.nw-handle-halo');
+    var dot = g.querySelector('.nw-handle-dot');
+    var hit = g.querySelector('.nw-handle-hit');
+    if (!halo) { halo = svgEl('circle', { class: 'nw-handle-halo', r: '14', 'fill-opacity': '0.22' }); g.appendChild(halo); }
+    if (!dot) { dot = svgEl('circle', { class: 'nw-handle-dot', r: '7.5', 'stroke-width': '2' }); g.appendChild(dot); }
+    if (!hit) { hit = svgEl('circle', { class: 'nw-handle-hit', r: '24', fill: 'transparent' }); g.appendChild(hit); }
+    halo.setAttribute('fill', pal.accent);
+    dot.setAttribute('fill', pal.accent);
+    dot.setAttribute('stroke', pal.bg);
+  }
+
+  function clientToSvg(svg, clientX, clientY) {
+    var pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  var elRoot = document.getElementById('widget-root');
+  var elTitle = document.getElementById('widget-title');
+  var elHeroLabel = document.getElementById('hero-label');
+  var elHeroVal = document.getElementById('hero-value');
+  var elAsideX0 = document.getElementById('aside-x0');
+  var elAsideInt = document.getElementById('aside-interval');
+  var elConcl = document.getElementById('conclusion-text');
+
+  var plotWrap = document.getElementById('plot-wrap');
+  var plotSvg = document.getElementById('plot-svg');
+  var plotClipRect = document.getElementById('plot-clip-rect');
+  var layerBand = document.getElementById('layer-band');
+  var layerGrid = document.getElementById('layer-grid');
+  var layerBgCurves = document.getElementById('layer-bg-curves');
+  var layerAsym = document.getElementById('layer-asym');
+  var layerCurve = document.getElementById('layer-curve');
+  var layerBadges = document.getElementById('layer-badges');
+  var dragX0 = document.getElementById('drag-x0');
+
+  var sliderX0 = document.getElementById('slider-x0');
+  var valX0 = document.getElementById('val-x0');
+  var btnPos = document.getElementById('preset-pos');
+  var btnZero = document.getElementById('preset-zero');
+  var btnNeg = document.getElementById('preset-neg');
+  var btnReset = document.getElementById('btn-reset');
+
+  var state = M.clampState(M.defaults);
+  var activePreset = '';
+  var geom = { W: 680, H: 260, left: 40, right: 662, top: 24, bottom: 230 };
+
+  function computeGeom() {
+    var rawW = plotWrap.clientWidth || 680;
+    var W = Math.round(M.clamp(rawW, 310, 920));
+    var narrow = W < 440;
+    var H = narrow ? 236 : (W <= 720 ? 260 : Math.min(310, Math.round(260 + (W - 720) * 0.25)));
+    var left = narrow ? 34 : 40;
+    var right = W - (narrow ? 14 : 18);
+    var top = 24;
+    var bottom = H - 30;
+    geom = { W: W, H: H, left: left, right: right, top: top, bottom: bottom };
+  }
+
+  function toX(t) { return geom.left + ((t - M.T_MIN) / (M.T_MAX - M.T_MIN)) * (geom.right - geom.left); }
+  function toY(y) { return geom.bottom - ((y - M.Y_MIN) / (M.Y_MAX - M.Y_MIN)) * (geom.bottom - geom.top); }
+
+  // 垂直拖动映射回 x0，仅在极窄邻域 |x0| < 0.04 轻吸附到 0，绝不吞掉 ±0.05 等小初值
+  function svgYToX0(sy) {
+    var raw = M.Y_MIN + ((geom.bottom - sy) / (geom.bottom - geom.top)) * (M.Y_MAX - M.Y_MIN);
+    var clamped = M.clamp(raw, M.limits.x0.min, M.limits.x0.max);
+    if (Math.abs(clamped) < 0.04) return 0;
+    return Math.round(clamped * 100) / 100;
+  }
+
+  function buildPath(pts) {
+    if (!pts || !pts.length) return '';
+    var parts = [];
+    for (var i = 0; i < pts.length; i++) {
+      parts.push((i === 0 ? 'M' : 'L') + toX(pts[i].t).toFixed(2) + ',' + toY(pts[i].y).toFixed(2));
+    }
+    return parts.join(' ');
+  }
+
+  var bgBranches = [];
+  for (var b = 0; b < M.BG_INITIALS.length; b++) {
+    bgBranches.push(M.sampleMaximalBranch(M.BG_INITIALS[b], M.T_MIN, M.T_MAX, M.Y_MIN, M.Y_MAX, 160).pts);
+  }
+
+  var lastReportedH = 0;
+  function reportHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(elRoot.getBoundingClientRect().height);
+    if (h > 0 && h !== lastReportedH) {
+      lastReportedH = h;
+      try { window.parent.postMessage({ type: 'note-widget:resize', height: h }, '*'); } catch (e) {}
+    }
+  }
+
+  function render() {
+    computeGeom();
+    plotSvg.setAttribute('viewBox', '0 0 ' + geom.W + ' ' + geom.H);
+    plotSvg.setAttribute('height', String(geom.H));
+    plotClipRect.setAttribute('x', String(geom.left));
+    plotClipRect.setAttribute('y', String(geom.top));
+    plotClipRect.setAttribute('width', String(geom.right - geom.left));
+    plotClipRect.setAttribute('height', String(geom.bottom - geom.top));
+
+    var pal = getPalette();
+    var res = M.evaluate(state);
+    var x0 = res.state.x0;
+    var narrow = geom.W < 440;
+
+    // Hero readout (fixed slot height prevents vertical jump)
+    clearNode(elHeroLabel);
+    elHeroVal.classList.remove('is-pos', 'is-neg', 'is-primary', 'is-text');
+    if (res.regime === 'zero') {
+      elHeroLabel.textContent = '最大区间';
+      elHeroVal.textContent = res.heroText;
+      elHeroVal.classList.add('is-pos', 'is-text');
+    } else if (res.regime === 'pos') {
+      elHeroLabel.appendChild(document.createTextNode('右端 '));
+      elHeroLabel.appendChild(makeHtmlTex('tpEq'));
+      elHeroVal.textContent = res.heroText;
+      elHeroVal.classList.add('is-neg');
+    } else {
+      elHeroLabel.appendChild(document.createTextNode('左端 '));
+      elHeroLabel.appendChild(makeHtmlTex('tmEq'));
+      elHeroVal.textContent = res.heroText;
+      elHeroVal.classList.add('is-neg');
+    }
+
+    elAsideX0.textContent = M.formatSigned(x0, 2);
+    elAsideInt.textContent = res.intervalText;
+
+    sliderX0.value = x0.toFixed(2);
+    sliderX0.setAttribute('aria-valuetext', 'x0 = ' + M.formatSigned(x0, 2));
+    valX0.textContent = M.formatSigned(x0, 2);
+
+    btnPos.classList.toggle('is-active', activePreset === 'pos');
+    btnZero.classList.toggle('is-active', activePreset === 'zero');
+    btnNeg.classList.toggle('is-active', activePreset === 'neg');
+
+    var xZero = toX(0);
+    var yZero = toY(0);
+
+    // 1. Maximal interval background tint + horizontal axis color strip (保持与图例蓝色一致)
+    clearNode(layerBand);
+    var bandL = res.regime === 'neg' ? toX(Math.max(M.T_MIN, res.tMinus)) : geom.left;
+    var bandR = res.regime === 'pos' ? toX(Math.min(M.T_MAX, res.tPlus)) : geom.right;
+    var bandColor = pal.band;
+    var stripColor = pal.primary;
+    if (bandR > bandL) {
+      layerBand.appendChild(svgEl('rect', {
+        x: bandL.toFixed(1), y: geom.top, width: (bandR - bandL).toFixed(1), height: geom.bottom - geom.top, fill: bandColor
+      }));
+      // 横轴上的最大区间色带
+      layerBand.appendChild(svgEl('rect', {
+        x: bandL.toFixed(1), y: (yZero - 3.5).toFixed(1), width: (bandR - bandL).toFixed(1), height: '7', rx: '2',
+        fill: stripColor, 'fill-opacity': '0.32'
+      }));
+      // 无界端箭头（标出向 −∞ 或 +∞ 延伸）
+      if (res.regime === 'pos' || res.regime === 'zero') {
+        layerBand.appendChild(svgEl('path', {
+          d: 'M' + (geom.left + 8) + ',' + (yZero - 4.5).toFixed(1) + ' L' + (geom.left + 1) + ',' + yZero.toFixed(1) + ' L' + (geom.left + 8) + ',' + (yZero + 4.5).toFixed(1),
+          fill: 'none', stroke: stripColor, 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }));
+      }
+      if (res.regime === 'neg' || res.regime === 'zero') {
+        layerBand.appendChild(svgEl('path', {
+          d: 'M' + (geom.right - 8) + ',' + (yZero - 4.5).toFixed(1) + ' L' + (geom.right - 1) + ',' + yZero.toFixed(1) + ' L' + (geom.right - 8) + ',' + (yZero + 4.5).toFixed(1),
+          fill: 'none', stroke: stripColor, 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+        }));
+      }
+    }
+
+    // 2. Grid & Axes + draggable rail along t=0 in [-3, 3]
+    clearNode(layerGrid);
+    var yTicks = [-6, -3, 0, 3, 6];
+    for (var i = 0; i < yTicks.length; i++) {
+      var yv = yTicks[i];
+      var py = toY(yv);
+      layerGrid.appendChild(svgEl('line', {
+        x1: geom.left, y1: py, x2: geom.right, y2: py,
+        stroke: yv === 0 ? pal.axis : pal.grid, 'stroke-width': yv === 0 ? '1.4' : '1'
+      }));
+      var yLbl = svgEl('text', {
+        x: geom.left - 8, y: py + 4, 'text-anchor': 'end', 'font-size': '12.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.muted
+      });
+      yLbl.textContent = yv < 0 ? ('−' + Math.abs(yv)) : String(yv);
+      layerGrid.appendChild(yLbl);
+    }
+
+    var xTicks = narrow ? [-4, -2, 0, 2, 4] : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+    for (var j = 0; j < xTicks.length; j++) {
+      var xv = xTicks[j];
+      var px = toX(xv);
+      layerGrid.appendChild(svgEl('line', {
+        x1: px, y1: geom.top, x2: px, y2: geom.bottom,
+        stroke: xv === 0 ? pal.axis : pal.grid, 'stroke-width': xv === 0 ? '1.3' : '1'
+      }));
+      var xLbl = svgEl('text', {
+        x: px, y: geom.bottom + 18, 'text-anchor': 'middle', 'font-size': '12.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.muted
+      });
+      xLbl.textContent = xv < 0 ? ('−' + Math.abs(xv)) : String(xv);
+      layerGrid.appendChild(xLbl);
+    }
+    layerGrid.appendChild(svgEl('line', {
+      x1: geom.left, y1: geom.bottom, x2: geom.right, y2: geom.bottom, stroke: pal.grid, 'stroke-width': '1'
+    }));
+
+    // 轴名：横轴 t（右下端）、纵轴 x（顶部 t=0 旁）
+    layerGrid.appendChild(makePlotTex('t', geom.right - 2, yZero - 7, 12.5, 'end', pal.muted));
+    layerGrid.appendChild(makePlotTex('x', xZero - 9, geom.top + 12, 12.5, 'end', pal.muted));
+
+    // t=0 竖线上的可拖轨道 [-3, 3]
+    var railTop = toY(M.limits.x0.max);
+    var railBot = toY(M.limits.x0.min);
+    layerGrid.appendChild(svgEl('line', {
+      x1: xZero, y1: railTop, x2: xZero, y2: railBot,
+      stroke: pal.accent, 'stroke-width': '3', 'stroke-opacity': '0.32', 'stroke-linecap': 'round'
+    }));
+    layerGrid.appendChild(svgEl('line', { x1: xZero - 4, y1: railTop, x2: xZero + 4, y2: railTop, stroke: pal.accent, 'stroke-width': '1.5', 'stroke-opacity': '0.55' }));
+    layerGrid.appendChild(svgEl('line', { x1: xZero - 4, y1: railBot, x2: xZero + 4, y2: railBot, stroke: pal.accent, 'stroke-width': '1.5', 'stroke-opacity': '0.55' }));
+
+    // 3. Fixed faint background solutions
+    clearNode(layerBgCurves);
+    for (var k = 0; k < bgBranches.length; k++) {
+      layerBgCurves.appendChild(svgEl('path', {
+        d: buildPath(bgBranches[k]), fill: 'none', stroke: pal.bgCurve, 'stroke-width': '1.2', 'stroke-linejoin': 'round'
+      }));
+    }
+
+    // 4. Vertical dashed asymptote t* = 1/x0 (when in view)
+    clearNode(layerAsym);
+    if (res.blowupInView) {
+      var ax = toX(res.tStar);
+      layerAsym.appendChild(svgEl('line', {
+        x1: ax, y1: geom.top, x2: ax, y2: geom.bottom,
+        stroke: pal.neg, 'stroke-width': '1.8', 'stroke-dasharray': '5 4'
+      }));
+      // 开区间端点空心圆 (t*, 0)
+      layerAsym.appendChild(svgEl('circle', {
+        cx: ax, cy: yZero, r: '4.5', fill: pal.bg, stroke: pal.neg, 'stroke-width': '2'
+      }));
+      // 渐近线顶部标签（位于绘图区上方留白，绝不压曲线或刻度）
+      var symId = res.regime === 'pos' ? 'tpEq' : 'tmEq';
+      var symW = TEX[symId].w * 12 / TEX[symId].ref;
+      var numStr = M.formatMetric(res.tStar, 2);
+      var totalW = symW + 4 + numStr.length * 7.2;
+      var lx = res.regime === 'pos'
+        ? M.clamp(ax + 5, geom.left + 2, geom.right - totalW - 2)
+        : M.clamp(ax - totalW - 5, geom.left + 2, geom.right - totalW - 2);
+      var ly = geom.top - 7;
+      layerAsym.appendChild(makePlotTex(symId, lx, ly, 12, 'start', pal.neg));
+      var aNum = svgEl('text', {
+        x: lx + symW + 4, y: ly, 'text-anchor': 'start', 'font-size': '12', 'font-weight': '600',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.neg
+      });
+      aNum.textContent = numStr;
+      layerAsym.appendChild(aNum);
+    }
+
+    // 5. Active maximal solution curve (保持与图例蓝色一致，含 x0=0)
+    clearNode(layerCurve);
+    layerCurve.appendChild(svgEl('path', {
+      d: buildPath(res.branch.pts), fill: 'none',
+      stroke: pal.primary,
+      'stroke-width': '2.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
+    }));
+
+    // 6. Badges: (a) clip badge at upper-left (always curve-free), (b) off-screen blowup arrow badge when |t*|>4.2
+    clearNode(layerBadges);
+    var clipBox = null;
+    if (res.branch.clipped) {
+      var cStr = narrow ? '纵轴 ±6.5 已裁' : '曲线超出纵轴 [−6.5, 6.5] 已裁去';
+      var cW = narrow ? 98 : 210;
+      var cx = geom.left + 8;
+      var cy = geom.top + 6;
+      clipBox = { left: cx, right: cx + cW, top: cy, bottom: cy + 22 };
+      layerBadges.appendChild(svgEl('rect', {
+        class: 'nw-clip-badge', x: cx, y: cy, width: cW, height: 22, rx: '5',
+        fill: pal.bg, 'fill-opacity': '0.92', stroke: pal.border, 'stroke-width': '1'
+      }));
+      var cTxt = svgEl('text', { x: cx + cW / 2, y: cy + 15, 'text-anchor': 'middle', 'font-size': '12', fill: pal.muted });
+      cTxt.textContent = cStr;
+      layerBadges.appendChild(cTxt);
+    }
+
+    if (res.regime !== 'zero' && !res.blowupInView) {
+      // 画外爆破提示：x0>0 放右下空区（y<0 无曲线），x0<0 放左上空区（y>0 无曲线）
+      var offSymId = res.regime === 'pos' ? 'tpEq' : 'tmEq';
+      var offSymW = TEX[offSymId].w * 12 / TEX[offSymId].ref;
+      var offNum = M.formatMetric(res.tStar, 2);
+      var padX = narrow ? 6 : 8;
+      var prefixW = 27; // "画外 "
+      var arrowW = narrow ? 14 : 16;
+      var innerW = prefixW + offSymW + 3 + offNum.length * 7.0 + arrowW;
+      var bW = Math.ceil(innerW) + padX * 2;
+      var bH = 24;
+      var bx = res.regime === 'pos' ? (geom.right - bW - (narrow ? 4 : 6)) : (geom.left + (narrow ? 4 : 8));
+      var by = res.regime === 'pos' ? (toY(-3.6) - bH / 2) : (toY(3.2) - bH / 2);
+      layerBadges.appendChild(svgEl('rect', {
+        class: 'nw-offscreen-badge', x: bx, y: by, width: bW, height: bH, rx: '5',
+        fill: pal.bg, 'fill-opacity': '0.95', stroke: pal.neg, 'stroke-width': '1.2'
+      }));
+      var textBaseY = by + 16;
+      var curX = bx + padX;
+      if (res.regime === 'neg') {
+        var lArr = svgEl('text', { x: curX, y: textBaseY, 'font-size': '12.5', 'font-weight': '700', fill: pal.neg });
+        lArr.textContent = '←';
+        layerBadges.appendChild(lArr);
+        curX += arrowW;
+      }
+      var prefTxt = svgEl('text', { x: curX, y: textBaseY, 'font-size': '12', 'font-weight': '600', fill: pal.neg });
+      prefTxt.textContent = '画外';
+      layerBadges.appendChild(prefTxt);
+      curX += prefixW;
+      layerBadges.appendChild(makePlotTex(offSymId, curX, textBaseY, 12, 'start', pal.neg));
+      curX += offSymW + 3;
+      var oNumTxt = svgEl('text', {
+        x: curX, y: textBaseY, 'font-size': '12', 'font-weight': '600',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.neg
+      });
+      oNumTxt.textContent = offNum;
+      layerBadges.appendChild(oNumTxt);
+      if (res.regime === 'pos') {
+        var rArr = svgEl('text', { x: bx + bW - padX, y: textBaseY, 'text-anchor': 'end', 'font-size': '12.5', 'font-weight': '700', fill: pal.neg });
+        rArr.textContent = '→';
+        layerBadges.appendChild(rArr);
+      }
+    }
+
+    // 7. Initial value orange drag handle at (0, x0) + compact pill strictly clear of main curve
+    var hy = toY(x0);
+    var x0SymW = TEX.x0Eq.w * 12 / TEX.x0Eq.ref;
+    var x0ValStr = M.formatSigned(x0, 2);
+    var pContW = x0SymW + 4 + x0ValStr.length * 7.2;
+    var pW = Math.ceil(pContW) + 14;
+    var pH = 20;
+    // x0 >= 0：t < 0 段曲线严格在 y <= x0 下方，标签整体挪到 hy 上方 8px，绝不压线；
+    // x0 < 0：t > 0 段曲线严格在 y >= x0 上方，标签整体挪到 hy 下方 8px，绝不压线。
+    var pX = x0 >= 0 ? (xZero - pW - 12) : (xZero + 12);
+    var pY = x0 >= 0 ? (hy - pH - 8) : (hy + 8);
+    if (x0 >= 0 && clipBox && pX < clipBox.right + 4 && pX + pW > clipBox.left - 4 && pY < clipBox.bottom + 4) {
+      pY = clipBox.bottom + 4;
+    }
+    pY = M.clamp(pY, geom.top + 4, geom.bottom - pH - 4);
+    layerBadges.appendChild(svgEl('rect', {
+      class: 'nw-x0-pill', x: pX, y: pY, width: pW, height: pH, rx: '4',
+      fill: pal.bg, 'fill-opacity': '0.92', stroke: pal.border, 'stroke-width': '1'
+    }));
+    var pBaseX = pX + (pW - pContW) / 2;
+    var pBaseY = pY + 14;
+    layerBadges.appendChild(makePlotTex('x0Eq', pBaseX, pBaseY, 12, 'start', pal.text));
+    var pValTxt = svgEl('text', {
+      x: pBaseX + x0SymW + 4, y: pBaseY, 'font-size': '12',
+      'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', fill: pal.text
+    });
+    pValTxt.textContent = x0ValStr;
+    layerBadges.appendChild(pValTxt);
+
+    updateDragHandle(dragX0, pal, xZero, hy);
+    dragX0.setAttribute('aria-valuetext', 'x0 = ' + x0ValStr);
+
+    renderRichTemplate(elConcl, res.conclusionTemplate);
+    reportHeight();
+  }
+
+  // 多指隔离：只认按下时的 activePointerId
+  var dragging = false;
+  var activePointerId = null;
+
+  function updateFromClient(clientX, clientY) {
+    var pt = clientToSvg(plotSvg, clientX, clientY);
+    if (!pt) return;
+    activePreset = '';
+    state = M.clampState({ x0: svgYToX0(pt.y) });
+    render();
+  }
+
+  function startDrag(ev) {
+    if (dragging) return;
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.preventDefault();
+    dragging = true;
+    activePointerId = ev.pointerId;
+    dragX0.style.cursor = 'grabbing';
+    if (dragX0.setPointerCapture) { try { dragX0.setPointerCapture(ev.pointerId); } catch (e) {} }
+    updateFromClient(ev.clientX, ev.clientY);
+  }
+
+  dragX0.addEventListener('pointerdown', startDrag);
+  plotSvg.addEventListener('pointerdown', function (ev) {
+    if (dragging) return;
+    if (ev.target === dragX0 || dragX0.contains(ev.target)) return;
+    var pt = clientToSvg(plotSvg, ev.clientX, ev.clientY);
+    if (!pt) return;
+    // 允许在 t=0 竖线附近点击直接定位 x0
+    if (Math.abs(pt.x - toX(0)) > 48 || pt.y < geom.top - 8 || pt.y > geom.bottom + 8) return;
+    startDrag(ev);
+  });
+
+  window.addEventListener('pointermove', function (ev) {
+    if (!dragging || ev.pointerId !== activePointerId) return;
+    ev.preventDefault();
+    updateFromClient(ev.clientX, ev.clientY);
+  });
+
+  function endDrag(ev) {
+    if (!dragging || ev.pointerId !== activePointerId) return;
+    dragging = false;
+    dragX0.style.cursor = 'grab';
+    if (activePointerId !== null && dragX0.releasePointerCapture) {
+      try { dragX0.releasePointerCapture(activePointerId); } catch (e) {}
+    }
+    activePointerId = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  sliderX0.addEventListener('input', function () {
+    activePreset = '';
+    state = M.clampState({ x0: Number(sliderX0.value) });
+    render();
+  });
+
+  btnPos.addEventListener('click', function () { activePreset = 'pos'; state = M.clampState({ x0: 1 }); render(); });
+  btnZero.addEventListener('click', function () { activePreset = 'zero'; state = M.clampState({ x0: 0 }); render(); });
+  btnNeg.addEventListener('click', function () { activePreset = 'neg'; state = M.clampState({ x0: -1 }); render(); });
+  btnReset.addEventListener('click', function () { activePreset = ''; state = M.clampState(M.defaults); render(); });
+
+  var cfg = window.__NW_CONFIG__;
+  if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) elTitle.textContent = cfg.title.trim();
+  window.addEventListener('nw-theme-change', render);
+
+  if (typeof ResizeObserver === 'function') {
+    var lastPlotW = 0;
+    var ro = new ResizeObserver(function () {
+      var cw = Math.round(plotWrap.clientWidth || 0);
+      if (cw > 0 && cw !== lastPlotW) { lastPlotW = cw; render(); } else { reportHeight(); }
+    });
+    ro.observe(elRoot);
+  }
+  window.addEventListener('load', reportHeight);
+
+  window.__nw = {
+    getState: function () { return Object.assign({}, state); },
+    setState: function (partial) {
+      activePreset = '';
+      state = M.clampState(Object.assign({}, state, partial));
+      render();
+      return Object.assign({}, state);
+    },
+    limits: M.limits
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

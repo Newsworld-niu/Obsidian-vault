@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交叉项变大，碗怎样变成马鞍</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+    --c-plane-fill: rgba(148, 163, 184, 0.22);
+    --c-plane-stroke: #64748b;
+  }
+
+  :root[data-theme="dark"] {
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+    --c-plane-fill: rgba(148, 163, 184, 0.18);
+    --c-plane-stroke: #94a3b8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+      --c-plane-fill: rgba(148, 163, 184, 0.18);
+      --c-plane-stroke: #94a3b8;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-nowrap {
+    white-space: nowrap;
+  }
+
+  .nw-sup, sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .hero-strip {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    min-height: 36px;
+  }
+
+  .hero-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .hero-label {
+    font-size: 15px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .hero-number {
+    font-family: var(--nw-mono);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-pos);
+  }
+
+  .hero-number.is-zero { color: var(--c-good); }
+  .hero-number.is-neg { color: var(--c-neg); }
+
+  .hero-kind {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--c-chip);
+    color: var(--c-pos);
+    white-space: nowrap;
+  }
+
+  .hero-kind.is-zero { color: var(--c-good); }
+  .hero-kind.is-neg { color: var(--c-neg); }
+
+  .hero-aside {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+  }
+
+  .aside-item {
+    white-space: nowrap;
+  }
+
+  .aside-val {
+    font-family: var(--nw-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .aside-val.is-pos { color: var(--c-pos); }
+  .aside-val.is-zero { color: var(--c-good); }
+  .aside-val.is-neg { color: var(--c-neg); }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .legend-box {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch.is-dashed {
+    width: 22px;
+    height: 2px;
+    border-radius: 0;
+    background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px) !important;
+  }
+
+  .plots-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin-bottom: 8px;
+  }
+
+  .plot-col {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .plot-svg {
+    width: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    overflow: visible;
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible,
+  g[tabindex]:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 25px;
+  }
+
+  .slider-name {
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+  .conclusion-line {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.54;
+    color: var(--nw-text);
+  }
+
+  @media (max-width: 840px) {
+    .hero-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 58px;
+      margin-bottom: 5px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .widget-card { padding: 12px 12px 12px; }
+    .header-row { gap: 6px; margin-bottom: 6px; }
+    .hero-strip { gap: 3px 10px; margin-bottom: 5px; min-height: 76px; align-content: flex-start; }
+    .hero-number { font-size: 28px; }
+    .hero-aside { flex-direction: column; gap: 2px; width: 100%; }
+    .legend-row { gap: 4px 10px; min-height: 40px; align-content: flex-start; }
+    .plots-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .slider-row { grid-template-columns: 68px minmax(0, 1fr) 68px; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="gp1" d="M33 157Q33 258 109 349T280 441Q340 441 372 389Q373 390 377 395T388 406T404 418Q438 442 450 442Q454 442 457 439T460 434Q460 425 391 149Q320 -135 320 -139Q320 -147 365 -148H390Q396 -156 396 -157T393 -175Q389 -188 383 -194H370Q339 -192 262 -192Q234 -192 211 -192T174 -192T157 -193Q143 -193 143 -185Q143 -182 145 -170Q149 -154 152 -151T172 -148Q220 -148 230 -141Q238 -136 258 -53T279 32Q279 33 272 29Q224 -10 172 -10Q117 -10 75 30T33 157ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z"/><path id="gp2" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="gp3" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/><path id="gp4" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="gp5" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/><path id="gp6" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="gp7" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="gp8" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="gp9" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="gp10" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="gp11" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"/><path id="gp12" d="M228 637Q194 637 192 641Q191 643 191 649Q191 673 202 682Q204 683 219 683Q260 681 355 681Q389 681 418 681T463 682T483 682Q499 682 499 672Q499 670 497 658Q492 641 487 638H485Q483 638 480 638T473 638T464 637T455 637Q416 636 405 634T387 623Q384 619 355 500Q348 474 340 442T328 395L324 380Q324 378 469 378H614L615 381Q615 384 646 504Q674 619 674 627T617 637Q594 637 587 639T580 648Q580 650 582 660Q586 677 588 679T604 682Q609 682 646 681T740 680Q802 680 835 681T871 682Q888 682 888 672Q888 645 876 638H874Q872 638 869 638T862 638T853 637T844 637Q805 636 794 634T776 623Q773 618 704 340T634 58Q634 51 638 51Q646 48 692 46H723Q729 38 729 37T726 19Q722 6 716 0H701Q664 2 567 2Q533 2 504 2T458 2T437 1Q420 1 420 10Q420 15 423 24Q428 43 433 45Q437 46 448 46H454Q481 46 514 49Q520 50 522 50T528 55T534 64T540 82T547 110T558 153Q565 181 569 198Q602 330 602 331T457 332H312L279 197Q245 63 245 58Q245 51 253 49T303 46H334Q340 38 340 37T337 19Q333 6 327 0H312Q275 2 178 2Q144 2 115 2T69 2T48 1Q31 1 31 10Q31 12 34 24Q39 43 44 45Q48 46 59 46H65Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Q285 635 228 637Z"/><path id="gp13" d="M92 210Q92 176 106 149T142 108T185 85T220 72L235 70L237 71L250 112Q268 170 283 211T322 299T370 375T429 423T502 442Q547 442 582 410T618 302Q618 224 575 152T457 35T299 -10Q273 -10 273 -12L266 -48Q260 -83 252 -125T241 -179Q236 -203 215 -212Q204 -218 190 -218Q159 -215 159 -185Q159 -175 214 -2L209 0Q204 2 195 5T173 14T147 28T120 46T94 71T71 103T56 142T50 190Q50 238 76 311T149 431H162Q183 431 183 423Q183 417 175 409Q134 361 114 300T92 210ZM574 278Q574 320 550 344T486 369Q437 369 394 329T323 218Q309 184 295 109L286 64Q304 62 306 62Q423 62 498 131T574 278Z"/><path id="gp14" d="M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z"/><path id="gp15" d="M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z"/><path id="gp16" d="M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z"/><path id="gp17" d="M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z"/><path id="gp18" d="M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z"/><path id="gp19" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"/><path id="gp20" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"/><path id="gp21" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z"/><path id="gp22" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"/><path id="gp23" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="gp24" d="M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z"/><path id="gp25" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="gp26" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"/><path id="gp27" d="M347 338Q337 338 294 349T231 360Q211 360 197 356T174 346T162 335T155 324L153 320Q150 317 138 317Q117 317 117 325Q117 330 120 339Q133 378 163 406T229 440Q241 442 246 442Q271 442 291 425T329 392T367 375Q389 375 411 408T434 441Q435 442 449 442H462Q468 436 468 434Q468 430 463 420T449 399T432 377T418 358L411 349Q368 298 275 214T160 106L148 94L163 93Q185 93 227 82T290 71Q328 71 360 90T402 140Q406 149 409 151T424 153Q443 153 443 143Q443 138 442 134Q425 72 376 31T278 -11Q252 -11 232 6T193 40T155 57Q111 57 76 -3Q70 -11 59 -11H54H41Q35 -5 35 -2Q35 13 93 84Q132 129 225 214T340 322Q352 338 347 338Z"/><path id="gp28" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="gp29" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"/><path id="gp30" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"/></defs><symbol id="m-qDef" viewBox="-0.5 -13 169.29 19"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g><g transform="translate(460,0)"><use href="#gp2"/></g><g transform="translate(849,0)"><use href="#gp3"/></g><g transform="translate(1421,0)"><use href="#gp4"/></g><g transform="translate(1865.7,0)"><use href="#gp5"/></g><g transform="translate(2355.7,0)"><use href="#gp6"/></g><g transform="translate(3022.4,0)"><use href="#gp7"/></g><g transform="translate(4078.2,0)"><g><g transform="translate(220,394) scale(0.707)"><use href="#gp8"/></g><g transform="translate(220,-345) scale(0.707)"><use href="#gp9"/></g><rect width="553.6" height="60" x="120" y="220"/></g></g><g transform="translate(4871.8,0)"><use href="#gp2"/></g><g transform="translate(5260.8,0)"><g><use href="#gp3"/></g><g transform="translate(605,363) scale(0.707)"><use href="#gp9"/></g></g><g transform="translate(6491.6,0)"><use href="#gp10"/></g><g transform="translate(7491.8,0)"><use href="#gp9"/></g><g transform="translate(7991.8,0)"><use href="#gp11"/></g><g transform="translate(8420.8,0)"><use href="#gp3"/></g><g transform="translate(8992.8,0)"><use href="#gp5"/></g><g transform="translate(9705,0)"><use href="#gp10"/></g><g transform="translate(10705.2,0)"><g><use href="#gp5"/></g><g transform="translate(523,363) scale(0.707)"><use href="#gp9"/></g></g><g transform="translate(11631.8,0)"><use href="#gp6"/></g></g></g></g></g></symbol><symbol id="m-b" viewBox="-0.5 -11 7.01 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g></g></g></g></g></symbol><symbol id="m-H" viewBox="-0.5 -11 13.43 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp12"/></g></g></g></g></g></symbol><symbol id="m-phi" viewBox="-0.5 -7 10.16 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp13"/></g></g></g></g></g></symbol><symbol id="m-C2" viewBox="-0.5 -14 26.18 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp14"/></g><g transform="translate(845.3,363) scale(0.707)"><g><use href="#gp2"/></g><g transform="translate(389,0)"><use href="#gp9"/></g><g transform="translate(889,0)"><use href="#gp6"/></g></g></g></g></g></g></g></symbol><symbol id="m-detHEq" viewBox="-0.5 -11 49.99 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/><use href="#gp16" transform="translate(556,0)"/><use href="#gp17" transform="translate(1000,0)"/></g><g transform="translate(1555.7,0)"><use href="#gp12"/></g><g transform="translate(2721.4,0)"><use href="#gp7"/></g></g></g></g></g></symbol><symbol id="m-qDirEq" viewBox="-0.5 -11 98.24 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g><g transform="translate(460,0)"><use href="#gp2"/></g><g transform="translate(849,0)"><use href="#gp18"/><use href="#gp19" transform="translate(444,0)"/><use href="#gp20" transform="translate(944,0)"/></g><g transform="translate(2187,0)"><path d=""/></g><g transform="translate(2353.7,0)"><use href="#gp13"/></g><g transform="translate(3007.7,0)"><use href="#gp4"/></g><g transform="translate(3452.3,0)"><use href="#gp20"/><use href="#gp21" transform="translate(394,0)"/><use href="#gp22" transform="translate(672,0)"/></g><g transform="translate(4680.3,0)"><path d=""/></g><g transform="translate(4847,0)"><use href="#gp13"/></g><g transform="translate(5501,0)"><use href="#gp6"/></g><g transform="translate(6167.8,0)"><use href="#gp7"/></g></g></g></g></g></symbol><symbol id="m-eigsEq" viewBox="-0.5 -11 84.58 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp8"/></g><g transform="translate(722.2,0)"><use href="#gp23"/></g><g transform="translate(1722.4,0)"><use href="#gp11"/></g><g transform="translate(2151.4,0)"><use href="#gp4"/></g><g transform="translate(2429.4,0)"><g/></g><g transform="translate(2763.1,0)"><use href="#gp8"/></g><g transform="translate(3485.3,0)"><use href="#gp10"/></g><g transform="translate(4485.6,0)"><use href="#gp11"/></g><g transform="translate(5192.3,0)"><use href="#gp7"/></g></g></g></g></g></symbol><symbol id="m-qGt0" viewBox="-0.5 -10 33.11 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g><g transform="translate(737.8,0)"><use href="#gp24"/></g><g transform="translate(1793.6,0)"><use href="#gp25"/></g></g></g></g></g></symbol><symbol id="m-qLt0" viewBox="-0.5 -10 33.11 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g><g transform="translate(737.8,0)"><use href="#gp26"/></g><g transform="translate(1793.6,0)"><use href="#gp25"/></g></g></g></g></g></symbol><symbol id="m-qEq0" viewBox="-0.5 -10 33.11 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g><g transform="translate(737.8,0)"><use href="#gp7"/></g><g transform="translate(1793.6,0)"><use href="#gp25"/></g></g></g></g></g></symbol><symbol id="m-zEq0" viewBox="-0.5 -10 33.18 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp27"/></g><g transform="translate(742.8,0)"><use href="#gp7"/></g><g transform="translate(1798.6,0)"><use href="#gp25"/></g></g></g></g></g></symbol><symbol id="m-zEqQ" viewBox="-0.5 -11 64.6 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp27"/></g><g transform="translate(742.8,0)"><use href="#gp7"/></g><g transform="translate(1798.6,0)"><use href="#gp1"/></g><g transform="translate(2258.6,0)"><use href="#gp2"/></g><g transform="translate(2647.6,0)"><use href="#gp3"/></g><g transform="translate(3219.6,0)"><use href="#gp4"/></g><g transform="translate(3664.2,0)"><use href="#gp5"/></g><g transform="translate(4154.2,0)"><use href="#gp6"/></g></g></g></g></g></symbol><symbol id="m-x" viewBox="-0.5 -7 9.01 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp3"/></g></g></g></g></g></symbol><symbol id="m-y" viewBox="-0.5 -7 7.86 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp5"/></g></g></g></g></g></symbol><symbol id="m-z" viewBox="-0.5 -7 7.51 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp27"/></g></g></g></g></g></symbol><symbol id="m-v11" viewBox="-0.5 -11 32.12 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp2"/></g><g transform="translate(389,0)"><use href="#gp8"/></g><g transform="translate(889,0)"><use href="#gp4"/></g><g transform="translate(1333.7,0)"><use href="#gp8"/></g><g transform="translate(1833.7,0)"><use href="#gp6"/></g></g></g></g></g></symbol><symbol id="m-v1m1" viewBox="-0.5 -11 43.01 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp2"/></g><g transform="translate(389,0)"><use href="#gp8"/></g><g transform="translate(889,0)"><use href="#gp4"/></g><g transform="translate(1333.7,0)"><use href="#gp23"/></g><g transform="translate(2111.7,0)"><use href="#gp8"/></g><g transform="translate(2611.7,0)"><use href="#gp6"/></g></g></g></g></g></symbol><symbol id="m-absBLt1" viewBox="-0.5 -11 40.46 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g transform="translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(278,0)"><use href="#gp11"/></g><g transform="translate(707,0) translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(1262.8,0)"><use href="#gp26"/></g><g transform="translate(2318.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-absBEq1" viewBox="-0.5 -11 40.46 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g transform="translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(278,0)"><use href="#gp11"/></g><g transform="translate(707,0) translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(1262.8,0)"><use href="#gp7"/></g><g transform="translate(2318.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-absBGt1" viewBox="-0.5 -11 40.46 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g transform="translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(278,0)"><use href="#gp11"/></g><g transform="translate(707,0) translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(1262.8,0)"><use href="#gp24"/></g><g transform="translate(2318.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-bEq0" viewBox="-0.5 -11 32.68 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g><g transform="translate(706.8,0)"><use href="#gp7"/></g><g transform="translate(1762.6,0)"><use href="#gp25"/></g></g></g></g></g></symbol><symbol id="m-bEq1" viewBox="-0.5 -11 32.68 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g><g transform="translate(706.8,0)"><use href="#gp7"/></g><g transform="translate(1762.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-bEqm1" viewBox="-0.5 -11 43.57 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g><g transform="translate(706.8,0)"><use href="#gp7"/></g><g transform="translate(1762.6,0)"><use href="#gp23"/></g><g transform="translate(2540.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-bEq16" viewBox="-0.5 -11 43.57 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g><g transform="translate(706.8,0)"><use href="#gp7"/></g><g transform="translate(1762.6,0)"><use href="#gp8"/><use href="#gp29" transform="translate(500,0)"/><use href="#gp30" transform="translate(778,0)"/></g></g></g></g></g></symbol><symbol id="m-detH" viewBox="-0.5 -11 35.21 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/><use href="#gp16" transform="translate(556,0)"/><use href="#gp17" transform="translate(1000,0)"/></g><g transform="translate(1555.7,0)"><use href="#gp12"/></g></g></g></g></g></symbol><symbol id="m-q" viewBox="-0.5 -7 7.44 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp1"/></g></g></g></g></g></symbol><symbol id="m-absB" viewBox="-0.5 -11 14.79 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g transform="translate(0 -0.5)"><use href="#gp28"/></g><g transform="translate(278,0)"><use href="#gp11"/></g><g transform="translate(707,0) translate(0 -0.5)"><use href="#gp28"/></g></g></g></g></g></symbol><symbol id="m-bEq" viewBox="-0.5 -11 21.79 13"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp11"/></g><g transform="translate(706.8,0)"><use href="#gp7"/></g></g></g></g></g></symbol></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">交叉项变大，碗怎样变成马鞍</h2>
+        <span class="drag-badge"><span class="drag-badge-dot"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">拖动交叉项 <span class="nw-nowrap"><svg class="tex" width="0.501em" height="0.857em" style="vertical-align:-0.071em" role="img" aria-label="b"><use href="#m-b"/></svg>，</span>再拖右图橙点换方向 <span class="nw-nowrap"><svg class="tex" width="0.726em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="\varphi"><use href="#m-phi"/></svg>，</span>看 <svg class="tex" width="12.092em" height="1.357em" style="vertical-align:-0.429em" role="img" aria-label="q(x,y)=\tfrac{1}{2}(x^2+2bxy+y^2)"><use href="#m-qDef"/></svg> 怎样从碗变成马鞍。</p>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-live="polite">
+    <div class="hero-metric">
+      <span class="hero-label"><svg class="tex" width="3.571em" height="0.929em" style="vertical-align:-0.143em" role="img" aria-label="\det H ="><use href="#m-detHEq"/></svg></span>
+      <span class="hero-number" id="hero-det">0.640</span>
+      <span class="hero-kind" id="hero-kind">正定 · 碗</span>
+    </div>
+    <div class="hero-aside">
+      <span class="aside-item"><svg class="tex" width="7.017em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="q(\cos\varphi,\sin\varphi) ="><use href="#m-qDirEq"/></svg> <span class="aside-val" id="aside-q">+0.650</span> <span class="aside-val" id="aside-q-sign">(> 0)</span></span>
+      <span class="aside-item">特征值 <svg class="tex" width="6.041em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="1-b,\,1+b ="><use href="#m-eigsEq"/></svg> <span class="aside-val" id="aside-eigs">0.40, 1.60</span></span>
+    </div>
+  </section>
+
+  <div class="legend-row">
+    <span class="legend-item"><span class="legend-box" style="background:rgba(4,120,87,0.28);border:1.5px solid var(--c-pos);"></span><span><svg class="tex" width="2.365em" height="1em" style="vertical-align:-0.286em" role="img" aria-label="q > 0"><use href="#m-qGt0"/></svg></span></span>
+    <span class="legend-item"><span class="legend-box" style="background:rgba(185,28,28,0.24);border:1.5px solid var(--c-neg);"></span><span><svg class="tex" width="2.365em" height="1em" style="vertical-align:-0.286em" role="img" aria-label="q < 0"><use href="#m-qLt0"/></svg></span></span>
+    <span class="legend-item"><span class="legend-swatch is-dashed" style="color:var(--c-plane-stroke);"></span><span>水平切平面 <svg class="tex" width="2.37em" height="0.857em" style="vertical-align:-0.143em" role="img" aria-label="z = 0"><use href="#m-zEq0"/></svg> / 特征方向</span></span>
+    <span class="legend-item"><span class="legend-swatch" style="background:var(--nw-accent);"></span><span>方向 <svg class="tex" width="0.726em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="\varphi"><use href="#m-phi"/></svg> 截线</span></span>
+  </div>
+
+  <div class="plots-grid">
+    <div class="plot-col" id="surf-wrap">
+      <svg class="plot-svg" id="surf-svg" role="img" aria-label="三维曲面与水平切平面及方向截线">
+        <g id="surf-header"></g>
+        <g id="surf-lower"></g>
+        <g id="surf-plane"></g>
+        <g id="surf-upper"></g>
+        <g id="surf-overlay"></g>
+      </svg>
+    </div>
+    <div class="plot-col" id="contour-wrap">
+      <svg class="plot-svg" id="contour-svg" role="img" aria-label="等高线图、特征方向与可拖动方向点">
+        <defs>
+          <clipPath id="contour-clip"><rect id="contour-clip-rect" x="0" y="0" width="200" height="200"/></clipPath>
+        </defs>
+        <g id="contour-bg"></g>
+        <g id="contour-sectors" clip-path="url(#contour-clip)"></g>
+        <g id="contour-lines" clip-path="url(#contour-clip)"></g>
+        <g id="contour-axes"></g>
+        <g id="contour-dir"></g>
+        <g id="drag-phi" data-nw-drag="phi" tabindex="0" style="cursor: grab;" role="slider" aria-label="拖动圆周上的橙点选择方向 φ"></g>
+      </svg>
+    </div>
+  </div>
+
+  <section class="controls-area">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="preset-b0"><svg class="tex" width="2.334em" height="0.929em" style="vertical-align:-0.143em" role="img" aria-label="b = 0"><use href="#m-bEq0"/></svg></button>
+      <button type="button" class="preset-btn" id="preset-b1"><svg class="tex" width="2.334em" height="0.929em" style="vertical-align:-0.143em" role="img" aria-label="b = 1"><use href="#m-bEq1"/></svg> 临界</button>
+      <button type="button" class="preset-btn" id="preset-b16"><svg class="tex" width="3.112em" height="0.929em" style="vertical-align:-0.143em" role="img" aria-label="b = 1.6"><use href="#m-bEq16"/></svg> 马鞍</button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <span class="slider-name">交叉项 <svg class="tex" width="0.501em" height="0.857em" style="vertical-align:-0.071em" role="img" aria-label="b"><use href="#m-b"/></svg></span>
+        <input class="slider-input" id="slider-b" data-nw-drag="b" type="range" min="-2" max="2" step="0.02" value="0.6" aria-label="交叉项 b">
+        <span class="slider-val" id="val-b">0.60</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-name">方向角 <svg class="tex" width="0.726em" height="0.786em" style="vertical-align:-0.286em" role="img" aria-label="\varphi"><use href="#m-phi"/></svg></span>
+        <input class="slider-input" id="slider-phi" type="range" min="-180" max="180" step="1" value="15" aria-label="方向角 φ">
+        <span class="slider-val" id="val-phi">15°</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="conclusion-line" id="conclusion-text" aria-live="polite"></p>
+</main>
+
+<script id="nw-model">
+(function (root) {
+  'use strict';
+
+  var PI = Math.PI;
+  var SQRT1_2 = Math.SQRT1_2;
+  var B_MIN = -2;
+  var B_MAX = 2;
+  var PHI_MIN = -PI;
+  var PHI_MAX = PI;
+  var DISK_R = 1.0;
+  var CONTOUR_BOUND = 1.45;
+  var VIEW_AZIMUTH = -76 * PI / 180;
+  var VIEW_ELEV = 24 * PI / 180;
+  var Z_SCALE = 0.98;
+
+  var SIN_A = Math.sin(VIEW_AZIMUTH);
+  var COS_A = Math.cos(VIEW_AZIMUTH);
+  var SIN_E = Math.sin(VIEW_ELEV);
+  var COS_E = Math.cos(VIEW_ELEV);
+
+  var defaults = { b: 0.6, phi: PI / 12 };
+  var limits = {
+    b: { min: B_MIN, max: B_MAX },
+    phi: { min: PHI_MIN, max: PHI_MAX }
+  };
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function cleanExactB(b) {
+    if (Math.abs(b) < 1e-12) return 0;
+    if (Math.abs(b - 1) < 1e-12) return 1;
+    if (Math.abs(b + 1) < 1e-12) return -1;
+    return b;
+  }
+
+  function cleanExactPhi(phi) {
+    var specials = [-PI, -0.75 * PI, -0.5 * PI, -0.25 * PI, 0, 0.25 * PI, 0.5 * PI, 0.75 * PI, PI];
+    for (var i = 0; i < specials.length; i++) {
+      if (Math.abs(phi - specials[i]) < 1e-11) return specials[i];
+    }
+    return phi;
+  }
+
+  function clampState(raw) {
+    var src = raw || {};
+    var b = Number(src.b);
+    if (!Number.isFinite(b)) b = defaults.b;
+    b = cleanExactB(clamp(b, B_MIN, B_MAX));
+
+    var phi = Number(src.phi);
+    if (!Number.isFinite(phi)) phi = defaults.phi;
+    phi = cleanExactPhi(clamp(phi, PHI_MIN, PHI_MAX));
+    return { b: b, phi: phi };
+  }
+
+  function qVal(x, y, b) {
+    return 0.5 * (x * x + 2 * b * x * y + y * y);
+  }
+
+  function detH(b) {
+    if (Math.abs(b) === 1) return 0;
+    return 1 - b * b;
+  }
+
+  function eigenvalues(b) {
+    return {
+      lam1: Math.abs(b - 1) < 1e-12 ? 0 : (1 - b),
+      lam2: Math.abs(b + 1) < 1e-12 ? 0 : (1 + b)
+    };
+  }
+
+  function sin2Exact(phi) {
+    var p = cleanExactPhi(phi);
+    if (Math.abs(p - 0.25 * PI) < 1e-11 || Math.abs(p + 0.75 * PI) < 1e-11) return 1;
+    if (Math.abs(p + 0.25 * PI) < 1e-11 || Math.abs(p - 0.75 * PI) < 1e-11) return -1;
+    if (Math.abs(p) < 1e-11 || Math.abs(Math.abs(p) - 0.5 * PI) < 1e-11 || Math.abs(Math.abs(p) - PI) < 1e-11) return 0;
+    return Math.sin(2 * p);
+  }
+
+  function qDir(b, phi) {
+    var val = 0.5 * (1 + b * sin2Exact(phi));
+    if (Math.abs(val) < 1e-12) return 0;
+    return val;
+  }
+
+  function zeroLineAngles(b) {
+    var ab = Math.abs(b);
+    if (ab < 1) return [];
+    if (ab === 1) return [b > 0 ? -0.25 * PI : 0.25 * PI];
+    var alpha = 0.5 * Math.asin(-1 / b);
+    var a1 = alpha;
+    var a2 = 0.5 * PI - alpha;
+    while (a2 > 0.5 * PI) a2 -= PI;
+    while (a2 <= -0.5 * PI) a2 += PI;
+    return a1 < a2 ? [a1, a2] : [a2, a1];
+  }
+
+  function classify(b) {
+    var ab = Math.abs(b);
+    if (ab < 1) return 'posdef';
+    if (ab === 1) return 'semidef';
+    return 'indef';
+  }
+
+  function project3D(x, y, z) {
+    var sx = -SIN_A * x + COS_A * y;
+    var syUp = -COS_A * SIN_E * x - SIN_A * SIN_E * y + COS_E * Z_SCALE * z;
+    var depth = COS_A * COS_E * x + SIN_A * COS_E * y + SIN_E * z;
+    return { sx: sx, sy: -syUp, depth: depth };
+  }
+
+  function buildSurfaceMesh(b, nRings, nBaseSectors) {
+    var rings = nRings || 9;
+    var baseN = nBaseSectors || 40;
+    var rawAngles = [];
+    for (var k = 0; k < baseN; k++) {
+      rawAngles.push((2 * PI * k) / baseN);
+    }
+    var zLines = zeroLineAngles(b);
+    for (var zi = 0; zi < zLines.length; zi++) {
+      var a = zLines[zi];
+      while (a < 0) a += 2 * PI;
+      rawAngles.push(a % (2 * PI));
+      rawAngles.push((a + PI) % (2 * PI));
+    }
+    rawAngles.sort(function (u, v) { return u - v; });
+    var angles = [];
+    for (var i = 0; i < rawAngles.length; i++) {
+      if (angles.length === 0 || rawAngles[i] - angles[angles.length - 1] > 0.004) {
+        angles.push(rawAngles[i]);
+      }
+    }
+    if (angles.length > 1 && 2 * PI - angles[angles.length - 1] + angles[0] <= 0.004) {
+      angles.pop();
+    }
+    var M = angles.length;
+
+    // Light direction (unit vector, upper-left-front)
+    var lx = -0.35, ly = -0.55, lz = 0.76;
+    var lnorm = Math.hypot(lx, ly, lz);
+    lx /= lnorm; ly /= lnorm; lz /= lnorm;
+
+    var lowerFaces = [];
+    var upperFaces = [];
+
+    for (var ri = 0; ri < rings; ri++) {
+      var r0 = (ri / rings) * DISK_R;
+      var r1 = ((ri + 1) / rings) * DISK_R;
+      for (var si = 0; si < M; si++) {
+        var th0 = angles[si];
+        var th1 = si === M - 1 ? angles[0] + 2 * PI : angles[si + 1];
+        var thMid = 0.5 * (th0 + th1);
+        var qSector = qDir(b, thMid);
+        var isNeg = qSector < -1e-12;
+
+        var c0 = Math.cos(th0), s0 = Math.sin(th0);
+        var c1 = Math.cos(th1), s1 = Math.sin(th1);
+        var q0 = qDir(b, th0);
+        var q1 = qDir(b, th1);
+
+        var pts3;
+        if (ri === 0) {
+          pts3 = [
+            { x: 0, y: 0, z: 0 },
+            { x: r1 * c0, y: r1 * s0, z: r1 * r1 * q0 },
+            { x: r1 * c1, y: r1 * s1, z: r1 * r1 * q1 }
+          ];
+        } else {
+          pts3 = [
+            { x: r0 * c0, y: r0 * s0, z: r0 * r0 * q0 },
+            { x: r1 * c0, y: r1 * s0, z: r1 * r1 * q0 },
+            { x: r1 * c1, y: r1 * s1, z: r1 * r1 * q1 },
+            { x: r0 * c1, y: r0 * s1, z: r0 * r0 * q1 }
+          ];
+        }
+
+        var proj = [];
+        var depthSum = 0;
+        var zSum = 0;
+        for (var pi = 0; pi < pts3.length; pi++) {
+          var pr = project3D(pts3[pi].x, pts3[pi].y, pts3[pi].z);
+          proj.push(pr);
+          depthSum += pr.depth;
+          zSum += pts3[pi].z;
+        }
+
+        // Analytical surface normal at centroid: (-q_x, -q_y, 1)
+        var rMid = 0.5 * (r0 + r1);
+        var xm = rMid * Math.cos(thMid);
+        var ym = rMid * Math.sin(thMid);
+        var gx = xm + b * ym;
+        var gy = b * xm + ym;
+        var nlen = Math.hypot(gx, gy, 1);
+        var shade = clamp((-gx * lx - gy * ly + 1 * lz) / nlen, 0.12, 1.0);
+
+        var face = {
+          pts: proj,
+          depth: depthSum / pts3.length,
+          zAvg: zSum / pts3.length,
+          shade: shade,
+          isNeg: isNeg,
+          isRim: ri === rings - 1
+        };
+        if (isNeg) lowerFaces.push(face);
+        else upperFaces.push(face);
+      }
+    }
+
+    lowerFaces.sort(function (u, v) { return u.depth - v.depth; });
+    upperFaces.sort(function (u, v) { return u.depth - v.depth; });
+
+    // Boundary rim segments split by sign
+    var rimPts = [];
+    for (var sj = 0; sj < M; sj++) {
+      var a0 = angles[sj];
+      var a1 = sj === M - 1 ? angles[0] + 2 * PI : angles[sj + 1];
+      var qm = qDir(b, 0.5 * (a0 + a1));
+      var pA = project3D(DISK_R * Math.cos(a0), DISK_R * Math.sin(a0), DISK_R * DISK_R * qDir(b, a0));
+      var pB = project3D(DISK_R * Math.cos(a1), DISK_R * Math.sin(a1), DISK_R * DISK_R * qDir(b, a1));
+      rimPts.push({ a: pA, b: pB, isNeg: qm < -1e-12 });
+    }
+
+    return {
+      lowerFaces: lowerFaces,
+      upperFaces: upperFaces,
+      rimSegs: rimPts,
+      zeroLines: zLines
+    };
+  }
+
+  function sampleSliceCurve(b, phi, nPts) {
+    var N = nPts || 65;
+    var qCoeff = qDir(b, phi);
+    var cp = Math.cos(phi);
+    var sp = Math.sin(phi);
+    var pts = [];
+    for (var i = 0; i < N; i++) {
+      var t = -DISK_R + (2 * DISK_R * i) / (N - 1);
+      var x = t * cp;
+      var y = t * sp;
+      var z = t * t * qCoeff;
+      var pr = project3D(x, y, z);
+      pts.push({ t: t, x: x, y: y, z: z, sx: pr.sx, sy: pr.sy, depth: pr.depth });
+    }
+    return pts;
+  }
+
+  // Clip a polyline to axis-aligned box [-B, B]^2, returning array of clipped polylines
+  function clipSegmentToBox(x0, y0, x1, y1, B) {
+    var dx = x1 - x0;
+    var dy = y1 - y0;
+    var t0 = 0;
+    var t1 = 1;
+    var p = [-dx, dx, -dy, dy];
+    var q = [x0 + B, B - x0, y0 + B, B - y0];
+    for (var i = 0; i < 4; i++) {
+      if (Math.abs(p[i]) < 1e-15) {
+        if (q[i] < 0) return null;
+      } else {
+        var r = q[i] / p[i];
+        if (p[i] < 0) {
+          if (r > t1) return null;
+          if (r > t0) t0 = r;
+        } else {
+          if (r < t0) return null;
+          if (r < t1) t1 = r;
+        }
+      }
+    }
+    return [
+      { x: x0 + t0 * dx, y: y0 + t0 * dy },
+      { x: x0 + t1 * dx, y: y0 + t1 * dy }
+    ];
+  }
+
+  function clipPolylineToBox(pts, B) {
+    var segs = [];
+    var cur = null;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var c = clipSegmentToBox(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, B);
+      if (!c) {
+        if (cur && cur.length >= 2) segs.push(cur);
+        cur = null;
+      } else {
+        if (!cur) {
+          cur = [c[0], c[1]];
+        } else {
+          var last = cur[cur.length - 1];
+          if (Math.hypot(last.x - c[0].x, last.y - c[0].y) < 1e-5) {
+            cur.push(c[1]);
+          } else {
+            if (cur.length >= 2) segs.push(cur);
+            cur = [c[0], c[1]];
+          }
+        }
+      }
+    }
+    if (cur && cur.length >= 2) segs.push(cur);
+    return segs;
+  }
+
+  function uvToXY(u, v) {
+    // e1 = (1, -1)/sqrt(2), e2 = (1, 1)/sqrt(2)
+    return {
+      x: (u + v) * SQRT1_2,
+      y: (-u + v) * SQRT1_2
+    };
+  }
+
+  function buildSectorPoly(aStart, aEnd, R) {
+    // Polygon from origin spanning [aStart, aEnd] with radius R (clipped later by SVG clipPath)
+    var pts = [{ x: 0, y: 0 }];
+    var steps = 16;
+    for (var i = 0; i <= steps; i++) {
+      var a = aStart + ((aEnd - aStart) * i) / steps;
+      pts.push({ x: R * Math.cos(a), y: R * Math.sin(a) });
+    }
+    return pts;
+  }
+
+  function buildContours(b, bound) {
+    var B = bound || CONTOUR_BOUND;
+    var eigs = eigenvalues(b);
+    var lam1 = eigs.lam1;
+    var lam2 = eigs.lam2;
+    var kind = classify(b);
+    var posCurves = [];
+    var negCurves = [];
+    var zeroSegs = [];
+    var posSectors = [];
+    var negSectors = [];
+
+    var zLines = zeroLineAngles(b);
+    for (var zi = 0; zi < zLines.length; zi++) {
+      var ang = zLines[zi];
+      var L = B * 2.2;
+      var seg = clipSegmentToBox(-L * Math.cos(ang), -L * Math.sin(ang), L * Math.cos(ang), L * Math.sin(ang), B);
+      if (seg) zeroSegs.push(seg);
+    }
+
+    if (kind === 'posdef') {
+      var posLevels = [0.10, 0.25, 0.50, 0.85, 1.30, 1.85];
+      var limAxis = B * 1.5;
+      for (var li = 0; li < posLevels.length; li++) {
+        var C = posLevels[li];
+        var a = Math.sqrt((2 * C) / lam1);
+        var bSemi = Math.sqrt((2 * C) / lam2);
+        if (Math.max(a, bSemi) <= B * 2.2) {
+          var nEll = 128;
+          var pts = [];
+          for (var k = 0; k <= nEll; k++) {
+            var s = (2 * PI * k) / nEll;
+            pts.push(uvToXY(a * Math.cos(s), bSemi * Math.sin(s)));
+          }
+          var clipped = clipPolylineToBox(pts, B);
+          for (var ci = 0; ci < clipped.length; ci++) {
+            posCurves.push({ level: C, pts: clipped[ci] });
+          }
+        } else if (a >= bSemi) {
+          // Elongated along u: parameterize directly by u
+          var uMax = Math.min(a, limAxis);
+          var nU = 96;
+          for (var sgnE = -1; sgnE <= 1; sgnE += 2) {
+            var ePts = [];
+            for (var ku = 0; ku <= nU; ku++) {
+              var uu = -uMax + (2 * uMax * ku) / nU;
+              var rem = Math.max(0, 2 * C - lam1 * uu * uu);
+              ePts.push(uvToXY(uu, sgnE * Math.sqrt(rem / lam2)));
+            }
+            var clE = clipPolylineToBox(ePts, B);
+            for (var ce = 0; ce < clE.length; ce++) posCurves.push({ level: C, pts: clE[ce] });
+          }
+        } else {
+          // Elongated along v: parameterize directly by v
+          var vMax = Math.min(bSemi, limAxis);
+          var nV = 96;
+          for (var sgnV = -1; sgnV <= 1; sgnV += 2) {
+            var vPts = [];
+            for (var kv = 0; kv <= nV; kv++) {
+              var vv = -vMax + (2 * vMax * kv) / nV;
+              var remV = Math.max(0, 2 * C - lam2 * vv * vv);
+              vPts.push(uvToXY(sgnV * Math.sqrt(remV / lam1), vv));
+            }
+            var clV = clipPolylineToBox(vPts, B);
+            for (var cv = 0; cv < clV.length; cv++) posCurves.push({ level: C, pts: clV[cv] });
+          }
+        }
+      }
+    } else if (kind === 'semidef') {
+      var semiLevels = [0.10, 0.30, 0.60, 1.00, 1.50];
+      var Lspan = B * 2.5;
+      for (var si = 0; si < semiLevels.length; si++) {
+        var Cs = semiLevels[si];
+        var offset = Math.sqrt(Cs); // 0.5 * 2 * v^2 = v^2 = Cs
+        for (var sgn = -1; sgn <= 1; sgn += 2) {
+          var p0, p1;
+          if (b > 0) {
+            p0 = uvToXY(-Lspan, sgn * offset);
+            p1 = uvToXY(Lspan, sgn * offset);
+          } else {
+            p0 = uvToXY(sgn * offset, -Lspan);
+            p1 = uvToXY(sgn * offset, Lspan);
+          }
+          var segS = clipSegmentToBox(p0.x, p0.y, p1.x, p1.y, B);
+          if (segS) posCurves.push({ level: Cs, pts: segS });
+        }
+      }
+    } else {
+      // Indefinite: exact hyperbolas + shaded sectors
+      var Rsec = B * 2.4;
+      var a1 = zLines[0];
+      var a2 = zLines[1];
+      var intervals = [
+        [a1, a2],
+        [a2, a1 + PI],
+        [a1 + PI, a2 + PI],
+        [a2 + PI, a1 + 2 * PI]
+      ];
+      for (var ii = 0; ii < intervals.length; ii++) {
+        var mid = 0.5 * (intervals[ii][0] + intervals[ii][1]);
+        var poly = buildSectorPoly(intervals[ii][0], intervals[ii][1], Rsec);
+        if (qDir(b, mid) >= 0) posSectors.push(poly);
+        else negSectors.push(poly);
+      }
+
+      var posHLevels = [0.10, 0.30, 0.65, 1.15, 1.80];
+      var negHLevels = [-0.08, -0.22, -0.45, -0.80, -1.25];
+      var nHyp = 96;
+      var limH = B * 1.5;
+
+      if (b > 1) {
+        var negLam1 = -lam1;
+        for (var pi2 = 0; pi2 < posHLevels.length; pi2++) {
+          var Cp = posHLevels[pi2];
+          for (var sgnP = -1; sgnP <= 1; sgnP += 2) {
+            var hp = [];
+            for (var kp = 0; kp <= nHyp; kp++) {
+              var uuP = -limH + (2 * limH * kp) / nHyp;
+              var vvP = sgnP * Math.sqrt((2 * Cp + negLam1 * uuP * uuP) / lam2);
+              hp.push(uvToXY(uuP, vvP));
+            }
+            var clp = clipPolylineToBox(hp, B);
+            for (var cp2 = 0; cp2 < clp.length; cp2++) posCurves.push({ level: Cp, pts: clp[cp2] });
+          }
+        }
+        for (var ni2 = 0; ni2 < negHLevels.length; ni2++) {
+          var Cn = negHLevels[ni2];
+          var u0 = Math.sqrt((-2 * Cn) / negLam1);
+          if (u0 > limH) continue;
+          var vLim = Math.sqrt(Math.max(0, (negLam1 * limH * limH + 2 * Cn) / lam2));
+          vLim = Math.min(vLim, limH);
+          for (var sgnN = -1; sgnN <= 1; sgnN += 2) {
+            var hn = [];
+            for (var kn = 0; kn <= nHyp; kn++) {
+              var vvN = -vLim + (2 * vLim * kn) / nHyp;
+              var uuN = sgnN * Math.sqrt((-2 * Cn + lam2 * vvN * vvN) / negLam1);
+              hn.push(uvToXY(uuN, vvN));
+            }
+            var cln = clipPolylineToBox(hn, B);
+            for (var cn2 = 0; cn2 < cln.length; cn2++) negCurves.push({ level: Cn, pts: cln[cn2] });
+          }
+        }
+      } else {
+        var negLam2 = -lam2;
+        for (var pi3 = 0; pi3 < posHLevels.length; pi3++) {
+          var Cp3 = posHLevels[pi3];
+          for (var sgnP3 = -1; sgnP3 <= 1; sgnP3 += 2) {
+            var hp3 = [];
+            for (var kp3 = 0; kp3 <= nHyp; kp3++) {
+              var vvP3 = -limH + (2 * limH * kp3) / nHyp;
+              var uuP3 = sgnP3 * Math.sqrt((2 * Cp3 + negLam2 * vvP3 * vvP3) / lam1);
+              hp3.push(uvToXY(uuP3, vvP3));
+            }
+            var clp3 = clipPolylineToBox(hp3, B);
+            for (var cp3 = 0; cp3 < clp3.length; cp3++) posCurves.push({ level: Cp3, pts: clp3[cp3] });
+          }
+        }
+        for (var ni3 = 0; ni3 < negHLevels.length; ni3++) {
+          var Cn3 = negHLevels[ni3];
+          var v0 = Math.sqrt((-2 * Cn3) / negLam2);
+          if (v0 > limH) continue;
+          var uLim = Math.sqrt(Math.max(0, (negLam2 * limH * limH + 2 * Cn3) / lam1));
+          uLim = Math.min(uLim, limH);
+          for (var sgnN3 = -1; sgnN3 <= 1; sgnN3 += 2) {
+            var hn3 = [];
+            for (var kn3 = 0; kn3 <= nHyp; kn3++) {
+              var uuN3 = -uLim + (2 * uLim * kn3) / nHyp;
+              var vvN3 = sgnN3 * Math.sqrt((-2 * Cn3 + lam1 * uuN3 * uuN3) / negLam2);
+              hn3.push(uvToXY(uuN3, vvN3));
+            }
+            var cln3 = clipPolylineToBox(hn3, B);
+            for (var cn3 = 0; cn3 < cln3.length; cn3++) negCurves.push({ level: Cn3, pts: cln3[cn3] });
+          }
+        }
+      }
+    }
+
+    return {
+      posCurves: posCurves,
+      negCurves: negCurves,
+      zeroSegs: zeroSegs,
+      posSectors: posSectors,
+      negSectors: negSectors
+    };
+  }
+
+  function formatSciParts(absVal) {
+    var exp = Math.floor(Math.log10(absVal));
+    var mant = absVal / Math.pow(10, exp);
+    var mantRounded = Number(mant.toFixed(2));
+    if (mantRounded >= 10) {
+      mantRounded /= 10;
+      exp += 1;
+    }
+    return { mant: mantRounded.toFixed(2), exp: exp };
+  }
+
+  function formatNumberToken(val, showPlus) {
+    if (val === 0) return { text: '0', html: '0', rich: '0' };
+    var sign = val < 0 ? '−' : (showPlus ? '+' : '');
+    var abs = Math.abs(val);
+    if (abs < 1e-3) {
+      var sp = formatSciParts(abs);
+      var expStr = sp.exp < 0 ? ('−' + String(-sp.exp)) : String(sp.exp);
+      return {
+        text: sign + sp.mant + '×10^' + expStr,
+        html: sign + sp.mant + '×10<sup class="nw-sup">' + expStr + '</sup>',
+        rich: sign + sp.mant + '×10[[sup:' + expStr + ']]'
+      };
+    }
+    var fixed = abs < 0.01 ? abs.toFixed(4) : abs.toFixed(3);
+    var s = sign + fixed;
+    return { text: s, html: s, rich: s };
+  }
+
+  function formatB(b) {
+    if (b === 0) return '0.00';
+    var abs = Math.abs(b);
+    var sign = b < 0 ? '−' : '';
+    if (Math.abs(abs - 1) > 0 && Math.abs(abs - 1) < 0.005) {
+      return sign + abs.toFixed(4);
+    }
+    return sign + abs.toFixed(2);
+  }
+
+  function formatEig(v) {
+    if (v === 0) return '0';
+    var sign = v < 0 ? '−' : '';
+    var abs = Math.abs(v);
+    if (abs < 0.005) {
+      var f = formatNumberToken(v, false);
+      return f.html;
+    }
+    return sign + abs.toFixed(2);
+  }
+
+  function formatDeg(phi) {
+    var deg = (phi * 180) / PI;
+    if (Math.abs(deg) < 1e-9) return '0°';
+    var sign = deg < 0 ? '−' : '';
+    var abs = Math.abs(deg);
+    var nearestInt = Math.round(abs);
+    if (Math.abs(abs - nearestInt) < 0.02) {
+      return sign + String(nearestInt) + '°';
+    }
+    var nearCrit = Math.abs(abs - 45) < 0.15 || Math.abs(abs - 135) < 0.15;
+    return sign + (nearCrit ? abs.toFixed(2) : abs.toFixed(1)) + '°';
+  }
+
+  function buildConclusion(s, det, qPhi, kind, detTok, qTok) {
+    var flatDir = s.b >= 0 ? '{{v1m1}}' : '{{v11}}';
+    var steepDir = s.b >= 0 ? '{{v11}}' : '{{v1m1}}';
+
+    if (s.b === 0) {
+      return '两个特征值都是正的（正定）：每个方向都往上弯，原点是严格局部极小点。等高线是圆；{{b}} 离开 0，等高线就被拉成斜椭圆。';
+    }
+
+    if (kind === 'posdef') {
+      if (Math.abs(s.b) >= 0.92) {
+        return '两个特征值仍是正的（正定）：每个方向都往上弯，原点是严格局部极小点，只是沿 ' + flatDir + ' 方向已经很平；拖到 {{absBEq1}} 就会完全放平。';
+      }
+      return '两个特征值都是正的（正定）：每个方向都往上弯，等高线是斜椭圆，原点是严格局部极小点。继续增大 {{absB}} 越过 1，碗会变成马鞍。';
+    }
+
+    if (kind === 'semidef') {
+      if (qPhi === 0) {
+        return '{{detH}} = 0：当前方向 {{phi}} 正好在平直的 ' + flatDir + ' 上，这个二次函数在原点只是不严格的最小；换成一般的 {{C2}} 函数，这时要看高阶项（反例 2）。';
+      }
+      return '{{detH}} = 0：沿 ' + flatDir + ' 方向完全是平的，这个二次函数在原点只是不严格的最小；换成一般的 {{C2}} 函数，这时要看高阶项（反例 2）。';
+    }
+
+    // kind === 'indef'
+    var shallow = Math.abs(s.b) <= 1.15 ? '（往下弯得很浅）' : '';
+    if (qPhi < 0) {
+      return '特征值一正一负（不定）：当前方向 {{phi}} 往下弯' + shallow + '，拖向 ' + steepDir + ' 会往上弯，原点不是极值点，尽管对角元都是正的。';
+    }
+    if (qPhi === 0) {
+      return '特征值一正一负（不定）：当前方向 {{phi}} 落在 {{qEq0}} 线上，往两侧拖一侧往上、一侧往下' + shallow + '，原点不是极值点，尽管对角元都是正的。';
+    }
+    return '特征值一正一负（不定）：当前方向 {{phi}} 往上弯，拖向 ' + flatDir + ' 会往下弯' + shallow + '，原点不是极值点，尽管对角元都是正的。';
+  }
+
+  function evaluate(raw) {
+    var s = clampState(raw);
+    var det = detH(s.b);
+    var eigs = eigenvalues(s.b);
+    var qPhi = qDir(s.b, s.phi);
+    var kind = classify(s.b);
+    var qSign = qPhi > 0 ? 1 : (qPhi < 0 ? -1 : 0);
+    var detTok = formatNumberToken(det, false);
+    var qTok = formatNumberToken(qPhi, true);
+    var degStr = formatDeg(s.phi);
+    var zLines = zeroLineAngles(s.b);
+
+    return {
+      state: s,
+      det: det,
+      lam1: eigs.lam1,
+      lam2: eigs.lam2,
+      qPhi: qPhi,
+      qSign: qSign,
+      kind: kind,
+      zeroLines: zLines,
+      detFmt: detTok,
+      qPhiFmt: qTok,
+      bFmt: formatB(s.b),
+      eig1Html: formatEig(eigs.lam1),
+      eig2Html: formatEig(eigs.lam2),
+      degFmt: degStr,
+      conclusionTemplate: buildConclusion(s, det, qPhi, kind, detTok, qTok)
+    };
+  }
+
+  root.NW_MODEL = {
+    PI: PI,
+    B_MIN: B_MIN,
+    B_MAX: B_MAX,
+    PHI_MIN: PHI_MIN,
+    PHI_MAX: PHI_MAX,
+    DISK_R: DISK_R,
+    CONTOUR_BOUND: CONTOUR_BOUND,
+    VIEW_AZIMUTH: VIEW_AZIMUTH,
+    VIEW_ELEV: VIEW_ELEV,
+    Z_SCALE: Z_SCALE,
+    defaults: defaults,
+    limits: limits,
+    clamp: clamp,
+    clampState: clampState,
+    qVal: qVal,
+    detH: detH,
+    eigenvalues: eigenvalues,
+    qDir: qDir,
+    zeroLineAngles: zeroLineAngles,
+    classify: classify,
+    project3D: project3D,
+    buildSurfaceMesh: buildSurfaceMesh,
+    sampleSliceCurve: sampleSliceCurve,
+    buildContours: buildContours,
+    formatNumberToken: formatNumberToken,
+    formatB: formatB,
+    formatDeg: formatDeg,
+    evaluate: evaluate
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var M = window.NW_MODEL;
+  var TEX = {"qDef":{"wEm":"12.092em","hEm":"1.357em","vaEm":"-0.429em","w":169.29,"h":13,"d":6,"H":19,"ref":14,"tex":"q(x,y)=\\tfrac{1}{2}(x^2+2bxy+y^2)"},"b":{"wEm":"0.501em","hEm":"0.857em","vaEm":"-0.071em","w":7.01,"h":11,"d":1,"H":12,"ref":14,"tex":"b"},"H":{"wEm":"0.959em","hEm":"0.857em","vaEm":"-0.071em","w":13.43,"h":11,"d":1,"H":12,"ref":14,"tex":"H"},"phi":{"wEm":"0.726em","hEm":"0.786em","vaEm":"-0.286em","w":10.16,"h":7,"d":4,"H":11,"ref":14,"tex":"\\varphi"},"C2":{"wEm":"1.87em","hEm":"1.071em","vaEm":"-0.071em","w":26.18,"h":14,"d":1,"H":15,"ref":14,"tex":"C^{(2)}"},"detHEq":{"wEm":"3.571em","hEm":"0.929em","vaEm":"-0.143em","w":49.99,"h":11,"d":2,"H":13,"ref":14,"tex":"\\det H ="},"qDirEq":{"wEm":"7.017em","hEm":"1.071em","vaEm":"-0.286em","w":98.24,"h":11,"d":4,"H":15,"ref":14,"tex":"q(\\cos\\varphi,\\sin\\varphi) ="},"eigsEq":{"wEm":"6.041em","hEm":"1.071em","vaEm":"-0.286em","w":84.58,"h":11,"d":4,"H":15,"ref":14,"tex":"1-b,\\,1+b ="},"qGt0":{"wEm":"2.365em","hEm":"1em","vaEm":"-0.286em","w":33.11,"h":10,"d":4,"H":14,"ref":14,"tex":"q > 0"},"qLt0":{"wEm":"2.365em","hEm":"1em","vaEm":"-0.286em","w":33.11,"h":10,"d":4,"H":14,"ref":14,"tex":"q < 0"},"qEq0":{"wEm":"2.365em","hEm":"1em","vaEm":"-0.286em","w":33.11,"h":10,"d":4,"H":14,"ref":14,"tex":"q = 0"},"zEq0":{"wEm":"2.37em","hEm":"0.857em","vaEm":"-0.143em","w":33.18,"h":10,"d":2,"H":12,"ref":14,"tex":"z = 0"},"zEqQ":{"wEm":"4.614em","hEm":"1.071em","vaEm":"-0.286em","w":64.6,"h":11,"d":4,"H":15,"ref":14,"tex":"z = q(x,y)"},"x":{"wEm":"0.644em","hEm":"0.571em","vaEm":"-0.071em","w":9.01,"h":7,"d":1,"H":8,"ref":14,"tex":"x"},"y":{"wEm":"0.561em","hEm":"0.786em","vaEm":"-0.286em","w":7.86,"h":7,"d":4,"H":11,"ref":14,"tex":"y"},"z":{"wEm":"0.536em","hEm":"0.571em","vaEm":"-0.071em","w":7.51,"h":7,"d":1,"H":8,"ref":14,"tex":"z"},"v11":{"wEm":"2.294em","hEm":"1.071em","vaEm":"-0.286em","w":32.12,"h":11,"d":4,"H":15,"ref":14,"tex":"(1,1)"},"v1m1":{"wEm":"3.072em","hEm":"1.071em","vaEm":"-0.286em","w":43.01,"h":11,"d":4,"H":15,"ref":14,"tex":"(1,-1)"},"absBLt1":{"wEm":"2.89em","hEm":"1.071em","vaEm":"-0.286em","w":40.46,"h":11,"d":4,"H":15,"ref":14,"tex":"|b| < 1"},"absBEq1":{"wEm":"2.89em","hEm":"1.071em","vaEm":"-0.286em","w":40.46,"h":11,"d":4,"H":15,"ref":14,"tex":"|b| = 1"},"absBGt1":{"wEm":"2.89em","hEm":"1.071em","vaEm":"-0.286em","w":40.46,"h":11,"d":4,"H":15,"ref":14,"tex":"|b| > 1"},"bEq0":{"wEm":"2.334em","hEm":"0.929em","vaEm":"-0.143em","w":32.68,"h":11,"d":2,"H":13,"ref":14,"tex":"b = 0"},"bEq1":{"wEm":"2.334em","hEm":"0.929em","vaEm":"-0.143em","w":32.68,"h":11,"d":2,"H":13,"ref":14,"tex":"b = 1"},"bEqm1":{"wEm":"3.112em","hEm":"0.929em","vaEm":"-0.143em","w":43.57,"h":11,"d":2,"H":13,"ref":14,"tex":"b = -1"},"bEq16":{"wEm":"3.112em","hEm":"0.929em","vaEm":"-0.143em","w":43.57,"h":11,"d":2,"H":13,"ref":14,"tex":"b = 1.6"},"detH":{"wEm":"2.515em","hEm":"0.857em","vaEm":"-0.071em","w":35.21,"h":11,"d":1,"H":12,"ref":14,"tex":"\\det H"},"q":{"wEm":"0.531em","hEm":"0.786em","vaEm":"-0.286em","w":7.44,"h":7,"d":4,"H":11,"ref":14,"tex":"q"},"absB":{"wEm":"1.056em","hEm":"1.071em","vaEm":"-0.286em","w":14.79,"h":11,"d":4,"H":15,"ref":14,"tex":"|b|"},"bEq":{"wEm":"1.556em","hEm":"0.929em","vaEm":"-0.143em","w":21.79,"h":11,"d":2,"H":13,"ref":14,"tex":"b ="}};
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function makeHtmlTex(id) {
+    var m = TEX[id];
+    var s = svgEl('svg', {
+      class: 'tex',
+      width: m.wEm,
+      height: m.hEm,
+      style: 'vertical-align:' + m.vaEm,
+      role: 'img',
+      'aria-label': m.tex
+    });
+    s.appendChild(svgEl('use', { href: '#m-' + id }));
+    return s;
+  }
+
+  function makePlotTex(id, x, yBase, fontSize, anchor, fill) {
+    var m = TEX[id];
+    var k = fontSize / m.ref;
+    var w = m.w * k;
+    var H = m.H * k;
+    var left = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    var top = yBase - m.h * k;
+    return svgEl('use', {
+      href: '#m-' + id,
+      x: left.toFixed(2),
+      y: top.toFixed(2),
+      width: w.toFixed(2),
+      height: H.toFixed(2),
+      fill: fill
+    });
+  }
+
+  function texWidth(id, fontSize) {
+    var m = TEX[id];
+    return (m.w * fontSize) / m.ref;
+  }
+
+  function appendRichText(container, text) {
+    var parts = text.split(/(\[\[sup:[^\]]+\]\])/g);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var sm = p.match(/^\[\[sup:([^\]]+)\]\]$/);
+      if (sm) {
+        var sup = document.createElement('sup');
+        sup.className = 'nw-sup';
+        sup.textContent = sm[1];
+        container.appendChild(sup);
+      } else {
+        container.appendChild(document.createTextNode(p));
+      }
+    }
+  }
+
+  function renderRichTemplate(container, tpl) {
+    clearNode(container);
+    var parts = tpl.split(/(\{\{[a-z0-9]+\}\})/gi);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var m = p.match(/^\{\{([a-z0-9]+)\}\}$/i);
+      if (m && TEX[m[1]]) {
+        var next = parts[i + 1] || '';
+        var pMatch = next.match(/^[。，；：、）\)\.,;:]+/);
+        var prevNode = container.lastChild;
+        var leadParen = '';
+        if (prevNode && prevNode.nodeType === 3) {
+          var lm = prevNode.nodeValue.match(/[（\(]$/);
+          if (lm) {
+            leadParen = lm[0];
+            prevNode.nodeValue = prevNode.nodeValue.slice(0, -1);
+          }
+        }
+        if (pMatch || leadParen) {
+          var wrap = document.createElement('span');
+          wrap.className = 'nw-nowrap';
+          if (leadParen) wrap.appendChild(document.createTextNode(leadParen));
+          wrap.appendChild(makeHtmlTex(m[1]));
+          if (pMatch) {
+            wrap.appendChild(document.createTextNode(pMatch[0]));
+            parts[i + 1] = next.slice(pMatch[0].length);
+          }
+          container.appendChild(wrap);
+        } else {
+          container.appendChild(makeHtmlTex(m[1]));
+        }
+      } else {
+        appendRichText(container, p);
+      }
+    }
+  }
+
+  function cssVar(name) {
+    return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function isDarkMode() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark') return true;
+    if (attr === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function getPalette() {
+    var dark = isDarkMode();
+    return {
+      dark: dark,
+      bg: cssVar('--nw-bg') || (dark ? '#262626' : '#ffffff'),
+      surface: cssVar('--nw-surface') || (dark ? '#2e2e2e' : '#eff1f5'),
+      border: cssVar('--nw-border') || (dark ? '#3a3a3a' : '#e1e4ea'),
+      text: cssVar('--nw-text') || (dark ? '#d6d6d6' : '#1b1f24'),
+      muted: cssVar('--nw-text-muted') || (dark ? '#9e9e9e' : '#57606a'),
+      faint: cssVar('--nw-text-faint') || (dark ? '#737373' : '#8b949e'),
+      accent: cssVar('--nw-accent') || '#cf7530',
+      primary: cssVar('--c-primary') || (dark ? '#60a5fa' : '#2563eb'),
+      pos: cssVar('--c-pos') || (dark ? '#34d399' : '#047857'),
+      neg: cssVar('--c-neg') || (dark ? '#f87171' : '#b91c1c'),
+      good: cssVar('--c-good') || (dark ? '#a78bfa' : '#6d28d9'),
+      grid: cssVar('--c-grid') || (dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'),
+      axis: cssVar('--c-axis') || (dark ? 'rgba(255,255,255,0.42)' : 'rgba(15,23,42,0.42)'),
+      planeFill: cssVar('--c-plane-fill') || (dark ? 'rgba(148,163,184,0.18)' : 'rgba(148,163,184,0.22)'),
+      planeStroke: cssVar('--c-plane-stroke') || (dark ? '#94a3b8' : '#64748b')
+    };
+  }
+
+  function shadeColor(isNeg, shade, zAvg, dark) {
+    var hNorm = M.clamp((zAvg + 0.5) / 2.0, 0, 1);
+    if (!isNeg) {
+      if (dark) {
+        var ld = Math.round(23 + shade * 15 + hNorm * 10);
+        return 'hsl(159, 48%, ' + ld + '%)';
+      }
+      var ll = Math.round(54 + shade * 24 + hNorm * 10);
+      return 'hsl(159, 54%, ' + ll + '%)';
+    } else {
+      if (dark) {
+        var rd = Math.round(27 + shade * 15);
+        return 'hsl(1, 58%, ' + rd + '%)';
+      }
+      var rl = Math.round(64 + shade * 20);
+      return 'hsl(2, 74%, ' + rl + '%)';
+    }
+  }
+
+  function updateDragHandle(g, pal, x, y) {
+    g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
+    var halo = g.querySelector('.nw-handle-halo');
+    var dot = g.querySelector('.nw-handle-dot');
+    var hit = g.querySelector('.nw-handle-hit');
+    if (!halo) {
+      halo = svgEl('circle', { class: 'nw-handle-halo', r: '14', 'fill-opacity': '0.22' });
+      g.appendChild(halo);
+    }
+    if (!dot) {
+      dot = svgEl('circle', { class: 'nw-handle-dot', r: '7.5', 'stroke-width': '2' });
+      g.appendChild(dot);
+    }
+    if (!hit) {
+      hit = svgEl('circle', { class: 'nw-handle-hit', r: '24', fill: 'transparent' });
+      g.appendChild(hit);
+    }
+    halo.setAttribute('fill', pal.accent);
+    dot.setAttribute('fill', pal.accent);
+    dot.setAttribute('stroke', pal.bg);
+  }
+
+  function clientToSvg(svg, clientX, clientY) {
+    var pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  var elRoot = document.getElementById('widget-root');
+  var elTitle = document.getElementById('widget-title');
+  var elHeroDet = document.getElementById('hero-det');
+  var elHeroKind = document.getElementById('hero-kind');
+  var elAsideQ = document.getElementById('aside-q');
+  var elAsideQSign = document.getElementById('aside-q-sign');
+  var elAsideEigs = document.getElementById('aside-eigs');
+  var elConcl = document.getElementById('conclusion-text');
+
+  var surfWrap = document.getElementById('surf-wrap');
+  var surfSvg = document.getElementById('surf-svg');
+  var surfHeader = document.getElementById('surf-header');
+  var surfLower = document.getElementById('surf-lower');
+  var surfPlane = document.getElementById('surf-plane');
+  var surfUpper = document.getElementById('surf-upper');
+  var surfOverlay = document.getElementById('surf-overlay');
+
+  var contourWrap = document.getElementById('contour-wrap');
+  var contourSvg = document.getElementById('contour-svg');
+  var contourClipRect = document.getElementById('contour-clip-rect');
+  var contourBg = document.getElementById('contour-bg');
+  var contourSectors = document.getElementById('contour-sectors');
+  var contourLines = document.getElementById('contour-lines');
+  var contourAxes = document.getElementById('contour-axes');
+  var contourDir = document.getElementById('contour-dir');
+  var dragPhi = document.getElementById('drag-phi');
+
+  var sliderB = document.getElementById('slider-b');
+  var sliderPhi = document.getElementById('slider-phi');
+  var valB = document.getElementById('val-b');
+  var valPhi = document.getElementById('val-phi');
+
+  var btnB0 = document.getElementById('preset-b0');
+  var btnB1 = document.getElementById('preset-b1');
+  var btnB16 = document.getElementById('preset-b16');
+  var btnReset = document.getElementById('btn-reset');
+
+  var state = M.clampState(M.defaults);
+  var sGeom = { W: 440, H: 320, cx: 220, cy: 215, sc: 120 };
+  var cGeom = { W: 370, H: 320, left: 46, right: 326, top: 28, bottom: 308, cx: 186, cy: 168, sc: 96 };
+
+  function computeGeoms() {
+    var rootW = elRoot.clientWidth || 720;
+    var stacked = rootW <= 560;
+    var sW = Math.round(M.clamp(surfWrap.clientWidth || 420, 260, 560));
+    var cW = Math.round(M.clamp(contourWrap.clientWidth || 360, 260, 480));
+
+    var cPadL = 38;
+    var cPadR = 18;
+    var cPadT = 26;
+    var cPadB = 26;
+    var maxBoxW = cW - cPadL - cPadR;
+    var targetH = stacked ? Math.min(310, maxBoxW + cPadT + cPadB) : Math.min(342, Math.max(276, maxBoxW + cPadT + cPadB));
+    var boxSize = Math.min(maxBoxW, targetH - cPadT - cPadB);
+    var cLeft = Math.round((cW - boxSize) / 2) + 8;
+    if (cLeft + boxSize > cW - 10) cLeft = cW - 10 - boxSize;
+    var cTop = cPadT;
+    cGeom = {
+      W: cW,
+      H: stacked ? (cTop + boxSize + cPadB) : targetH,
+      left: cLeft,
+      right: cLeft + boxSize,
+      top: cTop,
+      bottom: cTop + boxSize,
+      cx: cLeft + boxSize / 2,
+      cy: cTop + boxSize / 2,
+      sc: boxSize / (2 * M.CONTOUR_BOUND)
+    };
+
+    var sH = stacked ? Math.round(Math.min(286, sW * 0.78)) : targetH;
+    // Exact worst-case vertical span across b in [-2, 2]: syUp in [-0.80, +1.70], plus bottom room for 切平面 z=0
+    var scX = (sW - 26) / 2.74;
+    var scY = (sH - 44) / 2.58;
+    var sc3 = Math.min(scX, scY);
+    var cy3 = Math.round(23 + 1.70 * sc3);
+    sGeom = {
+      W: sW,
+      H: sH,
+      cx: Math.round(sW * 0.50),
+      cy: Math.min(Math.round(sH * 0.65), cy3),
+      sc: sc3
+    };
+  }
+
+  function to3DScreen(x, y, z) {
+    var p = M.project3D(x, y, z);
+    return { x: sGeom.cx + p.sx * sGeom.sc, y: sGeom.cy + p.sy * sGeom.sc, depth: p.depth };
+  }
+
+  function cToX(x) { return cGeom.cx + x * cGeom.sc; }
+  function cToY(y) { return cGeom.cy - y * cGeom.sc; }
+
+  var lastReportedH = 0;
+  function reportHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(elRoot.getBoundingClientRect().height);
+    if (h > 0 && h !== lastReportedH) {
+      lastReportedH = h;
+      try {
+        window.parent.postMessage({ type: 'note-widget:resize', height: h }, '*');
+      } catch (e) {}
+    }
+  }
+
+  function renderFaces(group, faces, pal) {
+    var frag = document.createDocumentFragment();
+    var opNeg = pal.dark ? '0.88' : '0.92';
+    var opPos = pal.dark ? '0.90' : '0.93';
+    var stOp = pal.dark ? '0.34' : '0.28';
+    for (var i = 0; i < faces.length; i++) {
+      var f = faces[i];
+      var ptsStr = '';
+      for (var j = 0; j < f.pts.length; j++) {
+        var px = sGeom.cx + f.pts[j].sx * sGeom.sc;
+        var py = sGeom.cy + f.pts[j].sy * sGeom.sc;
+        ptsStr += (j === 0 ? '' : ' ') + px.toFixed(1) + ',' + py.toFixed(1);
+      }
+      var poly = document.createElementNS(SVG_NS, 'polygon');
+      poly.setAttribute('points', ptsStr);
+      poly.setAttribute('fill', shadeColor(f.isNeg, f.shade, f.zAvg, pal.dark));
+      poly.setAttribute('fill-opacity', f.isNeg ? opNeg : opPos);
+      poly.setAttribute('stroke', f.isNeg ? pal.neg : pal.pos);
+      poly.setAttribute('stroke-width', '0.55');
+      poly.setAttribute('stroke-opacity', stOp);
+      poly.setAttribute('stroke-linejoin', 'round');
+      frag.appendChild(poly);
+    }
+    group.appendChild(frag);
+  }
+
+  var cachedMeshKey = '';
+  var cachedMesh = null;
+
+  function renderSurface(res, pal) {
+    surfSvg.setAttribute('viewBox', '0 0 ' + sGeom.W + ' ' + sGeom.H);
+    surfSvg.setAttribute('height', String(sGeom.H));
+
+    var s = res.state;
+    var meshKey = s.b + '|' + sGeom.W + '|' + sGeom.H + '|' + (pal.dark ? '1' : '0');
+    var meshChanged = meshKey !== cachedMeshKey;
+    if (meshChanged) {
+      cachedMeshKey = meshKey;
+      cachedMesh = M.buildSurfaceMesh(s.b, 7, 32);
+    }
+    var mesh = cachedMesh;
+
+    clearNode(surfHeader);
+    clearNode(surfPlane);
+    clearNode(surfOverlay);
+    if (meshChanged) {
+      clearNode(surfLower);
+      clearNode(surfUpper);
+    } else {
+      var oldUnder = document.getElementById('slice-curve-3d-under-wrap');
+      if (oldUnder && oldUnder.parentNode) oldUnder.parentNode.removeChild(oldUnder);
+    }
+
+    // Panel header
+    var hTxt = svgEl('text', {
+      x: '8', y: '15',
+      'font-size': '12.5', 'font-weight': '600', fill: pal.muted
+    });
+    hTxt.textContent = '三维曲面';
+    surfHeader.appendChild(hTxt);
+    surfHeader.appendChild(makePlotTex('zEqQ', 64, 15, 13, 'start', pal.muted));
+
+    var slicePts = M.sampleSliceCurve(s.b, s.phi, 55);
+    var slicePathParts = [];
+    for (var si = 0; si < slicePts.length; si++) {
+      var sx = sGeom.cx + slicePts[si].sx * sGeom.sc;
+      var sy = sGeom.cy + slicePts[si].sy * sGeom.sc;
+      slicePathParts.push((si === 0 ? 'M' : 'L') + sx.toFixed(1) + ',' + sy.toFixed(1));
+    }
+    var sliceD = slicePathParts.join(' ');
+
+    // Layer 1: z < 0 surface patches + downward rim + downward slice
+    if (meshChanged) {
+      renderFaces(surfLower, mesh.lowerFaces, pal);
+      for (var ri = 0; ri < mesh.rimSegs.length; ri++) {
+        var rs = mesh.rimSegs[ri];
+        if (!rs.isNeg) continue;
+        surfLower.appendChild(svgEl('line', {
+          x1: (sGeom.cx + rs.a.sx * sGeom.sc).toFixed(1),
+          y1: (sGeom.cy + rs.a.sy * sGeom.sc).toFixed(1),
+          x2: (sGeom.cx + rs.b.sx * sGeom.sc).toFixed(1),
+          y2: (sGeom.cy + rs.b.sy * sGeom.sc).toFixed(1),
+          stroke: pal.neg, 'stroke-width': '1.6', 'stroke-opacity': '0.9'
+        }));
+      }
+    }
+    if (res.qSign < 0) {
+      var underG = svgEl('g', { id: 'slice-curve-3d-under-wrap' });
+      underG.appendChild(svgEl('path', {
+        d: sliceD, fill: 'none', stroke: pal.bg, 'stroke-width': '5.0', 'stroke-opacity': '0.72',
+        'stroke-linecap': 'round'
+      }));
+      underG.appendChild(svgEl('path', {
+        id: 'slice-curve-3d-under',
+        d: sliceD, fill: 'none', stroke: pal.accent, 'stroke-width': '3.0',
+        'stroke-linecap': 'round'
+      }));
+      surfLower.appendChild(underG);
+    }
+
+    // Layer 2: Horizontal tangent plane z = 0
+    var P = 1.16;
+    var c1 = to3DScreen(-P, -P, 0);
+    var c2 = to3DScreen(P, -P, 0);
+    var c3 = to3DScreen(P, P, 0);
+    var c4 = to3DScreen(-P, P, 0);
+    var planePts = c1.x.toFixed(1) + ',' + c1.y.toFixed(1) + ' ' +
+                   c2.x.toFixed(1) + ',' + c2.y.toFixed(1) + ' ' +
+                   c3.x.toFixed(1) + ',' + c3.y.toFixed(1) + ' ' +
+                   c4.x.toFixed(1) + ',' + c4.y.toFixed(1);
+    surfPlane.appendChild(svgEl('polygon', {
+      points: planePts,
+      fill: pal.planeFill,
+      stroke: pal.planeStroke,
+      'stroke-width': '1.35',
+      'stroke-dasharray': '5 4'
+    }));
+
+    // Subtle x, y axes on z = 0 plane
+    var xNeg = to3DScreen(-P, 0, 0), xPos = to3DScreen(P + 0.08, 0, 0);
+    var yNeg = to3DScreen(0, -P, 0), yPos = to3DScreen(0, P + 0.08, 0);
+    surfPlane.appendChild(svgEl('line', {
+      x1: xNeg.x.toFixed(1), y1: xNeg.y.toFixed(1), x2: xPos.x.toFixed(1), y2: xPos.y.toFixed(1),
+      stroke: pal.axis, 'stroke-width': '1.0', 'stroke-opacity': '0.65'
+    }));
+    surfPlane.appendChild(svgEl('line', {
+      x1: yNeg.x.toFixed(1), y1: yNeg.y.toFixed(1), x2: yPos.x.toFixed(1), y2: yPos.y.toFixed(1),
+      stroke: pal.axis, 'stroke-width': '1.0', 'stroke-opacity': '0.65'
+    }));
+
+    // Zero-level intersection lines on z = 0 (when |b| >= 1)
+    for (var zi = 0; zi < mesh.zeroLines.length; zi++) {
+      var za = mesh.zeroLines[zi];
+      var zp0 = to3DScreen(-M.DISK_R * Math.cos(za), -M.DISK_R * Math.sin(za), 0);
+      var zp1 = to3DScreen(M.DISK_R * Math.cos(za), M.DISK_R * Math.sin(za), 0);
+      surfPlane.appendChild(svgEl('line', {
+        x1: zp0.x.toFixed(1), y1: zp0.y.toFixed(1), x2: zp1.x.toFixed(1), y2: zp1.y.toFixed(1),
+        stroke: res.kind === 'semidef' ? pal.good : pal.text,
+        'stroke-width': res.kind === 'semidef' ? '2.4' : '1.7',
+        'stroke-dasharray': res.kind === 'semidef' ? '' : '4 3',
+        'stroke-opacity': '0.88'
+      }));
+    }
+
+    // Footprint of direction phi on z = 0 plane
+    var fp0 = to3DScreen(-M.DISK_R * Math.cos(s.phi), -M.DISK_R * Math.sin(s.phi), 0);
+    var fp1 = to3DScreen(M.DISK_R * Math.cos(s.phi), M.DISK_R * Math.sin(s.phi), 0);
+    surfPlane.appendChild(svgEl('line', {
+      x1: fp0.x.toFixed(1), y1: fp0.y.toFixed(1), x2: fp1.x.toFixed(1), y2: fp1.y.toFixed(1),
+      stroke: pal.accent, 'stroke-width': '1.4', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.72'
+    }));
+
+    // Layer 3: z >= 0 surface patches + positive rim
+    if (meshChanged) {
+      renderFaces(surfUpper, mesh.upperFaces, pal);
+      for (var ri2 = 0; ri2 < mesh.rimSegs.length; ri2++) {
+        var rs2 = mesh.rimSegs[ri2];
+        if (rs2.isNeg) continue;
+        surfUpper.appendChild(svgEl('line', {
+          x1: (sGeom.cx + rs2.a.sx * sGeom.sc).toFixed(1),
+          y1: (sGeom.cy + rs2.a.sy * sGeom.sc).toFixed(1),
+          x2: (sGeom.cx + rs2.b.sx * sGeom.sc).toFixed(1),
+          y2: (sGeom.cy + rs2.b.sy * sGeom.sc).toFixed(1),
+          stroke: pal.pos, 'stroke-width': '1.6', 'stroke-opacity': '0.9'
+        }));
+      }
+    }
+
+    // Layer 4: Vertical z-axis stem + highlighted slice + tip + origin + clean labels
+    var z0 = to3DScreen(0, 0, 0);
+    var zTop = to3DScreen(0, 0, 1.52);
+    var zTick1 = to3DScreen(0, 0, 1.0);
+    surfOverlay.appendChild(svgEl('line', {
+      x1: z0.x.toFixed(1), y1: z0.y.toFixed(1), x2: zTop.x.toFixed(1), y2: zTop.y.toFixed(1),
+      stroke: pal.axis, 'stroke-width': '1.15', 'stroke-dasharray': '2 3'
+    }));
+    surfOverlay.appendChild(svgEl('line', {
+      x1: (zTick1.x - 3).toFixed(1), y1: zTick1.y.toFixed(1),
+      x2: (zTick1.x + 3).toFixed(1), y2: zTick1.y.toFixed(1),
+      stroke: pal.axis, 'stroke-width': '1.2'
+    }));
+    var z1Lbl = svgEl('text', {
+      x: (zTick1.x + 6).toFixed(1), y: (zTick1.y + 4).toFixed(1),
+      'font-size': '11', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      fill: pal.faint
+    });
+    z1Lbl.textContent = '1';
+    surfOverlay.appendChild(z1Lbl);
+
+    // Highlighted directional slice curve
+    if (res.qSign >= 0) {
+      surfOverlay.appendChild(svgEl('path', {
+        d: sliceD, fill: 'none', stroke: pal.bg, 'stroke-width': '5.2', 'stroke-opacity': '0.78',
+        'stroke-linecap': 'round'
+      }));
+      surfOverlay.appendChild(svgEl('path', {
+        id: 'slice-curve-3d',
+        d: sliceD, fill: 'none', stroke: pal.accent, 'stroke-width': '3.0',
+        'stroke-linecap': 'round'
+      }));
+    } else {
+      // Echo downward slice subtly on top of translucent z = 0 plane so it stays unmistakable
+      surfOverlay.appendChild(svgEl('path', {
+        id: 'slice-curve-3d',
+        d: sliceD, fill: 'none', stroke: pal.accent, 'stroke-width': '2.4',
+        'stroke-dasharray': '5 3', 'stroke-opacity': '0.92',
+        'stroke-linecap': 'round'
+      }));
+    }
+
+    // Vertical drop guide at positive direction tip (cos phi, sin phi) from z = 0 to z = qPhi
+    var tipBase = to3DScreen(Math.cos(s.phi), Math.sin(s.phi), 0);
+    var tipTop = to3DScreen(Math.cos(s.phi), Math.sin(s.phi), res.qPhi);
+    if (Math.abs(res.qPhi) > 0.03) {
+      surfOverlay.appendChild(svgEl('line', {
+        x1: tipBase.x.toFixed(1), y1: tipBase.y.toFixed(1),
+        x2: tipTop.x.toFixed(1), y2: tipTop.y.toFixed(1),
+        stroke: pal.accent, 'stroke-width': '1.35', 'stroke-dasharray': '2 2', 'stroke-opacity': '0.85'
+      }));
+    }
+    surfOverlay.appendChild(svgEl('circle', {
+      id: 'slice-tip-3d',
+      cx: tipTop.x.toFixed(1), cy: tipTop.y.toFixed(1), r: '4.6',
+      fill: pal.accent, stroke: pal.bg, 'stroke-width': '1.6'
+    }));
+
+    // Origin contact point (0, 0, 0)
+    surfOverlay.appendChild(svgEl('circle', {
+      id: 'origin-3d',
+      cx: z0.x.toFixed(1), cy: z0.y.toFixed(1), r: '4.4',
+      fill: pal.text, stroke: pal.bg, 'stroke-width': '1.6'
+    }));
+
+    // Clean axis & plane labels (x along +x axis, y along unobstructed right edge parallel to +y, z on top)
+    var xLblPos = to3DScreen(P + 0.16, 0, 0);
+    var yEdgeMid = to3DScreen(P + 0.12, 0.72, 0);
+    var yArrA = to3DScreen(P + 0.04, 0.30, 0);
+    var yArrB = to3DScreen(P + 0.04, 0.92, 0);
+    surfOverlay.appendChild(svgEl('line', {
+      x1: yArrA.x.toFixed(1), y1: yArrA.y.toFixed(1), x2: yArrB.x.toFixed(1), y2: yArrB.y.toFixed(1),
+      stroke: pal.axis, 'stroke-width': '1.2'
+    }));
+    var yAng = Math.atan2(yArrB.y - yArrA.y, yArrB.x - yArrA.x);
+    var ah = 5.5;
+    surfOverlay.appendChild(svgEl('path', {
+      d: 'M' + yArrB.x.toFixed(1) + ',' + yArrB.y.toFixed(1) +
+         ' L' + (yArrB.x - ah * Math.cos(yAng - 0.48)).toFixed(1) + ',' + (yArrB.y - ah * Math.sin(yAng - 0.48)).toFixed(1) +
+         ' M' + yArrB.x.toFixed(1) + ',' + yArrB.y.toFixed(1) +
+         ' L' + (yArrB.x - ah * Math.cos(yAng + 0.48)).toFixed(1) + ',' + (yArrB.y - ah * Math.sin(yAng + 0.48)).toFixed(1),
+      fill: 'none', stroke: pal.axis, 'stroke-width': '1.2', 'stroke-linecap': 'round'
+    }));
+    surfOverlay.appendChild(makePlotTex('x', Math.min(sGeom.W - 14, xLblPos.x), xLblPos.y + 4, 13, 'start', pal.muted));
+    surfOverlay.appendChild(makePlotTex('y', Math.min(sGeom.W - 14, yEdgeMid.x), Math.max(24, yEdgeMid.y + 2), 13, 'start', pal.muted));
+    surfOverlay.appendChild(makePlotTex('z', zTop.x + 6, Math.max(24, zTop.y + 4), 13, 'start', pal.muted));
+
+    // Horizontal tangent plane label pinned cleanly at bottom-left below surface for all b in [-2, 2]
+    var plX = 6;
+    var plY = sGeom.H - 5;
+    surfOverlay.appendChild(svgEl('line', {
+      x1: (plX + 22).toFixed(1), y1: (plY - 13).toFixed(1),
+      x2: (c1.x + 6).toFixed(1), y2: (c1.y + 2).toFixed(1),
+      stroke: pal.planeStroke, 'stroke-width': '1.0', 'stroke-dasharray': '2 2', 'stroke-opacity': '0.8'
+    }));
+    var plTxt = svgEl('text', {
+      x: plX.toFixed(1), y: plY.toFixed(1),
+      'font-size': '11.5', 'font-weight': '500', fill: pal.planeStroke
+    });
+    plTxt.textContent = '切平面';
+    surfOverlay.appendChild(plTxt);
+    surfOverlay.appendChild(makePlotTex('zEq0', plX + 38, plY, 12, 'start', pal.planeStroke));
+  }
+
+  function polyPointsAttr(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      out.push(cToX(pts[i].x).toFixed(1) + ',' + cToY(pts[i].y).toFixed(1));
+    }
+    return out.join(' ');
+  }
+
+  function pathFromPts(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      out.push((i === 0 ? 'M' : 'L') + cToX(pts[i].x).toFixed(1) + ',' + cToY(pts[i].y).toFixed(1));
+    }
+    return out.join(' ');
+  }
+
+  function renderContour(res, pal) {
+    contourSvg.setAttribute('viewBox', '0 0 ' + cGeom.W + ' ' + cGeom.H);
+    contourSvg.setAttribute('height', String(cGeom.H));
+
+    var left = cGeom.left, right = cGeom.right, top = cGeom.top, bottom = cGeom.bottom;
+    contourClipRect.setAttribute('x', String(left));
+    contourClipRect.setAttribute('y', String(top));
+    contourClipRect.setAttribute('width', String(right - left));
+    contourClipRect.setAttribute('height', String(bottom - top));
+
+    clearNode(contourBg);
+    clearNode(contourSectors);
+    clearNode(contourLines);
+    clearNode(contourAxes);
+    clearNode(contourDir);
+
+    // Header
+    var hTxt = svgEl('text', {
+      x: left.toFixed(1), y: '15',
+      'font-size': '12.5', 'font-weight': '600', fill: pal.muted
+    });
+    hTxt.textContent = '等高线与方向';
+    contourBg.appendChild(hTxt);
+    contourBg.appendChild(makePlotTex('phi', left + 80, 15, 13, 'start', pal.accent));
+
+    // Plot frame
+    contourBg.appendChild(svgEl('rect', {
+      x: left, y: top, width: right - left, height: bottom - top,
+      rx: '4', fill: pal.dark ? 'rgba(255,255,255,0.02)' : 'rgba(15,23,42,0.015)',
+      stroke: pal.border, 'stroke-width': '1'
+    }));
+
+    var s = res.state;
+    var ct = M.buildContours(s.b, M.CONTOUR_BOUND);
+
+    // Shaded q > 0 / q < 0 sectors (for indefinite case) or soft uniform tint
+    if (res.kind === 'indef') {
+      for (var ps = 0; ps < ct.posSectors.length; ps++) {
+        contourSectors.appendChild(svgEl('polygon', {
+          points: polyPointsAttr(ct.posSectors[ps]),
+          fill: pal.pos, 'fill-opacity': pal.dark ? '0.09' : '0.075'
+        }));
+      }
+      for (var ns = 0; ns < ct.negSectors.length; ns++) {
+        contourSectors.appendChild(svgEl('polygon', {
+          points: polyPointsAttr(ct.negSectors[ns]),
+          fill: pal.neg, 'fill-opacity': pal.dark ? '0.12' : '0.09'
+        }));
+      }
+    } else {
+      contourSectors.appendChild(svgEl('rect', {
+        x: left, y: top, width: right - left, height: bottom - top,
+        fill: pal.pos, 'fill-opacity': pal.dark ? '0.05' : '0.04'
+      }));
+    }
+
+    // Contour curves
+    for (var pi = 0; pi < ct.posCurves.length; pi++) {
+      contourLines.appendChild(svgEl('path', {
+        d: pathFromPts(ct.posCurves[pi].pts),
+        'data-level': String(ct.posCurves[pi].level),
+        fill: 'none', stroke: pal.pos, 'stroke-width': '1.35', 'stroke-opacity': pal.dark ? '0.72' : '0.68'
+      }));
+    }
+    for (var ni = 0; ni < ct.negCurves.length; ni++) {
+      contourLines.appendChild(svgEl('path', {
+        d: pathFromPts(ct.negCurves[ni].pts),
+        'data-level': String(ct.negCurves[ni].level),
+        fill: 'none', stroke: pal.neg, 'stroke-width': '1.35', 'stroke-opacity': pal.dark ? '0.78' : '0.72'
+      }));
+    }
+
+    // Zero level lines (q = 0)
+    for (var zi = 0; zi < ct.zeroSegs.length; zi++) {
+      var zs = ct.zeroSegs[zi];
+      contourLines.appendChild(svgEl('line', {
+        x1: cToX(zs[0].x).toFixed(1), y1: cToY(zs[0].y).toFixed(1),
+        x2: cToX(zs[1].x).toFixed(1), y2: cToY(zs[1].y).toFixed(1),
+        stroke: res.kind === 'semidef' ? pal.good : pal.text,
+        'stroke-width': res.kind === 'semidef' ? '2.4' : '1.6',
+        'stroke-dasharray': res.kind === 'semidef' ? '' : '5 3',
+        'stroke-opacity': '0.88'
+      }));
+    }
+
+    // Eigenvector lines (1, 1) and (1, -1)
+    var B = M.CONTOUR_BOUND;
+    contourLines.appendChild(svgEl('line', {
+      x1: cToX(-B).toFixed(1), y1: cToY(-B).toFixed(1),
+      x2: cToX(B).toFixed(1), y2: cToY(B).toFixed(1),
+      stroke: pal.planeStroke, 'stroke-width': '1.25', 'stroke-dasharray': '5 4', 'stroke-opacity': '0.82'
+    }));
+    contourLines.appendChild(svgEl('line', {
+      x1: cToX(-B).toFixed(1), y1: cToY(B).toFixed(1),
+      x2: cToX(B).toFixed(1), y2: cToY(-B).toFixed(1),
+      stroke: pal.planeStroke, 'stroke-width': '1.25', 'stroke-dasharray': '5 4', 'stroke-opacity': '0.82'
+    }));
+
+    // Axes & ticks
+    var cx = cGeom.cx, cy = cGeom.cy;
+    contourAxes.appendChild(svgEl('line', {
+      x1: left, y1: cy, x2: right, y2: cy,
+      stroke: pal.axis, 'stroke-width': '1.1'
+    }));
+    contourAxes.appendChild(svgEl('line', {
+      x1: cx, y1: top, x2: cx, y2: bottom,
+      stroke: pal.axis, 'stroke-width': '1.1'
+    }));
+
+    var ticks = [-1, 1];
+    for (var ti = 0; ti < ticks.length; ti++) {
+      var tv = ticks[ti];
+      var tx = cToX(tv);
+      var ty = cToY(tv);
+      contourAxes.appendChild(svgEl('line', {
+        x1: tx.toFixed(1), y1: (bottom - 3).toFixed(1), x2: tx.toFixed(1), y2: (bottom + 3).toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var xTickLbl = svgEl('text', {
+        x: tx.toFixed(1), y: (bottom + 15).toFixed(1),
+        'text-anchor': 'middle', 'font-size': '11.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: pal.faint
+      });
+      xTickLbl.textContent = tv < 0 ? '−1' : '1';
+      contourAxes.appendChild(xTickLbl);
+
+      contourAxes.appendChild(svgEl('line', {
+        x1: (left - 3).toFixed(1), y1: ty.toFixed(1), x2: (left + 3).toFixed(1), y2: ty.toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var yTickLbl = svgEl('text', {
+        x: (left - 7).toFixed(1), y: (ty + 4).toFixed(1),
+        'text-anchor': 'end', 'font-size': '11.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: pal.faint
+      });
+      yTickLbl.textContent = tv < 0 ? '−1' : '1';
+      contourAxes.appendChild(yTickLbl);
+    }
+
+    contourAxes.appendChild(makePlotTex('x', right + 5, cy + 4, 13, 'start', pal.muted));
+    contourAxes.appendChild(makePlotTex('y', cx + 6, top - 6, 13, 'start', pal.muted));
+
+    // Unit circle track (r = 1)
+    contourAxes.appendChild(svgEl('circle', {
+      cx: cx.toFixed(1), cy: cy.toFixed(1), r: (M.DISK_R * cGeom.sc).toFixed(1),
+      fill: 'none', stroke: pal.muted, 'stroke-width': '1.2', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.55'
+    }));
+
+    // Eigenvector corner badges: 方向 (1,1) and 方向 (1,-1), right-aligned cleanly inside box
+    function drawDirBadge(id, rxEdge, by, fSize, col) {
+      var tw = texWidth(id, fSize);
+      var prefixW = 27;
+      var totalW = prefixW + tw;
+      var lx = rxEdge - totalW;
+      contourAxes.appendChild(svgEl('rect', {
+        x: (lx - 4).toFixed(1), y: (by - fSize + 0.5).toFixed(1),
+        width: (totalW + 8).toFixed(1), height: (fSize + 5).toFixed(1),
+        rx: '3', fill: pal.bg, 'fill-opacity': '0.86'
+      }));
+      var dt = svgEl('text', {
+        x: lx.toFixed(1), y: by.toFixed(1),
+        'font-size': '11.5', 'font-weight': '500', fill: col
+      });
+      dt.textContent = '方向';
+      contourAxes.appendChild(dt);
+      contourAxes.appendChild(makePlotTex(id, lx + prefixW, by, fSize, 'start', col));
+      return { cx: lx + totalW / 2, cy: by };
+    }
+    var e11b = drawDirBadge('v11', right - 8, top + 16, 12, pal.planeStroke);
+    var e1m1b = drawDirBadge('v1m1', right - 8, bottom - 8, 12, pal.planeStroke);
+    var e11x = e11b.cx, e11y = e11b.cy;
+    var e1m1x = e1m1b.cx, e1m1y = e1m1b.cy;
+
+    // Zero line label right along a zero-level line when |b| >= 1, avoiding handle & eigen corner labels
+    var hx = cToX(Math.cos(s.phi));
+    var hy = cToY(Math.sin(s.phi));
+    if (res.kind !== 'posdef' && res.zeroLines.length > 0) {
+      var qCands = [];
+      for (var zli = 0; zli < res.zeroLines.length; zli++) {
+        var za2 = res.zeroLines[zli];
+        var dirs = [za2, za2 + M.PI];
+        for (var di = 0; di < dirs.length; di++) {
+          var rad = 1.24;
+          var qx = cToX(rad * Math.cos(dirs[di]));
+          var qy = cToY(rad * Math.sin(dirs[di])) + 4;
+          qx = M.clamp(qx, left + 22, right - 22);
+          qy = M.clamp(qy, top + 16, bottom - 8);
+          var score = Math.min(
+            Math.hypot(qx - hx, qy - hy),
+            Math.hypot(qx - e11x, qy - e11y),
+            Math.hypot(qx - e1m1x, qy - e1m1y)
+          );
+          qCands.push({ x: qx, y: qy, score: score });
+        }
+      }
+      qCands.sort(function (a, b) { return b.score - a.score; });
+      var qBest = qCands[0];
+      var qw = texWidth('qEq0', 12);
+      contourAxes.appendChild(svgEl('rect', {
+        x: (qBest.x - qw / 2 - 3).toFixed(1), y: (qBest.y - 11).toFixed(1),
+        width: (qw + 6).toFixed(1), height: '17',
+        rx: '3', fill: pal.bg, 'fill-opacity': '0.86'
+      }));
+      contourAxes.appendChild(makePlotTex('qEq0', qBest.x, qBest.y, 12, 'middle', res.kind === 'semidef' ? pal.good : pal.text));
+    }
+
+    // Current direction diameter + ray along phi
+    var pNegX = cToX(-Math.cos(s.phi)), pNegY = cToY(-Math.sin(s.phi));
+    contourDir.appendChild(svgEl('line', {
+      x1: pNegX.toFixed(1), y1: pNegY.toFixed(1),
+      x2: hx.toFixed(1), y2: hy.toFixed(1),
+      stroke: pal.accent, 'stroke-width': '2.4', 'stroke-linecap': 'round'
+    }));
+    // Opposite tip dot
+    contourDir.appendChild(svgEl('circle', {
+      cx: pNegX.toFixed(1), cy: pNegY.toFixed(1), r: '3.2',
+      fill: pal.accent, 'fill-opacity': '0.75'
+    }));
+    // Origin dot
+    contourDir.appendChild(svgEl('circle', {
+      cx: cx.toFixed(1), cy: cy.toFixed(1), r: '3.8',
+      fill: pal.text, stroke: pal.bg, 'stroke-width': '1.4'
+    }));
+
+    // Non-overlapping phi label near orange handle
+    var candR = M.DISK_R * cGeom.sc + 19;
+    var cands = [
+      { a: s.phi, r: candR },
+      { a: s.phi + 0.28, r: candR },
+      { a: s.phi - 0.28, r: candR },
+      { a: s.phi, r: M.DISK_R * cGeom.sc - 20 }
+    ];
+    var bestL = null;
+    var bestScore = -1e9;
+    for (var ci = 0; ci < cands.length; ci++) {
+      var lx = cx + cands[ci].r * Math.cos(cands[ci].a);
+      var ly = cy - cands[ci].r * Math.sin(cands[ci].a) + 4;
+      if (lx < left + 10 || lx > right - 10 || ly < top + 14 || ly > bottom - 6) continue;
+      var d1 = Math.hypot(lx - e11x, ly - e11y);
+      var d2 = Math.hypot(lx - e1m1x, ly - e1m1y);
+      var d3 = Math.hypot(lx - hx, ly - hy);
+      var minD = Math.min(d1, d2, d3 + 4);
+      if (minD > bestScore) {
+        bestScore = minD;
+        bestL = { x: lx, y: ly };
+      }
+    }
+    if (!bestL) bestL = { x: cx + (M.DISK_R * cGeom.sc - 20) * Math.cos(s.phi), y: cy - (M.DISK_R * cGeom.sc - 20) * Math.sin(s.phi) + 4 };
+    var pw = texWidth('phi', 13);
+    contourAxes.appendChild(svgEl('rect', {
+      x: (bestL.x - pw / 2 - 3).toFixed(1), y: (bestL.y - 12).toFixed(1),
+      width: (pw + 6).toFixed(1), height: '18',
+      rx: '3', fill: pal.bg, 'fill-opacity': '0.86'
+    }));
+    contourAxes.appendChild(makePlotTex('phi', bestL.x, bestL.y, 13, 'middle', pal.accent));
+
+    // Draggable handle at (cos phi, sin phi)
+    updateDragHandle(dragPhi, pal, hx, hy);
+    dragPhi.setAttribute('aria-valuetext', 'φ = ' + res.degFmt);
+  }
+
+  function render() {
+    computeGeoms();
+    var pal = getPalette();
+    var res = M.evaluate(state);
+    var s = res.state;
+
+    // Hero
+    elHeroDet.innerHTML = res.detFmt.html;
+    elHeroDet.className = 'hero-number' + (res.kind === 'semidef' ? ' is-zero' : (res.kind === 'indef' ? ' is-neg' : ''));
+    elHeroKind.textContent = res.kind === 'posdef' ? '正定 · 碗' : (res.kind === 'semidef' ? '半正定 · 槽' : '不定 · 马鞍');
+    elHeroKind.className = 'hero-kind' + (res.kind === 'semidef' ? ' is-zero' : (res.kind === 'indef' ? ' is-neg' : ''));
+
+    // Aside
+    var qCls = res.qSign > 0 ? ' is-pos' : (res.qSign < 0 ? ' is-neg' : ' is-zero');
+    elAsideQ.innerHTML = res.qPhiFmt.html;
+    elAsideQ.className = 'aside-val' + qCls;
+    elAsideQSign.textContent = res.qSign > 0 ? '(> 0)' : (res.qSign < 0 ? '(< 0)' : '(= 0)');
+    elAsideQSign.className = 'aside-val' + qCls;
+    elAsideEigs.innerHTML = res.eig1Html + ', ' + res.eig2Html;
+
+    // Sliders
+    sliderB.value = String(s.b);
+    sliderB.setAttribute('aria-valuetext', 'b = ' + res.bFmt);
+    valB.textContent = res.bFmt;
+
+    var degVal = Math.round((s.phi * 180) / M.PI);
+    sliderPhi.value = String(degVal);
+    sliderPhi.setAttribute('aria-valuetext', 'φ = ' + res.degFmt);
+    valPhi.textContent = res.degFmt;
+
+    // Presets
+    btnB0.classList.toggle('is-active', Math.abs(s.b) < 1e-9);
+    btnB1.classList.toggle('is-active', Math.abs(s.b - 1) < 1e-9);
+    btnB16.classList.toggle('is-active', Math.abs(s.b - 1.6) < 1e-9);
+
+    renderSurface(res, pal);
+    renderContour(res, pal);
+    renderRichTemplate(elConcl, res.conclusionTemplate);
+    reportHeight();
+  }
+
+  // Pointer drag on contour unit circle
+  var dragging = false;
+  var activePointerId = null;
+
+  function updatePhiFromClient(clientX, clientY) {
+    var pt = clientToSvg(contourSvg, clientX, clientY);
+    if (!pt) return;
+    var dx = pt.x - cGeom.cx;
+    var dy = cGeom.cy - pt.y;
+    if (Math.hypot(dx, dy) < 4) return;
+    var ang = Math.atan2(dy, dx);
+    // Tiny snap (1.5 deg = 0.026 rad) ONLY to the 4 eigenvector rays
+    var eigRays = [-0.75 * M.PI, -0.25 * M.PI, 0.25 * M.PI, 0.75 * M.PI];
+    for (var i = 0; i < eigRays.length; i++) {
+      if (Math.abs(ang - eigRays[i]) < 0.026) {
+        ang = eigRays[i];
+        break;
+      }
+    }
+    state = M.clampState({ b: state.b, phi: ang });
+    render();
+  }
+
+  function startDrag(ev) {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (dragging && activePointerId !== null) return;
+    ev.preventDefault();
+    dragging = true;
+    activePointerId = ev.pointerId;
+    dragPhi.style.cursor = 'grabbing';
+    if (dragPhi.setPointerCapture) {
+      try { dragPhi.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    updatePhiFromClient(ev.clientX, ev.clientY);
+  }
+
+  dragPhi.addEventListener('pointerdown', startDrag);
+  contourSvg.addEventListener('pointerdown', function (ev) {
+    if (ev.target === dragPhi || dragPhi.contains(ev.target)) return;
+    var pt = clientToSvg(contourSvg, ev.clientX, ev.clientY);
+    if (!pt) return;
+    if (pt.x < cGeom.left - 10 || pt.x > cGeom.right + 10 || pt.y < cGeom.top - 10 || pt.y > cGeom.bottom + 10) return;
+    startDrag(ev);
+  });
+
+  window.addEventListener('pointermove', function (ev) {
+    if (!dragging || ev.pointerId !== activePointerId) return;
+    ev.preventDefault();
+    updatePhiFromClient(ev.clientX, ev.clientY);
+  });
+
+  function endDrag(ev) {
+    if (!dragging) return;
+    if (ev && ev.pointerId !== undefined && activePointerId !== null && ev.pointerId !== activePointerId) return;
+    dragging = false;
+    dragPhi.style.cursor = 'grab';
+    if (activePointerId !== null && dragPhi.releasePointerCapture) {
+      try { dragPhi.releasePointerCapture(activePointerId); } catch (e) {}
+    }
+    activePointerId = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  dragPhi.addEventListener('keydown', function (ev) {
+    var step = (5 * M.PI) / 180;
+    var next = state.phi;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') next += step;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') next -= step;
+    else if (ev.key === 'Home') next = -M.PI;
+    else if (ev.key === 'End') next = M.PI;
+    else return;
+    ev.preventDefault();
+    if (next > M.PI) next -= 2 * M.PI;
+    if (next < -M.PI) next += 2 * M.PI;
+    state = M.clampState({ b: state.b, phi: next });
+    render();
+  });
+
+  sliderB.addEventListener('input', function () {
+    state = M.clampState({ b: Number(sliderB.value), phi: state.phi });
+    render();
+  });
+
+  sliderPhi.addEventListener('input', function () {
+    var rad = (Number(sliderPhi.value) * M.PI) / 180;
+    state = M.clampState({ b: state.b, phi: rad });
+    render();
+  });
+
+  btnB0.addEventListener('click', function () {
+    state = M.clampState({ b: 0, phi: state.phi });
+    render();
+  });
+  btnB1.addEventListener('click', function () {
+    state = M.clampState({ b: 1, phi: -M.PI / 4 });
+    render();
+  });
+  btnB16.addEventListener('click', function () {
+    state = M.clampState({ b: 1.6, phi: -M.PI / 4 });
+    render();
+  });
+  btnReset.addEventListener('click', function () {
+    state = M.clampState(M.defaults);
+    render();
+  });
+
+  var cfg = window.__NW_CONFIG__;
+  if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) {
+    elTitle.textContent = cfg.title.trim();
+  }
+
+  window.addEventListener('nw-theme-change', render);
+
+  if (typeof ResizeObserver === 'function') {
+    var lastW = 0;
+    var ro = new ResizeObserver(function () {
+      var cw = Math.round(elRoot.clientWidth || 0);
+      if (cw > 0 && cw !== lastW) {
+        lastW = cw;
+        render();
+      } else {
+        reportHeight();
+      }
+    });
+    ro.observe(elRoot);
+  }
+  window.addEventListener('load', reportHeight);
+
+  window.__nw = {
+    getState: function () { return Object.assign({}, state); },
+    setState: function (partial) {
+      state = M.clampState(Object.assign({}, state, partial));
+      render();
+      return Object.assign({}, state);
+    },
+    limits: M.limits
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

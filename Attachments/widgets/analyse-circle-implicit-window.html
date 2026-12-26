@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>越靠近 (1,0)，能用的窗口越窄</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+    --c-tan: #64748b;
+  }
+
+  :root[data-theme="dark"] {
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+    --c-tan: #94a3b8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+      --c-tan: #94a3b8;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-nowrap {
+    white-space: nowrap;
+  }
+
+  .nw-sup, sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .hero-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    min-height: 38px;
+  }
+
+  .hero-metric {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    height: 38px;
+  }
+
+  .hero-label {
+    font-size: 14.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .hero-number {
+    font-family: var(--nw-mono);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-pos);
+  }
+
+  .hero-number.is-text {
+    font-family: var(--nw-font);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--c-neg);
+  }
+
+  .hero-number.is-invalid {
+    color: var(--c-neg);
+  }
+
+  .hero-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--c-chip);
+    color: var(--c-pos);
+    white-space: nowrap;
+  }
+
+  .hero-status.is-invalid {
+    color: var(--c-neg);
+  }
+
+  .hero-aside {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+  }
+
+  .aside-item {
+    white-space: nowrap;
+  }
+
+  .aside-val {
+    font-family: var(--nw-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--nw-text);
+  }
+
+  .aside-val.is-neg { color: var(--c-neg); }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 4px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .legend-box {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    width: 15px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-swatch.is-dashed {
+    width: 22px;
+    height: 2px;
+    border-radius: 0;
+    background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px) !important;
+  }
+
+  .legend-hollow-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--c-neg);
+    background: var(--nw-bg);
+    flex-shrink: 0;
+  }
+
+  .plots-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin-bottom: 8px;
+  }
+
+  .plot-col {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .plot-svg {
+    width: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    overflow: visible;
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible,
+  g[tabindex]:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 25px;
+  }
+
+  .slider-name {
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+  .conclusion-line {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.54;
+    color: var(--nw-text);
+  }
+
+  @media (max-width: 860px) {
+    .hero-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 62px;
+      margin-bottom: 5px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .widget-card { padding: 12px 12px 12px; }
+    .header-row { gap: 6px; margin-bottom: 6px; }
+    .hero-strip {
+      gap: 3px;
+      margin-bottom: 5px;
+      min-height: 98px;
+      align-content: flex-start;
+    }
+    .hero-metric {
+      flex-wrap: wrap;
+      white-space: normal;
+      align-items: center;
+      gap: 2px 8px;
+      height: auto;
+      min-height: 54px;
+      width: 100%;
+    }
+    .hero-label {
+      flex-basis: 100%;
+      font-size: 13.5px;
+      line-height: 20px;
+    }
+    .hero-number { font-size: 26px; line-height: 30px; }
+    .hero-number.is-text { font-size: 19px; line-height: 30px; }
+    .hero-aside { flex-direction: column; gap: 2px; width: 100%; }
+    .legend-row { gap: 4px 10px; min-height: 44px; align-content: flex-start; }
+    .plots-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .slider-row { grid-template-columns: 70px minmax(0, 1fr) 68px; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="gp1" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/><path id="gp2" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="gp3" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="gp4" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="gp5" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/><path id="gp6" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="gp7" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/><path id="gp8" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="gp9" d="M48 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H742Q749 676 749 669Q749 664 736 557T722 447Q720 440 702 440H690Q683 445 683 453Q683 454 686 477T689 530Q689 560 682 579T663 610T626 626T575 633T503 634H480Q398 633 393 631Q388 629 386 623Q385 622 352 492L320 363H375Q378 363 398 363T426 364T448 367T472 374T489 386Q502 398 511 419T524 457T529 475Q532 480 548 480H560Q567 475 567 470Q567 467 536 339T502 207Q500 200 482 200H470Q463 206 463 212Q463 215 468 234T473 274Q473 303 453 310T364 317H309L277 190Q245 66 245 60Q245 46 334 46H359Q365 40 365 39T363 19Q359 6 353 0H336Q295 2 185 2Q120 2 86 2T48 1Z"/><path id="gp10" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="gp11" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="gp12" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="gp13" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="gp14" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z"/><path id="gp15" d="M447 625Q447 637 354 637H329Q323 642 323 645T325 664Q329 677 335 683H352Q393 681 498 681Q541 681 568 681T605 682T619 682Q633 682 633 672Q633 670 630 658Q626 642 623 640T604 637Q552 637 545 623Q541 610 483 376Q420 128 419 127Q397 64 333 21T195 -22Q137 -22 97 8T57 88Q57 130 80 152T132 174Q177 174 182 130Q182 98 164 80T123 56Q115 54 115 53T122 44Q148 15 197 15Q235 15 271 47T324 130Q328 142 387 380T447 625Z"/><path id="gp16" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/><path id="gp17" d="M118 -250V750H255V710H158V-210H255V-250H118Z"/><path id="gp18" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"/><path id="gp19" d="M22 710V750H159V-250H22V-210H119V710H22Z"/><path id="gp20" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"/><path id="gp21" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"/><path id="gp22" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"/><path id="gp23" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"/><path id="gp24" d="M311 43Q296 30 267 15T206 0Q143 0 105 45T66 160Q66 265 143 353T314 442Q361 442 401 394L404 398Q406 401 409 404T418 412T431 419T447 422Q461 422 470 413T480 394Q480 379 423 152T363 -80Q345 -134 286 -169T151 -205Q10 -205 10 -137Q10 -111 28 -91T74 -71Q89 -71 102 -80T116 -111Q116 -121 114 -130T107 -144T99 -154T92 -162L90 -164H91Q101 -167 151 -167Q189 -167 211 -155Q234 -144 254 -122T282 -75Q288 -56 298 -13Q311 35 311 43ZM384 328L380 339Q377 350 375 354T369 368T359 382T346 393T328 402T306 405Q262 405 221 352Q191 313 171 233T151 117Q151 38 213 38Q269 38 323 108L331 118L384 328Z"/><path id="gp25" d="M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z"/><path id="gp26" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"/><path id="gp27" d="M166 -215T159 -215T147 -212T141 -204T139 -197Q139 -190 144 -183L306 133H70Q56 140 56 153Q56 168 72 173H327L406 327H72Q56 332 56 347Q56 360 70 367H426Q597 702 602 707Q605 716 618 716Q625 716 630 712T636 703T638 696Q638 692 471 367H707Q722 359 722 347Q722 336 708 328L451 327L371 173H708Q722 163 722 153Q722 140 707 133H351Q175 -210 170 -212Q166 -215 159 -215Z"/><path id="gp28" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"/><path id="gp29" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="gp30" d="M79 43Q73 43 52 49T30 61Q30 68 85 293T146 528Q161 560 198 560Q218 560 240 545T262 501Q262 496 260 486Q259 479 173 263T84 45T79 43Z"/><path id="gp31" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"/><path id="gp32" d="M56 320T56 333T70 353H369V502Q369 651 371 655Q376 666 388 666Q402 666 405 654T409 596V500V353H707Q722 345 722 333Q722 320 707 313H409V40H707Q722 32 722 20T707 0H70Q56 7 56 20T70 40H369V313H70Q56 320 56 333Z"/><path id="gp33" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z"/><path id="gp34" d="M370 305T349 305T313 320T297 358Q297 381 312 396Q317 401 317 402T307 404Q281 408 258 408Q209 408 178 376Q131 329 131 219Q131 137 162 90Q203 29 272 29Q313 29 338 55T374 117Q376 125 379 127T395 129H409Q415 123 415 120Q415 116 411 104T395 71T366 33T318 2T249 -11Q163 -11 99 53T34 214Q34 318 99 383T250 448T370 421T404 357Q404 334 387 320Z"/><path id="gp35" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z"/><path id="gp36" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z"/></defs><symbol id="m-P0" viewBox="-0.5 -11 16.1 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp1"/></g><g transform="translate(675,-150) scale(0.707)"><use href="#gp2"/></g></g></g></g></g></g></symbol><symbol id="m-P0Def" viewBox="-0.5 -11 78.98 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp1"/></g><g transform="translate(675,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1356.3,0)"><use href="#gp3"/></g><g transform="translate(2412.1,0)"><use href="#gp4"/></g><g transform="translate(2801.1,0)"><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(3809.7,0)"><use href="#gp6"/></g><g transform="translate(4254.3,0)"><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(5180.9,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-FDef" viewBox="-0.5 -13 156.13 18"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp9"/></g><g transform="translate(749,0)"><use href="#gp4"/></g><g transform="translate(1138,0)"><use href="#gp5"/></g><g transform="translate(1710,0)"><use href="#gp6"/></g><g transform="translate(2154.7,0)"><use href="#gp7"/></g><g transform="translate(2644.7,0)"><use href="#gp8"/></g><g transform="translate(3311.4,0)"><use href="#gp3"/></g><g transform="translate(4367.2,0)"><g><use href="#gp5"/></g><g transform="translate(605,363) scale(0.707)"><use href="#gp10"/></g></g><g transform="translate(5598,0)"><use href="#gp11"/></g><g transform="translate(6598.2,0)"><g><use href="#gp7"/></g><g transform="translate(523,363) scale(0.707)"><use href="#gp10"/></g></g><g transform="translate(7747,0)"><use href="#gp12"/></g><g transform="translate(8747.2,0)"><use href="#gp13"/></g><g transform="translate(9525,0)"><use href="#gp3"/></g><g transform="translate(10580.8,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-I" viewBox="-0.5 -11 8.06 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp14"/></g></g></g></g></g></symbol><symbol id="m-J" viewBox="-0.5 -11 9.86 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/></g></g></g></g></g></symbol><symbol id="m-IxJ" viewBox="-0.5 -11 34.03 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp14"/></g><g transform="translate(726.2,0)"><use href="#gp16"/></g><g transform="translate(1726.4,0)"><use href="#gp15"/></g></g></g></g></g></symbol><symbol id="m-IDef" viewBox="-0.5 -11 118.17 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp14"/></g><g transform="translate(781.8,0)"><use href="#gp3"/></g><g transform="translate(1837.6,0)"><use href="#gp17"/></g><g transform="translate(2115.6,0)"><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(3346.3,0)"><use href="#gp12"/></g><g transform="translate(4346.6,0)"><use href="#gp18"/></g><g transform="translate(4797.6,0)"><use href="#gp6"/></g><g transform="translate(5075.6,0)"><g/></g><g transform="translate(5409.2,0)"><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(6640,0)"><use href="#gp11"/></g><g transform="translate(7640.2,0)"><use href="#gp18"/></g><g transform="translate(8091.2,0)"><use href="#gp19"/></g></g></g></g></g></symbol><symbol id="m-JPos" viewBox="-0.5 -13 62.99 19"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/></g><g transform="translate(910.8,0)"><use href="#gp3"/></g><g transform="translate(1966.6,0)"><use href="#gp17"/></g><g transform="translate(2244.6,0)"><use href="#gp2"/></g><g transform="translate(2744.6,0)"><use href="#gp6"/></g><g transform="translate(3022.6,0)"><g/></g><g transform="translate(3356.2,0)"><g><g transform="translate(220,394) scale(0.707)"><use href="#gp20"/></g><g transform="translate(220,-345) scale(0.707)"><use href="#gp10"/></g><rect width="553.6" height="60" x="120" y="220"/></g></g><g transform="translate(4149.8,0)"><use href="#gp19"/></g></g></g></g></g></symbol><symbol id="m-JNeg" viewBox="-0.5 -13 73.88 19"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/></g><g transform="translate(910.8,0)"><use href="#gp3"/></g><g transform="translate(1966.6,0)"><use href="#gp17"/></g><g transform="translate(2244.6,0)"><use href="#gp12"/></g><g transform="translate(3022.6,0)"><g><g transform="translate(220,394) scale(0.707)"><use href="#gp20"/></g><g transform="translate(220,-345) scale(0.707)"><use href="#gp10"/></g><rect width="553.6" height="60" x="120" y="220"/></g></g><g transform="translate(3816.1,0)"><use href="#gp6"/></g><g transform="translate(4094.1,0)"><g/></g><g transform="translate(4427.8,0)"><use href="#gp2"/></g><g transform="translate(4927.8,0)"><use href="#gp19"/></g></g></g></g></g></symbol><symbol id="m-JZero" viewBox="-0.5 -11 91.55 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp15"/></g><g transform="translate(910.8,0)"><use href="#gp3"/></g><g transform="translate(1966.6,0)"><use href="#gp17"/></g><g transform="translate(2244.6,0)"><use href="#gp12"/></g><g transform="translate(3022.6,0)"><use href="#gp2"/><use href="#gp21" transform="translate(500,0)"/><use href="#gp22" transform="translate(778,0)"/></g><g transform="translate(4300.6,0)"><use href="#gp6"/></g><g transform="translate(4578.6,0)"><g/></g><g transform="translate(4912.2,0)"><use href="#gp2"/><use href="#gp21" transform="translate(500,0)"/><use href="#gp22" transform="translate(778,0)"/></g><g transform="translate(6190.2,0)"><use href="#gp19"/></g></g></g></g></g></symbol><symbol id="m-yFx" viewBox="-0.5 -11 53.13 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp7"/></g><g transform="translate(767.8,0)"><use href="#gp3"/></g><g transform="translate(1823.6,0)"><use href="#gp23"/></g><g transform="translate(2373.6,0)"><use href="#gp4"/></g><g transform="translate(2762.6,0)"><use href="#gp5"/></g><g transform="translate(3334.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-xGy" viewBox="-0.5 -11 52.11 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp5"/></g><g transform="translate(849.8,0)"><use href="#gp3"/></g><g transform="translate(1905.6,0)"><use href="#gp24"/></g><g transform="translate(2382.6,0)"><use href="#gp4"/></g><g transform="translate(2771.6,0)"><use href="#gp7"/></g><g transform="translate(3261.6,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-x0" viewBox="-0.5 -7 15.12 10"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g></g></g></g></g></symbol><symbol id="m-y0" viewBox="-0.5 -7 13.97 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g></g></g></g></g></symbol><symbol id="m-y0Gt0" viewBox="-0.5 -10 39.64 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1204.3,0)"><use href="#gp25"/></g><g transform="translate(2260.1,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-y0Lt0" viewBox="-0.5 -10 39.64 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1204.3,0)"><use href="#gp26"/></g><g transform="translate(2260.1,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-y0Eq0" viewBox="-0.5 -10 39.64 14"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1204.3,0)"><use href="#gp3"/></g><g transform="translate(2260.1,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-y0Ne0" viewBox="-0.5 -11 39.64 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1204.3,0)"><use href="#gp27"/></g><g transform="translate(2260.1,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-r" viewBox="-0.5 -7 7.31 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp18"/></g></g></g></g></g></symbol><symbol id="m-theta" viewBox="-0.5 -11 7.57 12"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp28"/></g></g></g></g></g></symbol><symbol id="m-rMaxExpr" viewBox="-0.5 -11 47.02 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp13"/></g><g transform="translate(722.2,0)"><use href="#gp12"/></g><g transform="translate(1722.4,0) translate(0 -0.5)"><use href="#gp29"/></g><g transform="translate(2000.4,0)"><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(3009,0) translate(0 -0.5)"><use href="#gp29"/></g></g></g></g></g></symbol><symbol id="m-FyDef" viewBox="-0.5 -12 69.57 18"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp9"/></g><g transform="translate(837.3,363) scale(0.707)"><use href="#gp30"/></g><g transform="translate(676,-247) scale(0.707)"><use href="#gp7"/></g></g><g transform="translate(1359.5,0)"><use href="#gp3"/></g><g transform="translate(2415.3,0)"><use href="#gp10"/></g><g transform="translate(2915.3,0)"><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(4119.6,0)"><use href="#gp3"/></g></g></g></g></g></symbol><symbol id="m-FyEq0" viewBox="-0.5 -12 41.81 18"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp9"/></g><g transform="translate(837.3,363) scale(0.707)"><use href="#gp30"/></g><g transform="translate(676,-247) scale(0.707)"><use href="#gp7"/></g></g><g transform="translate(1359.5,0)"><use href="#gp3"/></g><g transform="translate(2415.3,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-FyNe0" viewBox="-0.5 -12 41.81 18"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp9"/></g><g transform="translate(837.3,363) scale(0.707)"><use href="#gp30"/></g><g transform="translate(676,-247) scale(0.707)"><use href="#gp7"/></g></g><g transform="translate(1359.5,0)"><use href="#gp27"/></g><g transform="translate(2415.3,0)"><use href="#gp2"/></g></g></g></g></g></symbol><symbol id="m-Fx" viewBox="-0.5 -12 16.83 17"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><use href="#gp9"/></g><g transform="translate(837.3,363) scale(0.707)"><use href="#gp30"/></g><g transform="translate(676,-247) scale(0.707)"><use href="#gp5"/></g></g></g></g></g></g></symbol><symbol id="m-slopeExpr" viewBox="-0.5 -11 60.76 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp12"/></g><g transform="translate(778,0)"><g><use href="#gp5"/></g><g transform="translate(605,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(1786.6,0)"><g><use href="#gp31"/></g></g><g transform="translate(2286.6,0)"><g><use href="#gp7"/></g><g transform="translate(523,-150) scale(0.707)"><use href="#gp2"/></g></g><g transform="translate(3490.9,0)"><use href="#gp3"/></g></g></g></g></g></symbol><symbol id="m-p01" viewBox="-0.5 -11 32.12 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp4"/></g><g transform="translate(389,0)"><use href="#gp2"/></g><g transform="translate(889,0)"><use href="#gp6"/></g><g transform="translate(1333.7,0)"><use href="#gp13"/></g><g transform="translate(1833.7,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-p0m1" viewBox="-0.5 -11 43.01 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp4"/></g><g transform="translate(389,0)"><use href="#gp2"/></g><g transform="translate(889,0)"><use href="#gp6"/></g><g transform="translate(1333.7,0)"><use href="#gp12"/></g><g transform="translate(2111.7,0)"><use href="#gp13"/></g><g transform="translate(2611.7,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-p10" viewBox="-0.5 -11 32.12 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp4"/></g><g transform="translate(389,0)"><use href="#gp13"/></g><g transform="translate(889,0)"><use href="#gp6"/></g><g transform="translate(1333.7,0)"><use href="#gp2"/></g><g transform="translate(1833.7,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-pm10" viewBox="-0.5 -11 43.01 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp4"/></g><g transform="translate(389,0)"><use href="#gp12"/></g><g transform="translate(1167,0)"><use href="#gp13"/></g><g transform="translate(1667,0)"><use href="#gp6"/></g><g transform="translate(2111.7,0)"><use href="#gp2"/></g><g transform="translate(2611.7,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-ppm10" viewBox="-0.5 -11 43.01 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp4"/></g><g transform="translate(389,0)"><use href="#gp32"/></g><g transform="translate(1167,0)"><use href="#gp13"/></g><g transform="translate(1667,0)"><use href="#gp6"/></g><g transform="translate(2111.7,0)"><use href="#gp2"/></g><g transform="translate(2611.7,0)"><use href="#gp8"/></g></g></g></g></g></symbol><symbol id="m-m11" viewBox="-0.5 -11 39.9 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp17"/></g><g transform="translate(278,0)"><use href="#gp12"/></g><g transform="translate(1056,0)"><use href="#gp13"/></g><g transform="translate(1556,0)"><use href="#gp6"/></g><g transform="translate(2000.7,0)"><use href="#gp13"/></g><g transform="translate(2500.7,0)"><use href="#gp19"/></g></g></g></g></g></symbol><symbol id="m-x" viewBox="-0.5 -7 9.01 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp5"/></g></g></g></g></g></symbol><symbol id="m-y" viewBox="-0.5 -7 7.86 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp7"/></g></g></g></g></g></symbol><symbol id="m-piHalf" viewBox="-0.5 -11 12.8 17"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><g transform="translate(220,394) scale(0.707)"><use href="#gp33"/></g><g transform="translate(244.7,-345) scale(0.707)"><use href="#gp10"/></g><rect width="603.1" height="60" x="120" y="220"/></g></g></g></g></g></g></symbol><symbol id="m-pi" viewBox="-0.5 -7 8.98 8"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp33"/></g></g></g></g></g></symbol><symbol id="m-pi3Half" viewBox="-0.5 -13 17.75 19"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><g transform="translate(220,394) scale(0.707)"><g><use href="#gp20"/></g><g transform="translate(500,0)"><use href="#gp33"/></g></g><g transform="translate(421.5,-345) scale(0.707)"><use href="#gp10"/></g><rect width="956.6" height="60" x="120" y="220"/></g></g></g></g></g></g></symbol><symbol id="m-twoPi" viewBox="-0.5 -10 15.98 11"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp10"/></g><g transform="translate(500,0)"><use href="#gp33"/></g></g></g></g></g></symbol><symbol id="m-rCurveLbl" viewBox="-0.5 -11 87.85 15"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><use href="#gp18"/></g><g transform="translate(728.8,0)"><use href="#gp3"/></g><g transform="translate(1784.6,0)"><use href="#gp13"/></g><g transform="translate(2506.8,0)"><use href="#gp12"/></g><g transform="translate(3507,0) translate(0 -0.5)"><use href="#gp29"/></g><g transform="translate(3951.7,0)"><use href="#gp34"/><use href="#gp35" transform="translate(444,0)"/><use href="#gp36" transform="translate(944,0)"/></g><g transform="translate(5289.7,0)"><path d=""/></g><g transform="translate(5456.3,0)"><use href="#gp28"/></g><g transform="translate(5925.3,0) translate(0 -0.5)"><use href="#gp29"/></g></g></g></g></g></symbol><symbol id="m-half3" viewBox="-0.5 -13 12.11 19"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.014)"><g transform="scale(1,-1)"><g><g><g><g transform="translate(220,394) scale(0.707)"><use href="#gp20"/></g><g transform="translate(220,-345) scale(0.707)"><use href="#gp10"/></g><rect width="553.6" height="60" x="120" y="220"/></g></g></g></g></g></g></symbol></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">越靠近 <span class="nw-nowrap"><svg class="tex" width="2.294em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="(1,0)"><use href="#m-p10"/></svg>，</span>能用的窗口越窄</h2>
+        <span class="drag-badge"><span class="drag-badge-dot"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">拖动圆上的点 <span class="nw-nowrap"><svg class="tex" width="1.15em" height="1em" style="vertical-align:-0.214em" role="img" aria-label="P_0"><use href="#m-P0"/></svg>，</span>或调窗口半宽 <span class="nw-nowrap"><svg class="tex" width="0.522em" height="0.571em" style="vertical-align:-0.071em" role="img" aria-label="r"><use href="#m-r"/></svg>，</span>看窗口 <svg class="tex" width="2.431em" height="0.857em" style="vertical-align:-0.071em" role="img" aria-label="I\times J"><use href="#m-IxJ"/></svg> 里每条竖线是否恰好碰到圆一次。</p>
+    </div>
+  </header>
+
+  <section class="hero-strip" aria-live="polite">
+    <div class="hero-metric">
+      <span class="hero-label">以 <svg class="tex" width="1.08em" height="0.714em" style="vertical-align:-0.214em" role="img" aria-label="x_0"><use href="#m-x0"/></svg> 为中心的最大半宽 <svg class="tex" width="3.359em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="1-|x_0|"><use href="#m-rMaxExpr"/></svg>：</span>
+      <span class="hero-number" id="hero-rmax">0.500</span>
+      <span class="hero-status" id="hero-status">窗口可用</span>
+    </div>
+    <div class="hero-aside">
+      <span class="aside-item"><svg class="tex" width="4.969em" height="1.286em" style="vertical-align:-0.429em" role="img" aria-label="F'_y=2y_0="><use href="#m-FyDef"/></svg> <span class="aside-val" id="aside-fy">1.732</span></span>
+      <span class="aside-item">切线斜率 <svg class="tex" width="4.34em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="-x_0/y_0="><use href="#m-slopeExpr"/></svg> <span class="aside-val" id="aside-slope">−0.577</span></span>
+    </div>
+  </section>
+
+  <div class="legend-row">
+    <span class="legend-item"><span class="legend-swatch" style="background:var(--c-primary);"></span><span>单位圆</span></span>
+    <span class="legend-item"><span class="legend-box" style="background:rgba(4,120,87,0.22);border:1.5px solid var(--c-pos);"></span><span>可用窗口与弧</span></span>
+    <span class="legend-item"><span class="legend-box" style="background:rgba(185,28,28,0.18);border:1.5px solid var(--c-neg);"></span><span>不可用窗口 / 失效竖线</span></span>
+    <span class="legend-item"><span class="legend-swatch is-dashed" style="color:var(--c-tan);"></span><span><svg class="tex" width="1.15em" height="1em" style="vertical-align:-0.214em" role="img" aria-label="P_0"><use href="#m-P0"/></svg> 处切线</span></span>
+    <span class="legend-item"><span class="legend-hollow-dot"></span><span>写不成 <svg class="tex" width="3.795em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="y=f(x)"><use href="#m-yFx"/></svg> 的点</span></span>
+  </div>
+
+  <div class="plots-grid">
+    <div class="plot-col" id="circle-wrap">
+      <svg class="plot-svg" id="circle-svg" role="img" aria-label="单位圆与窗口交互图">
+        <defs>
+          <clipPath id="circle-clip"><rect id="circle-clip-rect" x="0" y="0" width="200" height="200"/></clipPath>
+        </defs>
+        <g id="circle-bg"></g>
+        <g id="circle-grid"></g>
+        <g id="circle-window" clip-path="url(#circle-clip)"></g>
+        <g id="circle-curves" clip-path="url(#circle-clip)"></g>
+        <g id="circle-overlay"></g>
+        <g id="drag-theta" data-nw-drag="theta" tabindex="0" style="cursor: grab;" role="slider" aria-label="拖动圆上的橙点改变角度 θ"></g>
+      </svg>
+    </div>
+    <div class="plot-col" id="bound-wrap">
+      <svg class="plot-svg" id="bound-svg" role="img" aria-label="中心最大半宽随角度变化图">
+        <g id="bound-bg"></g>
+        <g id="bound-curve"></g>
+        <g id="bound-state"></g>
+      </svg>
+    </div>
+  </div>
+
+  <section class="controls-area">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="preset-top">最高点 <svg class="tex" width="2.294em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="(0,1)"><use href="#m-p01"/></svg></button>
+      <button type="button" class="preset-btn" id="preset-near">靠近 <svg class="tex" width="2.294em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="(1,0)"><use href="#m-p10"/></svg></button>
+      <button type="button" class="preset-btn" id="preset-exact">正好 <svg class="tex" width="2.294em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="(1,0)"><use href="#m-p10"/></svg></button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <span class="slider-name">窗口半宽 <svg class="tex" width="0.522em" height="0.571em" style="vertical-align:-0.071em" role="img" aria-label="r"><use href="#m-r"/></svg></span>
+        <input class="slider-input" id="slider-r" data-nw-drag="r" type="range" min="0.01" max="1.00" step="0.01" value="0.30" aria-label="窗口半宽 r">
+        <span class="slider-val" id="val-r">0.30</span>
+      </div>
+      <div class="slider-row">
+        <span class="slider-name">圆周角 <svg class="tex" width="0.541em" height="0.857em" style="vertical-align:-0.071em" role="img" aria-label="\theta"><use href="#m-theta"/></svg></span>
+        <input class="slider-input" id="slider-theta" type="range" min="0" max="360" step="1" value="60" aria-label="圆周角 θ">
+        <span class="slider-val" id="val-theta">60°</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="conclusion-line" id="conclusion-text" aria-live="polite"></p>
+</main>
+
+<script id="nw-model">
+(function (root) {
+  'use strict';
+
+  var PI = Math.PI;
+  var TWO_PI = 2 * PI;
+  var THETA_MIN = 0;
+  var THETA_MAX = TWO_PI;
+  var R_MIN = 0.01;
+  var R_MAX = 1.00;
+  var J_ZERO_S = 0.60;
+  var J_HALF_BOUND = 1.50;
+
+  var defaults = { theta: PI / 3, r: 0.30 };
+  var limits = {
+    theta: { min: THETA_MIN, max: THETA_MAX },
+    r: { min: R_MIN, max: R_MAX }
+  };
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function cleanExactTheta(theta) {
+    var specials = [0, 0.5 * PI, PI, 1.5 * PI, TWO_PI];
+    for (var i = 0; i < specials.length; i++) {
+      if (Math.abs(theta - specials[i]) < 1e-11) return specials[i];
+    }
+    return theta;
+  }
+
+  function clampState(raw) {
+    var src = raw || {};
+    var th = Number(src.theta);
+    if (!Number.isFinite(th)) th = defaults.theta;
+    th = cleanExactTheta(clamp(th, THETA_MIN, THETA_MAX));
+
+    var r = Number(src.r);
+    if (!Number.isFinite(r)) r = defaults.r;
+    r = clamp(r, R_MIN, R_MAX);
+    return { theta: th, r: r };
+  }
+
+  function pointOnCircle(theta) {
+    var th = cleanExactTheta(theta);
+    if (th === 0 || th === TWO_PI) return { x: 1, y: 0 };
+    if (th === 0.5 * PI) return { x: 0, y: 1 };
+    if (th === PI) return { x: -1, y: 0 };
+    if (th === 1.5 * PI) return { x: 0, y: -1 };
+    return { x: Math.cos(th), y: Math.sin(th) };
+  }
+
+  // Cancellation-free 1 - |cos(theta)| = 2 sin^2(alpha / 2), where alpha is acute angle to horizontal axis
+  function maxCenteredHalfWidth(theta) {
+    var th = cleanExactTheta(theta);
+    if (th === 0 || th === PI || th === TWO_PI) return 0;
+    if (th === 0.5 * PI || th === 1.5 * PI) return 1;
+    var alpha = Math.min(th, Math.abs(th - PI), TWO_PI - th);
+    var sHalf = Math.sin(0.5 * alpha);
+    return 2 * sHalf * sHalf;
+  }
+
+  function windowBounds(theta, r) {
+    var pt = pointOnCircle(theta);
+    var x0 = pt.x, y0 = pt.y;
+    var iMin = x0 - r;
+    var iMax = x0 + r;
+    var jMin, jMax;
+    if (y0 > 0) {
+      jMin = 0;
+      jMax = J_HALF_BOUND;
+    } else if (y0 < 0) {
+      jMin = -J_HALF_BOUND;
+      jMax = 0;
+    } else {
+      jMin = -J_ZERO_S;
+      jMax = J_ZERO_S;
+    }
+    return { iMin: iMin, iMax: iMax, jMin: jMin, jMax: jMax };
+  }
+
+  function isWindowValid(theta, r) {
+    var pt = pointOnCircle(theta);
+    if (pt.y === 0) return false;
+    var rMax = maxCenteredHalfWidth(theta);
+    return r <= rMax + 1e-12;
+  }
+
+  // Find a concrete bad vertical line x = xBad strictly inside I demonstrating failure (0 or 2 roots in J)
+  function badVerticalLine(theta, r) {
+    var pt = pointOnCircle(theta);
+    var wb = windowBounds(theta, r);
+    if (pt.y === 0) {
+      // Both 2-root (inward) and 0-root (outward) exist; highlight the 2-root vertical line inside I x J
+      var maxInward = 1 - Math.sqrt(1 - J_ZERO_S * J_ZERO_S); // 1 - 0.8 = 0.20
+      var delta = Math.min(r, maxInward) * 0.55;
+      var xBad = pt.x > 0 ? (1 - delta) : (-1 + delta);
+      var yRoot = Math.sqrt(Math.max(0, 1 - xBad * xBad));
+      return {
+        x: xBad,
+        count: 2,
+        roots: [
+          { x: xBad, y: yRoot },
+          { x: xBad, y: -yRoot }
+        ]
+      };
+    }
+    if (isWindowValid(theta, r)) return null;
+    // y0 != 0 and I protrudes outside [-1, 1]
+    var xOut;
+    if (wb.iMax > 1 + 1e-12) {
+      xOut = 0.5 * (1 + wb.iMax);
+    } else {
+      xOut = 0.5 * (-1 + wb.iMin);
+    }
+    return {
+      x: xOut,
+      count: 0,
+      roots: []
+    };
+  }
+
+  // Sample exact circle arc(s) contained inside window I x J
+  function sampleWindowArcs(theta, r, nPts) {
+    var N = nPts || 96;
+    var wb = windowBounds(theta, r);
+    var pt = pointOnCircle(theta);
+    var xLo = Math.max(-1, wb.iMin);
+    var xHi = Math.min(1, wb.iMax);
+    if (xHi < xLo - 1e-12) return [];
+
+    var arcs = [];
+    if (pt.y > 0) {
+      var upper = [];
+      for (var i = 0; i <= N; i++) {
+        var t = i / N;
+        // Cosine-clustered parameter near +-1 so vertical ends stay super smooth
+        var x = xLo + (xHi - xLo) * (0.5 - 0.5 * Math.cos(PI * t));
+        var y = Math.sqrt(Math.max(0, 1 - x * x));
+        if (y >= wb.jMin - 1e-9 && y <= wb.jMax + 1e-9) upper.push({ x: x, y: y });
+      }
+      if (upper.length >= 2) arcs.push(upper);
+    } else if (pt.y < 0) {
+      var lower = [];
+      for (var j = 0; j <= N; j++) {
+        var tj = j / N;
+        var xj = xLo + (xHi - xLo) * (0.5 - 0.5 * Math.cos(PI * tj));
+        var yj = -Math.sqrt(Math.max(0, 1 - xj * xj));
+        if (yj >= wb.jMin - 1e-9 && yj <= wb.jMax + 1e-9) lower.push({ x: xj, y: yj });
+      }
+      if (lower.length >= 2) arcs.push(lower);
+    } else {
+      // y0 === 0: J = [-s, s], intersect |y| <= s => |x| >= sqrt(1 - s^2)
+      var xMinJ = Math.sqrt(1 - J_ZERO_S * J_ZERO_S);
+      var aLo = pt.x > 0 ? Math.max(xLo, xMinJ) : xLo;
+      var aHi = pt.x > 0 ? xHi : Math.min(xHi, -xMinJ);
+      if (aHi >= aLo) {
+        var topArc = [];
+        var botArc = [];
+        for (var k = 0; k <= N; k++) {
+          var tk = k / N;
+          var xk = aLo + (aHi - aLo) * (0.5 - 0.5 * Math.cos(PI * tk));
+          var yk = Math.sqrt(Math.max(0, 1 - xk * xk));
+          topArc.push({ x: xk, y: yk });
+          botArc.push({ x: xk, y: -yk });
+        }
+        if (topArc.length >= 2) {
+          arcs.push(topArc);
+          arcs.push(botArc);
+        }
+      }
+    }
+    return arcs;
+  }
+
+  function formatSciParts(absVal) {
+    var exp = Math.floor(Math.log10(absVal));
+    var mant = absVal / Math.pow(10, exp);
+    var mantRounded = Number(mant.toFixed(2));
+    if (mantRounded >= 10) {
+      mantRounded /= 10;
+      exp += 1;
+    }
+    return { mant: mantRounded.toFixed(2), exp: exp };
+  }
+
+  function formatNum(val, minDec, showPlus) {
+    if (val === 0) return { text: '0', html: '0', rich: '0' };
+    var sign = val < 0 ? '−' : (showPlus ? '+' : '');
+    var abs = Math.abs(val);
+    if (abs < 1e-3) {
+      var sp = formatSciParts(abs);
+      var expStr = sp.exp < 0 ? ('−' + String(-sp.exp)) : String(sp.exp);
+      return {
+        text: sign + sp.mant + '×10^' + expStr,
+        html: sign + sp.mant + '×10<sup class="nw-sup">' + expStr + '</sup>',
+        rich: sign + sp.mant + '×10[[sup:' + expStr + ']]'
+      };
+    }
+    var dec = minDec || 3;
+    if (abs < 0.01 && dec < 4) dec = 4;
+    if (abs >= 100) dec = 1;
+    else if (abs >= 10) dec = 2;
+    var s = sign + abs.toFixed(dec);
+    return { text: s, html: s, rich: s };
+  }
+
+  function formatRMax(rMax, r) {
+    if (rMax === 0) return { text: '0', html: '0', rich: '0' };
+    if (rMax < 1e-3) return formatNum(rMax, 3, false);
+    var diff = Math.abs(rMax - r);
+    var dec = rMax < 0.05 ? 4 : 3;
+    // Disambiguate if rounding to dec would visually tie rMax with r while strict inequality holds
+    if (diff > 1e-12 && Number(rMax.toFixed(dec)) === Number(r.toFixed(dec))) {
+      dec = Math.min(5, Math.max(dec + 1, Math.ceil(-Math.log10(diff)) + 1));
+    }
+    var s = rMax.toFixed(dec);
+    return { text: s, html: s, rich: s };
+  }
+
+  function formatDeg(theta) {
+    var deg = (theta * 180) / PI;
+    var nearestInt = Math.round(deg);
+    if (Math.abs(deg - nearestInt) < 0.02) return String(nearestInt) + '°';
+    var nearCrit = Math.abs(deg) < 0.2 || Math.abs(deg - 180) < 0.2 || Math.abs(deg - 360) < 0.2;
+    return (nearCrit ? deg.toFixed(2) : deg.toFixed(1)) + '°';
+  }
+
+  function formatCoord(x0, y0) {
+    if (y0 === 0) return '(' + (x0 < 0 ? '−' : '') + '1.00, 0.00)';
+    if (x0 === 0) return '(0.00, ' + (y0 < 0 ? '−' : '') + '1.00)';
+    var dec = 2;
+    var gapX = 1 - Math.abs(x0);
+    var gapY = 1 - Math.abs(y0);
+    if (gapX > 0 && gapX < 0.005) dec = Math.max(dec, Math.min(6, Math.max(4, Math.ceil(-Math.log10(gapX)))));
+    if (gapY > 0 && gapY < 0.005) dec = Math.max(dec, Math.min(6, Math.max(4, Math.ceil(-Math.log10(gapY)))));
+    if (Math.abs(x0) < 0.005) dec = Math.max(dec, Math.min(6, Math.ceil(-Math.log10(Math.abs(x0))) + 1));
+    if (Math.abs(y0) < 0.005) dec = Math.max(dec, Math.min(6, Math.ceil(-Math.log10(Math.abs(y0))) + 1));
+    // Guarantee |x0| never rounds to 1 when y0 != 0
+    while (dec < 6 && Number(Math.abs(x0).toFixed(dec)) >= 1) dec++;
+    var xs = (x0 < 0 ? '−' : '') + Math.abs(x0).toFixed(dec);
+    var ys = (y0 < 0 ? '−' : '') + Math.abs(y0).toFixed(dec);
+    return '(' + xs + ', ' + ys + ')';
+  }
+
+  function buildConclusion(s, pt, rMax, valid) {
+    if (pt.y === 0) {
+      return '再窄的窗口里都有竖线碰到圆两次，写不成 {{yFx}}，换别的 {{J}} 也一样；反过来可以写成 {{xGy}}。';
+    }
+
+    if (valid) {
+      if (Math.abs(s.r - rMax) <= 1e-12) {
+        return '每条竖线恰好碰到圆一次，窗口里能写成 {{yFx}}。现在刚好等于最大半宽，端点处切线已竖直；{{r}} 再大一点，{{I}} 就会伸出 {{m11}}。';
+      }
+      return '每条竖线恰好碰到圆一次，窗口里能写成 {{yFx}}。{{r}} 再大过这个最大半宽，{{I}} 就会伸出 {{m11}}。';
+    }
+
+    // y0 != 0 and !valid
+    if (rMax < R_MIN) {
+      return '红竖线在窗口里碰到圆 0 次，这个窗口不行。滑块最小只到 0.01，实际上更窄的窗口仍然可用，或者换一个不以 {{x0}} 为中心、落在 {{m11}} 里的 {{I}}，就能写成 {{yFx}}。';
+    }
+    return '红竖线在窗口里碰到圆 0 次，这个窗口不行。把 {{r}} 调小，或者换一个不以 {{x0}} 为中心、落在 {{m11}} 里的 {{I}}，就能写成 {{yFx}}。';
+  }
+
+  function evaluate(raw) {
+    var s = clampState(raw);
+    var pt = pointOnCircle(s.theta);
+    var rMax = maxCenteredHalfWidth(s.theta);
+    var wb = windowBounds(s.theta, s.r);
+    var valid = isWindowValid(s.theta, s.r);
+    var badLine = badVerticalLine(s.theta, s.r);
+    var Fy = 2 * pt.y;
+    var Fx = 2 * pt.x;
+    var slope = pt.y === 0 ? null : (-pt.x / pt.y);
+    if (slope !== null && Math.abs(slope) < 1e-12) slope = 0;
+
+    var rMaxTok = formatRMax(rMax, s.r);
+    var fyTok = formatNum(Fy, 3, false);
+    var slopeTok = slope === null ? { text: '竖直（不存在）', html: '竖直（不存在）', rich: '竖直（不存在）' } : formatNum(slope, 3, false);
+    var degStr = formatDeg(s.theta);
+
+    return {
+      state: s,
+      x0: pt.x,
+      y0: pt.y,
+      rMax: rMax,
+      wb: wb,
+      valid: valid,
+      badLine: badLine,
+      Fy: Fy,
+      Fx: Fx,
+      slope: slope,
+      rMaxFmt: rMaxTok,
+      fyFmt: fyTok,
+      slopeFmt: slopeTok,
+      degFmt: degStr,
+      coordFmt: formatCoord(pt.x, pt.y),
+      conclusionTemplate: buildConclusion(s, pt, rMax, valid)
+    };
+  }
+
+  root.NW_MODEL = {
+    PI: PI,
+    TWO_PI: TWO_PI,
+    THETA_MIN: THETA_MIN,
+    THETA_MAX: THETA_MAX,
+    R_MIN: R_MIN,
+    R_MAX: R_MAX,
+    J_ZERO_S: J_ZERO_S,
+    J_HALF_BOUND: J_HALF_BOUND,
+    defaults: defaults,
+    limits: limits,
+    clamp: clamp,
+    clampState: clampState,
+    pointOnCircle: pointOnCircle,
+    maxCenteredHalfWidth: maxCenteredHalfWidth,
+    windowBounds: windowBounds,
+    isWindowValid: isWindowValid,
+    badVerticalLine: badVerticalLine,
+    sampleWindowArcs: sampleWindowArcs,
+    formatNum: formatNum,
+    formatRMax: formatRMax,
+    formatDeg: formatDeg,
+    formatCoord: formatCoord,
+    evaluate: evaluate
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var M = window.NW_MODEL;
+  var TEX = {"P0":{"wEm":"1.15em","hEm":"1em","vaEm":"-0.214em","w":16.1,"h":11,"d":3,"H":14,"ref":14,"tex":"P_0"},"P0Def":{"wEm":"5.641em","hEm":"1.071em","vaEm":"-0.286em","w":78.98,"h":11,"d":4,"H":15,"ref":14,"tex":"P_0=(x_0,y_0)"},"FDef":{"wEm":"11.152em","hEm":"1.286em","vaEm":"-0.357em","w":156.13,"h":13,"d":5,"H":18,"ref":14,"tex":"F(x,y)=x^2+y^2-1=0"},"I":{"wEm":"0.576em","hEm":"0.857em","vaEm":"-0.071em","w":8.06,"h":11,"d":1,"H":12,"ref":14,"tex":"I"},"J":{"wEm":"0.704em","hEm":"0.857em","vaEm":"-0.071em","w":9.86,"h":11,"d":1,"H":12,"ref":14,"tex":"J"},"IxJ":{"wEm":"2.431em","hEm":"0.857em","vaEm":"-0.071em","w":34.03,"h":11,"d":1,"H":12,"ref":14,"tex":"I\\times J"},"IDef":{"wEm":"8.441em","hEm":"1.071em","vaEm":"-0.286em","w":118.17,"h":11,"d":4,"H":15,"ref":14,"tex":"I=[x_0-r,\\,x_0+r]"},"JPos":{"wEm":"4.499em","hEm":"1.357em","vaEm":"-0.429em","w":62.99,"h":13,"d":6,"H":19,"ref":14,"tex":"J=[0,\\,\\tfrac{3}{2}]"},"JNeg":{"wEm":"5.277em","hEm":"1.357em","vaEm":"-0.429em","w":73.88,"h":13,"d":6,"H":19,"ref":14,"tex":"J=[-\\tfrac{3}{2},\\,0]"},"JZero":{"wEm":"6.539em","hEm":"1.071em","vaEm":"-0.286em","w":91.55,"h":11,"d":4,"H":15,"ref":14,"tex":"J=[-0.6,\\,0.6]"},"yFx":{"wEm":"3.795em","hEm":"1.071em","vaEm":"-0.286em","w":53.13,"h":11,"d":4,"H":15,"ref":14,"tex":"y=f(x)"},"xGy":{"wEm":"3.722em","hEm":"1.071em","vaEm":"-0.286em","w":52.11,"h":11,"d":4,"H":15,"ref":14,"tex":"x=g(y)"},"x0":{"wEm":"1.08em","hEm":"0.714em","vaEm":"-0.214em","w":15.12,"h":7,"d":3,"H":10,"ref":14,"tex":"x_0"},"y0":{"wEm":"0.998em","hEm":"0.786em","vaEm":"-0.286em","w":13.97,"h":7,"d":4,"H":11,"ref":14,"tex":"y_0"},"y0Gt0":{"wEm":"2.831em","hEm":"1em","vaEm":"-0.286em","w":39.64,"h":10,"d":4,"H":14,"ref":14,"tex":"y_0>0"},"y0Lt0":{"wEm":"2.831em","hEm":"1em","vaEm":"-0.286em","w":39.64,"h":10,"d":4,"H":14,"ref":14,"tex":"y_0<0"},"y0Eq0":{"wEm":"2.831em","hEm":"1em","vaEm":"-0.286em","w":39.64,"h":10,"d":4,"H":14,"ref":14,"tex":"y_0=0"},"y0Ne0":{"wEm":"2.831em","hEm":"1.071em","vaEm":"-0.286em","w":39.64,"h":11,"d":4,"H":15,"ref":14,"tex":"y_0\\ne 0"},"r":{"wEm":"0.522em","hEm":"0.571em","vaEm":"-0.071em","w":7.31,"h":7,"d":1,"H":8,"ref":14,"tex":"r"},"theta":{"wEm":"0.541em","hEm":"0.857em","vaEm":"-0.071em","w":7.57,"h":11,"d":1,"H":12,"ref":14,"tex":"\\theta"},"rMaxExpr":{"wEm":"3.359em","hEm":"1.071em","vaEm":"-0.286em","w":47.02,"h":11,"d":4,"H":15,"ref":14,"tex":"1-|x_0|"},"FyDef":{"wEm":"4.969em","hEm":"1.286em","vaEm":"-0.429em","w":69.57,"h":12,"d":6,"H":18,"ref":14,"tex":"F'_y=2y_0="},"FyEq0":{"wEm":"2.986em","hEm":"1.286em","vaEm":"-0.429em","w":41.81,"h":12,"d":6,"H":18,"ref":14,"tex":"F'_y=0"},"FyNe0":{"wEm":"2.986em","hEm":"1.286em","vaEm":"-0.429em","w":41.81,"h":12,"d":6,"H":18,"ref":14,"tex":"F'_y\\ne 0"},"Fx":{"wEm":"1.202em","hEm":"1.214em","vaEm":"-0.357em","w":16.83,"h":12,"d":5,"H":17,"ref":14,"tex":"F'_x"},"slopeExpr":{"wEm":"4.34em","hEm":"1.071em","vaEm":"-0.286em","w":60.76,"h":11,"d":4,"H":15,"ref":14,"tex":"-x_0/y_0="},"p01":{"wEm":"2.294em","hEm":"1.071em","vaEm":"-0.286em","w":32.12,"h":11,"d":4,"H":15,"ref":14,"tex":"(0,1)"},"p0m1":{"wEm":"3.072em","hEm":"1.071em","vaEm":"-0.286em","w":43.01,"h":11,"d":4,"H":15,"ref":14,"tex":"(0,-1)"},"p10":{"wEm":"2.294em","hEm":"1.071em","vaEm":"-0.286em","w":32.12,"h":11,"d":4,"H":15,"ref":14,"tex":"(1,0)"},"pm10":{"wEm":"3.072em","hEm":"1.071em","vaEm":"-0.286em","w":43.01,"h":11,"d":4,"H":15,"ref":14,"tex":"(-1,0)"},"ppm10":{"wEm":"3.072em","hEm":"1.071em","vaEm":"-0.286em","w":43.01,"h":11,"d":4,"H":15,"ref":14,"tex":"(\\pm 1,0)"},"m11":{"wEm":"2.85em","hEm":"1.071em","vaEm":"-0.286em","w":39.9,"h":11,"d":4,"H":15,"ref":14,"tex":"[-1,1]"},"x":{"wEm":"0.644em","hEm":"0.571em","vaEm":"-0.071em","w":9.01,"h":7,"d":1,"H":8,"ref":14,"tex":"x"},"y":{"wEm":"0.561em","hEm":"0.786em","vaEm":"-0.286em","w":7.86,"h":7,"d":4,"H":11,"ref":14,"tex":"y"},"piHalf":{"wEm":"0.914em","hEm":"1.214em","vaEm":"-0.429em","w":12.8,"h":11,"d":6,"H":17,"ref":14,"tex":"\\tfrac{\\pi}{2}"},"pi":{"wEm":"0.641em","hEm":"0.571em","vaEm":"-0.071em","w":8.98,"h":7,"d":1,"H":8,"ref":14,"tex":"\\pi"},"pi3Half":{"wEm":"1.268em","hEm":"1.357em","vaEm":"-0.429em","w":17.75,"h":13,"d":6,"H":19,"ref":14,"tex":"\\tfrac{3\\pi}{2}"},"twoPi":{"wEm":"1.141em","hEm":"0.786em","vaEm":"-0.071em","w":15.98,"h":10,"d":1,"H":11,"ref":14,"tex":"2\\pi"},"rCurveLbl":{"wEm":"6.275em","hEm":"1.071em","vaEm":"-0.286em","w":87.85,"h":11,"d":4,"H":15,"ref":14,"tex":"r=1-|\\cos\\theta|"},"half3":{"wEm":"0.865em","hEm":"1.357em","vaEm":"-0.429em","w":12.11,"h":13,"d":6,"H":19,"ref":14,"tex":"\\tfrac{3}{2}"}};
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          node.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function makeHtmlTex(id) {
+    var m = TEX[id];
+    var s = svgEl('svg', {
+      class: 'tex',
+      width: m.wEm,
+      height: m.hEm,
+      style: 'vertical-align:' + m.vaEm,
+      role: 'img',
+      'aria-label': m.tex
+    });
+    s.appendChild(svgEl('use', { href: '#m-' + id }));
+    return s;
+  }
+
+  function makePlotTex(id, x, yBase, fontSize, anchor, fill) {
+    var m = TEX[id];
+    var k = fontSize / m.ref;
+    var w = m.w * k;
+    var H = m.H * k;
+    var left = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    var top = yBase - m.h * k;
+    return svgEl('use', {
+      href: '#m-' + id,
+      x: left.toFixed(2),
+      y: top.toFixed(2),
+      width: w.toFixed(2),
+      height: H.toFixed(2),
+      fill: fill
+    });
+  }
+
+  function texWidth(id, fontSize) {
+    var m = TEX[id];
+    return (m.w * fontSize) / m.ref;
+  }
+
+  function appendRichText(container, text) {
+    var parts = text.split(/(\[\[sup:[^\]]+\]\])/g);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var sm = p.match(/^\[\[sup:([^\]]+)\]\]$/);
+      if (sm) {
+        var sup = document.createElement('sup');
+        sup.className = 'nw-sup';
+        sup.textContent = sm[1];
+        container.appendChild(sup);
+      } else {
+        container.appendChild(document.createTextNode(p));
+      }
+    }
+  }
+
+  function renderRichTemplate(container, tpl) {
+    clearNode(container);
+    var parts = tpl.split(/(\{\{[a-z0-9]+\}\})/gi);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var m = p.match(/^\{\{([a-z0-9]+)\}\}$/i);
+      if (m && TEX[m[1]]) {
+        var next = parts[i + 1] || '';
+        var pMatch = next.match(/^[。，；：、）\)\.,;:]+/);
+        var prevNode = container.lastChild;
+        var leadParen = '';
+        if (prevNode && prevNode.nodeType === 3) {
+          var lm = prevNode.nodeValue.match(/[（\(]$/);
+          if (lm) {
+            leadParen = lm[0];
+            prevNode.nodeValue = prevNode.nodeValue.slice(0, -1);
+          }
+        }
+        if (pMatch || leadParen) {
+          var wrap = document.createElement('span');
+          wrap.className = 'nw-nowrap';
+          if (leadParen) wrap.appendChild(document.createTextNode(leadParen));
+          wrap.appendChild(makeHtmlTex(m[1]));
+          if (pMatch) {
+            wrap.appendChild(document.createTextNode(pMatch[0]));
+            parts[i + 1] = next.slice(pMatch[0].length);
+          }
+          container.appendChild(wrap);
+        } else {
+          container.appendChild(makeHtmlTex(m[1]));
+        }
+      } else {
+        appendRichText(container, p);
+      }
+    }
+  }
+
+  function cssVar(name) {
+    return window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function isDarkMode() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark') return true;
+    if (attr === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function getPalette() {
+    var dark = isDarkMode();
+    return {
+      dark: dark,
+      bg: cssVar('--nw-bg') || (dark ? '#262626' : '#ffffff'),
+      border: cssVar('--nw-border') || (dark ? '#3a3a3a' : '#e1e4ea'),
+      text: cssVar('--nw-text') || (dark ? '#d6d6d6' : '#1b1f24'),
+      muted: cssVar('--nw-text-muted') || (dark ? '#9e9e9e' : '#57606a'),
+      faint: cssVar('--nw-text-faint') || (dark ? '#737373' : '#8b949e'),
+      accent: cssVar('--nw-accent') || '#cf7530',
+      primary: cssVar('--c-primary') || (dark ? '#60a5fa' : '#2563eb'),
+      pos: cssVar('--c-pos') || (dark ? '#34d399' : '#047857'),
+      neg: cssVar('--c-neg') || (dark ? '#f87171' : '#b91c1c'),
+      grid: cssVar('--c-grid') || (dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'),
+      axis: cssVar('--c-axis') || (dark ? 'rgba(255,255,255,0.42)' : 'rgba(15,23,42,0.42)'),
+      tan: cssVar('--c-tan') || (dark ? '#94a3b8' : '#64748b')
+    };
+  }
+
+  function updateDragHandle(g, pal, x, y) {
+    g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
+    var halo = g.querySelector('.nw-handle-halo');
+    var dot = g.querySelector('.nw-handle-dot');
+    var hit = g.querySelector('.nw-handle-hit');
+    if (!halo) {
+      halo = svgEl('circle', { class: 'nw-handle-halo', r: '14', 'fill-opacity': '0.22' });
+      g.appendChild(halo);
+    }
+    if (!dot) {
+      dot = svgEl('circle', { class: 'nw-handle-dot', r: '7.5', 'stroke-width': '2' });
+      g.appendChild(dot);
+    }
+    if (!hit) {
+      hit = svgEl('circle', { class: 'nw-handle-hit', r: '24', fill: 'transparent' });
+      g.appendChild(hit);
+    }
+    halo.setAttribute('fill', pal.accent);
+    dot.setAttribute('fill', pal.accent);
+    dot.setAttribute('stroke', pal.bg);
+  }
+
+  function clientToSvg(svg, clientX, clientY) {
+    var pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  var elRoot = document.getElementById('widget-root');
+  var elTitle = document.getElementById('widget-title');
+  var elHeroRmax = document.getElementById('hero-rmax');
+  var elHeroStatus = document.getElementById('hero-status');
+  var elAsideFy = document.getElementById('aside-fy');
+  var elAsideSlope = document.getElementById('aside-slope');
+  var elConcl = document.getElementById('conclusion-text');
+
+  var circleWrap = document.getElementById('circle-wrap');
+  var circleSvg = document.getElementById('circle-svg');
+  var circleClipRect = document.getElementById('circle-clip-rect');
+  var circleBg = document.getElementById('circle-bg');
+  var circleGrid = document.getElementById('circle-grid');
+  var circleWindow = document.getElementById('circle-window');
+  var circleCurves = document.getElementById('circle-curves');
+  var circleOverlay = document.getElementById('circle-overlay');
+  var dragTheta = document.getElementById('drag-theta');
+
+  var boundWrap = document.getElementById('bound-wrap');
+  var boundSvg = document.getElementById('bound-svg');
+  var boundBg = document.getElementById('bound-bg');
+  var boundCurve = document.getElementById('bound-curve');
+  var boundState = document.getElementById('bound-state');
+
+  var sliderR = document.getElementById('slider-r');
+  var sliderTheta = document.getElementById('slider-theta');
+  var valR = document.getElementById('val-r');
+  var valTheta = document.getElementById('val-theta');
+
+  var btnTop = document.getElementById('preset-top');
+  var btnNear = document.getElementById('preset-near');
+  var btnExact = document.getElementById('preset-exact');
+  var btnReset = document.getElementById('btn-reset');
+
+  var state = M.clampState(M.defaults);
+  var activePreset = '';
+  var cGeom = { W: 440, H: 320, left: 38, right: 422, top: 26, bottom: 294, cx: 230, cy: 160, sc: 82 };
+  var bGeom = { W: 360, H: 320, left: 42, right: 344, top: 26, bottom: 274 };
+
+  var X_HALF = 2.10;
+  var Y_HALF = 1.62;
+
+  function computeGeoms() {
+    var rootW = elRoot.clientWidth || 720;
+    var stacked = rootW <= 560;
+    var cW = Math.round(M.clamp(circleWrap.clientWidth || 440, 260, 560));
+    var bW = Math.round(M.clamp(boundWrap.clientWidth || 350, 260, 440));
+
+    var padL = 36, padR = 16, padT = 26, padB = 26;
+    var availW = cW - padL - padR;
+    var maxH = stacked ? 286 : 332;
+    var scX = availW / (2 * X_HALF);
+    var scY = (maxH - padT - padB) / (2 * Y_HALF);
+    var sc = Math.min(scX, scY);
+    var plotW = Math.round(2 * X_HALF * sc);
+    var plotH = Math.round(2 * Y_HALF * sc);
+    var left = Math.round((cW - plotW) / 2) + 8;
+    if (left + plotW > cW - 10) left = cW - 10 - plotW;
+    if (left < 32) left = 32;
+    var top = padT;
+    var H = top + plotH + padB;
+    cGeom = {
+      W: cW, H: H,
+      left: left, right: left + plotW, top: top, bottom: top + plotH,
+      cx: left + plotW / 2, cy: top + plotH / 2, sc: sc
+    };
+
+    var bH = stacked ? Math.round(Math.min(238, bW * 0.72)) : H;
+    bGeom = {
+      W: bW, H: bH,
+      left: 42, right: bW - 16, top: 26, bottom: bH - 40
+    };
+  }
+
+  function cx(x) { return cGeom.cx + x * cGeom.sc; }
+  function cy(y) { return cGeom.cy - y * cGeom.sc; }
+  function bx(th) { return bGeom.left + (th / M.TWO_PI) * (bGeom.right - bGeom.left); }
+  function by(r) { return bGeom.bottom - (r / 1.08) * (bGeom.bottom - bGeom.top); }
+
+  var lastReportedH = 0;
+  function reportHeight() {
+    if (window.parent === window) return;
+    var h = Math.ceil(elRoot.getBoundingClientRect().height);
+    if (h > 0 && h !== lastReportedH) {
+      lastReportedH = h;
+      try {
+        window.parent.postMessage({ type: 'note-widget:resize', height: h }, '*');
+      } catch (e) {}
+    }
+  }
+
+  function drawPillText(parent, text, x, y, anchor, fill, bg, fontSize) {
+    var fs = fontSize || 11.5;
+    var estW = text.length * fs * 0.72 + 10;
+    var rx = anchor === 'middle' ? x - estW / 2 : (anchor === 'end' ? x - estW : x - 4);
+    parent.appendChild(svgEl('rect', {
+      x: rx.toFixed(1), y: (y - fs + 0.5).toFixed(1),
+      width: estW.toFixed(1), height: (fs + 5).toFixed(1),
+      rx: '3', fill: bg, 'fill-opacity': '0.88'
+    }));
+    var t = svgEl('text', {
+      x: x.toFixed(1), y: y.toFixed(1),
+      'text-anchor': anchor, 'font-size': String(fs), 'font-weight': '600',
+      fill: fill
+    });
+    t.textContent = text;
+    parent.appendChild(t);
+  }
+
+  function drawPillTex(parent, id, x, yBase, fSize, anchor, fill, bg) {
+    var w = texWidth(id, fSize);
+    var left = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    parent.appendChild(svgEl('rect', {
+      x: (left - 3).toFixed(1), y: (yBase - fSize + 1).toFixed(1),
+      width: (w + 6).toFixed(1), height: (fSize + 5).toFixed(1),
+      rx: '3', fill: bg, 'fill-opacity': '0.86'
+    }));
+    parent.appendChild(makePlotTex(id, x, yBase, fSize, anchor, fill));
+  }
+
+  function renderCirclePlot(res, pal) {
+    circleSvg.setAttribute('viewBox', '0 0 ' + cGeom.W + ' ' + cGeom.H);
+    circleSvg.setAttribute('height', String(cGeom.H));
+
+    var left = cGeom.left, right = cGeom.right, top = cGeom.top, bottom = cGeom.bottom;
+    circleClipRect.setAttribute('x', String(left));
+    circleClipRect.setAttribute('y', String(top));
+    circleClipRect.setAttribute('width', String(right - left));
+    circleClipRect.setAttribute('height', String(bottom - top));
+
+    clearNode(circleBg);
+    clearNode(circleGrid);
+    clearNode(circleWindow);
+    clearNode(circleCurves);
+    clearNode(circleOverlay);
+
+    // Header: current window I, J definition (shortened to J on narrow screens) + high-precision coordinate
+    var jKey = res.y0 > 0 ? 'JPos' : (res.y0 < 0 ? 'JNeg' : 'JZero');
+    var hdrSize = 12;
+    var showFullIJ = cGeom.W >= 345;
+    if (showFullIJ) {
+      circleBg.appendChild(makePlotTex('IDef', left, 15, hdrSize, 'start', pal.muted));
+      var commaX = left + texWidth('IDef', hdrSize) + 1;
+      var comma = svgEl('text', { x: commaX.toFixed(1), y: '15', 'font-size': '12', fill: pal.muted });
+      comma.textContent = '，';
+      circleBg.appendChild(comma);
+      circleBg.appendChild(makePlotTex(jKey, commaX + 11, 15, hdrSize, 'start', pal.muted));
+    } else {
+      circleBg.appendChild(makePlotTex(jKey, left, 15, hdrSize, 'start', pal.muted));
+    }
+
+    var coordTxt = svgEl('text', {
+      x: right.toFixed(1), y: '15',
+      'text-anchor': 'end', 'font-size': '12',
+      'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      fill: pal.text
+    });
+    coordTxt.textContent = res.coordFmt;
+    circleBg.appendChild(coordTxt);
+
+    // Frame
+    circleBg.appendChild(svgEl('rect', {
+      x: left, y: top, width: right - left, height: bottom - top,
+      rx: '4', fill: pal.dark ? 'rgba(255,255,255,0.02)' : 'rgba(15,23,42,0.012)',
+      stroke: pal.border, 'stroke-width': '1'
+    }));
+
+    // Grid lines
+    var gx = [-2, -1, 1, 2];
+    for (var gi = 0; gi < gx.length; gi++) {
+      circleGrid.appendChild(svgEl('line', {
+        x1: cx(gx[gi]).toFixed(1), y1: top, x2: cx(gx[gi]).toFixed(1), y2: bottom,
+        stroke: pal.grid, 'stroke-width': '1'
+      }));
+    }
+    var gy = [-1.5, -1, 1, 1.5];
+    for (var gj = 0; gj < gy.length; gj++) {
+      circleGrid.appendChild(svgEl('line', {
+        x1: left, y1: cy(gy[gj]).toFixed(1), x2: right, y2: cy(gy[gj]).toFixed(1),
+        stroke: pal.grid, 'stroke-width': '1',
+        'stroke-dasharray': Math.abs(gy[gj]) === 1.5 ? '3 3' : ''
+      }));
+    }
+
+    // Axes
+    circleGrid.appendChild(svgEl('line', {
+      x1: left, y1: cGeom.cy, x2: right, y2: cGeom.cy,
+      stroke: pal.axis, 'stroke-width': '1.15'
+    }));
+    circleGrid.appendChild(svgEl('line', {
+      x1: cGeom.cx, y1: top, x2: cGeom.cx, y2: bottom,
+      stroke: pal.axis, 'stroke-width': '1.15'
+    }));
+
+    // Ticks
+    for (var ti = 0; ti < gx.length; ti++) {
+      var xv = gx[ti];
+      var tx = cx(xv);
+      circleGrid.appendChild(svgEl('line', {
+        x1: tx.toFixed(1), y1: (bottom - 3).toFixed(1), x2: tx.toFixed(1), y2: (bottom + 3).toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var xt = svgEl('text', {
+        x: tx.toFixed(1), y: (bottom + 15).toFixed(1),
+        'text-anchor': 'middle', 'font-size': '11.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: pal.faint
+      });
+      xt.textContent = xv < 0 ? ('−' + String(-xv)) : String(xv);
+      circleGrid.appendChild(xt);
+    }
+    var yTicks = [-1, 0, 1];
+    for (var tj = 0; tj < yTicks.length; tj++) {
+      var yv = yTicks[tj];
+      var ty = cy(yv);
+      circleGrid.appendChild(svgEl('line', {
+        x1: (left - 3).toFixed(1), y1: ty.toFixed(1), x2: (left + 3).toFixed(1), y2: ty.toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var yt = svgEl('text', {
+        x: (left - 7).toFixed(1), y: (ty + 4).toFixed(1),
+        'text-anchor': 'end', 'font-size': '11.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: pal.faint
+      });
+      yt.textContent = yv < 0 ? ('−' + String(-yv)) : String(yv);
+      circleGrid.appendChild(yt);
+    }
+    // Subtle 3/2 mark on y-axis
+    var y15 = cy(res.y0 < 0 ? -1.5 : 1.5);
+    circleGrid.appendChild(svgEl('line', {
+      x1: (left - 3).toFixed(1), y1: y15.toFixed(1), x2: (left + 3).toFixed(1), y2: y15.toFixed(1),
+      stroke: pal.faint, 'stroke-width': '1'
+    }));
+    var y15t = svgEl('text', {
+      x: (left - 7).toFixed(1), y: (y15 + 3.5).toFixed(1),
+      'text-anchor': 'end', 'font-size': '10.5',
+      'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      fill: pal.faint
+    });
+    y15t.textContent = res.y0 < 0 ? '−1.5' : '1.5';
+    circleGrid.appendChild(y15t);
+
+    circleGrid.appendChild(makePlotTex('x', right + 4, cGeom.cy + 4, 13, 'start', pal.muted));
+    var yLblSide = res.x0 >= 0 ? -8 : 8;
+    var yLblAnc = res.x0 >= 0 ? 'end' : 'start';
+    circleGrid.appendChild(makePlotTex('y', cGeom.cx + yLblSide, top + 14, 13, yLblAnc, pal.muted));
+
+    // Window rectangle I x J
+    var wb = res.wb;
+    var wx0 = cx(wb.iMin), wx1 = cx(wb.iMax);
+    var wyTop = cy(wb.jMax), wyBot = cy(wb.jMin);
+    var winCol = res.valid ? pal.pos : pal.neg;
+    circleWindow.appendChild(svgEl('rect', {
+      id: 'window-rect',
+      x: wx0.toFixed(1), y: wyTop.toFixed(1),
+      width: Math.max(1.5, wx1 - wx0).toFixed(1),
+      height: Math.max(1.5, wyBot - wyTop).toFixed(1),
+      fill: winCol, 'fill-opacity': pal.dark ? '0.16' : '0.13',
+      stroke: winCol, 'stroke-width': '1.6', 'stroke-dasharray': res.valid ? '' : '5 3'
+    }));
+
+    // Highlight horizontal interval I along x-axis
+    circleWindow.appendChild(svgEl('line', {
+      x1: wx0.toFixed(1), y1: cGeom.cy.toFixed(1), x2: wx1.toFixed(1), y2: cGeom.cy.toFixed(1),
+      stroke: winCol, 'stroke-width': '3.0', 'stroke-opacity': '0.85'
+    }));
+
+    // Full unit circle
+    circleCurves.appendChild(svgEl('circle', {
+      id: 'unit-circle',
+      cx: cGeom.cx.toFixed(1), cy: cGeom.cy.toFixed(1), r: cGeom.sc.toFixed(1),
+      fill: 'none', stroke: pal.primary, 'stroke-width': '2.0', 'stroke-opacity': pal.dark ? '0.62' : '0.58'
+    }));
+
+    // Highlighted arc(s) inside window
+    var arcs = M.sampleWindowArcs(res.state.theta, res.state.r, 96);
+    for (var ai = 0; ai < arcs.length; ai++) {
+      var dParts = [];
+      for (var pi = 0; pi < arcs[ai].length; pi++) {
+        dParts.push((pi === 0 ? 'M' : 'L') + cx(arcs[ai][pi].x).toFixed(1) + ',' + cy(arcs[ai][pi].y).toFixed(1));
+      }
+      circleCurves.appendChild(svgEl('path', {
+        class: 'window-arc',
+        d: dParts.join(' '),
+        fill: 'none', stroke: winCol, 'stroke-width': '3.6', 'stroke-linecap': 'round'
+      }));
+    }
+
+    // Tangent line at P0 (direction (-y0, x0))
+    var tLen = 0.72;
+    var tx0 = res.x0 - tLen * (-res.y0);
+    var ty0 = res.y0 - tLen * res.x0;
+    var tx1 = res.x0 + tLen * (-res.y0);
+    var ty1 = res.y0 + tLen * res.x0;
+    circleCurves.appendChild(svgEl('line', {
+      id: 'tangent-line',
+      x1: cx(tx0).toFixed(1), y1: cy(ty0).toFixed(1),
+      x2: cx(tx1).toFixed(1), y2: cy(ty1).toFixed(1),
+      stroke: pal.tan, 'stroke-width': '1.6', 'stroke-dasharray': '5 4', 'stroke-opacity': '0.88'
+    }));
+
+    // Subtle critical point markers at (1, 0) and (-1, 0)
+    circleOverlay.appendChild(svgEl('circle', {
+      cx: cx(1).toFixed(1), cy: cGeom.cy.toFixed(1), r: '3.2',
+      fill: pal.bg, stroke: pal.neg, 'stroke-width': '1.5'
+    }));
+    circleOverlay.appendChild(svgEl('circle', {
+      cx: cx(-1).toFixed(1), cy: cGeom.cy.toFixed(1), r: '3.2',
+      fill: pal.bg, stroke: pal.neg, 'stroke-width': '1.5'
+    }));
+
+    // Bad vertical line when window is invalid (0 or 2 roots in J)
+    var hx = cx(res.x0);
+    var hy = cy(res.y0);
+    if (res.badLine) {
+      var bxPx = cx(res.badLine.x);
+      circleOverlay.appendChild(svgEl('line', {
+        id: 'bad-vline',
+        x1: bxPx.toFixed(1), y1: wyTop.toFixed(1),
+        x2: bxPx.toFixed(1), y2: wyBot.toFixed(1),
+        stroke: pal.neg, 'stroke-width': '2.1',
+        'stroke-dasharray': res.badLine.count === 0 ? '4 3' : ''
+      }));
+      for (var ri = 0; ri < res.badLine.roots.length; ri++) {
+        var rt = res.badLine.roots[ri];
+        circleOverlay.appendChild(svgEl('circle', {
+          class: 'bad-root-dot',
+          cx: cx(rt.x).toFixed(1), cy: cy(rt.y).toFixed(1), r: '4.6',
+          fill: pal.neg, stroke: pal.bg, 'stroke-width': '1.6'
+        }));
+      }
+      var badLbl = res.badLine.count === 2 ? '2 个交点' : '0 个交点';
+      // Place badge clearly near bad vertical line, away from P0 and plot edges
+      var lblX, lblAnchor, lblY;
+      if (res.badLine.count === 2) {
+        lblX = res.x0 > 0 ? Math.max(left + 44, bxPx - 10) : Math.min(right - 44, bxPx + 10);
+        lblAnchor = res.x0 > 0 ? 'end' : 'start';
+        lblY = Math.max(top + 22, wyTop + 18);
+      } else {
+        var preferRight = res.x0 >= 0;
+        lblX = preferRight ? Math.min(right - 8, bxPx + 7) : Math.max(left + 8, bxPx - 7);
+        lblAnchor = preferRight ? 'start' : 'end';
+        if (preferRight && bxPx > right - 58) {
+          lblX = bxPx - 7;
+          lblAnchor = 'end';
+        } else if (!preferRight && bxPx < left + 58) {
+          lblX = bxPx + 7;
+          lblAnchor = 'start';
+        }
+        lblY = res.y0 >= 0 ? (wyTop + 20) : (wyBot - 10);
+      }
+      drawPillText(circleOverlay, badLbl, lblX, lblY, lblAnchor, pal.neg, pal.bg, 11.5);
+    }
+
+    // Non-overlapping P0 badge
+    var pCands = [
+      { dx: 18 * res.x0, dy: -18 * res.y0 },
+      { dx: 18 * Math.cos(res.state.theta + 0.35), dy: -18 * Math.sin(res.state.theta + 0.35) },
+      { dx: 18 * Math.cos(res.state.theta - 0.35), dy: -18 * Math.sin(res.state.theta - 0.35) },
+      { dx: -18 * res.x0, dy: 18 * res.y0 }
+    ];
+    var bestP = { x: hx + 18, y: hy - 14 };
+    var bestPScore = -1e9;
+    for (var pc = 0; pc < pCands.length; pc++) {
+      var px = hx + pCands[pc].dx;
+      var py = hy + pCands[pc].dy + 4;
+      if (px < left + 14 || px > right - 14 || py < top + 16 || py > bottom - 8) continue;
+      var scP = 100;
+      if (res.badLine) scP = Math.min(scP, Math.abs(px - cx(res.badLine.x)));
+      if (scP > bestPScore) {
+        bestPScore = scP;
+        bestP = { x: px, y: py };
+      }
+    }
+    drawPillTex(circleOverlay, 'P0', bestP.x, bestP.y, 13, 'middle', pal.accent, pal.bg);
+
+    // Draggable handle P0
+    updateDragHandle(dragTheta, pal, hx, hy);
+    dragTheta.setAttribute('aria-valuetext', 'θ = ' + res.degFmt + ', P0 = ' + res.coordFmt);
+  }
+
+  function renderBoundPlot(res, pal) {
+    boundSvg.setAttribute('viewBox', '0 0 ' + bGeom.W + ' ' + bGeom.H);
+    boundSvg.setAttribute('height', String(bGeom.H));
+
+    var left = bGeom.left, right = bGeom.right, top = bGeom.top, bottom = bGeom.bottom;
+    clearNode(boundBg);
+    clearNode(boundCurve);
+    clearNode(boundState);
+
+    // Header
+    var hTxt = svgEl('text', {
+      x: left.toFixed(1), y: '15',
+      'font-size': '12.5', 'font-weight': '600', fill: pal.muted
+    });
+    hTxt.textContent = '中心最大半宽';
+    boundBg.appendChild(hTxt);
+    boundBg.appendChild(makePlotTex('rCurveLbl', left + 82, 15, 13, 'start', pal.muted));
+
+    // Frame
+    boundBg.appendChild(svgEl('rect', {
+      x: left, y: top, width: right - left, height: bottom - top,
+      rx: '4', fill: pal.dark ? 'rgba(255,255,255,0.02)' : 'rgba(15,23,42,0.012)',
+      stroke: pal.border, 'stroke-width': '1'
+    }));
+
+    // Build curve points: r_max(theta) = 1 - |cos theta| for theta in [0, 2pi]
+    var N = 180;
+    var curvePts = [];
+    for (var i = 0; i <= N; i++) {
+      var th = (M.TWO_PI * i) / N;
+      var rm = M.maxCenteredHalfWidth(th);
+      curvePts.push({ x: bx(th), y: by(rm) });
+    }
+    var lineD = curvePts.map(function (p, idx) {
+      return (idx === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1);
+    }).join(' ');
+
+    // Shaded green area below curve (valid) & soft red area above curve (invalid)
+    var greenAreaD = lineD + ' L' + right.toFixed(1) + ',' + bottom.toFixed(1) + ' L' + left.toFixed(1) + ',' + bottom.toFixed(1) + ' Z';
+    var redAreaD = lineD + ' L' + right.toFixed(1) + ',' + top.toFixed(1) + ' L' + left.toFixed(1) + ',' + top.toFixed(1) + ' Z';
+    boundCurve.appendChild(svgEl('path', {
+      d: greenAreaD, fill: pal.pos, 'fill-opacity': pal.dark ? '0.13' : '0.11'
+    }));
+    boundCurve.appendChild(svgEl('path', {
+      d: redAreaD, fill: pal.neg, 'fill-opacity': pal.dark ? '0.09' : '0.075'
+    }));
+
+    // Grid lines
+    var yTicks = [0.5, 1.0];
+    for (var yi = 0; yi < yTicks.length; yi++) {
+      var yy = by(yTicks[yi]);
+      boundBg.appendChild(svgEl('line', {
+        x1: left, y1: yy.toFixed(1), x2: right, y2: yy.toFixed(1),
+        stroke: pal.grid, 'stroke-width': '1'
+      }));
+      boundBg.appendChild(svgEl('line', {
+        x1: (left - 3).toFixed(1), y1: yy.toFixed(1), x2: (left + 3).toFixed(1), y2: yy.toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var yLbl = svgEl('text', {
+        x: (left - 7).toFixed(1), y: (yy + 4).toFixed(1),
+        'text-anchor': 'end', 'font-size': '11.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: pal.faint
+      });
+      yLbl.textContent = yTicks[yi] === 1 ? '1' : '0.5';
+      boundBg.appendChild(yLbl);
+    }
+    var y0Lbl = svgEl('text', {
+      x: (left - 7).toFixed(1), y: (bottom + 4).toFixed(1),
+      'text-anchor': 'end', 'font-size': '11.5',
+      'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      fill: pal.faint
+    });
+    y0Lbl.textContent = '0';
+    boundBg.appendChild(y0Lbl);
+
+    // X ticks at 0, pi/2, pi, 3pi/2, 2pi with point hints
+    var xSpecs = [
+      { th: 0, tex: null, plain: '0', pt: '(1,0)', crit: true },
+      { th: 0.5 * M.PI, tex: 'piHalf', plain: null, pt: '(0,1)', crit: false },
+      { th: M.PI, tex: 'pi', plain: null, pt: '(−1,0)', crit: true },
+      { th: 1.5 * M.PI, tex: 'pi3Half', plain: null, pt: '(0,−1)', crit: false },
+      { th: M.TWO_PI, tex: 'twoPi', plain: null, pt: '(1,0)', crit: true }
+    ];
+    for (var xi = 0; xi < xSpecs.length; xi++) {
+      var xs = xSpecs[xi];
+      var xx = bx(xs.th);
+      if (xi > 0 && xi < xSpecs.length - 1) {
+        boundBg.appendChild(svgEl('line', {
+          x1: xx.toFixed(1), y1: top, x2: xx.toFixed(1), y2: bottom,
+          stroke: pal.grid, 'stroke-width': '1',
+          'stroke-dasharray': xs.crit ? '3 3' : ''
+        }));
+      }
+      boundBg.appendChild(svgEl('line', {
+        x1: xx.toFixed(1), y1: (bottom - 3).toFixed(1), x2: xx.toFixed(1), y2: (bottom + 3).toFixed(1),
+        stroke: pal.axis, 'stroke-width': '1.1'
+      }));
+      var anc = xi === 0 ? 'start' : (xi === xSpecs.length - 1 ? 'end' : 'middle');
+      if (xs.tex) {
+        boundBg.appendChild(makePlotTex(xs.tex, xx, bottom + 17, 12, anc, pal.muted));
+      } else {
+        var t0 = svgEl('text', {
+          x: xx.toFixed(1), y: (bottom + 15).toFixed(1),
+          'text-anchor': anc, 'font-size': '11.5',
+          'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          fill: pal.muted
+        });
+        t0.textContent = xs.plain;
+        boundBg.appendChild(t0);
+      }
+      var ptSub = svgEl('text', {
+        x: xx.toFixed(1), y: (bottom + 33).toFixed(1),
+        'text-anchor': anc, 'font-size': '10.5',
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fill: xs.crit ? pal.neg : pal.faint
+      });
+      ptSub.textContent = xs.pt;
+      boundBg.appendChild(ptSub);
+    }
+
+    // Axes lines & labels
+    boundBg.appendChild(svgEl('line', { x1: left, y1: bottom, x2: right, y2: bottom, stroke: pal.axis, 'stroke-width': '1.15' }));
+    boundBg.appendChild(svgEl('line', { x1: left, y1: top, x2: left, y2: bottom, stroke: pal.axis, 'stroke-width': '1.15' }));
+    boundBg.appendChild(makePlotTex('r', left - 18, top + 10, 13, 'middle', pal.muted));
+
+    // Boundary curve stroke
+    boundCurve.appendChild(svgEl('path', {
+      id: 'rmax-curve',
+      d: lineD, fill: 'none', stroke: pal.pos, 'stroke-width': '2.2'
+    }));
+
+    // Hollow red dots at critical zeros (0, 0), (pi, 0), (2pi, 0)
+    var zeroThs = [0, M.PI, M.TWO_PI];
+    for (var zi = 0; zi < zeroThs.length; zi++) {
+      boundCurve.appendChild(svgEl('circle', {
+        cx: bx(zeroThs[zi]).toFixed(1), cy: bottom.toFixed(1), r: '3.6',
+        fill: pal.bg, stroke: pal.neg, 'stroke-width': '1.7'
+      }));
+    }
+
+    // Region tags (placed cleanly in upper center & inside right lobe, nudged if close to dot)
+    var curX = bx(res.state.theta);
+    var curY = by(res.state.r);
+    var capY = by(res.rMax);
+
+    var okX = bx(1.5 * M.PI), okY = by(0.32);
+    if (Math.hypot(curX - okX, curY - okY) < 34) okX = bx(0.5 * M.PI);
+    var okTxt = svgEl('text', {
+      x: okX.toFixed(1), y: okY.toFixed(1),
+      'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600',
+      fill: pal.pos, 'fill-opacity': '0.9'
+    });
+    okTxt.textContent = '可用区';
+    boundCurve.appendChild(okTxt);
+
+    var badX = bx(M.PI), badY = by(0.84);
+    if (Math.hypot(curX - badX, curY - badY) < 34) badY = by(0.56);
+    var badTxt = svgEl('text', {
+      x: badX.toFixed(1), y: badY.toFixed(1),
+      'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600',
+      fill: pal.neg, 'fill-opacity': '0.9'
+    });
+    badTxt.textContent = '不可用区';
+    boundCurve.appendChild(badTxt);
+
+    // Current (theta, r) crosshair & marker
+    boundState.appendChild(svgEl('line', {
+      x1: curX.toFixed(1), y1: top, x2: curX.toFixed(1), y2: bottom,
+      stroke: pal.accent, 'stroke-width': '1.2', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.72'
+    }));
+    boundState.appendChild(svgEl('line', {
+      x1: left, y1: curY.toFixed(1), x2: curX.toFixed(1), y2: curY.toFixed(1),
+      stroke: res.valid ? pal.pos : pal.neg, 'stroke-width': '1.1', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.68'
+    }));
+    // Cap point on curve
+    boundState.appendChild(svgEl('circle', {
+      id: 'bound-cap-dot',
+      cx: curX.toFixed(1), cy: capY.toFixed(1), r: '4.0',
+      fill: pal.bg, stroke: res.rMax > 0 ? pal.pos : pal.neg, 'stroke-width': '2.0'
+    }));
+    // Current state point (theta, r)
+    boundState.appendChild(svgEl('circle', {
+      id: 'bound-cur-dot',
+      cx: curX.toFixed(1), cy: curY.toFixed(1), r: '5.8',
+      fill: res.valid ? pal.pos : pal.neg, stroke: pal.bg, 'stroke-width': '1.8'
+    }));
+  }
+
+  function render() {
+    computeGeoms();
+    var pal = getPalette();
+    var res = M.evaluate(state);
+    var s = res.state;
+
+    // Hero
+    if (res.y0 === 0) {
+      elHeroRmax.textContent = '没有可用的窗口';
+      elHeroRmax.className = 'hero-number is-text';
+    } else {
+      elHeroRmax.innerHTML = res.rMaxFmt.html;
+      elHeroRmax.className = 'hero-number' + (res.valid ? '' : ' is-invalid');
+    }
+    elHeroStatus.textContent = res.valid ? '窗口可用' : '窗口不可用';
+    elHeroStatus.className = 'hero-status' + (res.valid ? '' : ' is-invalid');
+
+    // Aside
+    elAsideFy.innerHTML = res.fyFmt.html;
+    elAsideFy.className = 'aside-val' + (res.y0 === 0 ? ' is-neg' : '');
+    elAsideSlope.innerHTML = res.slopeFmt.html;
+    elAsideSlope.className = 'aside-val' + (res.y0 === 0 ? ' is-neg' : '');
+
+    // Sliders
+    sliderR.value = s.r.toFixed(2);
+    sliderR.setAttribute('aria-valuetext', 'r = ' + s.r.toFixed(2));
+    valR.textContent = s.r.toFixed(2);
+
+    var degVal = Math.round((s.theta * 180) / M.PI);
+    sliderTheta.value = String(degVal);
+    sliderTheta.setAttribute('aria-valuetext', 'θ = ' + res.degFmt);
+    valTheta.textContent = res.degFmt;
+
+    // Presets
+    btnTop.classList.toggle('is-active', activePreset === 'top');
+    btnNear.classList.toggle('is-active', activePreset === 'near');
+    btnExact.classList.toggle('is-active', activePreset === 'exact');
+
+    renderCirclePlot(res, pal);
+    renderBoundPlot(res, pal);
+    renderRichTemplate(elConcl, res.conclusionTemplate);
+    reportHeight();
+  }
+
+  // Pointer drag around unit circle (tiny 1.0 deg = 0.0175 rad snap ONLY to (1,0) and (-1,0))
+  var dragging = false;
+  var activePointerId = null;
+
+  function updateThetaFromClient(clientX, clientY) {
+    var pt = clientToSvg(circleSvg, clientX, clientY);
+    if (!pt) return;
+    var dx = pt.x - cGeom.cx;
+    var dy = cGeom.cy - pt.y;
+    if (Math.hypot(dx, dy) < 4) return;
+    var ang = Math.atan2(dy, dx);
+    if (ang < 0) ang += M.TWO_PI;
+    // Very small snap (1.0 deg = 0.0175 rad) to (1,0) and (-1,0) only
+    if (ang < 0.0175 || M.TWO_PI - ang < 0.0175) {
+      ang = 0;
+    } else if (Math.abs(ang - M.PI) < 0.0175) {
+      ang = M.PI;
+    }
+    activePreset = '';
+    state = M.clampState({ theta: ang, r: state.r });
+    render();
+  }
+
+  function startDrag(ev) {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (dragging && activePointerId !== null) return;
+    ev.preventDefault();
+    dragging = true;
+    activePointerId = ev.pointerId;
+    dragTheta.style.cursor = 'grabbing';
+    if (dragTheta.setPointerCapture) {
+      try { dragTheta.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+    updateThetaFromClient(ev.clientX, ev.clientY);
+  }
+
+  dragTheta.addEventListener('pointerdown', startDrag);
+  circleSvg.addEventListener('pointerdown', function (ev) {
+    if (ev.target === dragTheta || dragTheta.contains(ev.target)) return;
+    var pt = clientToSvg(circleSvg, ev.clientX, ev.clientY);
+    if (!pt) return;
+    if (pt.x < cGeom.left - 10 || pt.x > cGeom.right + 10 || pt.y < cGeom.top - 10 || pt.y > cGeom.bottom + 10) return;
+    startDrag(ev);
+  });
+
+  window.addEventListener('pointermove', function (ev) {
+    if (!dragging || ev.pointerId !== activePointerId) return;
+    ev.preventDefault();
+    updateThetaFromClient(ev.clientX, ev.clientY);
+  });
+
+  function endDrag(ev) {
+    if (!dragging) return;
+    if (ev && ev.pointerId !== undefined && activePointerId !== null && ev.pointerId !== activePointerId) return;
+    dragging = false;
+    dragTheta.style.cursor = 'grab';
+    if (activePointerId !== null && dragTheta.releasePointerCapture) {
+      try { dragTheta.releasePointerCapture(activePointerId); } catch (e) {}
+    }
+    activePointerId = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  dragTheta.addEventListener('keydown', function (ev) {
+    var step = (5 * M.PI) / 180;
+    var next = state.theta;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') next += step;
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') next -= step;
+    else if (ev.key === 'Home') next = 0;
+    else if (ev.key === 'End') next = M.TWO_PI;
+    else return;
+    ev.preventDefault();
+    if (next > M.TWO_PI) next -= M.TWO_PI;
+    if (next < 0) next += M.TWO_PI;
+    activePreset = '';
+    state = M.clampState({ theta: next, r: state.r });
+    render();
+  });
+
+  sliderR.addEventListener('input', function () {
+    activePreset = '';
+    state = M.clampState({ theta: state.theta, r: Number(sliderR.value) });
+    render();
+  });
+
+  sliderTheta.addEventListener('input', function () {
+    activePreset = '';
+    var rad = (Number(sliderTheta.value) * M.PI) / 180;
+    state = M.clampState({ theta: rad, r: state.r });
+    render();
+  });
+
+  btnTop.addEventListener('click', function () {
+    activePreset = 'top';
+    state = M.clampState({ theta: 0.5 * M.PI, r: 0.50 });
+    render();
+  });
+  btnNear.addEventListener('click', function () {
+    activePreset = 'near';
+    state = M.clampState({ theta: (14 * M.PI) / 180, r: 0.02 });
+    render();
+  });
+  btnExact.addEventListener('click', function () {
+    activePreset = 'exact';
+    state = M.clampState({ theta: 0, r: 0.25 });
+    render();
+  });
+  btnReset.addEventListener('click', function () {
+    activePreset = '';
+    state = M.clampState(M.defaults);
+    render();
+  });
+
+  var cfg = window.__NW_CONFIG__;
+  if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) {
+    elTitle.textContent = cfg.title.trim();
+  }
+
+  window.addEventListener('nw-theme-change', render);
+
+  if (typeof ResizeObserver === 'function') {
+    var lastW = 0;
+    var ro = new ResizeObserver(function () {
+      var cw = Math.round(elRoot.clientWidth || 0);
+      if (cw > 0 && cw !== lastW) {
+        lastW = cw;
+        render();
+      } else {
+        reportHeight();
+      }
+    });
+    ro.observe(elRoot);
+  }
+  window.addEventListener('load', reportHeight);
+
+  window.__nw = {
+    getState: function () { return Object.assign({}, state); },
+    setState: function (partial) {
+      activePreset = '';
+      state = M.clampState(Object.assign({}, state, partial));
+      render();
+      return Object.assign({}, state);
+    },
+    limits: M.limits
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
