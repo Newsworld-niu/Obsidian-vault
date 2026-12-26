@@ -1,194 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="588" viewBox="0 0 920 588">
-  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <defs>
-    <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
-      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
-      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
-      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
-      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
-      .math { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; fill: #0f172a; }
-      .math-b { font-family: "Times New Roman", Georgia, serif; font-size: 17px; font-style: italic; font-weight: 700; }
-      .formula { font-family: "DejaVu Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
-      .eq-sign { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
-    </style>
-    <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
-    </marker>
-    <pattern id="cone-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.3" stroke-opacity="0.55"/>
-    </pattern>
-  </defs>
-
-  <!-- Header -->
-  <text x="460" y="36" text-anchor="middle" class="title">等高截面法与祖暅原理：球体 vs 圆柱挖去双锥（Cor 12.2.7）</text>
-  <text x="460" y="61" text-anchor="middle" class="subtitle">在任意高度 z = c ∈ [−R, R] 处，左边截出的圆盘与右边截出的圆环面积恒相等</text>
-
-  <!-- ==================== SHARED LEFT Z-AXIS ==================== -->
-  <line x1="56" y1="364" x2="56" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#arr-axis)"/>
-  <text x="56" y="102" text-anchor="middle" class="math-b" fill="#334155">z</text>
-
-  <!-- Ticks on z-axis -->
-  <line x1="50" y1="159.30" x2="62" y2="159.30" stroke="#475569" stroke-width="1.6"/>
-  <text x="44" y="164.30" text-anchor="end" class="math">R</text>
-
-  <line x1="50" y1="200.09" x2="62" y2="200.09" stroke="#dc2626" stroke-width="2.2"/>
-  <text x="44" y="205.09" text-anchor="end" class="math-b" fill="#dc2626">c</text>
-
-  <line x1="50" y1="252.00" x2="62" y2="252.00" stroke="#475569" stroke-width="1.6"/>
-  <text x="44" y="257.00" text-anchor="end" class="txt">0</text>
-
-  <line x1="50" y1="344.70" x2="62" y2="344.70" stroke="#475569" stroke-width="1.6"/>
-  <text x="44" y="349.70" text-anchor="end" class="math">−R</text>
-
-  <!-- ==================== TWO MAIN CARDS ==================== -->
-  <rect x="92" y="82" width="384" height="486" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="512" y="82" width="384" height="486" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-
-  <text x="284" y="110" text-anchor="middle" class="panel-title" fill="#1d4ed8">球体 A（半径 R）</text>
-  <text x="704" y="110" text-anchor="middle" class="panel-title" fill="#047857">圆柱挖去双锥 B（底半径 R，高 2R）</text>
-
-  <!-- Reference dashed horizontal lines at z = R and z = -R (very subtle) -->
-  <line x1="62" y1="159.30" x2="880" y2="159.30" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
-  <line x1="62" y1="344.70" x2="880" y2="344.70" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
-
-  <!-- ==================== LEFT 3D SOLID: SPHERE A ==================== -->
-  <!-- Sphere body fill -->
-  <circle cx="284.00" cy="252.00" r="96.00" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
-
-  <!-- Equator back & front -->
-  <path d="M 188.00 252.00 A 96.00 24.96 0 0 1 380.00 252.00" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
-  <path d="M 188.00 252.00 A 96.00 24.96 0 0 0 380.00 252.00" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
-
-  <!-- Shared red cutting plane dashed line (left segment, behind/through solids) -->
-  <line x1="62" y1="200.09" x2="888" y2="200.09" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
-
-  <!-- Cross-section disk A_c at z = c -->
-  <ellipse cx="284.00" cy="200.09" rx="79.54" ry="20.68" fill="#93c5fd" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2.2"/>
-
-  <!-- Vertical axis inside sphere (subtle) -->
-  <line x1="284.00" y1="344.70" x2="284.00" y2="159.30" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="3,3"/>
-
-  <!-- Right triangle O-P-Q inside sphere -->
-  <!-- Vertical leg OP (height c) -->
-  <line x1="284.00" y1="252.00" x2="284.00" y2="200.09" stroke="#dc2626" stroke-width="2.4"/>
-  <!-- Horizontal leg PQ (slice radius sqrt(R^2-c^2)) -->
-  <line x1="284.00" y1="200.09" x2="363.54" y2="200.09" stroke="#1d4ed8" stroke-width="2.6"/>
-  <!-- Hypotenuse OQ (sphere radius R) -->
-  <line x1="284.00" y1="252.00" x2="363.54" y2="200.09" stroke="#0f172a" stroke-width="2.2"/>
-  <!-- Right-angle box at P -->
-  <polyline points="294.00,200.09 294.00,210.09 284.00,210.09" fill="none" stroke="#334155" stroke-width="1.4"/>
-
-  <!-- Key points O, P, Q -->
-  <circle cx="284.00" cy="252.00" r="3.8" fill="#0f172a"/>
-  <circle cx="284.00" cy="200.09" r="3.5" fill="#dc2626"/>
-  <circle cx="363.54" cy="200.09" r="3.8" fill="#1d4ed8"/>
-
-  <!-- Labels for triangle O-P-Q (placed cleanly in open space with tiny white pills if needed) -->
-  <text x="270.00" y="258.00" text-anchor="end" class="math-b" fill="#0f172a">O</text>
-  <rect x="260.00" y="214.04" width="18" height="20" rx="4" fill="#f8fafc" fill-opacity="0.92"/>
-  <text x="272.00" y="229.04" text-anchor="end" class="math-b" fill="#dc2626">c</text>
-  <rect x="294.00" y="171.09" width="80" height="22" rx="4" fill="#ffffff" fill-opacity="0.92"/>
-  <text x="334.00" y="187.09" text-anchor="middle" class="formula" fill="#1d4ed8">√(R²−c²)</text>
-  <rect x="331.77" y="230.04" width="22" height="20" rx="4" fill="#f8fafc" fill-opacity="0.9"/>
-  <text x="342.77" y="246.04" text-anchor="middle" class="math-b" fill="#0f172a">R</text>
-
-  <!-- Slice tag on left -->
-  <rect x="104" y="174.09" width="64" height="22" rx="4" fill="#eff6ff" fill-opacity="0.95"/>
-  <text x="136" y="190.09" text-anchor="middle" class="txt-bold" fill="#1d4ed8">截面 A<tspan dy="3" font-size="15">c</tspan></text>
-
-  <!-- ==================== RIGHT 3D SOLID: CYLINDER MINUS DOUBLE CONE B ==================== -->
-  <!-- Cylinder body background -->
-  <rect x="608.00" y="159.30" width="192.00" height="185.40" fill="#f0fdf4" fill-opacity="0.55"/>
-  <!-- Bottom cylinder fill -->
-  <ellipse cx="704.00" cy="344.70" rx="96.00" ry="24.96" fill="#f0fdf4" fill-opacity="0.55"/>
-
-  <!-- Excavated double cone (hatched gray, showing removed region K) -->
-  <path d="M 704.00 252.00 L 611.55 166.02 A 96.00 24.96 0 1 1 796.45 166.02 Z" fill="url(#cone-hatch)" stroke="none"/>
-  <path d="M 704.00 252.00 L 611.55 337.98 A 96.00 24.96 0 1 0 796.45 337.98 Z" fill="url(#cone-hatch)" stroke="none"/>
-
-  <!-- Double cone outline lines (exact tangents from apex O to top/bottom rims) -->
-  <line x1="704.00" y1="252.00" x2="611.55" y2="166.02" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="704.00" y1="252.00" x2="796.45" y2="166.02" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="704.00" y1="252.00" x2="611.55" y2="337.98" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
-  <line x1="704.00" y1="252.00" x2="796.45" y2="337.98" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3"/>
-
-  <!-- Cylinder side walls -->
-  <line x1="608.00" y1="159.30" x2="608.00" y2="344.70" stroke="#1e293b" stroke-width="2.2"/>
-  <line x1="800.00" y1="159.30" x2="800.00" y2="344.70" stroke="#1e293b" stroke-width="2.2"/>
-
-  <!-- Cylinder bottom rim (back dashed, front solid) -->
-  <path d="M 608.00 344.70 A 96.00 24.96 0 0 1 800.00 344.70" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <path d="M 608.00 344.70 A 96.00 24.96 0 0 0 800.00 344.70" fill="none" stroke="#1e293b" stroke-width="2.2"/>
-
-  <!-- Cylinder top rim (full solid) -->
-  <ellipse cx="704.00" cy="159.30" rx="96.00" ry="24.96" fill="#e2e8f0" fill-opacity="0.35" stroke="#1e293b" stroke-width="2.0"/>
-
-  <!-- Cross-section annulus B_c at z = c (evenodd fill!) -->
-  <path d="M 608.00 200.09 A 96.00 24.96 0 1 1 800.00 200.09 A 96.00 24.96 0 1 1 608.00 200.09 Z M 650.24 200.09 A 53.76 13.98 0 1 0 757.76 200.09 A 53.76 13.98 0 1 0 650.24 200.09 Z" fill="#93c5fd" fill-opacity="0.78" fill-rule="evenodd" stroke="none"/>
-  <ellipse cx="704.00" cy="200.09" rx="96.00" ry="24.96" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <ellipse cx="704.00" cy="200.09" rx="53.76" ry="13.98" fill="none" stroke="#dc2626" stroke-width="2.0"/>
-
-  <!-- Vertical axis & cone apex O -->
-  <line x1="704.00" y1="344.70" x2="704.00" y2="159.30" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="3,3"/>
-  <line x1="704.00" y1="252.00" x2="704.00" y2="200.09" stroke="#dc2626" stroke-width="2.0"/>
-  <circle cx="704.00" cy="252.00" r="3.8" fill="#0f172a"/>
-  <circle cx="704.00" cy="200.09" r="3.2" fill="#dc2626"/>
-
-  <!-- Radii on annulus: left = R, right = |c| -->
-  <line x1="704.00" y1="200.09" x2="757.76" y2="200.09" stroke="#dc2626" stroke-width="2.4"/>
-  <line x1="704.00" y1="200.09" x2="608.00" y2="200.09" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="757.76" cy="200.09" r="3.4" fill="#dc2626"/>
-  <circle cx="608.00" cy="200.09" r="3.4" fill="#1d4ed8"/>
-
-  <!-- Clean labels on right solid -->
-  <rect x="618.08" y="174.09" width="24" height="20" rx="4" fill="#ffffff" fill-opacity="0.92"/>
-  <text x="630.08" y="190.09" text-anchor="middle" class="math-b" fill="#1d4ed8">R</text>
-
-  <rect x="716.88" y="174.09" width="28" height="20" rx="4" fill="#ffffff" fill-opacity="0.92"/>
-  <text x="730.88" y="190.09" text-anchor="middle" class="formula" fill="#dc2626">|c|</text>
-
-  <!-- Label for removed cone (placed cleanly in lower cone interior) -->
-  <rect x="662.00" y="296.00" width="84" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
-  <text x="704.00" y="312.00" text-anchor="middle" class="txt" fill="#475569">挖去双锥</text>
-
-  <!-- Slice tag on right -->
-  <rect x="814" y="174.09" width="66" height="22" rx="4" fill="#eff6ff" fill-opacity="0.95"/>
-  <text x="847" y="190.09" text-anchor="middle" class="txt-bold" fill="#1d4ed8">截面 B<tspan dy="3" font-size="15">c</tspan></text>
-
-  <!-- Horizontal divider between 3D view and top-down section view inside each card -->
-  <line x1="112" y1="386" x2="456" y2="386" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4"/>
-  <line x1="532" y1="386" x2="876" y2="386" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4"/>
-
-  <!-- ==================== TOP-DOWN CROSS-SECTIONS ==================== -->
-  <!-- Left top-down: Disk of radius sqrt(R^2-c^2) inside dashed circle of radius R -->
-  <circle cx="284.00" cy="468.00" r="52.00" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <circle cx="284.00" cy="468.00" r="43.08" fill="#93c5fd" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="284.00" cy="468.00" r="3.2" fill="#0f172a"/>
-  <line x1="284.00" y1="468.00" x2="327.08" y2="468.00" stroke="#1d4ed8" stroke-width="2.2"/>
-  <text x="344.00" y="473.00" class="formula" fill="#1d4ed8">r = √(R²−c²)</text>
-  <text x="116" y="410" class="txt-bold" fill="#475569">俯视截面（圆盘）</text>
-
-  <!-- Right top-down: Annulus of outer radius R, inner radius |c| -->
-  <path d="M 652.00 468.00 A 52.00 52.00 0 1 1 756.00 468.00 A 52.00 52.00 0 1 1 652.00 468.00 Z M 674.88 468.00 A 29.12 29.12 0 1 0 733.12 468.00 A 29.12 29.12 0 1 0 674.88 468.00 Z" fill="#93c5fd" fill-opacity="0.78" fill-rule="evenodd" stroke="none"/>
-  <circle cx="704.00" cy="468.00" r="52.00" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-  <circle cx="704.00" cy="468.00" r="29.12" fill="#ffffff" stroke="#dc2626" stroke-width="2.0"/>
-  <circle cx="704.00" cy="468.00" r="3.2" fill="#0f172a"/>
-  <!-- Outer radius R going left-up at 180 deg, inner radius |c| going right -->
-  <line x1="704.00" y1="468.00" x2="652.00" y2="468.00" stroke="#1d4ed8" stroke-width="2.2"/>
-  <line x1="704.00" y1="468.00" x2="733.12" y2="468.00" stroke="#dc2626" stroke-width="2.2"/>
-  <text x="642.00" y="473.00" text-anchor="end" class="txt-bold" fill="#1d4ed8">外半径 R</text>
-  <text x="766.00" y="473.00" class="txt-bold" fill="#dc2626">内半径 |c|</text>
-  <text x="536" y="410" class="txt-bold" fill="#475569">俯视截面（圆环）</text>
-
-  <!-- Equal-area badge in gap between cards -->
-  <circle cx="494" cy="468.00" r="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
-  <text x="494" y="476.00" text-anchor="middle" class="eq-sign" fill="#1d4ed8">=</text>
-
-  <!-- Bottom area formula pills -->
-  <rect x="112" y="528" width="344" height="30" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-  <text x="284" y="549" text-anchor="middle" class="txt-bold" fill="#1e40af">圆盘面积：π(R² − c²)</text>
-
-  <rect x="532" y="528" width="344" height="30" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
-  <text x="704" y="549" text-anchor="middle" class="txt-bold" fill="#065f46">圆环面积：πR² − πc² = π(R² − c²)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="540" viewBox="0 0 780 540" role="img" aria-labelledby="title desc" lang="zh-CN" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">球和挖去双锥的圆柱，在每个高度的截面积都相等</title>
+<desc id="desc">上方剖去朝向读者的半边，蓝色粗线是 z=c 在过轴剖面内截出的部分。左侧勾股关系给出球截面半径 r=√(R²−c²)。右侧两锥尖相遇于原点，锥面与该层交于半径 |c| 的内圆。下方是同一比例的完整水平截面，圆盘和圆环的面积都是 π(R²−c²)，故两者体积相等。</desc>
+<defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif}
+.m{font-family:"Times New Roman","Liberation Serif",Georgia,serif}
+@media(max-width:520px){.tag{font-size:23px}.note{font-size:21px}.heading{font-size:24px}}
+@media(max-width:520px){.compact{font-size:23px}tspan[baseline-shift]{font-size:79%}}
+</style>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#96bdf3"/><stop offset="0.38" stop-color="#d9eefe"/><stop offset="1" stop-color="#9cbcec"/></linearGradient>
+<linearGradient id="ball" x1="0.12" y1="0" x2="0.78" y2="1"><stop offset="0" stop-color="#dcecff"/><stop offset="0.55" stop-color="#f1f7ff"/><stop offset="1" stop-color="#bedbfd"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#69b9ac"/><stop offset="0.5" stop-color="#caf4e5"/><stop offset="1" stop-color="#89cec0"/></linearGradient>
+<linearGradient id="cavity" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eab275"/><stop offset="0.42" stop-color="#fff9ec"/><stop offset="0.75" stop-color="#ffebce"/><stop offset="1" stop-color="#f4c893"/></linearGradient>
+<linearGradient id="section" x1="0.1" y1="0.15" x2="0.65" y2="1"><stop offset="0" stop-color="#d6f8ec"/><stop offset="0.5" stop-color="#b9ecdc"/><stop offset="1" stop-color="#c3f0e2"/></linearGradient>
+<linearGradient id="slice" x1="0.2" y1="0" x2="0.76" y2="1"><stop offset="0" stop-color="#d0e7ff"/><stop offset="1" stop-color="#7bb7ff"/></linearGradient>
+</defs>
+<rect x="0.8" y="0.8" width="778.4" height="538.4" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="24" y="37" font-size="23" fill="#0f172a" font-weight="700" text-anchor="start" class="heading">球和挖去双锥的圆柱，每一层的截面积都相等</text>
+<text x="752" y="37" font-size="23" fill="#1d4ed8" font-weight="600" text-anchor="end"><tspan class="m"><tspan font-style="italic">μ</tspan>(<tspan font-style="italic">A</tspan>) = <tspan font-style="italic">μ</tspan>(<tspan font-style="italic">B</tspan>)</tspan></text>
+<rect x="14" y="55" width="752" height="471" rx="11" fill="#fff" stroke="#dce5f0" stroke-width="1"/>
+<path d="M207,129.43L573,129.43" fill="none" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="4 5"/>
+<path d="M207,211L573,211" fill="none" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="4 5"/>
+<path d="M207,292.57L573,292.57" fill="none" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="4 5"/>
+<path d="M90,162.06L690,162.06" fill="none" stroke="#2563eb" stroke-width="1.55" stroke-dasharray="6 5" opacity="0.7"/>
+<path d="M297,211 296.93,207.47 296.72,203.94 296.38,200.42 295.89,196.92 295.27,193.44 294.51,189.99 293.62,186.57 292.6,183.19 291.44,179.85 290.15,176.56 288.73,173.32 287.19,170.14 285.52,167.02 283.74,163.98 281.83,161 279.81,158.1 277.68,155.28 275.44,152.55 273.09,149.91 270.64,147.36 268.09,144.91 265.45,142.56 262.72,140.32 259.9,138.19 257,136.17 254.02,134.26 250.98,132.48 247.86,130.81 244.68,129.27 241.44,127.85 238.15,126.56 234.81,125.4 231.43,124.38 228.01,123.49 224.56,122.73 221.08,122.11 217.58,121.62 214.06,121.28 210.53,121.07 207,121 203.47,121.07 199.94,121.28 196.42,121.62 192.92,122.11 189.44,122.73 185.99,123.49 182.57,124.38 179.19,125.4 175.85,126.56 172.56,127.85 169.32,129.27 166.14,130.81 163.02,132.48 159.98,134.26 157,136.17 154.1,138.19 151.28,140.32 148.55,142.56 145.91,144.91 143.36,147.36 140.91,149.91 138.56,152.55 136.32,155.28 134.19,158.1 132.17,161 130.26,163.98 128.48,167.02 126.81,170.14 125.27,173.32 123.85,176.56 122.56,179.85 121.4,183.19 120.38,186.57 119.49,189.99 118.73,193.44 118.11,196.92 117.62,200.42 117.28,203.94 117.07,207.47 117,211 117,211 117.07,207.8 117.28,204.6 117.62,201.41 118.11,198.24 118.73,195.09 119.49,191.96 120.38,188.86 121.4,185.79 122.56,182.77 123.85,179.79 125.27,176.85 126.81,173.97 128.48,171.14 130.26,168.38 132.17,165.68 134.19,163.06 136.32,160.5 138.56,158.03 140.91,155.63 143.36,153.32 145.91,151.1 148.55,148.98 151.28,146.94 154.1,145.01 157,143.18 159.98,141.45 163.02,139.83 166.14,138.32 169.32,136.92 172.56,135.64 175.85,134.47 179.19,133.42 182.57,132.49 185.99,131.69 189.44,131 192.92,130.44 196.42,130 199.94,129.68 203.47,129.5 207,129.43 210.53,129.5 214.06,129.68 217.58,130 221.08,130.44 224.56,131 228.01,131.69 231.43,132.49 234.81,133.42 238.15,134.47 241.44,135.64 244.68,136.92 247.86,138.32 250.98,139.83 254.02,141.45 257,143.18 259.9,145.01 262.72,146.94 265.45,148.98 268.09,151.1 270.64,153.32 273.09,155.63 275.44,158.03 277.68,160.5 279.81,163.06 281.83,165.68 283.74,168.38 285.52,171.14 287.19,173.97 288.73,176.85 290.15,179.79 291.44,182.77 292.6,185.79 293.62,188.86 294.51,191.96 295.27,195.09 295.89,198.24 296.38,201.41 296.72,204.6 296.93,207.8 297,211Z" fill="url(#shell)" stroke="#5f94d3" stroke-width="1.35"/>
+<ellipse cx="207" cy="211" rx="90" ry="81.5677" fill="url(#ball)" stroke="#4a85c8" stroke-width="1.8"/>
+<path d="M483,129.43 483.07,127.94 483.28,126.45 483.62,124.96 484.11,123.48 484.73,122.01 485.49,120.55 486.38,119.11 487.4,117.68 488.56,116.27 489.85,114.88 491.27,113.51 492.81,112.16 494.48,110.85 496.26,109.56 498.17,108.3 500.19,107.08 502.32,105.88 504.56,104.73 506.91,103.61 509.36,102.54 511.91,101.5 514.55,100.51 517.28,99.56 520.1,98.66 523,97.81 525.98,97 529.02,96.25 532.14,95.54 535.32,94.89 538.56,94.29 541.85,93.75 545.19,93.26 548.57,92.82 551.99,92.45 555.44,92.13 558.92,91.86 562.42,91.66 565.94,91.51 569.47,91.43 573,91.4 576.53,91.43 580.06,91.51 583.58,91.66 587.08,91.86 590.56,92.13 594.01,92.45 597.43,92.82 600.81,93.26 604.15,93.75 607.44,94.29 610.68,94.89 613.86,95.54 616.98,96.25 620.02,97 623,97.81 625.9,98.66 628.72,99.56 631.45,100.51 634.09,101.5 636.64,102.54 639.09,103.61 641.44,104.73 643.68,105.88 645.81,107.08 647.83,108.3 649.74,109.56 651.52,110.85 653.19,112.16 654.73,113.51 656.15,114.88 657.44,116.27 658.6,117.68 659.62,119.11 660.51,120.55 661.27,122.01 661.89,123.48 662.38,124.96 662.72,126.45 662.93,127.94 663,129.43 663,292.57 662.93,291.07 662.72,289.58 662.38,288.1 661.89,286.62 661.27,285.15 660.51,283.69 659.62,282.24 658.6,280.81 657.44,279.4 656.15,278.01 654.73,276.64 653.19,275.3 651.52,273.98 649.74,272.69 647.83,271.44 645.81,270.21 643.68,269.02 641.44,267.87 639.09,266.75 636.64,265.67 634.09,264.64 631.45,263.65 628.72,262.7 625.9,261.8 623,260.94 620.02,260.14 616.98,259.38 613.86,258.68 610.68,258.03 607.44,257.43 604.15,256.88 600.81,256.39 597.43,255.96 594.01,255.58 590.56,255.26 587.08,255 583.58,254.8 580.06,254.65 576.53,254.56 573,254.53 569.47,254.56 565.94,254.65 562.42,254.8 558.92,255 555.44,255.26 551.99,255.58 548.57,255.96 545.19,256.39 541.85,256.88 538.56,257.43 535.32,258.03 532.14,258.68 529.02,259.38 525.98,260.14 523,260.94 520.1,261.8 517.28,262.7 514.55,263.65 511.91,264.64 509.36,265.67 506.91,266.75 504.56,267.87 502.32,269.02 500.19,270.21 498.17,271.44 496.26,272.69 494.48,273.98 492.81,275.3 491.27,276.64 489.85,278.01 488.56,279.4 487.4,280.81 486.38,282.24 485.49,283.69 484.73,285.15 484.11,286.62 483.62,288.1 483.28,289.58 483.07,291.07 483,292.57Z" fill="url(#wall)" stroke="#319382" stroke-width="1.5"/>
+<path d="M573,211 483,129.43 483.07,127.94 483.28,126.45 483.62,124.96 484.11,123.48 484.73,122.01 485.49,120.55 486.38,119.11 487.4,117.68 488.56,116.27 489.85,114.88 491.27,113.51 492.81,112.16 494.48,110.85 496.26,109.56 498.17,108.3 500.19,107.08 502.32,105.88 504.56,104.73 506.91,103.61 509.36,102.54 511.91,101.5 514.55,100.51 517.28,99.56 520.1,98.66 523,97.81 525.98,97 529.02,96.25 532.14,95.54 535.32,94.89 538.56,94.29 541.85,93.75 545.19,93.26 548.57,92.82 551.99,92.45 555.44,92.13 558.92,91.86 562.42,91.66 565.94,91.51 569.47,91.43 573,91.4 576.53,91.43 580.06,91.51 583.58,91.66 587.08,91.86 590.56,92.13 594.01,92.45 597.43,92.82 600.81,93.26 604.15,93.75 607.44,94.29 610.68,94.89 613.86,95.54 616.98,96.25 620.02,97 623,97.81 625.9,98.66 628.72,99.56 631.45,100.51 634.09,101.5 636.64,102.54 639.09,103.61 641.44,104.73 643.68,105.88 645.81,107.08 647.83,108.3 649.74,109.56 651.52,110.85 653.19,112.16 654.73,113.51 656.15,114.88 657.44,116.27 658.6,117.68 659.62,119.11 660.51,120.55 661.27,122.01 661.89,123.48 662.38,124.96 662.72,126.45 662.93,127.94 663,129.43Z" fill="url(#cavity)" stroke="#d38d45" stroke-width="1.35"/>
+<path d="M573,211 483,292.57 483.07,291.07 483.28,289.58 483.62,288.1 484.11,286.62 484.73,285.15 485.49,283.69 486.38,282.24 487.4,280.81 488.56,279.4 489.85,278.01 491.27,276.64 492.81,275.3 494.48,273.98 496.26,272.69 498.17,271.44 500.19,270.21 502.32,269.02 504.56,267.87 506.91,266.75 509.36,265.67 511.91,264.64 514.55,263.65 517.28,262.7 520.1,261.8 523,260.94 525.98,260.14 529.02,259.38 532.14,258.68 535.32,258.03 538.56,257.43 541.85,256.88 545.19,256.39 548.57,255.96 551.99,255.58 555.44,255.26 558.92,255 562.42,254.8 565.94,254.65 569.47,254.56 573,254.53 576.53,254.56 580.06,254.65 583.58,254.8 587.08,255 590.56,255.26 594.01,255.58 597.43,255.96 600.81,256.39 604.15,256.88 607.44,257.43 610.68,258.03 613.86,258.68 616.98,259.38 620.02,260.14 623,260.94 625.9,261.8 628.72,262.7 631.45,263.65 634.09,264.64 636.64,265.67 639.09,266.75 641.44,267.87 643.68,269.02 645.81,270.21 647.83,271.44 649.74,272.69 651.52,273.98 653.19,275.3 654.73,276.64 656.15,278.01 657.44,279.4 658.6,280.81 659.62,282.24 660.51,283.69 661.27,285.15 661.89,286.62 662.38,288.1 662.72,289.58 662.93,291.07 663,292.57Z" fill="url(#cavity)" stroke="#d38d45" stroke-width="1.35"/>
+<path d="M573,211 483,129.43 483,292.57Z" fill="url(#section)" stroke="#168978" stroke-width="1.8"/>
+<path d="M483,129.43 573,211 483,292.57" fill="none" stroke="#c07832" stroke-width="2.2"/>
+<path d="M573,211 663,129.43 663,292.57Z" fill="url(#section)" stroke="#168978" stroke-width="1.8"/>
+<path d="M663,129.43 573,211 663,292.57" fill="none" stroke="#c07832" stroke-width="2.2"/>
+<path d="M207,211L279,162.06" fill="none" stroke="#334155" stroke-width="2.1"/>
+<path d="M215.82,162.06 215.82,170.05 207,170.05" fill="none" stroke="#334155" stroke-width="1.55"/>
+<path d="M207,211L207,162.06" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M135,162.06L279,162.06" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M135,162.06L279,162.06" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="135" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="279" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="207" cy="211" r="4.4" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<circle cx="207" cy="162.0594" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+<text x="193" y="230" font-size="19" fill="#334155" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">O</tspan></tspan></text>
+<text x="191" y="191.5297" font-size="21" fill="#b91c1c" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">c</tspan></tspan></text>
+<text x="256" y="202.5297" font-size="21" fill="#334155" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">R</tspan></tspan></text>
+<text x="234" y="152.0594" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">r</tspan></tspan></text>
+<path d="M519,162.06L483,162.06" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M519,162.06L483,162.06" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="519" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="483" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<path d="M627,162.06L663,162.06" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M627,162.06L663,162.06" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="627" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="663" cy="162.0594" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<path d="M573,162.06L573,211" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 3"/>
+<path d="M573,162.06L627,162.06" fill="none" stroke="#dc2626" stroke-width="2.7"/>
+<circle cx="573" cy="162.0594" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+<circle cx="573" cy="211" r="4.4" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<circle cx="627" cy="162.0594" r="4.3" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+<text x="598" y="152.0594" font-size="21" fill="#b91c1c" font-weight="600" text-anchor="middle" class="compact"><tspan class="m">|<tspan font-style="italic">c</tspan>|</tspan></text>
+<text x="560" y="182.5297" font-size="20" fill="#b91c1c" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">c</tspan></tspan></text>
+<text x="566" y="130.4323" font-size="17" fill="#b45309" font-weight="600" text-anchor="middle" class="note">挖去</text>
+<text x="573" y="242" font-size="19" fill="#334155" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">O</tspan></tspan></text>
+<text x="207" y="263" font-size="19" fill="#1d4ed8" font-weight="500" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">r</tspan> = √(<tspan font-style="italic">R</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan> − <tspan font-style="italic">c</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan>)</tspan></text>
+<text x="66" y="168.0594" font-size="20" fill="#1d4ed8" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">z</tspan> = <tspan font-style="italic">c</tspan></tspan></text>
+<text x="207" y="85" font-size="20" fill="#1d4ed8" font-weight="700" text-anchor="middle" class="tag">球体 <tspan class="m"><tspan font-style="italic">A</tspan></tspan></text>
+<text x="573" y="85" font-size="20" fill="#047857" font-weight="700" text-anchor="middle" class="tag">圆柱挖去双锥 <tspan class="m"><tspan font-style="italic">B</tspan></tspan></text>
+<path d="M390,304.57L390,104.43" fill="none" stroke="#475569" stroke-width="1.7"/>
+<path d="M390,97.43 394.1,107.43 390,105.93 385.9,107.43Z" fill="#475569"/>
+<text x="407" y="110.4323" font-size="21" fill="#334155" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">z</tspan></tspan></text>
+<path d="M385,129.43L395,129.43" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="376" y="135.4323" font-size="21" fill="#334155" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="6" class="compact"><tspan class="m"><tspan font-style="italic">R</tspan></tspan></text>
+<path d="M385,162.06L395,162.06" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<text x="376" y="168.0594" font-size="21" fill="#1d4ed8" font-weight="600" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="6" class="compact"><tspan class="m"><tspan font-style="italic">c</tspan></tspan></text>
+<path d="M385,211L395,211" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="376" y="217" font-size="21" fill="#334155" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="6" class="compact"><tspan class="m">0</tspan></text>
+<path d="M385,292.57L395,292.57" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="376" y="298.5677" font-size="21" fill="#334155" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="6" class="compact"><tspan class="m">−<tspan font-style="italic">R</tspan></tspan></text>
+<path d="M35,306L745,306" fill="none" stroke="#dce5f0" stroke-width="1.2"/>
+<path d="M135,294L135,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M279,294L279,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M483,294L483,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M519,294L519,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M627,294L627,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M663,294L663,395" fill="none" stroke="#9dbada" stroke-width="1.3" stroke-dasharray="4 5"/>
+<path d="M207,299L207,312" fill="none" stroke="#8196b5" stroke-width="2.1"/>
+<path d="M207,319 202.9,309 207,310.5 211.1,309Z" fill="#8196b5"/>
+<path d="M573,271L573,291" fill="none" stroke="#8196b5" stroke-width="2.1"/>
+<path d="M573,298 568.9,288 573,289.5 577.1,288Z" fill="#8196b5"/>
+<text x="390" y="84" font-size="17" fill="#475569" font-weight="600" text-anchor="middle" class="note">过轴剖面</text>
+<text x="390" y="379" font-size="17" fill="#475569" font-weight="600" text-anchor="middle" class="note">俯视截面</text>
+<text x="390" y="417" font-size="20" fill="#1d4ed8" text-anchor="middle" class="compact"><tspan class="m">−<tspan font-style="italic">R</tspan> ≤ <tspan font-style="italic">c</tspan> ≤ <tspan font-style="italic">R</tspan></tspan></text>
+<circle cx="207" cy="395" r="72" fill="url(#slice)" stroke="#2563eb" stroke-width="2.15"/>
+<circle cx="573" cy="395" r="90" fill="url(#slice)" stroke="#2563eb" stroke-width="2.15"/>
+<circle cx="573" cy="395" r="54" fill="#fff4e2" stroke="#cc8638" stroke-width="1.9"/>
+<path d="M135,395L279,395" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M135,395L279,395" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="135" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="279" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<path d="M519,395L483,395" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M519,395L483,395" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="519" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="483" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<path d="M627,395L663,395" fill="none" stroke="#fff" stroke-width="9.5"/>
+<path d="M627,395L663,395" fill="none" stroke="#1d4ed8" stroke-width="6.2"/>
+<circle cx="627" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<circle cx="663" cy="395" r="4.2" fill="#1d4ed8" stroke="#fff" stroke-width="1.25"/>
+<path d="M573,395L627,395" fill="none" stroke="#dc2626" stroke-width="2.7"/>
+<circle cx="573" cy="395" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+<circle cx="627" cy="395" r="4.3" fill="#dc2626" stroke="#fff" stroke-width="1.6"/>
+<path d="M573,395L573,485" fill="none" stroke="#334155" stroke-width="2.1"/>
+<circle cx="573" cy="395" r="3.7" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<circle cx="207" cy="395" r="3.7" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<text x="597" y="384" font-size="21" fill="#b91c1c" font-weight="600" text-anchor="middle" class="compact"><tspan class="m">|<tspan font-style="italic">c</tspan>|</tspan></text>
+<text x="591" y="430" font-size="21" fill="#334155" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">R</tspan></tspan></text>
+<text x="242" y="384" font-size="22" fill="#1d4ed8" font-weight="600" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">r</tspan></tspan></text>
+<text x="76" y="388" font-size="18" fill="#334155" font-weight="600" text-anchor="middle" class="note">圆盘</text>
+<text x="76" y="418" font-size="23" fill="#1d4ed8" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">A</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">c</tspan></tspan></text>
+<text x="709" y="388" font-size="18" fill="#334155" font-weight="600" text-anchor="middle" class="note">圆环</text>
+<text x="709" y="418" font-size="23" fill="#1d4ed8" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">B</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">c</tspan></tspan></text>
+<text x="207" y="513" font-size="23" fill="#1d4ed8" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">πr</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan> = <tspan font-style="italic">π</tspan>(<tspan font-style="italic">R</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan> − <tspan font-style="italic">c</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan>)</tspan></text>
+<text x="390" y="514" font-size="30" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan class="m">=</tspan></text>
+<text x="573" y="513" font-size="23" fill="#1d4ed8" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">πR</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan> − <tspan font-style="italic">πc</tspan><tspan font-size="72%" baseline-shift="48%">2</tspan></tspan></text>
 </svg>

@@ -1,131 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
-  <rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-  <defs>
-    <style>
-      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
-      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #475569; }
-      .panel-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; }
-      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #334155; }
-      .txt-bold { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
-      .math { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; fill: #0f172a; }
-      .math-up { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: normal; fill: #0f172a; }
-      .sub { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; }
-      .sign { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #ffffff; }
-    </style>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
-    </marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="374" viewBox="0 0 760 374" role="img" aria-labelledby="title desc" lang="zh-CN" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">同一个矩形差商，两种顺序可能给出不同的极限</title>
+<desc id="desc">正步长示意。四角按右上正、右下负、左上负、左下正组合函数值，再除以 st。上路按横边配对，固定 t 让 s 趋零，再让 t 趋零，得 ∂ⱼ(∂ᵢ f)(a)。下路按竖边配对，先令 t 趋零，再令 s 趋零，得 ∂ᵢ(∂ⱼ f)(a)。讲义的 Peano 函数在原点分别给出 −1 和 +1。</desc>
+<defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif}
+.m{font-family:"Times New Roman","Liberation Serif",Georgia,serif}
+@media(max-width:520px){.small{font-size:22px}.heading{font-size:25px}.stage{font-size:23px}}
+@media(max-width:520px){.compact{font-size:23px}tspan[baseline-shift]{font-size:79%}}
+</style>
 
-  <!-- Title -->
-  <text x="460" y="38" text-anchor="middle" class="title">同一个小矩形交错和，两种配对与取极限顺序</text>
-  <text x="460" y="64" text-anchor="middle" class="subtitle">四角按 ＋ − − ＋ 相加再除以 st，得到同一个矩形差商 Q(s, t)</text>
-
-  <!-- ==================== LEFT PANEL ==================== -->
-  <rect x="24" y="84" width="424" height="332" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="236" y="113" text-anchor="middle" class="panel-title" fill="#1d4ed8">横边配对：上边减下边</text>
-
-  <!-- Horizontal pair highlight bands -->
-  <rect x="118" y="159" width="236" height="30" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-  <rect x="118" y="269" width="236" height="30" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-
-  <!-- Rectangle edges -->
-  <line x1="136" y1="174" x2="136" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <line x1="336" y1="174" x2="336" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <line x1="136" y1="174" x2="336" y2="174" stroke="#2563eb" stroke-width="2.8"/>
-  <line x1="136" y1="284" x2="336" y2="284" stroke="#2563eb" stroke-width="2.8"/>
-
-  <!-- Vertical comparison arrow inside -->
-  <line x1="236" y1="262" x2="236" y2="198" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-  <rect x="184" y="218" width="104" height="24" rx="5" fill="#ffffff" fill-opacity="0.94"/>
-  <text x="236" y="235" text-anchor="middle" class="txt-bold" fill="#1d4ed8">上边 − 下边</text>
-
-  <!-- Axis labels (e_j vertical, e_i horizontal) -->
-  <line x1="102" y1="268" x2="102" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
-  <text x="90" y="225" text-anchor="end" class="math">e<tspan dy="4" class="sub">j</tspan></text>
-  <text x="90" y="248" text-anchor="end" class="txt">长 <tspan class="math">t</tspan></text>
-
-  <line x1="162" y1="312" x2="296" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
-  <text x="230" y="333" text-anchor="middle" class="txt">沿 <tspan class="math">e</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4">（长 </tspan><tspan class="math">s</tspan>）</text>
-
-  <!-- Four corner badges (+ - - +) -->
-  <circle cx="136" cy="284" r="13" fill="#059669"/>
-  <text x="136" y="284" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
-
-  <circle cx="336" cy="284" r="13" fill="#dc2626"/>
-  <text x="336" y="284" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
-
-  <circle cx="136" cy="174" r="13" fill="#dc2626"/>
-  <text x="136" y="174" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
-
-  <circle cx="336" cy="174" r="13" fill="#059669"/>
-  <text x="336" y="174" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
-
-  <!-- Four corner coordinate labels -->
-  <text x="136" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
-  <text x="336" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
-  <text x="136" y="321" text-anchor="middle" class="math">a</text>
-  <text x="346" y="321" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan></text>
-
-  <!-- Result box (left) -->
-  <rect x="44" y="348" width="384" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="236" y="370" text-anchor="middle" class="txt-bold" fill="#1e40af">先 s → 0，再 t → 0</text>
-  <text x="236" y="393" text-anchor="middle" class="txt">得到 <tspan class="math-up">∂</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-4" class="math-up">(∂</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math"> f</tspan><tspan class="math-up">)(</tspan><tspan class="math">a</tspan><tspan class="math-up">)</tspan></text>
-
-  <!-- ==================== RIGHT PANEL ==================== -->
-  <rect x="472" y="84" width="424" height="332" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="684" y="113" text-anchor="middle" class="panel-title" fill="#6d28d9">竖边配对：右边减左边</text>
-
-  <!-- Vertical pair highlight bands -->
-  <rect x="569" y="156" width="30" height="146" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
-  <rect x="769" y="156" width="30" height="146" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
-
-  <!-- Rectangle edges -->
-  <line x1="584" y1="174" x2="784" y2="174" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <line x1="584" y1="284" x2="784" y2="284" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
-  <line x1="584" y1="174" x2="584" y2="284" stroke="#7c3aed" stroke-width="2.8"/>
-  <line x1="784" y1="174" x2="784" y2="284" stroke="#7c3aed" stroke-width="2.8"/>
-
-  <!-- Horizontal comparison arrow inside -->
-  <line x1="610" y1="229" x2="754" y2="229" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-violet)"/>
-  <rect x="632" y="216" width="104" height="24" rx="5" fill="#ffffff" fill-opacity="0.94"/>
-  <text x="684" y="233" text-anchor="middle" class="txt-bold" fill="#6d28d9">右边 − 左边</text>
-
-  <!-- Axis labels -->
-  <line x1="550" y1="268" x2="550" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
-  <text x="538" y="225" text-anchor="end" class="math">e<tspan dy="4" class="sub">j</tspan></text>
-  <text x="538" y="248" text-anchor="end" class="txt">长 <tspan class="math">t</tspan></text>
-
-  <line x1="610" y1="312" x2="744" y2="312" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-dark)"/>
-  <text x="678" y="333" text-anchor="middle" class="txt">沿 <tspan class="math">e</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4">（长 </tspan><tspan class="math">s</tspan>）</text>
-
-  <!-- Four corner badges (+ - - +) -->
-  <circle cx="584" cy="284" r="13" fill="#059669"/>
-  <text x="584" y="284" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
-
-  <circle cx="784" cy="284" r="13" fill="#dc2626"/>
-  <text x="784" y="284" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
-
-  <circle cx="584" cy="174" r="13" fill="#dc2626"/>
-  <text x="584" y="174" text-anchor="middle" dominant-baseline="central" class="sign">−</text>
-
-  <circle cx="784" cy="174" r="13" fill="#059669"/>
-  <text x="784" y="174" text-anchor="middle" dominant-baseline="central" class="sign">+</text>
-
-  <!-- Four corner coordinate labels -->
-  <text x="584" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
-  <text x="784" y="146" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up"> + </tspan>te<tspan dy="4" class="sub">j</tspan></text>
-  <text x="584" y="321" text-anchor="middle" class="math">a</text>
-  <text x="794" y="321" text-anchor="middle" class="math">a<tspan class="math-up"> + </tspan>se<tspan dy="4" class="sub">i</tspan></text>
-
-  <!-- Result box (right) -->
-  <rect x="492" y="348" width="384" height="54" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
-  <text x="684" y="370" text-anchor="middle" class="txt-bold" fill="#5b21b6">先 t → 0，再 s → 0</text>
-  <text x="684" y="393" text-anchor="middle" class="txt">得到 <tspan class="math-up">∂</tspan><tspan dy="4" class="sub">i</tspan><tspan dy="-4" class="math-up">(∂</tspan><tspan dy="4" class="sub">j</tspan><tspan dy="-4" class="math"> f</tspan><tspan class="math-up">)(</tspan><tspan class="math">a</tspan><tspan class="math-up">)</tspan></text>
+</defs>
+<rect x="0.8" y="0.8" width="758.4" height="372.4" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="24" y="37" font-size="23" fill="#0f172a" font-weight="700" text-anchor="start" class="heading">同一个矩形差商 <tspan class="m"><tspan font-style="italic">Q</tspan>(<tspan font-style="italic">s</tspan>, <tspan font-style="italic">t</tspan>)</tspan>，两种顺序可能给出不同的极限</text>
+<rect x="14" y="56" width="732" height="304" rx="11" fill="#fff" stroke="#dce5f0" stroke-width="1"/>
+<path d="M293,208L724,208" fill="none" stroke="#dce5f0" stroke-width="1.2"/>
+<path d="M65,259 218,259 218,151 65,151Z" fill="#f5f9ff"/>
+<path d="M65,259L218,259" fill="none" stroke="#2563eb" stroke-width="4"/>
+<path d="M65,259L65,151" fill="none" stroke="#7c3aed" stroke-width="4"/>
+<path d="M65,151L218,151" fill="none" stroke="#2563eb" stroke-width="4"/>
+<path d="M218,259L218,151" fill="none" stroke="#7c3aed" stroke-width="4"/>
+<circle cx="65" cy="259" r="14" fill="#047857" stroke="#fff" stroke-width="1.8"/>
+<path d="M59,259L71,259" fill="none" stroke="#fff" stroke-width="2.8"/>
+<path d="M65,253L65,265" fill="none" stroke="#fff" stroke-width="2.8"/>
+<text x="65" y="297" font-size="22" fill="#0f172a" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">a</tspan></tspan></text>
+<circle cx="65" cy="151" r="14" fill="#dc2626" stroke="#fff" stroke-width="1.8"/>
+<path d="M59,151L71,151" fill="none" stroke="#fff" stroke-width="2.8"/>
+<text x="65" y="126" font-size="22" fill="#0f172a" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">a</tspan> + <tspan font-style="italic">te</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">j</tspan></tspan></text>
+<circle cx="218" cy="259" r="14" fill="#dc2626" stroke="#fff" stroke-width="1.8"/>
+<path d="M212,259L224,259" fill="none" stroke="#fff" stroke-width="2.8"/>
+<text x="218" y="297" font-size="22" fill="#0f172a" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">a</tspan> + <tspan font-style="italic">se</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">i</tspan></tspan></text>
+<circle cx="218" cy="151" r="14" fill="#047857" stroke="#fff" stroke-width="1.8"/>
+<path d="M212,151L224,151" fill="none" stroke="#fff" stroke-width="2.8"/>
+<path d="M218,145L218,157" fill="none" stroke="#fff" stroke-width="2.8"/>
+<text x="211" y="126" font-size="22" fill="#0f172a" text-anchor="middle" class="compact"><tspan class="m"><tspan font-style="italic">a</tspan> + <tspan font-style="italic">se</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">i</tspan> + <tspan font-style="italic">te</tspan><tspan font-size="72%" baseline-shift="-24%" font-style="italic">j</tspan></tspan></text>
+<text x="141" y="193" font-size="18" fill="#334155" font-weight="500" text-anchor="middle" class="small">四角交错和</text>
+<path d="M85,205L197,205" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="141" y="231" font-size="24" fill="#0f172a" text-anchor="middle"><tspan class="m"><tspan font-style="italic">st</tspan></tspan></text>
+<text x="39" y="212" font-size="24" fill="#6d28d9" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">t</tspan></tspan></text>
+<text x="141" y="285" font-size="24" fill="#1d4ed8" font-weight="600" text-anchor="middle"><tspan class="m"><tspan font-style="italic">s</tspan></tspan></text>
+<path d="M241,208H250Q265,208 265,192V146Q265,134 277,134H288" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+<path d="M297,134 285,138.92 286.8,134 285,129.08Z" fill="#2563eb"/>
+<text x="362" y="90" font-size="20" fill="#1d4ed8" font-weight="700" text-anchor="middle" class="stage">先 <tspan class="m"><tspan font-style="italic">s</tspan> → 0</tspan></text>
+<text x="362" y="193" font-size="16.5" fill="#475569" font-weight="500" text-anchor="middle" class="small">上边 − 下边</text>
+<path d="M316,163 316,105 408,105 408,163Z" fill="none" stroke="#b2bfd3" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M316,163 378.56,163 378.56,105 316,105Z" fill="#dbeafe" opacity="0.208"/>
+<path d="M316,163L378.56,163" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.32"/>
+<path d="M316,163L316,105" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.1792"/>
+<path d="M316,105L378.56,105" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.32"/>
+<path d="M378.56,163L378.56,105" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.1792"/>
+<path d="M316,163 349.12,163 349.12,105 316,105Z" fill="#dbeafe" opacity="0.65"/>
+<path d="M316,163L349.12,163" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<path d="M316,163L316,105" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.56"/>
+<path d="M316,105L349.12,105" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<path d="M349.12,163L349.12,105" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.56"/>
+<path d="M405.24,150.24L364.18,150.24" fill="none" stroke="#2563eb" stroke-width="2.7"/>
+<path d="M356.48,150.24 367.48,145.73 365.83,150.24 367.48,154.75Z" fill="#2563eb"/>
+<path d="M405.24,117.76L364.18,117.76" fill="none" stroke="#2563eb" stroke-width="2.7"/>
+<path d="M356.48,117.76 367.48,113.25 365.83,117.76 367.48,122.27Z" fill="#2563eb"/>
+<circle cx="316" cy="163" r="6.8" fill="#047857" stroke="#fff" stroke-width="1.4"/>
+<path d="M312.8,163L319.2,163" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M316,159.8L316,166.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="316" cy="105" r="6.8" fill="#dc2626" stroke="#fff" stroke-width="1.4"/>
+<path d="M312.8,105L319.2,105" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="349.12" cy="105" r="6.8" fill="#047857" stroke="#fff" stroke-width="1.4"/>
+<path d="M345.92,105L352.32,105" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M349.12,101.8L349.12,108.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="349.12" cy="163" r="6.8" fill="#dc2626" stroke="#fff" stroke-width="1.4"/>
+<path d="M345.92,163L352.32,163" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M427,134L443.3,134" fill="none" stroke="#8192ac" stroke-width="2.5"/>
+<path d="M451,134 440,138.51 441.65,134 440,129.49Z" fill="#8192ac"/>
+<text x="507" y="90" font-size="20" fill="#6d28d9" font-weight="700" text-anchor="middle" class="stage">再 <tspan class="m"><tspan font-style="italic">t</tspan> → 0</tspan></text>
+<path d="M497,163L497,105" fill="none" stroke="#7c3aed" stroke-width="3.3"/>
+<circle cx="497" cy="105" r="4.7" fill="#7c3aed" stroke="#fff" stroke-width="1.6"/>
+<circle cx="497" cy="163" r="5.7" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<path d="M517,105L517,154.6" fill="none" stroke="#7c3aed" stroke-width="2.8"/>
+<path d="M517,163 512.08,151 517,152.8 521.92,151Z" fill="#7c3aed"/>
+<path d="M569,134L586.3,134" fill="none" stroke="#8192ac" stroke-width="2.5"/>
+<path d="M594,134 583,138.51 584.65,134 583,129.49Z" fill="#8192ac"/>
+<text x="665" y="142" font-size="26" fill="#0f172a" font-weight="500" text-anchor="middle"><tspan fill="#6d28d9"><tspan class="m">∂<tspan font-size="72%" baseline-shift="-24%" font-style="italic">j</tspan></tspan></tspan><tspan><tspan class="m">(</tspan></tspan><tspan fill="#1d4ed8"><tspan class="m">∂<tspan font-size="72%" baseline-shift="-24%" font-style="italic">i</tspan></tspan></tspan><tspan><tspan class="m"> <tspan font-style="italic">f</tspan>)(<tspan font-style="italic">a</tspan>)</tspan></tspan></text>
+<text x="665" y="189" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle" class="small">Peano 例  <tspan class="m">−1</tspan></text>
+<path d="M241,208H250Q265,208 265,224V272Q265,284 277,284H288" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+<path d="M297,284 285,288.92 286.8,284 285,279.08Z" fill="#7c3aed"/>
+<text x="362" y="240" font-size="20" fill="#6d28d9" font-weight="700" text-anchor="middle" class="stage">先 <tspan class="m"><tspan font-style="italic">t</tspan> → 0</tspan></text>
+<text x="362" y="343" font-size="16.5" fill="#475569" font-weight="500" text-anchor="middle" class="small">右边 − 左边</text>
+<path d="M316,313 316,255 408,255 408,313Z" fill="none" stroke="#b2bfd3" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M316,313 408,313 408,273.56 316,273.56Z" fill="#ede9fe" opacity="0.208"/>
+<path d="M316,313L408,313" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.1792"/>
+<path d="M316,313L316,273.56" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.32"/>
+<path d="M316,273.56L408,273.56" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.1792"/>
+<path d="M408,313L408,273.56" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0.32"/>
+<path d="M316,313 408,313 408,292.12 316,292.12Z" fill="#ede9fe" opacity="0.65"/>
+<path d="M316,313L408,313" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.56"/>
+<path d="M316,313L316,292.12" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="1"/>
+<path d="M316,292.12L408,292.12" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0.56"/>
+<path d="M408,313L408,292.12" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="1"/>
+<path d="M332.56,257.32L332.56,280.36" fill="none" stroke="#7c3aed" stroke-width="2.7"/>
+<path d="M332.56,288.06 328.05,277.06 332.56,278.71 337.07,277.06Z" fill="#7c3aed"/>
+<path d="M391.44,257.32L391.44,280.36" fill="none" stroke="#7c3aed" stroke-width="2.7"/>
+<path d="M391.44,288.06 386.93,277.06 391.44,278.71 395.95,277.06Z" fill="#7c3aed"/>
+<circle cx="316" cy="313" r="6.8" fill="#047857" stroke="#fff" stroke-width="1.4"/>
+<path d="M312.8,313L319.2,313" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M316,309.8L316,316.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="316" cy="292.12" r="6.8" fill="#dc2626" stroke="#fff" stroke-width="1.4"/>
+<path d="M312.8,292.12L319.2,292.12" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="408" cy="292.12" r="6.8" fill="#047857" stroke="#fff" stroke-width="1.4"/>
+<path d="M404.8,292.12L411.2,292.12" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M408,288.92L408,295.32" fill="none" stroke="#fff" stroke-width="1.5"/>
+<circle cx="408" cy="313" r="6.8" fill="#dc2626" stroke="#fff" stroke-width="1.4"/>
+<path d="M404.8,313L411.2,313" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M427,284L443.3,284" fill="none" stroke="#8192ac" stroke-width="2.5"/>
+<path d="M451,284 440,288.51 441.65,284 440,279.49Z" fill="#8192ac"/>
+<text x="507" y="240" font-size="20" fill="#1d4ed8" font-weight="700" text-anchor="middle" class="stage">再 <tspan class="m"><tspan font-style="italic">s</tspan> → 0</tspan></text>
+<path d="M461,296L553,296" fill="none" stroke="#2563eb" stroke-width="3.3"/>
+<circle cx="553" cy="296" r="4.7" fill="#2563eb" stroke="#fff" stroke-width="1.6"/>
+<circle cx="461" cy="296" r="5.7" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+<path d="M553,271L469.4,271" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M461,271 473,266.08 471.2,271 473,275.92Z" fill="#2563eb"/>
+<path d="M569,284L586.3,284" fill="none" stroke="#8192ac" stroke-width="2.5"/>
+<path d="M594,284 583,288.51 584.65,284 583,279.49Z" fill="#8192ac"/>
+<text x="665" y="292" font-size="26" fill="#0f172a" font-weight="500" text-anchor="middle"><tspan fill="#1d4ed8"><tspan class="m">∂<tspan font-size="72%" baseline-shift="-24%" font-style="italic">i</tspan></tspan></tspan><tspan><tspan class="m">(</tspan></tspan><tspan fill="#6d28d9"><tspan class="m">∂<tspan font-size="72%" baseline-shift="-24%" font-style="italic">j</tspan></tspan></tspan><tspan><tspan class="m"> <tspan font-style="italic">f</tspan>)(<tspan font-style="italic">a</tspan>)</tspan></tspan></text>
+<text x="665" y="339" font-size="18" fill="#6d28d9" font-weight="700" text-anchor="middle" class="small">Peano 例  <tspan class="m">+1</tspan></text>
 </svg>
