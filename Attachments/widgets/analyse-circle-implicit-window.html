@@ -483,6 +483,7 @@
     margin: 0;
     font-size: 13.5px;
     line-height: 1.54;
+    min-height: 46px;
     color: var(--nw-text);
   }
 
@@ -528,6 +529,7 @@
     .preset-btn { padding: 4px 9px; }
     .preset-btn-ghost { padding: 4px 6px; }
     .slider-row { grid-template-columns: 70px minmax(0, 1fr) 68px; gap: 8px; }
+    .conclusion-line { min-height: 88px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -568,7 +570,7 @@
     <span class="legend-item"><span class="legend-box" style="background:rgba(4,120,87,0.22);border:1.5px solid var(--c-pos);"></span><span>可用窗口与弧</span></span>
     <span class="legend-item"><span class="legend-box" style="background:rgba(185,28,28,0.18);border:1.5px solid var(--c-neg);"></span><span>不可用窗口 / 失效竖线</span></span>
     <span class="legend-item"><span class="legend-swatch is-dashed" style="color:var(--c-tan);"></span><span><svg class="tex" width="1.15em" height="1em" style="vertical-align:-0.214em" role="img" aria-label="P_0"><use href="#m-P0"/></svg> 处切线</span></span>
-    <span class="legend-item"><span class="legend-hollow-dot"></span><span>写不成 <svg class="tex" width="3.795em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="y=f(x)"><use href="#m-yFx"/></svg> 的点</span></span>
+    <span class="legend-item"><span class="legend-hollow-dot"></span><span><svg class="tex" width="1.15em" height="1em" style="vertical-align:-0.214em" role="img" aria-label="P_0"><use href="#m-P0"/></svg> 在这里时写不成 <svg class="tex" width="3.795em" height="1.071em" style="vertical-align:-0.286em" role="img" aria-label="y=f(x)"><use href="#m-yFx"/></svg></span></span>
   </div>
 
   <div class="plots-grid">
@@ -870,9 +872,9 @@
 
     if (valid) {
       if (Math.abs(s.r - rMax) <= 1e-12) {
-        return '每条竖线恰好碰到圆一次，窗口里能写成 {{yFx}}。现在刚好等于最大半宽，端点处切线已竖直；{{r}} 再大一点，{{I}} 就会伸出 {{m11}}。';
+        return '窗口里每条竖线恰好碰到圆一次，能写成 {{yFx}}。现在刚好等于最大半宽，端点处切线已竖直；{{r}} 再大一点，{{I}} 就会伸出 {{m11}}。';
       }
-      return '每条竖线恰好碰到圆一次，窗口里能写成 {{yFx}}。{{r}} 再大过这个最大半宽，{{I}} 就会伸出 {{m11}}。';
+      return '窗口里每条竖线恰好碰到圆一次，能写成 {{yFx}}。{{r}} 再大过这个最大半宽，{{I}} 就会伸出 {{m11}}。';
     }
 
     // y0 != 0 and !valid

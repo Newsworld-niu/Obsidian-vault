@@ -468,6 +468,7 @@
     margin: 0;
     font-size: 13.5px;
     line-height: 1.54;
+    min-height: 46px;
     color: var(--nw-text);
   }
 
@@ -493,6 +494,7 @@
     .preset-btn { padding: 4px 9px; }
     .preset-btn-ghost { padding: 4px 6px; }
     .slider-row { grid-template-columns: 68px minmax(0, 1fr) 68px; gap: 8px; }
+    .conclusion-line { min-height: 88px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1179,7 +1181,7 @@
     }
 
     // kind === 'indef'
-    var shallow = Math.abs(s.b) <= 1.15 ? '（往下弯得很浅）' : '';
+    var shallow = Math.abs(s.b) <= 1.15 ? '（很浅）' : '';
     if (qPhi < 0) {
       return '特征值一正一负（不定）：当前方向 {{phi}} 往下弯' + shallow + '，拖向 ' + steepDir + ' 会往上弯，原点不是极值点，尽管对角元都是正的。';
     }
