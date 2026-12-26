@@ -17,8 +17,8 @@
     </marker>
   </defs>
 
-  <text x="460" y="36" text-anchor="middle" class="title">连续正点撑起正积分，孤立尖峰撑不起（Lemme 12.1.35 d)–e)）</text>
-  <text x="460" y="61" text-anchor="middle" class="subtitle">非退化盒上，连续正点撑出正体积小柱体；若积分等于 0，非零点只能落在不连续点集 D<tspan dy="4" class="sub" fill="#475569">f</tspan><tspan dy="-4"> 内</tspan></text>
+  <text x="460" y="36" text-anchor="middle" class="title">非负可积函数：连续正点撑起正积分，孤立尖峰撑不起</text>
+  <text x="460" y="61" text-anchor="middle" class="subtitle">非退化盒上，连续正点撑出正体积小柱体；若积分为 0，非零点只能落在不连续点集 D<tspan dy="4" class="sub" fill="#475569">f</tspan><tspan dy="-4"> 内</tspan></text>
 
   <!-- LEFT PANEL -->
   <rect x="24" y="80" width="424" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>

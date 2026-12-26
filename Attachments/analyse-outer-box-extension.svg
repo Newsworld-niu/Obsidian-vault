@@ -31,17 +31,21 @@
   <rect x="166" y="194" width="240" height="144" fill="#f5f3ff" stroke="none"/>
   <rect x="166" y="194" width="110" height="84" fill="#ffffff" stroke="none"/>
   <line x1="116" y1="134" x2="116" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="166" y1="134" x2="166" y2="194" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="203" y1="134" x2="203" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="240" y1="134" x2="240" y2="278" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="66" y1="164" x2="276" y2="164" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="66" y1="194" x2="166" y2="194" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="66" y1="222" x2="276" y2="222" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="66" y1="250" x2="276" y2="250" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="203" y1="194" x2="203" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="240" y1="194" x2="240" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="276" y1="278" x2="276" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="320" y1="194" x2="320" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="363" y1="194" x2="363" y2="338" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="166" y1="222" x2="406" y2="222" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="166" y1="250" x2="406" y2="250" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="276" y1="278" x2="406" y2="278" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="166" y1="308" x2="406" y2="308" stroke="#c4b5fd" stroke-width="1.1" stroke-dasharray="4,3"/>
   <line x1="203" y1="194" x2="203" y2="278" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
   <line x1="240" y1="194" x2="240" y2="278" stroke="#64748b" stroke-width="1.0" stroke-dasharray="3,2"/>
@@ -76,7 +80,7 @@
 
   <!-- RIGHT PANEL -->
   <rect x="472" y="80" width="424" height="344" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <text x="684" y="109" text-anchor="middle" class="panel-title" fill="#065f46">局部放大：新增块如何避开共面 ∂J</text>
+  <text x="684" y="109" text-anchor="middle" class="panel-title" fill="#065f46">另例：E 接触 ∂J 时如何选标记</text>
 
   <!-- Left half: inside J with E touching ∂J (y=130..324) -->
   <rect x="494" y="130" width="136" height="194" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
