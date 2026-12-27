@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两个状态的链，什么时候会忘掉起点</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+    --c-tan: #64748b;
+  }
+
+  :root[data-theme="dark"] {
+    --nw-bg: #262626;
+    --nw-bg-secondary: #202020;
+    --nw-surface: #2e2e2e;
+    --nw-border: #3a3a3a;
+    --nw-border-hover: #525252;
+    --nw-text: #d6d6d6;
+    --nw-text-muted: #9e9e9e;
+    --nw-text-faint: #737373;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #df8642;
+    --nw-accent-text: #ffffff;
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+    --c-tan: #94a3b8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+      --c-tan: #94a3b8;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-nowrap {
+    white-space: nowrap;
+  }
+
+  .nw-sup, sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible,
+  g[tabindex]:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 25px;
+  }
+
+  .slider-name {
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+/* The height of each region is independent of the selected numbers. */
+  .tex { display: inline-block; fill: currentColor; overflow: visible; pointer-events: none; }
+  .widget-card { --gap: 22px; }
+  .widget-title .tex { color: inherit; }
+  .header-row { margin-bottom: 8px; }
+  .hero-strip, .hero-metric, .hero-aside, .legend-row, .legend-item, .panel-head {
+    display:flex; align-items:center;
+  }
+  .hero-strip {
+    justify-content:space-between;
+    gap: 0 12px;
+    margin-bottom: 8px;
+  }
+  .hero-metric { gap: 9px; height: 42px; line-height: 1.3; white-space: nowrap; }
+  .hero-label { font-size: 14.5px; color: var(--nw-text-muted); }
+  .hero-number, .aside-val, .count, .slider-val {
+    font-family: var(--nw-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--nw-text);
+  }
+  .hero-number { font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -.025em; }
+  .hero-aside, .legend-row {
+    color: var(--nw-text-muted);
+    font-size: 13.5px;
+    gap: 6px 18px;
+  }
+  .hero-aside > span { white-space: nowrap; }
+  .legend-row { flex-wrap: wrap; gap: 5px 18px; margin: 0 0 9px; }
+  .legend-item { gap: 6px; white-space: nowrap; }
+  .key { display: inline-block; width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+  .solid, .dashed { width: 26px; height: 2px; flex-shrink: 0; display:inline-block; }
+  .solid { background: currentColor; }
+  .dashed { background: repeating-linear-gradient(to right,currentColor 0 6px,transparent 6px 10px); }
+  .plots-grid { display: grid; gap: var(--gap); margin: 0 0 12px; }
+  .plot-col { min-width: 0; }
+  .panel-head {
+    gap: 6px;
+    justify-content: space-between;
+    color: var(--nw-text-muted);
+    height: 25px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .panel-head strong { font-weight: 600; color: var(--nw-text); }
+  .panel-head small { font-size: 12px; }
+  .axis-caption { text-align: center; font-size: 13px; line-height: 22px; color: var(--nw-text-muted); }
+  .plot-svg {
+    display: block; width: 100%; overflow: visible;
+    user-select: none; -webkit-user-select: none;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .plot-svg text { fill: var(--nw-text-muted); }
+  .plot-svg .tick-strong { font-weight: 650; fill: var(--nw-text); }
+  .plot-svg .grid { stroke: var(--c-grid); stroke-width: 1; }
+  .plot-svg .axis { stroke: var(--c-axis); stroke-width: 1.15; }
+  .plot-svg .guide { stroke: var(--nw-accent); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: .8; }
+  .plot-svg .panel { fill: var(--nw-bg-secondary); fill-opacity: .52; }
+  .interactive { touch-action: none; }
+  .handle { cursor: grab; touch-action: none; }
+  .handle:active, .interactive.dragging { cursor: grabbing; }
+  .handle .halo { fill: var(--nw-accent); opacity: .19; }
+  .handle .dot { fill: var(--nw-accent); stroke: var(--nw-bg); stroke-width: 2.1; }
+  .handle .hit { fill: transparent; pointer-events: all; }
+  .handle:focus-visible .halo { stroke: var(--nw-accent); opacity: .55; }
+  .interactive text { pointer-events: none; }
+  .controls-area { gap: 7px; margin-bottom: 6px; }
+  .slider-row { grid-template-columns: 106px minmax(0,1fr) 82px; }
+  .slider-input { touch-action: none; min-width: 0; height: 29px; }
+  .preset-btn { min-height: 30px; }
+  .conclusion-line { font-size: 13.5px; line-height: 1.6; margin: 0; }
+  .stack { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; }
+  .stack > * { grid-area: 1 / 1; visibility: hidden; }
+  /* A selected variant must still hide when its parent is not applicable. */
+  .stack > [aria-hidden="false"] { visibility: inherit; }
+  .conclusion-line.stack { align-items: start; }
+  @media (max-width: 680px) {
+    .widget-card { --gap: 15px; }
+    .hero-strip { flex-direction: column; align-items:flex-start; }
+    .hero-aside { min-height: 23px; }
+    .legend-row { gap: 4px 12px; }
+  }
+  @media (max-width: 600px) {
+    .widget-card { padding: 12px; }
+    .plots-grid { grid-template-columns: minmax(0,1fr); }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .header-row { margin-bottom: 5px; }
+    .hero-metric { height: 37px; gap: 7px; }
+    .hero-number { font-size: 26px; line-height: 30px; }
+    .hero-label { font-size: 13.5px; }
+    .slider-row { grid-template-columns: 91px minmax(0,1fr) 74px; gap: 7px; }
+    .slider-name, .slider-val { font-size: 13px; }
+    .hero-aside, .legend-row { font-size: 13px; }
+    .widget-title { text-wrap: balance; }
+    .title-line { gap: 5px; }
+  }
+  @media (max-width: 346px) {
+    .widget-title { font-size:clamp(14px,4.36vw,15px); }
+    .drag-badge { padding: 2px 5px 2px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  .hero-number { color:var(--c-primary); }
+  .hero-label { display:inline-flex; align-items:center; gap:4px; }
+  #factor-sign { grid-template-columns:max-content; }
+  .hero-number.precise { font-size:18px; }
+  .hero-number.negative { color:var(--c-good); }
+  .hero-number.critical { color:var(--c-pos); }
+  .hero-number.edge { color:var(--c-neg); }
+  .conclusion-line .clause { display:inline-block; max-width:100%; text-wrap:balance; vertical-align:top; }
+  .first-key, .second-key { display:inline-block; border-radius:50%; }
+  .first-key { width:8px; height:8px; background:var(--c-primary); }
+  .second-key { width:11px; height:11px; border:2px solid var(--c-good); }
+  .dashed { color:var(--c-pos); }
+  .solid { color:var(--c-tan); }
+  #steady-key, #steady-sign { grid-template-columns:max-content; }
+  .label-value { display:inline-flex; gap:4px; align-items:center; color:var(--c-pos); }
+  .label-value .aside-val { color:inherit; }
+  .label-value[aria-hidden="true"] { visibility:hidden; }
+  .panel-head { gap:4px; }
+  .annotations { color:var(--nw-text-muted); font-size:14px; pointer-events:none; }
+  #corner-00, #corner-11 { color:var(--c-neg); font-size:13px; }
+  #square-svg { aspect-ratio:1; }
+  .time-panel { display:grid; grid-template-rows:25px minmax(0,1fr); }
+  .time-wrap { position:relative; }
+  #phase-svg { position:absolute; inset:0; height:100%; }
+  .slider-row { grid-template-columns: 68px minmax(0,1fr) 68px; }
+  .slider-input { height:27px; }
+  @media (min-width: 620px) {
+    .plots-grid { grid-template-columns: min(38%,345px) minmax(0,1fr); gap:20px; }
+  }
+  @media (width < 760px) {
+    .hero-strip { flex-direction:column; align-items:start; }
+    .hero-aside { min-height:24px; }
+  }
+  @media (width < 620px) {
+    #square-svg { width:min(100%,284px); margin:0 auto; }
+    .time-wrap { height:clamp(224px,53vw,282px); }
+    .plots-grid { gap:8px; }
+    .preset-btn { padding:4px 8px; }
+    .preset-btn-ghost { padding:4px; }
+    .legend-row { gap:4px 10px; }
+  }
+  @media (max-width: 530px) {
+    .hero-metric { flex-direction:column; height:55px; align-items:flex-start; gap:1px; }
+  }
+  @media (max-width: 435px) {
+    .hero-aside { font-size:13px; }
+    .panel-head { font-size:12.5px; }
+    .legend-row { font-size:12.5px; }
+    .preset-row { display:grid; grid-template-columns:max-content max-content; gap:6px 10px; }
+    .preset-btn-ghost { text-align:left; padding-left:10px; }
+    .slider-row { grid-template-columns: 55px minmax(0,1fr) 62px; }
+  }
+  @media (max-width: 345px) {
+    .legend-row { font-size:12px; gap:4px 8px; }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="glyph-1" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"/><path id="glyph-2" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="glyph-3" d="M33 157Q33 258 109 349T280 441Q340 441 372 389Q373 390 377 395T388 406T404 418Q438 442 450 442Q454 442 457 439T460 434Q460 425 391 149Q320 -135 320 -139Q320 -147 365 -148H390Q396 -156 396 -157T393 -175Q389 -188 383 -194H370Q339 -192 262 -192Q234 -192 211 -192T174 -192T157 -193Q143 -193 143 -185Q143 -182 145 -170Q149 -154 152 -151T172 -148Q220 -148 230 -141Q238 -136 258 -53T279 32Q279 33 272 29Q224 -10 172 -10Q117 -10 75 30T33 157ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z"/><path id="glyph-4" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="glyph-5" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path id="glyph-6" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"/><path id="glyph-7" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="glyph-8" d="M55 319Q55 360 72 393T114 444T163 472T205 482Q207 482 213 482T223 483Q262 483 296 468T393 413L443 381Q502 346 553 346Q609 346 649 375T694 454Q694 465 698 474T708 483Q722 483 722 452Q722 386 675 338T555 289Q514 289 468 310T388 357T308 404T224 426Q164 426 125 393T83 318Q81 289 69 289Q55 289 55 319ZM55 85Q55 126 72 159T114 210T163 238T205 248Q207 248 213 248T223 249Q262 249 296 234T393 179L443 147Q502 112 553 112Q609 112 649 141T694 220Q694 249 708 249T722 217Q722 153 675 104T555 55Q514 55 468 76T388 123T308 170T224 192Q164 192 125 159T83 84Q80 55 69 55Q55 55 55 85Z"/><path id="glyph-9" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="glyph-10" d="M399 -80Q399 -47 400 -30T402 -11V-7L387 -11Q341 -22 303 -22Q208 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435Q740 255 592 107Q529 47 461 16L444 8V3Q444 2 449 -24T470 -66T516 -82Q551 -82 583 -60T625 -3Q631 11 638 11Q647 11 649 2Q649 -6 639 -34T611 -100T557 -165T481 -194Q399 -194 399 -87V-80ZM636 468Q636 523 621 564T580 625T530 655T477 665Q429 665 379 640Q277 591 215 464T153 216Q153 110 207 59Q231 38 236 38V46Q236 86 269 120T347 155Q372 155 390 144T417 114T429 82T435 55L448 64Q512 108 557 185T619 334T636 468ZM314 18Q362 18 404 39L403 49Q399 104 366 115Q354 117 347 117Q344 117 341 117T337 118Q317 118 296 98T274 52Q274 18 314 18Z"/><path id="glyph-11" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"/><path id="glyph-12" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="glyph-13" d="M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"/><path id="glyph-14" d="M131 289Q131 321 147 354T203 415T300 442Q362 442 390 415T419 355Q419 323 402 308T364 292Q351 292 340 300T328 326Q328 342 337 354T354 372T367 378Q368 378 368 379Q368 382 361 388T336 399T297 405Q249 405 227 379T204 326Q204 301 223 291T278 274T330 259Q396 230 396 163Q396 135 385 107T352 51T289 7T195 -10Q118 -10 86 19T53 87Q53 126 74 143T118 160Q133 160 146 151T160 120Q160 94 142 76T111 58Q109 57 108 57T107 55Q108 52 115 47T146 34T201 27Q237 27 263 38T301 66T318 97T323 122Q323 150 302 164T254 181T195 196T148 231Q131 256 131 289Z"/><path id="glyph-15" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"/><path id="glyph-16" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="glyph-17" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="glyph-18" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="glyph-19" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"/><path id="glyph-20" d="M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z"/><path id="glyph-21" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"/><path id="glyph-22" d="M43 1Q26 1 26 10Q26 12 29 24Q34 43 39 45Q42 46 54 46H60Q120 46 136 53Q137 53 138 54Q143 56 149 77T198 273Q210 318 216 344Q286 624 286 626Q284 630 284 631Q274 637 213 637H193Q184 643 189 662Q193 677 195 680T209 683H213Q285 681 359 681Q481 681 487 683H497Q504 676 504 672T501 655T494 639Q491 637 471 637Q440 637 407 634Q393 631 388 623Q381 609 337 432Q326 385 315 341Q245 65 245 59Q245 52 255 50T307 46H339Q345 38 345 37T342 19Q338 6 332 0H316Q279 2 179 2Q143 2 113 2T65 2T43 1Z"/><path id="glyph-23" d="M38 315Q38 339 45 360T70 404T127 440T223 453Q273 453 320 436L338 445L357 453H366Q380 453 383 447T386 403V387V355Q386 331 383 326T365 321H355H349Q333 321 329 324T324 341Q317 406 224 406H216Q123 406 123 353Q123 334 143 321T188 304T244 294T285 286Q305 281 325 273T373 237T412 172Q414 162 414 142Q414 -6 230 -6Q154 -6 117 22L68 -6H58Q44 -6 41 0T38 42V73Q38 85 38 101T37 122Q37 144 42 148T68 153H75Q87 153 91 151T97 147T103 132Q131 46 220 46H230Q257 46 265 47Q330 58 330 108Q330 127 316 142Q300 156 284 162Q271 168 212 178T122 202Q38 243 38 315Z"/><path id="glyph-24" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"/></defs></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">两个状态的链，什么时候会忘掉起点</h2>
+        <span class="drag-badge"><span class="drag-badge-dot" aria-hidden="true"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">拖动橙点，改变从状态 1 跳到状态 2 的概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -10 50.58 14" width="3.161em" height="0.875em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="a=q_{12}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(806.8,0)"><use href="#glyph-2"/></g><g transform="translate(1862.6,0)"><g><use href="#glyph-3"/></g><g transform="translate(479,-150) scale(0.707)"><g><use href="#glyph-4"/><use href="#glyph-5" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg> 和从状态 2 跳回状态 1 的概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 48.98 16" width="3.061em" height="1em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="b=q_{21}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-6"/></g><g transform="translate(706.8,0)"><use href="#glyph-2"/></g><g transform="translate(1762.6,0)"><g><use href="#glyph-3"/></g><g transform="translate(479,-150) scale(0.707)"><g><use href="#glyph-5"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg>。</p>
+    </div>
+  </header>
+  <section class="hero-strip">
+    <div class="hero-metric" aria-live="polite">
+      <span class="hero-label">每走一步，两个起点的概率差乘以 <span class="stack" id="factor-sign"><span data-case="equal" aria-hidden="false"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 80.34 14" width="5.021em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="1-a-b="><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-4"/></g><g transform="translate(722.2,0)"><use href="#glyph-7"/></g><g transform="translate(1722.4,0)"><use href="#glyph-1"/></g><g transform="translate(2473.7,0)"><use href="#glyph-7"/></g><g transform="translate(3473.9,0)"><use href="#glyph-6"/></g><g transform="translate(4180.7,0)"><use href="#glyph-2"/></g></g></g></g></g></svg></span><span data-case="rounded" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 80.34 14" width="5.021em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="1-a-b\approx"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-4"/></g><g transform="translate(722.2,0)"><use href="#glyph-7"/></g><g transform="translate(1722.4,0)"><use href="#glyph-1"/></g><g transform="translate(2473.7,0)"><use href="#glyph-7"/></g><g transform="translate(3473.9,0)"><use href="#glyph-6"/></g><g transform="translate(4180.7,0)"><use href="#glyph-8"/></g></g></g></g></g></svg></span></span></span>
+      <span id="hero-value" class="hero-number"></span>
+    </div>
+    <div class="hero-aside"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 284.02 18" width="17.751em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="(Q^n)_{11}-(Q^n)_{21}=(1-a-b)^n\quad(n\geq 1)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-9"/></g><g transform="translate(389,0)"><g><use href="#glyph-10"/></g><g transform="translate(824,363) scale(0.707)"><use href="#glyph-11"/></g></g><g transform="translate(1687.3,0)"><g><use href="#glyph-12"/></g><g transform="translate(422,-150) scale(0.707)"><g><use href="#glyph-4"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g><g transform="translate(3088.6,0)"><use href="#glyph-7"/></g><g transform="translate(4088.8,0)"><use href="#glyph-9"/></g><g transform="translate(4477.8,0)"><g><use href="#glyph-10"/></g><g transform="translate(824,363) scale(0.707)"><use href="#glyph-11"/></g></g><g transform="translate(5776.1,0)"><g><use href="#glyph-12"/></g><g transform="translate(422,-150) scale(0.707)"><g><use href="#glyph-5"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g><g transform="translate(7233,0)"><use href="#glyph-2"/></g><g transform="translate(8288.7,0)"><use href="#glyph-9"/></g><g transform="translate(8677.7,0)"><use href="#glyph-4"/></g><g transform="translate(9400,0)"><use href="#glyph-7"/></g><g transform="translate(10400.2,0)"><use href="#glyph-1"/></g><g transform="translate(11151.4,0)"><use href="#glyph-7"/></g><g transform="translate(12151.6,0)"><use href="#glyph-6"/></g><g transform="translate(12580.6,0)"><g><use href="#glyph-12"/></g><g transform="translate(422,363) scale(0.707)"><use href="#glyph-11"/></g></g><g transform="translate(13476.9,0)"><g/></g><g transform="translate(14476.9,0)"><use href="#glyph-9"/></g><g transform="translate(14865.9,0)"><use href="#glyph-11"/></g><g transform="translate(15743.7,0)"><use href="#glyph-13"/></g><g transform="translate(16799.5,0)"><use href="#glyph-4"/></g><g transform="translate(17299.5,0)"><use href="#glyph-12"/></g></g></g></g></g></svg></div>
+  </section>
+  <div class="legend-row" aria-label="图例">
+    <span class="legend-item"><span class="first-key"></span><span>从状态 1 出发 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 46.86 18" width="2.929em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="(Q^n)_{11}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-9"/></g><g transform="translate(389,0)"><g><use href="#glyph-10"/></g><g transform="translate(824,363) scale(0.707)"><use href="#glyph-11"/></g></g><g transform="translate(1687.3,0)"><g><use href="#glyph-12"/></g><g transform="translate(422,-150) scale(0.707)"><g><use href="#glyph-4"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg></span></span>
+    <span class="legend-item"><span class="second-key"></span><span>从状态 2 出发 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 46.86 18" width="2.929em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="(Q^n)_{21}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-9"/></g><g transform="translate(389,0)"><g><use href="#glyph-10"/></g><g transform="translate(824,363) scale(0.707)"><use href="#glyph-11"/></g></g><g transform="translate(1687.3,0)"><g><use href="#glyph-12"/></g><g transform="translate(422,-150) scale(0.707)"><g><use href="#glyph-5"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg></span></span>
+    <span class="stack" id="steady-key">
+      <span class="legend-item" data-case="unique" aria-hidden="false"><span class="dashed"></span><span>平稳概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 99.03 18" width="6.189em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="s_1=b/(a+b)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g><g transform="translate(1183.3,0)"><use href="#glyph-2"/></g><g transform="translate(2239.1,0)"><use href="#glyph-6"/></g><g transform="translate(2668.1,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(3168.1,0)"><use href="#glyph-9"/></g><g transform="translate(3557.1,0)"><use href="#glyph-1"/></g><g transform="translate(4308.3,0)"><use href="#glyph-16"/></g><g transform="translate(5308.6,0)"><use href="#glyph-6"/></g><g transform="translate(5737.6,0)"><use href="#glyph-12"/></g></g></g></g></g></svg></span></span>
+      <span data-case="many" aria-hidden="true">平稳分布不唯一</span>
+    </span>
+  </div>
+  <section class="plots-grid">
+    <div class="plot-col square-panel">
+      <div class="panel-head">
+        <strong>转移概率</strong>
+        <span class="legend-item"><span class="solid"></span><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 65.22 14" width="4.077em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="a+b=1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(751.2,0)"><use href="#glyph-16"/></g><g transform="translate(1751.4,0)"><use href="#glyph-6"/></g><g transform="translate(2458.2,0)"><use href="#glyph-2"/></g><g transform="translate(3514,0)"><use href="#glyph-4"/></g></g></g></g></g></svg></span>
+      </div>
+      <svg class="plot-svg interactive" id="square-svg" role="group" aria-label="横轴 a，纵轴 b，正方形左下角表示原地不动，右上角表示每步换边">
+        <g id="square-axes"></g>
+        <g class="annotations" aria-hidden="true">
+          <g id="axis-a"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 9.46 9" width="0.592em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="a"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg></g><g id="axis-b"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 7.86 13" width="0.491em" height="0.813em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="b"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-6"/></g></g></g></g></g></svg></g>
+          <g id="corner-00"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 36.56 18" width="2.285em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="(0,0)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-9"/></g><g transform="translate(389,0)"><use href="#glyph-17"/></g><g transform="translate(889,0)"><use href="#glyph-18"/></g><g transform="translate(1333.7,0)"><use href="#glyph-17"/></g><g transform="translate(1833.7,0)"><use href="#glyph-12"/></g></g></g></g></g></svg></g><g id="corner-11"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 36.56 18" width="2.285em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="(1,1)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-9"/></g><g transform="translate(389,0)"><use href="#glyph-4"/></g><g transform="translate(889,0)"><use href="#glyph-18"/></g><g transform="translate(1333.7,0)"><use href="#glyph-4"/></g><g transform="translate(1833.7,0)"><use href="#glyph-12"/></g></g></g></g></g></svg></g>
+        </g>
+        <path class="guide" id="projections" fill="none"/>
+        <g class="handle" data-nw-drag="a,b" id="drag-a" tabindex="0" aria-label="左右调整 a，上下调整 b，也可使用图下方的两个滑块" role="group">
+        <circle class="halo" r="14"/><circle class="dot" r="7.7"/><circle class="hit" r="24"/>
+      </g>
+      </svg>
+    </div>
+    <div class="plot-col time-panel">
+      <div class="panel-head">
+        <strong>第 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-11"/></g></g></g></g></g></svg> 步在状态 1 的概率</strong>
+        <span class="label-value" id="s-label">
+          <span class="stack" id="steady-sign"><span data-case="equal" aria-hidden="false"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -10 32.38 13" width="2.024em" height="0.813em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1="><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g><g transform="translate(1183.3,0)"><use href="#glyph-2"/></g></g></g></g></g></svg></span><span data-case="rounded" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -9 32.38 12" width="2.024em" height="0.75em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1\approx"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g><g transform="translate(1183.3,0)"><use href="#glyph-8"/></g></g></g></g></g></svg></span></span>
+          <span class="aside-val" id="s-value"></span>
+        </span>
+      </div>
+      <div class="time-wrap">
+        <svg class="plot-svg" id="phase-svg" role="img" aria-label="两个起点在第 0 到 30 步处于状态 1 的概率，实心点和空心圈分别表示从状态 1 和 2 出发">
+          <g id="time-axes"></g>
+          <g class="annotations" id="axis-n" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-11"/></g></g></g></g></g></svg></g>
+          <g id="steady-layer"></g>
+          <g id="series"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="controls-area" aria-label="参数与预设">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="periodic" aria-label="a 和 b 都是 1，周期链反例"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 67 14" width="4.188em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="a=b=1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(806.8,0)"><use href="#glyph-2"/></g><g transform="translate(1862.6,0)"><use href="#glyph-6"/></g><g transform="translate(2569.3,0)"><use href="#glyph-2"/></g><g transform="translate(3625.1,0)"><use href="#glyph-4"/></g></g></g></g></g></svg> · 周期链</button>
+      <button type="button" class="preset-btn" data-preset="lazy" aria-label="a 和 b 都是二分之一，懒惰链"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 83 18" width="5.188em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="a=b=1/2"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(806.8,0)"><use href="#glyph-2"/></g><g transform="translate(1862.6,0)"><use href="#glyph-6"/></g><g transform="translate(2569.3,0)"><use href="#glyph-2"/></g><g transform="translate(3625.1,0)"><use href="#glyph-4"/></g><g transform="translate(4125.1,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(4625.1,0)"><use href="#glyph-5"/></g></g></g></g></g></svg> · 懒惰链</button>
+      <button type="button" class="preset-btn" data-preset="slow" aria-label="a 和 b 都是 0.95"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 87.45 14" width="5.466em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="a=b=0.95"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(806.8,0)"><use href="#glyph-2"/></g><g transform="translate(1862.6,0)"><use href="#glyph-6"/></g><g transform="translate(2569.3,0)"><use href="#glyph-2"/></g><g transform="translate(3625.1,0)"><use href="#glyph-17"/><use href="#glyph-19" transform="translate(500,0)"/><use href="#glyph-20" transform="translate(778,0)"/><use href="#glyph-21" transform="translate(1278,0)"/></g></g></g></g></g></svg></button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-name" for="slider-a"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -10 50.58 14" width="3.161em" height="0.875em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="a=q_{12}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(806.8,0)"><use href="#glyph-2"/></g><g transform="translate(1862.6,0)"><g><use href="#glyph-3"/></g><g transform="translate(479,-150) scale(0.707)"><g><use href="#glyph-4"/><use href="#glyph-5" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg></label>
+        <input class="slider-input" id="slider-a" type="range" min="0" max="1" step="0.01" value="0.10" aria-label="从状态 1 到 2 的概率 a" data-nw-drag="a">
+        <span class="slider-val" id="val-a"></span>
+      </div>
+      <div class="slider-row">
+        <label class="slider-name" for="slider-b"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 48.98 16" width="3.061em" height="1em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="b=q_{21}"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-6"/></g><g transform="translate(706.8,0)"><use href="#glyph-2"/></g><g transform="translate(1762.6,0)"><g><use href="#glyph-3"/></g><g transform="translate(479,-150) scale(0.707)"><g><use href="#glyph-5"/><use href="#glyph-4" transform="translate(500,0)"/></g></g></g></g></g></g></g></svg></label>
+        <input class="slider-input" id="slider-b" type="range" min="0" max="1" step="0.01" value="0.15" aria-label="从状态 2 到 1 的概率 b" data-nw-drag="b">
+        <span class="slider-val" id="val-b"></span>
+      </div>
+    </div>
+  </section>
+  <p class="conclusion-line stack" id="conclusion-text" aria-live="polite">
+    <span data-case="identity" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 49.02 16" width="3.064em" height="1em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="Q=I_2"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-10"/></g><g transform="translate(1068.8,0)"><use href="#glyph-2"/></g><g transform="translate(2124.6,0)"><g><use href="#glyph-22"/></g><g transform="translate(473,-150) scale(0.707)"><use href="#glyph-5"/></g></g></g></g></g></g></svg>，两个状态都留在原地，<span class="clause">永远记得起点，每个分布都是平稳分布。</span></span>
+    <span data-case="periodic" aria-hidden="true">每步必换状态，概率差只变号，两个概率来回跳而不收敛，平稳分布 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 97.16 18" width="6.073em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbf{s}=(1/2,1/2)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-23"/></g></g><g transform="translate(731.8,0)"><use href="#glyph-2"/></g><g transform="translate(1787.6,0)"><use href="#glyph-9"/></g><g transform="translate(2176.6,0)"><use href="#glyph-4"/></g><g transform="translate(2676.6,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(3176.6,0)"><use href="#glyph-5"/></g><g transform="translate(3676.6,0)"><use href="#glyph-18"/></g><g transform="translate(4121.2,0)"><use href="#glyph-4"/></g><g transform="translate(4621.2,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(5121.2,0)"><use href="#glyph-5"/></g><g transform="translate(5621.2,0)"><use href="#glyph-12"/></g></g></g></g></g></svg> 仍然唯一。</span>
+    <span data-case="absorb1" aria-hidden="true">状态 1 是吸收态，这条链可约，<span class="clause">但无论从哪个状态出发，在状态 1 的概率都趋于 1。</span></span>
+    <span data-case="absorb2" aria-hidden="true">状态 2 是吸收态，这条链可约，<span class="clause">但无论从哪个状态出发，在状态 1 的概率都趋于 0。</span></span>
+    <span data-case="step1" aria-hidden="true">状态 1 是吸收态，这条链可约，但从任一状态出发，一步后都在状态 1。</span>
+    <span data-case="step2" aria-hidden="true">状态 2 是吸收态，这条链可约，但从任一状态出发，一步后都在状态 2。</span>
+    <span data-case="lazy" aria-hidden="true">每步有一半概率留在原地，两个起点一步后都达到平稳分布 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 97.16 18" width="6.073em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbf{s}=(1/2,1/2)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-23"/></g></g><g transform="translate(731.8,0)"><use href="#glyph-2"/></g><g transform="translate(1787.6,0)"><use href="#glyph-9"/></g><g transform="translate(2176.6,0)"><use href="#glyph-4"/></g><g transform="translate(2676.6,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(3176.6,0)"><use href="#glyph-5"/></g><g transform="translate(3676.6,0)"><use href="#glyph-18"/></g><g transform="translate(4121.2,0)"><use href="#glyph-4"/></g><g transform="translate(4621.2,0)"><g><use href="#glyph-15"/></g></g><g transform="translate(5121.2,0)"><use href="#glyph-5"/></g><g transform="translate(5621.2,0)"><use href="#glyph-12"/></g></g></g></g></g></svg>。</span>
+    <span data-case="one" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 65.22 14" width="4.077em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="a+b=1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(751.2,0)"><use href="#glyph-16"/></g><g transform="translate(1751.4,0)"><use href="#glyph-6"/></g><g transform="translate(2458.2,0)"><use href="#glyph-2"/></g><g transform="translate(3514,0)"><use href="#glyph-4"/></g></g></g></g></g></svg> 时，转移矩阵的两行相同，从任一状态出发，一步就达到平稳分布。</span>
+    <span data-case="monotone" aria-hidden="false">这里 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 122.12 14" width="7.633em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="0&lt;1-a-b&lt;1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-17"/></g><g transform="translate(777.8,0)"><use href="#glyph-24"/></g><g transform="translate(1833.6,0)"><use href="#glyph-4"/></g><g transform="translate(2555.8,0)"><use href="#glyph-7"/></g><g transform="translate(3556,0)"><use href="#glyph-1"/></g><g transform="translate(4307.2,0)"><use href="#glyph-7"/></g><g transform="translate(5307.4,0)"><use href="#glyph-6"/></g><g transform="translate(6014.2,0)"><use href="#glyph-24"/></g><g transform="translate(7070,0)"><use href="#glyph-4"/></g></g></g></g></g></svg>，两串点分别从上方和下方单调靠近 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 15.49 11" width="0.968em" height="0.688em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g></g></g></g></g></svg>，起点的影响逐渐消失。</span>
+    <span data-case="slowUp" aria-hidden="true">每步留在原地的概率很大，两串点分别从上方和下方缓慢靠近 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 15.49 11" width="0.968em" height="0.688em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g></g></g></g></g></svg>，最终仍会忘掉起点。</span>
+    <span data-case="alternate" aria-hidden="true">这里 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 134.57 14" width="8.411em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="-1&lt;1-a-b&lt;0"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-7"/></g><g transform="translate(778,0)"><use href="#glyph-4"/></g><g transform="translate(1555.8,0)"><use href="#glyph-24"/></g><g transform="translate(2611.6,0)"><use href="#glyph-4"/></g><g transform="translate(3333.8,0)"><use href="#glyph-7"/></g><g transform="translate(4334,0)"><use href="#glyph-1"/></g><g transform="translate(5085.2,0)"><use href="#glyph-7"/></g><g transform="translate(6085.4,0)"><use href="#glyph-6"/></g><g transform="translate(6792.2,0)"><use href="#glyph-24"/></g><g transform="translate(7848,0)"><use href="#glyph-17"/></g></g></g></g></g></svg>，概率差每步变号、绝对值缩小，两串点在 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 15.49 11" width="0.968em" height="0.688em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g></g></g></g></g></svg> 两侧交替靠近。</span>
+    <span data-case="slowDown" aria-hidden="true">两串点在 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 15.49 11" width="0.968em" height="0.688em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g></g></g></g></g></svg> 两侧交替靠近，走了 30 步仍有差距，但差距一直在缩小，最终都会收敛到 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 15.49 11" width="0.968em" height="0.688em" style="vertical-align:-0.188em" fill="currentColor" role="img" aria-label="s_1"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-14"/></g><g transform="translate(502,-150) scale(0.707)"><use href="#glyph-4"/></g></g></g></g></g></g></svg>。</span>
+  </p>
+</main>
+<script id="nw-model">
+(() => {
+  'use strict';
+  const defaults = {a:0.1, b:0.15};
+  const limits = {a:{min:0, max:1, step:0.01}, b:{min:0, max:1, step:0.01}};
+  const presets = {periodic:{a:1, b:1}, lazy:{a:0.5, b:0.5}, slow:{a:0.95, b:0.95}};
+  const steps = 30;
+  const bound = x => Math.min(1, Math.max(0,x));
+  const clampState = ({a,b} = defaults) => ({
+    a:Number.isFinite(a) ? bound(a) : defaults.a,
+    b:Number.isFinite(b) ? bound(b) : defaults.b
+  });
+  const toSlider = (key, x) => x;
+  const fromSlider = (key, x) => Math.round(100 * bound(x)) / 100;
+  const increment = (key, x, direction) => fromSlider(key, x + limits[key].step*direction);
+
+  // Compare the entered decimals without a tolerance band around a+b=1.
+  // Example: 0.64 and 0.36 give zero, but 0.64 and 0.36000001 do not.
+  function decimal(x) {
+    const [base, exponent='0'] = String(x).split('e');
+    const [whole, fraction=''] = base.split('.');
+    return {digits: BigInt(whole + fraction), places: fraction.length - Number(exponent)};
+  }
+  function parameters(a,b) {
+    const A = decimal(a), B = decimal(b);
+    // Use integer hundredths for the controls. Preserve finer input from setState.
+    const places = Math.max(2, A.places, B.places);
+    const scaled = v => v.digits * 10n ** BigInt(places - v.places);
+    const i = scaled(A), j = scaled(B);
+    const diff = 10n ** BigInt(places) - i - j;
+    const factor = Number(diff.toString() + 'e-' + places);
+    const total = i + j;
+    if (total === 0n) return {factor, s1:null};
+    // Divide only after adding the integer rates, e.g. 4/(1+4) gives 0.800.
+    const s1 = total <= Number.MAX_SAFE_INTEGER ? Number(j)/Number(total) : b/(a+b);
+    return {factor, s1};
+  }
+  const multiplier = (a,b) => parameters(a,b).factor;
+  function classify(a,b,r,remaining) {
+    if (a === 0 && b === 0) return 'identity';
+    if (a === 1 && b === 1) return 'periodic';
+    if (a === 0) return b === 1 ? 'step1' : 'absorb1';
+    if (b === 0) return a === 1 ? 'step2' : 'absorb2';
+    if (r === 0) return a === 0.5 ? 'lazy' : 'one';
+    if (r > 0) return remaining >= .04 ? 'slowUp' : 'monotone';
+    return remaining >= .04 ? 'slowDown' : 'alternate';
+  }
+  function compute(raw) {
+    const {a,b} = clampState(raw);
+    const {factor, s1} = parameters(a,b);
+    // Starting at 1 or 2 gives first-column probabilities 1 and 0 at n=0.
+    // Conditioning on the preceding state gives the same affine map for both.
+    const first = [1], second = [0], difference = [1];
+    const next = x => (1-a)*x + b*(1-x);
+    for (let n=1; n<=steps; n++) {
+      first.push(next(first[n-1]));
+      second.push(next(second[n-1]));
+      difference.push(factor ** n);
+    }
+    return {a, b, factor, s1, first, second, difference,
+      kind: classify(a,b,factor,Math.abs(difference[steps]))};
+  }
+  function display(key,x) {
+    if (x > 0 && x < .00001) return '<0.00001';
+    if (x < 1 && x > .99999) return '>0.99999';
+    return Number.isInteger(x*100) ? x.toFixed(2) : String(Number(x.toFixed(5)));
+  }
+  function format(x, places=2, keepBoundary=false) {
+    const absolute = Math.abs(x);
+    const sign = x < 0 ? '−' : '';
+    if (x === 0 || absolute === 1) return {base:sign + String(absolute), exact:true};
+    // An interior multiplier must never round to the non-convergent endpoints.
+    if (keepBoundary && Number(absolute.toFixed(5)) === 1) {
+      return {base:sign + String(absolute), exact:true};
+    }
+    if (absolute < .001) {
+      const [mantissa, exponent] = absolute.toExponential(2).split('e');
+      return {base:sign + mantissa + '×10', power:exponent.replace('-', '−'),
+              exact:Number(mantissa+'e'+exponent) === absolute};
+    }
+    const scale = Math.max(places,Math.min(5,decimal(absolute).places));
+    const fixed = absolute.toFixed(scale);
+    return {base:sign + fixed, exact:Number(fixed) === absolute};
+  }
+  globalThis.NW_MODEL = {defaults, limits, presets, clampState, compute, multiplier, steps,
+    toSlider, fromSlider, increment, display, format};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const M = globalThis.NW_MODEL;
+  const $ = id => document.getElementById(id);
+  const card = $('widget-root');
+  const config = window.__NW_CONFIG__;
+  if (typeof config?.title === 'string' && config.title.trim() && config.title.trim() !== document.title) {
+    $('widget-title').textContent = config.title.trim();
+  }
+  const keys = Object.keys(M.limits);
+  const sliders = Object.fromEntries(keys.map(k => [k, $('slider-' + k)]));
+  const presets = Array.from(card.querySelectorAll('[data-preset]'));
+  const panels = Array.from(card.querySelectorAll('svg.plot-svg'));
+  let state = { ...M.defaults };
+  let lastHeight = 0;
+
+  function attributes(el, attrs) {
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+    return el;
+  }
+  function node(parent, tag, attrs, label) {
+    const el = attributes(document.createElementNS('http://www.w3.org/2000/svg', tag), attrs);
+    if (label !== undefined) el.textContent = label;
+    parent.appendChild(el);
+    return el;
+  }
+  const rect = (parent, x, y, width, height, attrs) =>
+    node(parent, 'rect', { x, y, width, height, ...attrs });
+  const line = (parent, x1, y1, x2, y2, cls, attrs) =>
+    node(parent, 'line', { x1, y1, x2, y2, class: cls, ...attrs });
+  const text = (parent, x, y, label, anchor = 'middle', cls = '') =>
+    node(parent, 'text', { x, y, 'text-anchor': anchor, class: cls }, label);
+  function showCase(id, key) {
+    for (const child of $(id).children) {
+      const hidden = String(child.dataset.case !== key);
+      if (child.getAttribute('aria-hidden') !== hidden) child.setAttribute('aria-hidden', hidden);
+    }
+  }
+  function reportHeight() {
+    if (window.parent === window) return;
+    const height = Math.ceil(card.getBoundingClientRect().height);
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({type: 'note-widget:resize', height}, '*');
+    }
+  }
+  function keyChange(e, key) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const dir = {ArrowLeft:-1, ArrowRight:1, ArrowDown:-1, ArrowUp:1, PageDown:-10, PageUp:10};
+    let next;
+    if (e.key === 'Home') next = M.limits[key].min;
+    else if (e.key === 'End') next = M.limits[key].max;
+    else if (Object.hasOwn(dir, e.key)) next = M.increment(key, state[key], dir[e.key]);
+    else return;
+    e.preventDefault();
+    setState({[key]: next});
+  }
+  function bindDrag(svg, handle, project, position, onKey) {
+    let active = null;
+    const local = event => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    function move(event) {
+      if (active?.id !== event.pointerId) return;
+      event.preventDefault();
+      const p = local(event);
+      setState(project(p.x - active.dx, p.y - active.dy));
+    }
+    svg.addEventListener('pointerdown', event => {
+      if (active || event.button !== 0 || !event.isPrimary) return;
+      const p = local(event);
+      const center = position();
+      const grabbed = handle.contains(event.target);
+      if (!grabbed && (p.x < center.left || p.x > center.right || p.y < center.top || p.y > center.bottom)) return;
+      event.preventDefault();
+      active = {id: event.pointerId, dx: grabbed ? p.x - center.x : 0, dy: grabbed ? p.y - center.y : 0};
+      svg.setPointerCapture(event.pointerId);
+      svg.classList.add('dragging');
+      if (!grabbed) move(event);
+    });
+    function end(event) {
+      if (active?.id !== event.pointerId) return;
+      active = null;
+      svg.classList.remove('dragging');
+      if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+    }
+    svg.addEventListener('pointermove', move);
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) svg.addEventListener(type, end);
+    handle.addEventListener('keydown', onKey);
+  }
+  const graph = $('square-svg'), handle = $('drag-a');
+  let square, timeline;
+  const steady = node($('steady-layer'),'line',{id:'stationary', stroke:'var(--c-pos)',
+    'stroke-width':1.8, 'stroke-dasharray':'6 4'});
+  function place(id,x,y) {
+    const label = $(id);
+    const box = label.getBBox();
+    label.setAttribute('transform','translate('+(x-box.x-box.width/2)+' '+(y-box.y-box.height/2)+')');
+  }
+  function frame(size, time) {
+    const side = Math.min(size.width-70,size.height-70);
+    const left = (size.width-side)/2, right = left+side;
+    const top = 32, bottom = top+side;
+    const x = a => left+a*side, y = b => bottom-b*side;
+    square = {left, right, top, bottom, x, y, side};
+    const axes = $('square-axes');
+    axes.replaceChildren();
+    rect(axes, left, top, side, side, {id:'square-area', fill:'#808080', 'fill-opacity':.09});
+    for (const v of [0,.25,.5,.75,1]) {
+      const cls = v === 0 || v === 1 ? 'axis' : 'grid';
+      line(axes,left,y(v),right,y(v),cls);
+      line(axes,x(v),top,x(v),bottom,cls);
+      if (v === .5 || v === 1) {
+        text(axes,x(v),bottom+29,String(v));
+        text(axes,left-16,y(v)+4,String(v),'end');
+      }
+    }
+    line(axes,left,top,right,bottom,'boundary',{stroke:'var(--c-tan)','stroke-width':1.65});
+    for (const v of [0,1]) node(axes,'circle',{cx:x(v),cy:y(v),r:4.5,
+      stroke:'var(--c-neg)','stroke-width':1.8,fill:'var(--nw-bg)'});
+    place('axis-a',right+21,bottom);
+    place('axis-b',left,top-21);
+    place('corner-00',left,bottom+24);
+    place('corner-11',right,top-22);
+
+    const tAxes=$('time-axes'), marks=$('series');
+    tAxes.replaceChildren();
+    marks.replaceChildren();
+    const L = 39, R = time.width-25, T = 32, B = time.height-38;
+    const dt = (R-L)/M.steps;
+    const tx = n => L+n*dt, ty = q => B-q*(B-T);
+    rect(tAxes,L,T,R-L,B-T,{class:'panel',id:'time-area'});
+    for (const q of [0,.25,.5,.75,1]) {
+      line(tAxes,L,ty(q),R,ty(q),q===0?'axis':'grid');
+      text(tAxes,L-10,ty(q)+4,String(q),'end');
+    }
+    for (let n=0; n<=M.steps; n+=5) {
+      line(tAxes,tx(n),T,tx(n),B,n===0?'axis':'grid');
+      text(tAxes,tx(n),B+21,String(n));
+    }
+    place('axis-n',R+18,B);
+    const radius = Math.min(4.8,dt*.39);
+    const points=Array.from({length:M.steps+1},(_,n) => {
+      const anchor = {cx:tx(n), 'data-n':n};
+      const ring = node(marks,'circle',{...anchor,r:radius,class:'second',fill:'none',
+        stroke:'var(--c-good)','stroke-width':radius*.38});
+      const dot = node(marks,'circle',{...anchor,r:radius*.56,class:'first',fill:'var(--c-primary)'});
+      return {dot,ring};
+    });
+    timeline={ty,points,L,R};
+  }
+  function putNumber(el, value) {
+    el.textContent = value.base;
+    if (value.power !== undefined) {
+      const sup = document.createElement('sup');
+      sup.textContent = value.power;
+      el.appendChild(sup);
+    }
+  }
+  function paint(result) {
+    const {a,b,factor,s1,first,second,kind} = result;
+    const hero = $('hero-value');
+    hero.className = 'hero-number ' + (kind==='identity'||kind==='periodic' ? 'edge' :
+       factor < 0 ? 'negative' : factor === 0 ? 'critical' : '');
+    const label = M.format(factor,2,true);
+    showCase('factor-sign',label.exact?'equal':'rounded');
+    hero.classList.toggle('precise',label.base.length>10);
+    putNumber(hero,label);
+    const {x,y,left,bottom} = square;
+    const cx=x(a), cy=y(b);
+    $('projections').setAttribute('d','M'+left+' '+cy+'H'+cx+'V'+bottom);
+    attributes(handle,{transform:'translate('+cx+' '+cy+')',
+      'aria-label':'转移概率 a 为 '+M.display('a',a)+'，b 为 '+M.display('b',b)+'。左右调 a，上下调 b'});
+    square.xMark = cx;
+    square.yMark = cy;
+    const {ty,points,L,R} = timeline;
+    showCase('steady-key',s1===null?'many':'unique');
+    $('s-label').setAttribute('aria-hidden',String(s1===null));
+    if (s1===null) {
+      steady.remove();
+      $('s-value').textContent = '';
+    } else {
+      if (!steady.isConnected) $('steady-layer').appendChild(steady);
+      attributes(steady,{x1:L-4,y1:ty(s1),x2:R+6,y2:ty(s1)});
+      const value=M.format(s1,3);
+      showCase('steady-sign',value.exact?'equal':'rounded');
+      putNumber($('s-value'),value);
+    }
+    for (let i=0; i<points.length; i++){
+      points[i].dot.setAttribute('cy',ty(first[i]));
+      points[i].ring.setAttribute('cy',ty(second[i]));
+    }
+  }
+  bindDrag(graph, handle,
+    (x,y)=>({a:M.fromSlider('a',(x-square.left)/square.side),b:M.fromSlider('b',(square.bottom-y)/square.side)}),
+    ()=>({...square,x:square.xMark,y:square.yMark}),
+    e => {
+      if (e.key==='Home'||e.key==='End') {
+        e.preventDefault();
+        const v=e.key==='Home'?0:1;
+        setState({a:v,b:v});
+      } else keyChange(e,e.key==='ArrowUp'||e.key==='ArrowDown'?'b':'a');
+    });
+
+  function render() {
+    const result = M.compute(state);
+    for (const key of keys) {
+      const slider = sliders[key];
+      const label = M.display(key, state[key]);
+      slider.value = M.toSlider(key, state[key]);
+      slider.setAttribute('aria-valuetext', label);
+      $('val-' + key).textContent = label;
+    }
+    for (const button of presets) {
+      const target = M.presets[button.dataset.preset];
+      const active = keys.every(k => target[k] === state[k]);
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    paint(result);
+    showCase('conclusion-text', result.kind);
+  }
+  function setState(partial) {
+    state = M.clampState({...state, ...partial});
+    render();
+    return {...state};
+  }
+  for (const key of keys) {
+    const slider = sliders[key];
+    slider.addEventListener('input', () => setState({[key]:M.fromSlider(key, slider.valueAsNumber)}));
+    slider.addEventListener('keydown', e => keyChange(e, key));
+  }
+  for (const button of presets) {
+    button.addEventListener('click', () => setState(M.presets[button.dataset.preset]));
+  }
+  $('btn-reset').addEventListener('click', () => setState(M.defaults));
+
+  // Only a real resize rebuilds the axes. Dragging edits the data marks in place.
+  let lastSize = '';
+  function layout() {
+    const sizes = panels.map(panel => {
+      const {width, height} = panel.getBoundingClientRect();
+      return {width, height};
+    });
+    if (sizes.some(size => !size.width || !size.height)) return;
+    const signature = JSON.stringify(sizes);
+    if (signature !== lastSize) {
+      lastSize = signature;
+      panels.forEach((panel, i) => panel.setAttribute('viewBox', '0 0 ' + sizes[i].width + ' ' + sizes[i].height));
+      frame(...sizes);
+      render();
+    }
+    reportHeight();
+  }
+  const observer = new ResizeObserver(layout);
+  for (const element of [card, ...panels]) observer.observe(element);
+  window.addEventListener('load', layout);
+  window.addEventListener('nw-theme-change', () => { lastSize = ''; layout(); });
+  window.__nw = {getState: () => ({...state}), setState, limits: M.limits};
+  layout();
+})();
+</script>
+</body>
+</html>

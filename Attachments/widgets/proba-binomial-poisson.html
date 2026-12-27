@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n 越大，二项分布越贴近 Poisson</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+    --c-tan: #64748b;
+  }
+
+  :root[data-theme="dark"] {
+    --nw-bg: #262626;
+    --nw-bg-secondary: #202020;
+    --nw-surface: #2e2e2e;
+    --nw-border: #3a3a3a;
+    --nw-border-hover: #525252;
+    --nw-text: #d6d6d6;
+    --nw-text-muted: #9e9e9e;
+    --nw-text-faint: #737373;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #df8642;
+    --nw-accent-text: #ffffff;
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+    --c-tan: #94a3b8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+      --c-tan: #94a3b8;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-nowrap {
+    white-space: nowrap;
+  }
+
+  .nw-sup, sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible,
+  g[tabindex]:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 25px;
+  }
+
+  .slider-name {
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+/* The height of each region is independent of the selected numbers. */
+  .tex { display: inline-block; fill: currentColor; overflow: visible; pointer-events: none; }
+  .widget-card { --gap: 22px; }
+  .widget-title .tex { color: inherit; }
+  .header-row { margin-bottom: 8px; }
+  .hero-strip, .hero-metric, .hero-aside, .legend-row, .legend-item, .panel-head {
+    display:flex; align-items:center;
+  }
+  .hero-strip {
+    justify-content:space-between;
+    gap: 0 12px;
+    margin-bottom: 8px;
+  }
+  .hero-metric { gap: 9px; height: 42px; line-height: 1.3; white-space: nowrap; }
+  .hero-label { font-size: 14.5px; color: var(--nw-text-muted); }
+  .hero-number, .aside-val, .count, .slider-val {
+    font-family: var(--nw-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--nw-text);
+  }
+  .hero-number { font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -.025em; }
+  .hero-aside, .legend-row {
+    color: var(--nw-text-muted);
+    font-size: 13.5px;
+    gap: 6px 18px;
+  }
+  .hero-aside > span { white-space: nowrap; }
+  .legend-row { flex-wrap: wrap; gap: 5px 18px; margin: 0 0 9px; }
+  .legend-item { gap: 6px; white-space: nowrap; }
+  .key { display: inline-block; width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+  .solid, .dashed { width: 26px; height: 2px; flex-shrink: 0; display:inline-block; }
+  .solid { background: currentColor; }
+  .dashed { background: repeating-linear-gradient(to right,currentColor 0 6px,transparent 6px 10px); }
+  .plots-grid { display: grid; gap: var(--gap); margin: 0 0 12px; }
+  .plot-col { min-width: 0; }
+  .panel-head {
+    gap: 6px;
+    justify-content: space-between;
+    color: var(--nw-text-muted);
+    height: 25px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .panel-head strong { font-weight: 600; color: var(--nw-text); }
+  .panel-head small { font-size: 12px; }
+  .axis-caption { text-align: center; font-size: 13px; line-height: 22px; color: var(--nw-text-muted); }
+  .plot-svg {
+    display: block; width: 100%; overflow: visible;
+    user-select: none; -webkit-user-select: none;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .plot-svg text { fill: var(--nw-text-muted); }
+  .plot-svg .tick-strong { font-weight: 650; fill: var(--nw-text); }
+  .plot-svg .grid { stroke: var(--c-grid); stroke-width: 1; }
+  .plot-svg .axis { stroke: var(--c-axis); stroke-width: 1.15; }
+  .plot-svg .guide { stroke: var(--nw-accent); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: .8; }
+  .plot-svg .panel { fill: var(--nw-bg-secondary); fill-opacity: .52; }
+  .interactive { touch-action: none; }
+  .handle { cursor: grab; touch-action: none; }
+  .handle:active, .interactive.dragging { cursor: grabbing; }
+  .handle .halo { fill: var(--nw-accent); opacity: .19; }
+  .handle .dot { fill: var(--nw-accent); stroke: var(--nw-bg); stroke-width: 2.1; }
+  .handle .hit { fill: transparent; pointer-events: all; }
+  .handle:focus-visible .halo { stroke: var(--nw-accent); opacity: .55; }
+  .interactive text { pointer-events: none; }
+  .controls-area { gap: 7px; margin-bottom: 6px; }
+  .slider-row { grid-template-columns: 106px minmax(0,1fr) 82px; }
+  .slider-input { touch-action: none; min-width: 0; height: 29px; }
+  .preset-btn { min-height: 30px; }
+  .conclusion-line { font-size: 13.5px; line-height: 1.6; margin: 0; }
+  .stack { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; }
+  .stack > * { grid-area: 1 / 1; visibility: hidden; }
+  /* A selected variant must still hide when its parent is not applicable. */
+  .stack > [aria-hidden="false"] { visibility: inherit; }
+  .conclusion-line.stack { align-items: start; }
+  @media (max-width: 680px) {
+    .widget-card { --gap: 15px; }
+    .hero-strip { flex-direction: column; align-items:flex-start; }
+    .hero-aside { min-height: 23px; }
+    .legend-row { gap: 4px 12px; }
+  }
+  @media (max-width: 600px) {
+    .widget-card { padding: 12px; }
+    .plots-grid { grid-template-columns: minmax(0,1fr); }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .header-row { margin-bottom: 5px; }
+    .hero-metric { height: 37px; gap: 7px; }
+    .hero-number { font-size: 26px; line-height: 30px; }
+    .hero-label { font-size: 13.5px; }
+    .slider-row { grid-template-columns: 91px minmax(0,1fr) 74px; gap: 7px; }
+    .slider-name, .slider-val { font-size: 13px; }
+    .hero-aside, .legend-row { font-size: 13px; }
+    .widget-title { text-wrap: balance; }
+    .title-line { gap: 5px; }
+  }
+  @media (max-width: 346px) {
+    .widget-title { font-size:clamp(14px,4.36vw,15px); }
+    .drag-badge { padding: 2px 5px 2px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  .hero-number { color: var(--c-primary); }
+  .hero-strip { margin-bottom: 6px; }
+  .conclusion-line .sentence {
+    display: inline-block;
+    vertical-align: top;
+    max-width: 100%;
+    text-wrap: balance;
+  }
+  .hero-aside { gap: 5px 16px; }
+  .probability { display: inline-flex; align-items: center; gap: 4px; }
+  .probability .stack { grid-template-columns: max-content; }
+  #success-rate { display: inline-block; min-width: 7.2ch; }
+  .bin-key { background:var(--c-primary); }
+  .pois-key { background:var(--c-pos); }
+  #bars-svg { height: clamp(247px, 37vw, 346px); }
+  .axis-caption { margin: 0 0 10px; }
+  .slider-row { grid-template-columns: 98px minmax(0,1fr) 46px; }
+  #bars-svg .peak-tick { fill:var(--c-primary); font-weight:700; }
+  .hero-label .tex { font-size: 1.015em; }
+  @media (max-width: 730px) {
+    .hero-strip { flex-direction:column; align-items:flex-start; }
+    .hero-aside { min-height:23px; }
+  }
+  @media (max-width: 480px) {
+    .hero-metric { flex-direction:column; align-items:flex-start; height:61px; gap:3px; }
+    .hero-label { font-size:13px; }
+    .hero-aside { gap: 6px 13px; }
+    .legend-row { gap:6px 14px; }
+    .slider-row { grid-template-columns: 80px minmax(0,1fr) 36px; }
+  }
+  @media (max-width: 365px) {
+    .hero-label { font-size:12.5px; }
+    .hero-aside { font-size:12.5px; gap:6px 10px; }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="glyph-1" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"/><path id="glyph-2" d="M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z"/><path id="glyph-3" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/><path id="glyph-4" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"/><path id="glyph-5" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"/><path id="glyph-6" d="M166 673Q166 685 183 694H202Q292 691 316 644Q322 629 373 486T474 207T524 67Q531 47 537 34T546 15T551 6T555 2T556 -2T550 -11H482Q457 3 450 18T399 152L354 277L340 262Q327 246 293 207T236 141Q211 112 174 69Q123 9 111 -1T83 -12Q47 -12 47 20Q47 37 61 52T199 187Q229 216 266 252T321 306L338 322Q338 323 288 462T234 612Q214 657 183 657Q166 657 166 673Z"/><path id="glyph-7" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"/><path id="glyph-8" d="M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z"/><path id="glyph-9" d="M201 0Q189 3 102 3Q26 3 17 0H11V46H25Q48 47 67 52T96 61T121 78T139 96T160 122T180 150L226 210L168 288Q159 301 149 315T133 336T122 351T113 363T107 370T100 376T94 379T88 381T80 383Q74 383 44 385H16V431H23Q59 429 126 429Q219 429 229 431H237V385Q201 381 201 369Q201 367 211 353T239 315T268 274L272 270L297 304Q329 345 329 358Q329 364 327 369T322 376T317 380T310 384L307 385H302V431H309Q324 428 408 428Q487 428 493 431H499V385H492Q443 385 411 368Q394 360 377 341T312 257L296 236L358 151Q424 61 429 57T446 50Q464 46 499 46H516V0H510H502Q494 1 482 1T457 2T432 2T414 3Q403 3 377 3T327 1L304 0H295V46H298Q309 46 320 51T331 63Q331 65 291 120L250 175Q249 174 219 133T185 88Q181 83 181 74Q181 63 188 55T206 46Q208 46 208 23V0H201Z"/><path id="glyph-10" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/><path id="glyph-11" d="M84 250Q84 372 166 450T360 539Q361 539 377 539T419 540T469 540H568Q583 532 583 520Q583 511 570 501L466 500Q355 499 329 494Q280 482 242 458T183 409T147 354T129 306T124 272V270H568Q583 262 583 250T568 230H124V228Q124 207 134 177T167 112T231 48T328 7Q355 1 466 0H570Q583 -10 583 -20Q583 -32 568 -40H471Q464 -40 446 -40T417 -41Q262 -41 172 45Q84 127 84 250Z"/><path id="glyph-12" d="M20 664Q20 666 31 683H142Q256 683 258 681Q259 680 279 653T342 572T422 468L582 259V425Q582 451 582 490T583 541Q583 611 573 628T522 648Q500 648 493 654Q484 665 493 679L500 683H691Q702 676 702 666Q702 657 698 652Q688 648 680 648Q633 648 627 612Q624 601 624 294V-8Q616 -20 607 -20Q601 -20 596 -15Q593 -13 371 270L156 548L153 319Q153 284 153 234T152 167Q152 103 156 78T172 44T213 34Q236 34 242 28Q253 17 242 3L236 -1H36Q24 6 24 16Q24 34 56 34Q58 35 69 36T86 40T100 50T109 72Q111 83 111 345V603L96 619Q72 643 44 648Q20 648 20 664ZM413 419L240 648H120L136 628Q137 626 361 341T587 54L589 68Q589 78 589 121V192L413 419Z"/><path id="glyph-13" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="glyph-14" d="M16 666Q16 675 28 683H195Q334 683 370 682T437 672Q511 657 554 611T597 495Q597 343 404 309Q402 308 401 308Q381 303 319 303H261V181Q261 157 262 120Q262 60 267 50T304 36Q310 35 313 35Q352 35 352 17Q352 10 346 3L339 -1H28Q16 5 16 16Q16 35 53 35Q68 36 75 37T87 42T95 52Q98 61 98 341T95 630Q91 640 83 643T53 648Q16 648 16 666ZM235 35Q228 46 227 84Q226 129 226 337V621L230 635L237 648H128Q128 647 133 632Q136 620 136 341Q136 64 133 50L128 35H235ZM301 341H313Q339 341 354 344T389 362T417 410T426 498Q426 586 401 616T322 647Q301 647 293 643Q271 637 264 621Q261 617 261 479V341H301ZM429 350Q431 350 443 353T476 367T515 391T548 432T562 490Q562 550 524 592Q507 607 484 619Q481 621 448 635L433 639L439 621Q462 578 462 506Q462 448 454 413T437 366T428 350H429Z"/><path id="glyph-15" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="glyph-16" d="M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z"/><path id="glyph-17" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="glyph-18" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="glyph-19" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/><path id="glyph-20" d="M55 319Q55 360 72 393T114 444T163 472T205 482Q207 482 213 482T223 483Q262 483 296 468T393 413L443 381Q502 346 553 346Q609 346 649 375T694 454Q694 465 698 474T708 483Q722 483 722 452Q722 386 675 338T555 289Q514 289 468 310T388 357T308 404T224 426Q164 426 125 393T83 318Q81 289 69 289Q55 289 55 319ZM55 85Q55 126 72 159T114 210T163 238T205 248Q207 248 213 248T223 249Q262 249 296 234T393 179L443 147Q502 112 553 112Q609 112 649 141T694 220Q694 249 708 249T722 217Q722 153 675 104T555 55Q514 55 468 76T388 123T308 170T224 192Q164 192 125 159T83 84Q80 55 69 55Q55 55 55 85Z"/><path id="glyph-21" d="M55 166Q55 241 101 304T222 367Q260 367 296 349T362 304T421 252T484 208T554 189Q616 189 655 236T694 338Q694 350 698 358T708 367Q722 367 722 334Q722 260 677 197T562 134H554Q517 134 481 152T414 196T355 248T292 293T223 311Q179 311 145 286Q109 257 96 218T80 156T69 133Q55 133 55 166Z"/><path id="glyph-22" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/><path id="glyph-23" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/><path id="glyph-24" d="M37 475Q19 475 19 487Q19 536 103 604T327 682Q329 682 344 682T380 682T421 683H463Q625 683 695 615Q718 591 726 564Q733 547 733 525Q733 412 607 312T321 205H312Q293 205 293 217Q293 224 302 236T333 260T385 274Q558 287 614 407Q633 445 633 477Q633 515 612 543T556 585T481 607T399 614H370L368 603Q352 463 312 312T242 82T202 -13Q190 -33 164 -45T121 -57Q108 -57 108 -45Q108 -40 120 -10T151 73T192 190T233 349T266 539Q267 546 269 565T272 598T274 613H270Q209 613 163 588Q131 572 113 518Q102 502 80 490T37 475Z"/><path id="glyph-25" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"/><path id="glyph-26" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"/><path id="glyph-27" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path id="glyph-28" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"/><path id="glyph-29" d="M55 217Q55 305 111 373T254 442Q342 442 419 381Q457 350 493 303L507 284L514 294Q618 442 747 442Q833 442 888 374T944 214Q944 128 889 59T743 -11Q657 -11 580 50Q542 81 506 128L492 147L485 137Q381 -11 252 -11Q166 -11 111 57T55 217ZM907 217Q907 285 869 341T761 397Q740 397 720 392T682 378T648 359T619 335T594 310T574 285T559 263T548 246L543 238L574 198Q605 158 622 138T664 94T714 61T765 51Q827 51 867 100T907 217ZM92 214Q92 145 131 89T239 33Q357 33 456 193L425 233Q364 312 334 337Q285 380 233 380Q171 380 132 331T92 214Z"/></defs></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg> 越大，二项分布越贴近 Poisson</h2>
+        <span class="drag-badge"><span class="drag-badge-dot" aria-hidden="true"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">试验次数 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg> 越大，单次成功概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 55.99 18" width="3.499em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="p=3/n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-2"/></g><g transform="translate(780.8,0)"><use href="#glyph-3"/></g><g transform="translate(1836.6,0)"><use href="#glyph-4"/></g><g transform="translate(2336.6,0)"><g><use href="#glyph-5"/></g></g><g transform="translate(2836.6,0)"><use href="#glyph-1"/></g></g></g></g></g></svg> 越小，平均成功次数 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 78.65 16" width="4.916em" height="1em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="np=\lambda=3"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(600,0)"><use href="#glyph-2"/></g><g transform="translate(1380.8,0)"><use href="#glyph-3"/></g><g transform="translate(2436.6,0)"><use href="#glyph-6"/></g><g transform="translate(3297.3,0)"><use href="#glyph-3"/></g><g transform="translate(4353.1,0)"><use href="#glyph-4"/></g></g></g></g></g></svg> 不变。</p>
+    </div>
+  </header>
+  <section class="hero-strip" aria-live="polite">
+    <div class="hero-metric">
+      <span class="hero-label">最大差 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 217.52 18" width="13.595em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\max_{k\in\mathbb{N}}\lvert\mathbb{P}(S_n=k)-\mathbb{P}(X=k)\rvert"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-7"/><use href="#glyph-8" transform="translate(833,0)"/><use href="#glyph-9" transform="translate(1333,0)"/></g><g transform="translate(1894,-150) scale(0.707)"><g><use href="#glyph-10"/></g><g transform="translate(521,0)"><use href="#glyph-11"/></g><g transform="translate(1188,0)"><g><use href="#glyph-12"/></g></g></g></g><g transform="translate(3294.6,0) translate(0 -0.5)"><use href="#glyph-13"/></g><g transform="translate(3572.6,0)"><g><use href="#glyph-14"/></g></g><g transform="translate(4183.6,0)"><use href="#glyph-15"/></g><g transform="translate(4572.6,0)"><g><use href="#glyph-16"/></g><g transform="translate(646,-150) scale(0.707)"><use href="#glyph-1"/></g></g><g transform="translate(5970.6,0)"><use href="#glyph-3"/></g><g transform="translate(7026.4,0)"><use href="#glyph-10"/></g><g transform="translate(7547.4,0)"><use href="#glyph-17"/></g><g transform="translate(8158.6,0)"><use href="#glyph-18"/></g><g transform="translate(9158.8,0)"><g><use href="#glyph-14"/></g></g><g transform="translate(9769.8,0)"><use href="#glyph-15"/></g><g transform="translate(10158.8,0)"><use href="#glyph-19"/></g><g transform="translate(11288.6,0)"><use href="#glyph-3"/></g><g transform="translate(12344.4,0)"><use href="#glyph-10"/></g><g transform="translate(12865.4,0)"><use href="#glyph-17"/></g><g transform="translate(13254.4,0) translate(0 -0.5)"><use href="#glyph-13"/></g></g></g></g></g></svg></span>
+      <span class="hero-number" id="hero-value"></span>
+    </div>
+    <div class="hero-aside">
+      <span>差最大时 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 26.23 14" width="1.639em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="k="><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-10"/></g><g transform="translate(798.8,0)"><use href="#glyph-3"/></g></g></g></g></g></svg> <span class="aside-val" id="peak-index"></span></span>
+      <span class="probability">成功概率 <span class="stack" id="rate-sign"><span data-case="equal" aria-hidden="false"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -10 25.94 14" width="1.621em" height="0.875em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="p="><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-2"/></g><g transform="translate(780.8,0)"><use href="#glyph-3"/></g></g></g></g></g></svg></span><span data-case="rounded" aria-hidden="true"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -9 25.94 13" width="1.621em" height="0.813em" style="vertical-align:-0.25em" fill="currentColor" role="img" aria-label="p\approx"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-2"/></g><g transform="translate(780.8,0)"><use href="#glyph-20"/></g></g></g></g></g></svg></span></span> <span class="aside-val" id="success-rate"></span></span>
+    </div>
+  </section>
+  <div class="legend-row" aria-label="图例">
+    <span class="legend-item"><span class="key bin-key"></span><span>二项分布 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 107.17 18" width="6.698em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="S_n\sim B(n,3/n)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-16"/></g><g transform="translate(646,-150) scale(0.707)"><use href="#glyph-1"/></g></g><g transform="translate(1398,0)"><use href="#glyph-21"/></g><g transform="translate(2453.8,0)"><use href="#glyph-22"/></g><g transform="translate(3212.8,0)"><use href="#glyph-15"/></g><g transform="translate(3601.8,0)"><use href="#glyph-1"/></g><g transform="translate(4201.8,0)"><use href="#glyph-23"/></g><g transform="translate(4646.5,0)"><use href="#glyph-4"/></g><g transform="translate(5146.5,0)"><g><use href="#glyph-5"/></g></g><g transform="translate(5646.5,0)"><use href="#glyph-1"/></g><g transform="translate(6246.5,0)"><use href="#glyph-17"/></g></g></g></g></g></svg></span></span>
+    <span class="legend-item"><span class="key pois-key"></span><span>Poisson 分布 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 68.15 18" width="4.259em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="X\sim\mathcal{P}(3)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-19"/></g><g transform="translate(1129.8,0)"><use href="#glyph-21"/></g><g transform="translate(2185.6,0)"><g><use href="#glyph-24"/></g></g><g transform="translate(2918.6,0)"><use href="#glyph-15"/></g><g transform="translate(3307.6,0)"><use href="#glyph-4"/></g><g transform="translate(3807.6,0)"><use href="#glyph-17"/></g></g></g></g></g></svg></span></span>
+  </div>
+  <section class="plot-col">
+    <svg id="bars-svg" class="plot-svg" role="img" aria-label="成功次数从 0 到 10，每组左边为二项分布、右边为 Poisson 分布，浅色竖带标出差最大的一组">
+      <g id="axes"></g>
+      <rect id="peak-band" rx="5" fill="var(--c-primary)" opacity=".085"/>
+      <g id="bins"></g>
+      <path id="gap" fill="none" stroke="var(--c-primary)" stroke-width="1.8" stroke-linecap="butt"/>
+    </svg>
+    <div class="axis-caption">成功次数 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 9.34 13" width="0.584em" height="0.813em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="k"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-10"/></g></g></g></g></g></svg></div>
+  </section>
+  <section class="controls-area" aria-label="参数与预设">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="five" aria-label="5 次试验"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 39.94 14" width="2.496em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="n=5"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(877.8,0)"><use href="#glyph-3"/></g><g transform="translate(1933.6,0)"><use href="#glyph-25"/></g></g></g></g></g></svg></button>
+      <button type="button" class="preset-btn" data-preset="thirty" aria-label="30 次试验"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 47.94 14" width="2.996em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="n=30"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(877.8,0)"><use href="#glyph-3"/></g><g transform="translate(1933.6,0)"><use href="#glyph-4"/><use href="#glyph-26" transform="translate(500,0)"/></g></g></g></g></g></svg></button>
+      <button type="button" class="preset-btn" data-preset="hundred" aria-label="100 次试验"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 55.94 14" width="3.496em" height="0.875em" style="vertical-align:-0.125em" fill="currentColor" role="img" aria-label="n=100"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(877.8,0)"><use href="#glyph-3"/></g><g transform="translate(1933.6,0)"><use href="#glyph-27"/><use href="#glyph-26" transform="translate(500,0)"/><use href="#glyph-26" transform="translate(1000,0)"/></g></g></g></g></g></svg></button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-name" for="slider-n">试验次数 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg></label>
+        <input class="slider-input" id="slider-n" type="range" min="0" max="1" step="any" value="0.150514998" aria-label="试验次数，对数刻度，方向键每次改变 1" data-nw-drag="n">
+        <span class="slider-val" id="val-n"></span>
+      </div>
+    </div>
+  </section>
+  <p class="conclusion-line stack" id="conclusion-text" aria-live="polite">
+    <span data-case="short" aria-hidden="true"><span class="sentence"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg> 还小，每次成功的概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 26.6 18" width="1.663em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="3/n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-4"/></g><g transform="translate(500,0)"><g><use href="#glyph-5"/></g></g><g transform="translate(1000,0)"><use href="#glyph-1"/></g></g></g></g></g></svg> 不够小，</span><span class="sentence">两组柱子差得多；</span><span class="sentence">成功次数最多是 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg>，</span><span class="sentence">Poisson 没有这个上限。</span></span>
+    <span data-case="middle" aria-hidden="false"><span class="sentence">平均成功次数一直是 3；</span><span class="sentence"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg> 越大，每次越难成功，两组柱子整体上越贴近。</span></span>
+    <span data-case="close" aria-hidden="true"><span class="sentence">两组柱子几乎重合，但 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -8 10.6 9" width="0.662em" height="0.563em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g></g></g></g></g></svg> 有限时差不是 0；</span><span class="sentence"><svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -9 51.49 10" width="3.218em" height="0.625em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="n\to\infty"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-1"/></g><g transform="translate(877.8,0)"><use href="#glyph-28"/></g><g transform="translate(2155.6,0)"><use href="#glyph-29"/></g></g></g></g></g></svg> 时，每个 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -12 9.34 13" width="0.584em" height="0.813em" style="vertical-align:-0.063em" fill="currentColor" role="img" aria-label="k"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><use href="#glyph-10"/></g></g></g></g></g></svg> 处的差都趋于 0。</span></span>
+  </p>
+</main>
+<script id="nw-model">
+(() => {
+  'use strict';
+  const defaults = {n:10};
+  const limits = {n:{min:5, max:500, step:1}};
+  const presets = {five:{n:5}, thirty:{n:30}, hundred:{n:100}};
+  const {min, max} = limits.n;
+  const lambda = 3, visibleMax = 10;
+  const bound = n => Math.min(max, Math.max(min, Math.round(n)));
+  const clampState = ({n} = defaults) => ({n:Number.isFinite(n) ? bound(n) : defaults.n});
+  const toSlider = (key, n) => Math.log(n / min) / Math.log(max / min);
+  const fromSlider = (key, t) => bound(min * (max / min) ** t);
+  const increment = (key, n, steps) => bound(n + steps);
+  const display = (key, n) => String(n);
+  function compute(raw) {
+    const {n} = clampState(raw);
+    const p = lambda / n;
+    let bin = Math.exp(n * Math.log1p(-p));
+    let poi = Math.exp(-lambda);
+    let maxDiff = -1, maxK = 0, tail;
+    const binomial = [], poisson = [];
+    // At k>n the binomial mass vanishes. The remaining Poisson masses
+    // strictly decrease because lambda/(k+1)<1. Thus k=n+1 covers the tail.
+    const lastK = n + 1;
+    for (let k = 0; k <= Math.max(visibleMax, lastK); k++) {
+      if (k <= visibleMax) {
+        binomial.push(bin);
+        poisson.push(poi);
+      }
+      if (k === lastK) tail = poi;
+      if (k <= lastK) {
+        const delta = Math.abs(bin - poi);
+        if (delta > maxDiff) { maxDiff = delta; maxK = k; }
+      }
+      bin = k >= n ? 0 : bin * ((n-k)/(k+1)) * (p/(1-p));
+      poi *= lambda / (k+1);
+    }
+    return {n, p, binomial, poisson, maxDiff, maxK, lastK, tail,
+      kind: n < visibleMax ? 'short' : n < 100 ? 'middle' : 'close'};
+  }
+  function successLabel(n) {
+    const p = lambda/n, rounded = Number(p.toPrecision(4));
+    return {sign:rounded === p ? 'equal' : 'rounded', value:String(rounded)};
+  }
+  globalThis.NW_MODEL = {defaults, limits, presets, clampState, compute, toSlider, fromSlider,
+    increment, display, lambda, visibleMax, successLabel};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const M = globalThis.NW_MODEL;
+  const $ = id => document.getElementById(id);
+  const card = $('widget-root');
+  const config = window.__NW_CONFIG__;
+  if (typeof config?.title === 'string' && config.title.trim() && config.title.trim() !== document.title) {
+    $('widget-title').textContent = config.title.trim();
+  }
+  const keys = Object.keys(M.limits);
+  const sliders = Object.fromEntries(keys.map(k => [k, $('slider-' + k)]));
+  const presets = Array.from(card.querySelectorAll('[data-preset]'));
+  const panels = Array.from(card.querySelectorAll('svg.plot-svg'));
+  let state = { ...M.defaults };
+  let lastHeight = 0;
+
+  function attributes(el, attrs) {
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+    return el;
+  }
+  function node(parent, tag, attrs, label) {
+    const el = attributes(document.createElementNS('http://www.w3.org/2000/svg', tag), attrs);
+    if (label !== undefined) el.textContent = label;
+    parent.appendChild(el);
+    return el;
+  }
+  const rect = (parent, x, y, width, height, attrs) =>
+    node(parent, 'rect', { x, y, width, height, ...attrs });
+  const line = (parent, x1, y1, x2, y2, cls, attrs) =>
+    node(parent, 'line', { x1, y1, x2, y2, class: cls, ...attrs });
+  const text = (parent, x, y, label, anchor = 'middle', cls = '') =>
+    node(parent, 'text', { x, y, 'text-anchor': anchor, class: cls }, label);
+  function showCase(id, key) {
+    for (const child of $(id).children) {
+      const hidden = String(child.dataset.case !== key);
+      if (child.getAttribute('aria-hidden') !== hidden) child.setAttribute('aria-hidden', hidden);
+    }
+  }
+  function reportHeight() {
+    if (window.parent === window) return;
+    const height = Math.ceil(card.getBoundingClientRect().height);
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({type: 'note-widget:resize', height}, '*');
+    }
+  }
+  function keyChange(e, key) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const dir = {ArrowLeft:-1, ArrowRight:1, ArrowDown:-1, ArrowUp:1, PageDown:-10, PageUp:10};
+    let next;
+    if (e.key === 'Home') next = M.limits[key].min;
+    else if (e.key === 'End') next = M.limits[key].max;
+    else if (Object.hasOwn(dir, e.key)) next = M.increment(key, state[key], dir[e.key]);
+    else return;
+    e.preventDefault();
+    setState({[key]: next});
+  }
+  
+  let groups, chart;
+  function frame({width, height}) {
+    const left = width < 400 ? 34 : 44, right = width - 8;
+    const top = 32, bottom = height - 29;
+    const slot = (right - left) / (M.visibleMax + 1);
+    const separation = Math.max(2, slot * .065);
+    const barWidth = (slot * .75 - separation) / 2;
+    const y = probability => bottom - probability * (bottom - top) / .4;
+    const axes = $('axes'), bins = $('bins');
+    axes.replaceChildren();
+    bins.replaceChildren();
+    rect(axes, left, top, right-left, bottom-top, {class:'panel', id:'plot-area'});
+    text(axes, left-6, 13, '概率', 'end');
+    for (let j=0; j<=4; j++) {
+      const row = y(j/10);
+      line(axes, left, row, right, row, j === 0 ? 'axis':'grid');
+      text(axes, left-9, row+4, String(j/10), 'end');
+    }
+    line(axes, left, top, left, bottom, 'axis');
+    groups = Array.from({length: M.visibleMax+1}, (_, k) => {
+      const x = left + (k+.5)*slot;
+      const label = text(axes, x, bottom+20, String(k));
+      const bin = rect(bins, x-separation/2-barWidth, bottom, barWidth, 0, {
+        class:'binomial', fill:'var(--c-primary)', 'data-k':k});
+      const poi = rect(bins, x+separation/2, bottom, barWidth, 0, {
+        class:'poisson', fill:'var(--c-pos)', 'data-k':k});
+      return {x,label,bin,poi};
+    });
+    chart = {top, bottom, y, slot, barWidth, separation};
+  }
+  function paint(result) {
+    const {top,bottom,y,slot,barWidth,separation} = chart;
+    $('hero-value').textContent = result.maxDiff.toFixed(5);
+    $('peak-index').textContent = String(result.maxK);
+    const label = M.successLabel(result.n);
+    showCase('rate-sign', label.sign);
+    $('success-rate').textContent = label.value;
+    for (const [k, pair] of groups.entries()) {
+      const binY = y(result.binomial[k]), poiY = y(result.poisson[k]);
+      attributes(pair.bin, {y:binY, height:bottom-binY});
+      attributes(pair.poi, {y:poiY, height:bottom-poiY});
+      pair.label.classList.toggle('peak-tick', k === result.maxK);
+    }
+    const x = groups[result.maxK].x;
+    attributes($('peak-band'), {x:x-slot*.46, width:slot*.92, y:top, height:bottom-top+26});
+    // The bracket spans the exact two heights, even when the gap is subpixel.
+    const x0 = x-separation/2, x1 = x+separation/2+barWidth;
+    const cap = y(result.binomial[result.maxK]), foot = y(result.poisson[result.maxK]);
+    $('gap').setAttribute('d','M'+x0+' '+cap+'H'+x1+'V'+foot);
+  }
+
+  function render() {
+    const result = M.compute(state);
+    for (const key of keys) {
+      const slider = sliders[key];
+      const label = M.display(key, state[key]);
+      slider.value = M.toSlider(key, state[key]);
+      slider.setAttribute('aria-valuetext', label);
+      $('val-' + key).textContent = label;
+    }
+    for (const button of presets) {
+      const target = M.presets[button.dataset.preset];
+      const active = keys.every(k => target[k] === state[k]);
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    paint(result);
+    showCase('conclusion-text', result.kind);
+  }
+  function setState(partial) {
+    state = M.clampState({...state, ...partial});
+    render();
+    return {...state};
+  }
+  for (const key of keys) {
+    const slider = sliders[key];
+    slider.addEventListener('input', () => setState({[key]:M.fromSlider(key, slider.valueAsNumber)}));
+    slider.addEventListener('keydown', e => keyChange(e, key));
+  }
+  for (const button of presets) {
+    button.addEventListener('click', () => setState(M.presets[button.dataset.preset]));
+  }
+  $('btn-reset').addEventListener('click', () => setState(M.defaults));
+
+  // Only a real resize rebuilds the axes. Dragging edits the data marks in place.
+  let lastSize = '';
+  function layout() {
+    const sizes = panels.map(panel => {
+      const {width, height} = panel.getBoundingClientRect();
+      return {width, height};
+    });
+    if (sizes.some(size => !size.width || !size.height)) return;
+    const signature = JSON.stringify(sizes);
+    if (signature !== lastSize) {
+      lastSize = signature;
+      panels.forEach((panel, i) => panel.setAttribute('viewBox', '0 0 ' + sizes[i].width + ' ' + sizes[i].height));
+      frame(...sizes);
+      render();
+    }
+    reportHeight();
+  }
+  const observer = new ResizeObserver(layout);
+  for (const element of [card, ...panels]) observer.observe(element);
+  window.addEventListener('load', layout);
+  window.addEventListener('nw-theme-change', () => { lastSize = ''; layout(); });
+  window.__nw = {getState: () => ({...state}), setState, limits: M.limits};
+  layout();
+})();
+</script>
+</body>
+</html>

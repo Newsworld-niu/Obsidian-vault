@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>病越少见，查出阳性越可能是虚惊</title>
+<style>
+  :root {
+    --nw-bg: #ffffff;
+    --nw-bg-secondary: #f6f7f9;
+    --nw-surface: #eff1f5;
+    --nw-border: #e1e4ea;
+    --nw-border-hover: #c5cbd6;
+    --nw-text: #1b1f24;
+    --nw-text-muted: #57606a;
+    --nw-text-faint: #8b949e;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #b86322;
+    --nw-accent-text: #ffffff;
+    --nw-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    --nw-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --c-primary: #2563eb;
+    --c-pos: #047857;
+    --c-neg: #b91c1c;
+    --c-good: #6d28d9;
+    --c-accent-soft: rgba(207, 117, 48, 0.12);
+    --c-accent-border: rgba(207, 117, 48, 0.34);
+    --c-grid: rgba(15, 23, 42, 0.08);
+    --c-axis: rgba(15, 23, 42, 0.42);
+    --c-chip: rgba(15, 23, 42, 0.055);
+    --c-shadow: rgba(15, 23, 42, 0.10);
+    --c-tan: #64748b;
+  }
+
+  :root[data-theme="dark"] {
+    --nw-bg: #262626;
+    --nw-bg-secondary: #202020;
+    --nw-surface: #2e2e2e;
+    --nw-border: #3a3a3a;
+    --nw-border-hover: #525252;
+    --nw-text: #d6d6d6;
+    --nw-text-muted: #9e9e9e;
+    --nw-text-faint: #737373;
+    --nw-accent: #cf7530;
+    --nw-accent-hover: #df8642;
+    --nw-accent-text: #ffffff;
+    --c-primary: #60a5fa;
+    --c-pos: #34d399;
+    --c-neg: #f87171;
+    --c-good: #a78bfa;
+    --c-accent-soft: rgba(207, 117, 48, 0.16);
+    --c-accent-border: rgba(207, 117, 48, 0.42);
+    --c-grid: rgba(255, 255, 255, 0.08);
+    --c-axis: rgba(255, 255, 255, 0.42);
+    --c-chip: rgba(255, 255, 255, 0.07);
+    --c-shadow: rgba(0, 0, 0, 0.35);
+    --c-tan: #94a3b8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --nw-bg: #262626;
+      --nw-bg-secondary: #202020;
+      --nw-surface: #2e2e2e;
+      --nw-border: #3a3a3a;
+      --nw-border-hover: #525252;
+      --nw-text: #d6d6d6;
+      --nw-text-muted: #9e9e9e;
+      --nw-text-faint: #737373;
+      --nw-accent: #cf7530;
+      --nw-accent-hover: #df8642;
+      --nw-accent-text: #ffffff;
+      --c-primary: #60a5fa;
+      --c-pos: #34d399;
+      --c-neg: #f87171;
+      --c-good: #a78bfa;
+      --c-accent-soft: rgba(207, 117, 48, 0.16);
+      --c-accent-border: rgba(207, 117, 48, 0.42);
+      --c-grid: rgba(255, 255, 255, 0.08);
+      --c-axis: rgba(255, 255, 255, 0.42);
+      --c-chip: rgba(255, 255, 255, 0.07);
+      --c-shadow: rgba(0, 0, 0, 0.35);
+      --c-tan: #94a3b8;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .nw-math-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tex {
+    display: inline-block;
+    fill: currentColor;
+    overflow: visible;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .nw-nowrap {
+    white-space: nowrap;
+  }
+
+  .nw-sup, sup {
+    font-size: 0.68em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.44em;
+  }
+
+  .widget-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0;
+    padding: 16px 20px 14px;
+    background: var(--nw-bg);
+    color: var(--nw-text);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .title-block {
+    min-width: 0;
+    flex: 1 1 240px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .widget-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nw-text);
+  }
+
+  .drag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--c-accent-border);
+    background: var(--c-accent-soft);
+    color: var(--nw-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .drag-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    flex-shrink: 0;
+  }
+
+  .widget-subtitle {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--nw-text-muted);
+  }
+
+  .controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--nw-border);
+    background: transparent;
+    color: var(--nw-text);
+    font-family: var(--nw-font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--nw-border-hover);
+    background: var(--c-chip);
+  }
+
+  .preset-btn.is-active {
+    border-color: var(--nw-accent);
+    color: var(--nw-accent);
+    background: var(--c-accent-soft);
+  }
+
+  .preset-btn-ghost {
+    border-color: transparent;
+    color: var(--nw-text-muted);
+    padding: 4px 8px;
+  }
+
+  .preset-btn-ghost:hover {
+    border-color: transparent;
+    color: var(--nw-text);
+    background: var(--c-chip);
+  }
+
+  .preset-btn:focus-visible,
+  .slider-input:focus-visible,
+  g[tabindex]:focus-visible {
+    outline: 2px solid var(--nw-accent);
+    outline-offset: 2px;
+  }
+
+  .sliders-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 10px;
+    min-height: 25px;
+  }
+
+  .slider-name {
+    font-size: 13.5px;
+    color: var(--nw-text-muted);
+    white-space: nowrap;
+  }
+
+  .slider-val {
+    font-family: var(--nw-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--nw-text);
+    white-space: nowrap;
+  }
+
+  .slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  .slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+    transition: transform 120ms ease;
+  }
+
+  .slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .slider-input::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--nw-border);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--nw-accent);
+    border: 2px solid var(--nw-bg);
+    box-shadow: 0 1px 4px var(--c-shadow);
+  }
+
+/* The height of each region is independent of the selected numbers. */
+  .tex { display: inline-block; fill: currentColor; overflow: visible; pointer-events: none; }
+  .widget-card { --gap: 22px; }
+  .widget-title .tex { color: inherit; }
+  .header-row { margin-bottom: 8px; }
+  .hero-strip, .hero-metric, .hero-aside, .legend-row, .legend-item, .panel-head {
+    display:flex; align-items:center;
+  }
+  .hero-strip {
+    justify-content:space-between;
+    gap: 0 12px;
+    margin-bottom: 8px;
+  }
+  .hero-metric { gap: 9px; height: 42px; line-height: 1.3; white-space: nowrap; }
+  .hero-label { font-size: 14.5px; color: var(--nw-text-muted); }
+  .hero-number, .aside-val, .count, .slider-val {
+    font-family: var(--nw-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--nw-text);
+  }
+  .hero-number { font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -.025em; }
+  .hero-aside, .legend-row {
+    color: var(--nw-text-muted);
+    font-size: 13.5px;
+    gap: 6px 18px;
+  }
+  .hero-aside > span { white-space: nowrap; }
+  .legend-row { flex-wrap: wrap; gap: 5px 18px; margin: 0 0 9px; }
+  .legend-item { gap: 6px; white-space: nowrap; }
+  .key { display: inline-block; width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+  .solid, .dashed { width: 26px; height: 2px; flex-shrink: 0; display:inline-block; }
+  .solid { background: currentColor; }
+  .dashed { background: repeating-linear-gradient(to right,currentColor 0 6px,transparent 6px 10px); }
+  .plots-grid { display: grid; gap: var(--gap); margin: 0 0 12px; }
+  .plot-col { min-width: 0; }
+  .panel-head {
+    gap: 6px;
+    justify-content: space-between;
+    color: var(--nw-text-muted);
+    height: 25px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .panel-head strong { font-weight: 600; color: var(--nw-text); }
+  .panel-head small { font-size: 12px; }
+  .axis-caption { text-align: center; font-size: 13px; line-height: 22px; color: var(--nw-text-muted); }
+  .plot-svg {
+    display: block; width: 100%; overflow: visible;
+    user-select: none; -webkit-user-select: none;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .plot-svg text { fill: var(--nw-text-muted); }
+  .plot-svg .tick-strong { font-weight: 650; fill: var(--nw-text); }
+  .plot-svg .grid { stroke: var(--c-grid); stroke-width: 1; }
+  .plot-svg .axis { stroke: var(--c-axis); stroke-width: 1.15; }
+  .plot-svg .guide { stroke: var(--nw-accent); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: .8; }
+  .plot-svg .panel { fill: var(--nw-bg-secondary); fill-opacity: .52; }
+  .interactive { touch-action: none; }
+  .handle { cursor: grab; touch-action: none; }
+  .handle:active, .interactive.dragging { cursor: grabbing; }
+  .handle .halo { fill: var(--nw-accent); opacity: .19; }
+  .handle .dot { fill: var(--nw-accent); stroke: var(--nw-bg); stroke-width: 2.1; }
+  .handle .hit { fill: transparent; pointer-events: all; }
+  .handle:focus-visible .halo { stroke: var(--nw-accent); opacity: .55; }
+  .interactive text { pointer-events: none; }
+  .controls-area { gap: 7px; margin-bottom: 6px; }
+  .slider-row { grid-template-columns: 106px minmax(0,1fr) 82px; }
+  .slider-input { touch-action: none; min-width: 0; height: 29px; }
+  .preset-btn { min-height: 30px; }
+  .conclusion-line { font-size: 13.5px; line-height: 1.6; margin: 0; }
+  .stack { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; }
+  .stack > * { grid-area: 1 / 1; visibility: hidden; }
+  /* A selected variant must still hide when its parent is not applicable. */
+  .stack > [aria-hidden="false"] { visibility: inherit; }
+  .conclusion-line.stack { align-items: start; }
+  @media (max-width: 680px) {
+    .widget-card { --gap: 15px; }
+    .hero-strip { flex-direction: column; align-items:flex-start; }
+    .hero-aside { min-height: 23px; }
+    .legend-row { gap: 4px 12px; }
+  }
+  @media (max-width: 600px) {
+    .widget-card { padding: 12px; }
+    .plots-grid { grid-template-columns: minmax(0,1fr); }
+    .preset-row { gap: 6px; }
+    .preset-btn { padding: 4px 9px; }
+    .preset-btn-ghost { padding: 4px 6px; }
+    .header-row { margin-bottom: 5px; }
+    .hero-metric { height: 37px; gap: 7px; }
+    .hero-number { font-size: 26px; line-height: 30px; }
+    .hero-label { font-size: 13.5px; }
+    .slider-row { grid-template-columns: 91px minmax(0,1fr) 74px; gap: 7px; }
+    .slider-name, .slider-val { font-size: 13px; }
+    .hero-aside, .legend-row { font-size: 13px; }
+    .widget-title { text-wrap: balance; }
+    .title-line { gap: 5px; }
+  }
+  @media (max-width: 346px) {
+    .widget-title { font-size:clamp(14px,4.36vw,15px); }
+    .drag-badge { padding: 2px 5px 2px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  .hero-number { color: var(--c-pos); }
+  .marker { display: inline-block; height: 9px; width: 9px; border-radius: 50%; background: var(--nw-accent); }
+  .plots-grid { --plot-height: clamp(246px, 32vw, 304px); }
+  @media (min-width: 620px) {
+    .plots-grid { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.2fr); gap: 28px; }
+  }
+  #share-svg { height: calc(var(--plot-height) - 28px); }
+  #curve-svg { height: var(--plot-height); }
+  .counts { display: grid; grid-template-columns: 1fr 1fr; height: 50px; align-items: center; font-size: 13px; line-height: 1.65; }
+  .counts > div { min-width: 0; white-space: nowrap; }
+  .counts .legend-item { color: var(--nw-text-muted); }
+  .counts .count { font-size: 14px; }
+  .counts > div:last-child { padding-left: 7%; }
+  .true { background: var(--c-pos); }
+  .false {
+    border: 1px solid var(--c-neg);
+    background: repeating-linear-gradient(135deg,transparent 0 3px,var(--c-neg) 3px 4.5px);
+    opacity: .77;
+  }
+  @media (min-width: 620px) and (max-width: 700px) {
+    .plots-grid { gap: 20px; }
+    .panel-head { font-size: 12.5px; }
+    .panel-head small { font-size: 11.5px; }
+    .counts { font-size: 12px; }
+    .counts .count { font-size: 13px; }
+  }
+  @media (width < 620px) {
+    .plots-grid { --plot-height: clamp(218px,53vw,266px); gap: 12px; }
+    #share-svg { height: clamp(142px,41vw,197px); }
+    .counts { height: 47px; }
+  }
+  @media (max-width: 380px) {
+    .panel-head { font-size: 12.5px; }
+    .panel-head small { font-size: 11.5px; }
+    .counts { font-size: 12.5px; }
+    .counts .count { font-size: 13px; }
+    .hero-metric { flex-direction: column; align-items: start; height: 53px; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<svg class="nw-math-defs" aria-hidden="true" focusable="false"><defs><path id="glyph-1" d="M16 666Q16 675 28 683H195Q334 683 370 682T437 672Q511 657 554 611T597 495Q597 343 404 309Q402 308 401 308Q381 303 319 303H261V181Q261 157 262 120Q262 60 267 50T304 36Q310 35 313 35Q352 35 352 17Q352 10 346 3L339 -1H28Q16 5 16 16Q16 35 53 35Q68 36 75 37T87 42T95 52Q98 61 98 341T95 630Q91 640 83 643T53 648Q16 648 16 666ZM235 35Q228 46 227 84Q226 129 226 337V621L230 635L237 648H128Q128 647 133 632Q136 620 136 341Q136 64 133 50L128 35H235ZM301 341H313Q339 341 354 344T389 362T417 410T426 498Q426 586 401 616T322 647Q301 647 293 643Q271 637 264 621Q261 617 261 479V341H301ZM429 350Q431 350 443 353T476 367T515 391T548 432T562 490Q562 550 524 592Q507 607 484 619Q481 621 448 635L433 639L439 621Q462 578 462 506Q462 448 454 413T437 366T428 350H429Z"/><path id="glyph-2" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/><path id="glyph-3" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/><path id="glyph-4" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/><path id="glyph-5" d="M289 629Q289 635 232 637Q208 637 201 638T194 648Q194 649 196 659Q197 662 198 666T199 671T201 676T203 679T207 681T212 683T220 683T232 684Q238 684 262 684T307 683Q386 683 398 683T414 678Q415 674 451 396L487 117L510 154Q534 190 574 254T662 394Q837 673 839 675Q840 676 842 678T846 681L852 683H948Q965 683 988 683T1017 684Q1051 684 1051 673Q1051 668 1048 656T1045 643Q1041 637 1008 637Q968 636 957 634T939 623Q936 618 867 340T797 59Q797 55 798 54T805 50T822 48T855 46H886Q892 37 892 35Q892 19 885 5Q880 0 869 0Q864 0 828 1T736 2Q675 2 644 2T609 1Q592 1 592 11Q592 13 594 25Q598 41 602 43T625 46Q652 46 685 49Q699 52 704 61Q706 65 742 207T813 490T848 631L654 322Q458 10 453 5Q451 4 449 3Q444 0 433 0Q418 0 415 7Q413 11 374 317L335 624L267 354Q200 88 200 79Q206 46 272 46H282Q288 41 289 37T286 19Q282 3 278 1Q274 0 267 0Q265 0 255 0T221 1T157 2Q127 2 95 1T58 0Q43 0 39 2T35 11Q35 13 38 25T43 40Q45 46 65 46Q135 46 154 86Q158 92 223 354T289 629Z"/><path id="glyph-6" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/><path id="glyph-7" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/><path id="glyph-8" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"/><path id="glyph-9" d="M-1 1L1 -1 M-1 8L8 -1 M6 8L8 6"/></defs></svg>
+<main class="widget-card" id="widget-root">
+  <header class="header-row">
+    <div class="title-block">
+      <div class="title-line">
+        <h2 class="widget-title" id="widget-title">病越少见，查出阳性越可能是虚惊</h2>
+        <span class="drag-badge"><span class="drag-badge-dot" aria-hidden="true"></span>可拖动</span>
+      </div>
+      <p class="widget-subtitle">灵敏度 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 65.83 18" width="4.114em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(+\mid M)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-3"/></g><g transform="translate(2055.8,0)"><use href="#glyph-4"/></g><g transform="translate(2611.6,0)"><use href="#glyph-5"/></g><g transform="translate(3662.6,0)"><use href="#glyph-6"/></g></g></g></g></g></svg> 和特异度 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 72.92 18" width="4.557em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(-\mid M^c)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-7"/></g><g transform="translate(2055.8,0)"><use href="#glyph-4"/></g><g transform="translate(2611.6,0)"><g><use href="#glyph-5"/></g><g transform="translate(1138,363) scale(0.707)"><use href="#glyph-8"/></g></g><g transform="translate(4105.8,0)"><use href="#glyph-6"/></g></g></g></g></g></svg> 都是 0.99，拖动橙点只改变人群的患病率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 40.04 18" width="2.502em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(M)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-5"/></g><g transform="translate(2051,0)"><use href="#glyph-6"/></g></g></g></g></g></svg>。</p>
+    </div>
+  </header>
+  <section class="hero-strip" aria-live="polite">
+    <div class="hero-metric">
+      <span class="hero-label">阳性者患病的概率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 65.83 18" width="4.114em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(M\mid+)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-5"/></g><g transform="translate(2328.8,0)"><use href="#glyph-4"/></g><g transform="translate(2884.6,0)"><use href="#glyph-3"/></g><g transform="translate(3662.6,0)"><use href="#glyph-6"/></g></g></g></g></g></svg></span>
+      <span class="hero-number" id="hero-value"></span>
+    </div>
+  </section>
+  <div class="plots-grid">
+    <section class="plot-col positives" aria-label="阳性人数与构成">
+      <div class="panel-head"><strong>每 10 万人中的阳性者</strong><small>每格占阳性者的 1%</small></div>
+      <svg class="plot-svg" id="share-svg" role="img" aria-label="一百格表示全部阳性者，实色为真阳性，斜纹为假阳性">
+        <defs>
+          <pattern id="misreport" width="7" height="7" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="var(--c-neg)" opacity=".18"/>
+            <use href="#glyph-9" stroke="var(--c-neg)" stroke-width="1.8" opacity=".54"/>
+          </pattern>
+        </defs>
+        <g id="cells"></g>
+      </svg>
+      <div class="counts">
+        <div><span class="legend-item"><span class="key true"></span>真阳性 · 患病</span><span id="true-count"></span></div>
+        <div><span class="legend-item"><span class="key false"></span>假阳性 · 健康</span><span id="false-count"></span></div>
+      </div>
+    </section>
+    <section class="plot-col">
+      <div class="panel-head"><strong>阳性者中真正患病的比例</strong><span class="legend-item"><span class="marker"></span>当前人群</span></div>
+      <svg class="plot-svg interactive" id="curve-svg" role="group" aria-label="患病率与阳性后患病概率的关系">
+        <g id="axes"></g>
+        <path id="curve" fill="none" stroke="var(--c-pos)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path id="projections" class="guide" fill="none"/>
+        <g class="handle" data-nw-drag="p" id="drag-p" tabindex="0" aria-label="改变患病率，左右方向键微调" role="slider" aria-valuemin="0.0001" aria-valuemax="0.5">
+        <circle class="halo" r="14"/><circle class="dot" r="7.7"/><circle class="hit" r="24"/>
+      </g>
+      </svg>
+      <div class="axis-caption">患病率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 40.04 18" width="2.502em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(M)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-5"/></g><g transform="translate(2051,0)"><use href="#glyph-6"/></g></g></g></g></g></svg>（对数刻度）</div>
+    </section>
+  </div>
+  <section class="controls-area" aria-label="参数与预设">
+    <div class="preset-row">
+      <button type="button" class="preset-btn" data-preset="equal" aria-label="患病率 0.01，真阳性和假阳性各半">0.01 · 各半</button>
+      <button type="button" class="preset-btn" data-preset="tenth" aria-label="患病率 0.1">0.1</button>
+      <button type="button" class="preset-btn" data-preset="half" aria-label="患病率 0.5">0.5</button>
+      <button type="button" class="preset-btn preset-btn-ghost" id="btn-reset">重置</button>
+    </div>
+    <div class="sliders-stack">
+      <div class="slider-row">
+        <label class="slider-name" for="slider-p">患病率 <svg class="tex" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -13 40.04 18" width="2.502em" height="1.125em" style="vertical-align:-0.313em" fill="currentColor" role="img" aria-label="\mathbb{P}(M)"><g transform="translate(0 0)"><g transform="translate(0 0) scale(0.016)"><g transform="scale(1,-1)"><g><g><g><use href="#glyph-1"/></g></g><g transform="translate(611,0)"><use href="#glyph-2"/></g><g transform="translate(1000,0)"><use href="#glyph-5"/></g><g transform="translate(2051,0)"><use href="#glyph-6"/></g></g></g></g></g></svg></label>
+        <input class="slider-input" id="slider-p" type="range" min="0" max="1" step="any" value="0.27034553" aria-label="患病率，对数刻度" data-nw-drag="p">
+        <span class="slider-val" id="val-p"></span>
+      </div>
+    </div>
+  </section>
+  <p class="conclusion-line stack" id="conclusion-text" aria-live="polite">
+    <span data-case="example" aria-hidden="false">患病率是 0.001 时，每 10 万人中平均有 1098 人查出阳性，其中只有 99 人真正患病。</span>
+    <span data-case="lower" aria-hidden="true">患病率低于 0.01 时，健康人基数大，即便只有 1% 的健康人被误报，假阳性也比真阳性多。</span>
+    <span data-case="equal" aria-hidden="true">患病率恰好是 0.01 时，每 10 万人中真阳性和假阳性平均各 990 人，正好各占一半。</span>
+    <span data-case="upper" aria-hidden="true">试剂盒没变，换到患病率高于 0.01 的人群，查出阳性的人里就有过半数真正患病。</span>
+  </p>
+</main>
+<script id="nw-model">
+(() => {
+  'use strict';
+  const defaults = {p: 0.001};
+  const limits = {p: {min: 0.0001, max: 0.5}};
+  const presets = {equal: {p: 0.01}, tenth: {p: 0.1}, half: {p: 0.5}};
+  const {min, max} = limits.p;
+  const sensitivity = 0.99, specificity = 0.99, population = 100000;
+  const falseRate = (100 - specificity * 100) / 100;
+  const equalAt = falseRate / (sensitivity + falseRate);
+  const span = Math.log(max / min);
+  const bound = p => Math.min(max, Math.max(min, p));
+  const clampState = ({p} = defaults) => ({p: Number.isFinite(p) ? bound(p) : defaults.p});
+  const toSlider = (key, p) => Math.log(p / min) / span;
+  const rateAt = t => t <= 0 ? min : t >= 1 ? max : min * Math.exp(t * span);
+  const fromSlider = (key, t) => Number(rateAt(t).toPrecision(4));
+  const increment = (key, p, step) => {
+    // The previous decimal decade has a finer step immediately below a power of ten.
+    const exp = Math.floor(Math.log10(p * (step < 0 ? 0.999999999 : 1)));
+    return bound(Number((p + step * 10 ** (exp - 2)).toPrecision(4)));
+  };
+  function posterior(p) {
+    const tp = sensitivity * p;
+    return tp / (tp + falseRate * (1 - p));
+  }
+  function compute(raw) {
+    const {p} = clampState(raw);
+    const trueCount = population * sensitivity * p;
+    const falseCount = population * falseRate * (1 - p);
+    const q = posterior(p);
+    return {
+      p, trueCount, falseCount, positiveCount: trueCount + falseCount, posterior: q,
+      portion: toSlider('p', p),
+      kind: p === equalAt ? 'equal' : p === defaults.p ? 'example' : p < equalAt ? 'lower' : 'upper'
+    };
+  }
+  function sample(segments) {
+    return Array.from({length:segments + 1}, (_, i) => {
+      const t = i / segments;
+      return {t, y: posterior(rateAt(t))};
+    });
+  }
+  function display(key, p) {
+    const value = String(Number(p.toPrecision(5)));
+    return p !== equalAt && value === String(equalAt) ? (p < equalAt ? '<0.01' : '>0.01') : value;
+  }
+  function percent(result) {
+    if (result.kind === 'equal') return '50%';
+    const value = result.posterior * 100;
+    for (const places of [2,3,4]) {
+      const label = value.toFixed(places);
+      if (Number(label) !== 50) return label + '%';
+    }
+    return result.p < equalAt ? '<50%' : '>50%';
+  }
+  function count(x) {
+    const integer = Math.round(x);
+    if (Math.abs(x - integer) <= 2 * Number.EPSILON * x) return {prefix:'平均', label:String(integer)};
+    return {prefix:'平均约', label: x.toFixed(1).replace(/\.0$/, '')};
+  }
+  globalThis.NW_MODEL = {defaults, limits, presets, clampState, compute, sample, posterior, toSlider,
+    fromSlider, display, increment, count, percent, sensitivity, specificity, equalAt};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const M = globalThis.NW_MODEL;
+  const $ = id => document.getElementById(id);
+  const card = $('widget-root');
+  const config = window.__NW_CONFIG__;
+  if (typeof config?.title === 'string' && config.title.trim() && config.title.trim() !== document.title) {
+    $('widget-title').textContent = config.title.trim();
+  }
+  const keys = Object.keys(M.limits);
+  const sliders = Object.fromEntries(keys.map(k => [k, $('slider-' + k)]));
+  const presets = Array.from(card.querySelectorAll('[data-preset]'));
+  const panels = Array.from(card.querySelectorAll('svg.plot-svg'));
+  let state = { ...M.defaults };
+  let lastHeight = 0;
+
+  function attributes(el, attrs) {
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+    return el;
+  }
+  function node(parent, tag, attrs, label) {
+    const el = attributes(document.createElementNS('http://www.w3.org/2000/svg', tag), attrs);
+    if (label !== undefined) el.textContent = label;
+    parent.appendChild(el);
+    return el;
+  }
+  const rect = (parent, x, y, width, height, attrs) =>
+    node(parent, 'rect', { x, y, width, height, ...attrs });
+  const line = (parent, x1, y1, x2, y2, cls, attrs) =>
+    node(parent, 'line', { x1, y1, x2, y2, class: cls, ...attrs });
+  const text = (parent, x, y, label, anchor = 'middle', cls = '') =>
+    node(parent, 'text', { x, y, 'text-anchor': anchor, class: cls }, label);
+  function showCase(id, key) {
+    for (const child of $(id).children) {
+      const hidden = String(child.dataset.case !== key);
+      if (child.getAttribute('aria-hidden') !== hidden) child.setAttribute('aria-hidden', hidden);
+    }
+  }
+  function reportHeight() {
+    if (window.parent === window) return;
+    const height = Math.ceil(card.getBoundingClientRect().height);
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({type: 'note-widget:resize', height}, '*');
+    }
+  }
+  function keyChange(e, key) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const dir = {ArrowLeft:-1, ArrowRight:1, ArrowDown:-1, ArrowUp:1, PageDown:-10, PageUp:10};
+    let next;
+    if (e.key === 'Home') next = M.limits[key].min;
+    else if (e.key === 'End') next = M.limits[key].max;
+    else if (Object.hasOwn(dir, e.key)) next = M.increment(key, state[key], dir[e.key]);
+    else return;
+    e.preventDefault();
+    setState({[key]: next});
+  }
+  function bindDrag(svg, handle, project, position, onKey) {
+    let active = null;
+    const local = event => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    function move(event) {
+      if (active?.id !== event.pointerId) return;
+      event.preventDefault();
+      const p = local(event);
+      setState(project(p.x - active.dx, p.y - active.dy));
+    }
+    svg.addEventListener('pointerdown', event => {
+      if (active || event.button !== 0 || !event.isPrimary) return;
+      const p = local(event);
+      const center = position();
+      const grabbed = handle.contains(event.target);
+      if (!grabbed && (p.x < center.left || p.x > center.right || p.y < center.top || p.y > center.bottom)) return;
+      event.preventDefault();
+      active = {id: event.pointerId, dx: grabbed ? p.x - center.x : 0, dy: grabbed ? p.y - center.y : 0};
+      svg.setPointerCapture(event.pointerId);
+      svg.classList.add('dragging');
+      if (!grabbed) move(event);
+    });
+    function end(event) {
+      if (active?.id !== event.pointerId) return;
+      active = null;
+      svg.classList.remove('dragging');
+      if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+    }
+    svg.addEventListener('pointermove', move);
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) svg.addEventListener(type, end);
+    handle.addEventListener('keydown', onKey);
+  }
+  const graph = $('curve-svg'), handle = $('drag-p');
+  let plot, unit, cells;
+  function frame(shares, curve) {
+    const gap = shares.height < 190 ? 2.5 : 3.4;
+    const step = shares.width / 10;
+    unit = step - gap;
+    const row = (shares.height - 12) / 10;
+    const group = $('cells');
+    group.replaceChildren();
+    cells = Array.from({length: 100}, (_, i) => {
+      const x = i % 10 * step + gap / 2;
+      const y = Math.floor(i / 10) * row + 6;
+      rect(group, x, y, unit, row - gap, {fill: 'url(#misreport)', rx: 1.8});
+      return rect(group, x, y, 0, row - gap, {class:'true-share', fill:'var(--c-pos)', rx:1.8});
+    });
+    const {width, height} = curve;
+    const left = 49, right = width - 25, top = 22, bottom = height - 30;
+    const x = t => left + t * (right - left);
+    const y = q => bottom - q * (bottom - top);
+    plot = {left, right, top, bottom, x, y};
+    const axes = $('axes');
+    axes.replaceChildren();
+    rect(axes, left, top, right-left, bottom-top, {class:'panel', id:'plot-area'});
+    for (const q of [0, .25, .5, .75, 1]) {
+      line(axes, left, y(q), right, y(q), q === 0 ? 'axis' : 'grid');
+      text(axes, left-13, y(q)+4, q*100+'%', 'end', q === .5 ? 'tick-strong' : '');
+    }
+    for (const p of [.0001, .001, .01, .1, .5]) {
+      const tx = x(M.toSlider('p',p));
+      line(axes, tx, top, tx, bottom, p === .0001 ? 'axis' : 'grid');
+      text(axes, tx, bottom+23, String(p), 'middle', p === M.equalAt ? 'tick-strong' : '');
+    }
+    const d = M.sample(384).map(({t, y:q}, i) =>
+      (i ? 'L' : 'M') + x(t).toFixed(4) + ' ' + y(q).toFixed(4)).join('');
+    $('curve').setAttribute('d', d);
+  }
+  function paint(result) {
+    const {x,y,left,bottom} = plot;
+    const cx = x(result.portion), cy = y(result.posterior);
+    $('hero-value').textContent = M.percent(result);
+    for (const [id, value] of [['true-count', result.trueCount], ['false-count', result.falseCount]]) {
+      const {prefix, label} = M.count(value);
+      const number = document.createElement('span');
+      number.className = 'count';
+      number.textContent = label;
+      $(id).replaceChildren(prefix + ' ', number, ' 人');
+    }
+    for (let i=0; i<cells.length; i++) {
+      const w = String(unit * Math.min(1, Math.max(0, 100 * result.posterior - i)));
+      if (cells[i].getAttribute('width') !== w) cells[i].setAttribute('width', w);
+    }
+    $('projections').setAttribute('d', 'M' + left + ' ' + cy + 'H' + cx + 'V' + bottom);
+    attributes(handle, {transform:'translate(' + cx + ' ' + cy + ')',
+      'aria-valuenow':result.p,'aria-valuetext':M.display('p',result.p)});
+    plot.xMark = cx;
+    plot.yMark = cy;
+  }
+  bindDrag(graph, handle,
+    x => ({p: M.fromSlider('p', (x - plot.left) / (plot.right - plot.left))}),
+    () => ({...plot, x:plot.xMark, y:plot.yMark}), e => keyChange(e,'p'));
+
+  function render() {
+    const result = M.compute(state);
+    for (const key of keys) {
+      const slider = sliders[key];
+      const label = M.display(key, state[key]);
+      slider.value = M.toSlider(key, state[key]);
+      slider.setAttribute('aria-valuetext', label);
+      $('val-' + key).textContent = label;
+    }
+    for (const button of presets) {
+      const target = M.presets[button.dataset.preset];
+      const active = keys.every(k => target[k] === state[k]);
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    paint(result);
+    showCase('conclusion-text', result.kind);
+  }
+  function setState(partial) {
+    state = M.clampState({...state, ...partial});
+    render();
+    return {...state};
+  }
+  for (const key of keys) {
+    const slider = sliders[key];
+    slider.addEventListener('input', () => setState({[key]:M.fromSlider(key, slider.valueAsNumber)}));
+    slider.addEventListener('keydown', e => keyChange(e, key));
+  }
+  for (const button of presets) {
+    button.addEventListener('click', () => setState(M.presets[button.dataset.preset]));
+  }
+  $('btn-reset').addEventListener('click', () => setState(M.defaults));
+
+  // Only a real resize rebuilds the axes. Dragging edits the data marks in place.
+  let lastSize = '';
+  function layout() {
+    const sizes = panels.map(panel => {
+      const {width, height} = panel.getBoundingClientRect();
+      return {width, height};
+    });
+    if (sizes.some(size => !size.width || !size.height)) return;
+    const signature = JSON.stringify(sizes);
+    if (signature !== lastSize) {
+      lastSize = signature;
+      panels.forEach((panel, i) => panel.setAttribute('viewBox', '0 0 ' + sizes[i].width + ' ' + sizes[i].height));
+      frame(...sizes);
+      render();
+    }
+    reportHeight();
+  }
+  const observer = new ResizeObserver(layout);
+  for (const element of [card, ...panels]) observer.observe(element);
+  window.addEventListener('load', layout);
+  window.addEventListener('nw-theme-change', () => { lastSize = ''; layout(); });
+  window.__nw = {getState: () => ({...state}), setState, limits: M.limits};
+  layout();
+})();
+</script>
+</body>
+</html>
