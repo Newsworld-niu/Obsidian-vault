@@ -622,7 +622,7 @@
     for (const span of $(id).children) span.setAttribute('aria-hidden',String(span.dataset.case !== current));
   }
   function reportHeight() {
-    if (window.parent===window) return;
+    if (window.parent===window || !charts.length) return;
     const height=Math.ceil(root.getBoundingClientRect().height);
     if (height>0 && height!==lastHeight) {
       lastHeight=height;
@@ -831,6 +831,7 @@
     render();
   }
   function render() {
+    if (!charts.length) return; // 零宽时主题消息可能先到，首次有效布局会重绘。
     const d=M.evaluate(state);
     for (let i=0; i<charts.length; i++) {
       const svg=plots[i], a=charts[i];
@@ -921,7 +922,8 @@
   window.addEventListener('nw-theme-change',()=>{render();reportHeight();});
   window.addEventListener('load',reportHeight);
   window.addEventListener('resize',layout);
-  new ResizeObserver(()=>{layout();reportHeight();}).observe(root);
+  // 标题行与绘图区同宽，绘图改变卡片高度时不会再次触发尺寸通知。
+  new ResizeObserver(()=>{layout();reportHeight();}).observe(root.querySelector('.header-row'));
   layout();
   reportHeight();
 })();
