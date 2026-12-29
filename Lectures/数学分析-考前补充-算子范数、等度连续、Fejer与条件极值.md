@@ -274,7 +274,7 @@ $$
 >
 > **4. 两个对照**：
 >
-> - **与最大特征值对照**：$A$ 是下三角矩阵，特征值为 $3$ 和 $5$，最大特征值模长 $5$ 严格小于 $\lVert A\rVert_2 = 3\sqrt{5}$。对一般矩阵只保证 $\max_i \lvert\lambda_i\rvert \le \lVert A\rVert_2$；实对称矩阵因 $A^T A = A^2$（复情形更一般地，满足 $A^* A = A A^*$ 的正规矩阵）**一定满足** $\lVert A\rVert_2 = \max_i\lvert\lambda_i\rvert$，不能把这一等式直接套到非对称矩阵上。
+> - **与最大特征值对照**：$A$ 是下三角矩阵，特征值为 $3$ 和 $5$，最大特征值模长 $5$ 严格小于 $\lVert A\rVert_2 = 3\sqrt{5}$。对一般方阵只保证 $\max_i \lvert\lambda_i\rvert \le \lVert A\rVert_2$；实对称矩阵因 $A^T A = A^2$（复情形更一般地，满足 $A^* A = A A^*$ 的正规矩阵）**一定满足** $\lVert A\rVert_2 = \max_i\lvert\lambda_i\rvert$，不能把这一等式直接套到非对称矩阵上。
 > - **与 Frobenius 范数对照**：一般地，$\lVert A\rVert_F^2 = \sum_{i,j} a_{ij}^2 = \operatorname{tr}(A^T A)$ 恒等于 $A^T A$ 全体非负特征值之和。本题中 $\lVert A\rVert_F = \sqrt{3^2 + 0^2 + 4^2 + 5^2} = \sqrt{50} = \sqrt{45 + 5} \approx 7.071$，且对任意矩阵总有 $\lVert A\rVert_2 = \sqrt{\lambda_{\max}(A^T A)} \le \lVert A\rVert_F$。
 
 第二题练线性泛函（取值在 $\mathbb{K}$ 中的线性映射），同时看清定义域换一种范数时，同一个泛函的算子范数会跟着改变。
@@ -799,7 +799,7 @@ $$
 \sigma_n(f)(x) = \sum_{\lvert j\rvert < n}\left(1 - \frac{\lvert j\rvert}{n}\right)c_j(f)e^{ijx}.
 $$
 
-这个式子既表明 $\sigma_n(f)$ 是一个次数不超过 $n - 1$ 的三角多项式，也给出一种直观理解：它把高频项按线性三角形权重 $1 - \frac{\lvert j\rvert}{n}$ 温和地压小，而不是像 $S_n(f)$ 那样在 $\lvert j\rvert = n$ 处一刀截断。
+这个式子既表明 $\sigma_n(f)$ 是一个次数不超过 $n - 1$ 的三角多项式，也给出一种直观理解：它把高频项按线性三角形权重 $1 - \frac{\lvert j\rvert}{n}$ 温和地压小，而不是像 $S_n(f)$ 那样把 $\lvert j\rvert \le n$ 的项原样保留、之后一刀截断。
 
 更关键的变化发生在核函数 $F_n$ 身上。用一次裂项相消，就能算出 $F_n$ 的闭式与三条决定性性质。
 
@@ -844,7 +844,7 @@ $$
 
 ![[analyse-fejer-dirichlet-kernels.svg|760]]
 
-看上面那张图：左栏的 $D_8$ 有大片浅红负半波，远处振幅由与 $n$ 无关的包络 $\pm 1/\sin(\lvert t\rvert/2)$ 决定，$n$ 再大也不会变小；右栏的 $F_8$ 从不落到横轴下方（非负加权平均），主峰之外随 $1/n$ 迅速压近 $0$。
+看上面那张图：左栏的 $D_8$ 有大片浅红负半波，远处振幅由与 $n$ 无关的包络 $\pm 1/\sin(\lvert t\rvert/2)$ 决定，$n$ 再大也不会变小；右栏的 $F_8$ 从不落到横轴下方（闭式是一个平方），主峰之外有 $F_n(t) \le \frac{1}{n\sin^2(t/2)}$，$n$ 增大时压近 $0$。
 
 ### 3.2 Fejér 定理
 
@@ -1202,7 +1202,7 @@ $$
 > - 若对一切非零 $v \in T_a S$ 均有 $v^T H v > 0$（限制在 $T_a S$ 上正定），则 $a$ 是 $f\vert_S$ 的**严格局部极小点**；
 > - 若对一切非零 $v \in T_a S$ 均有 $v^T H v < 0$（限制在 $T_a S$ 上负定），则 $a$ 是 $f\vert_S$ 的**严格局部极大点**；
 > - 若存在 $u, w \in T_a S$ 使 $u^T H u > 0 > w^T H w$（限制在 $T_a S$ 上不定），则 $a$ **不是** $f\vert_S$ 的局部极值点；
-> - 若限制在 $T_a S$ 上只是半正定或半负定，则二阶条件无法判定。
+> - 若限制在 $T_a S$ 上只是半正定或半负定，则二阶条件无法判定 $a$ 是不是局部极值点。
 
 ^th-lagrange-second
 
@@ -1226,7 +1226,7 @@ $$
 u^T H_h(y_0) u = v^T H v.
 $$
 
-直接对无约束函数 $h$ 套用 [[11-03-多元函数极值与曲面切平面#^th-11-3-22|11-03 Th 11.3.22]]，即得全部结论。$\blacksquare$
+直接对无约束函数 $h$ 套用 [[11-03-多元函数极值与曲面切平面#^th-11-3-22|11-03 Th 11.3.22]]，即得前三条；第四条对应 $H_h(y_0)$ 只是半定的情形，该定理不下结论。$\blacksquare$
 
 （部分教材用「加边 Hessian 行列式」来判别限制在切空间上的定号性；本篇直接算切空间基向量代入 $v^T H v$，步骤更直观，也更容易避免行列式符号记反。）
 
@@ -1431,7 +1431,7 @@ $$
 > \max_{\lVert x\rVert_2 = 1} x^T M x = \lambda_{\max}(M), \qquad \min_{\lVert x\rVert_2 = 1} x^T M x = \lambda_{\min}(M).
 > $$
 >
-> 回到第 1 节：对任意实矩阵 $A$，令对称矩阵 $M = A^T A$，就有 $\lVert A\rVert_2^2 = \max_{\lVert x\rVert_2 = 1} \lVert Ax\rVert_2^2 = \max_{\lVert x\rVert_2 = 1} x^T(A^T A)x = \lambda_{\max}(A^T A)$。代入 [[#^ex-op-matrix|例题 1]] 的 $A^T A = \begin{pmatrix}25 & 20 \\ 20 & 25\end{pmatrix}$，两个特征值 $45$ 与 $5$ 正是像椭圆长、短半轴长度的平方，于是 $\lVert A\rVert_2 = \sqrt{45} = 3\sqrt{5}$。
+> 回到第 1 节：对任意实矩阵 $A$，令对称矩阵 $M = A^T A$（$A$ 只有一列时 $M$ 是一个数，下式直接成立），就有 $\lVert A\rVert_2^2 = \max_{\lVert x\rVert_2 = 1} \lVert Ax\rVert_2^2 = \max_{\lVert x\rVert_2 = 1} x^T(A^T A)x = \lambda_{\max}(A^T A)$。代入 [[#^ex-op-matrix|例题 1]] 的 $A^T A = \begin{pmatrix}25 & 20 \\ 20 & 25\end{pmatrix}$，两个特征值 $45$ 与 $5$ 正是像椭圆长、短半轴长度的平方，于是 $\lVert A\rVert_2 = \sqrt{45} = 3\sqrt{5}$。
 
 ---
 
