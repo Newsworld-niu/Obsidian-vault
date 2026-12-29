@@ -437,7 +437,39 @@
     box-shadow: 0 1px 4px var(--c-shadow);
   }
 
+  /* 同一格里由最宽的读数、最高的段落撑开空间，随可用宽度和字体重新排版。 */
+  .nw-readout {
+    display: inline-grid;
+    grid-template-columns: max-content;
+    align-items: baseline;
+    justify-items: start;
+    white-space: nowrap;
+  }
+
+  .nw-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nw-readout > *, .nw-stack > * { grid-area: 1 / 1; }
+  .nw-sample {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .nw-ruler {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    font-variant-numeric: tabular-nums;
+  }
+
   .conclusion-line {
+    font-variant-numeric: tabular-nums;
     margin: 0;
     font-size: 14px;
     line-height: 1.55;
@@ -1079,6 +1111,84 @@
   btnThresh.addEventListener('click', function () { activePreset = 'thresh'; state = M.clampState({ n: 40, p: 0.50 }); render(); });
   btnLarge.addEventListener('click', function () { activePreset = 'large'; state = M.clampState({ n: 200, p: 0.50 }); render(); });
   btnReset.addEventListener('click', function () { activePreset = ''; state = M.clampState(M.defaults); render(); });
+
+  // 有些字体不提供等宽数字。只在字体度量变化时更新样本，保持原有断行机会。
+  function reserveDigits(slot) {
+    var groups = [[], []];
+    slot.querySelectorAll('.nw-sample').forEach(function (sample) {
+      var walker = document.createTreeWalker(sample, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        var text = walker.currentNode;
+        if (/\d/.test(text.data)) groups[text.parentNode.tagName === 'SUP' ? 1 : 0].push(text);
+      }
+    });
+    groups.forEach(function (texts, exponent) {
+      if (!texts.length) return;
+      var ruler = document.createElement('span');
+      ruler.className = 'nw-sample nw-ruler';
+      ruler.setAttribute('aria-hidden', 'true');
+      var glyphs = Array.from('0123456789', function (digit) {
+        var glyph = document.createElement(exponent ? 'sup' : 'span');
+        if (exponent) glyph.className = 'nw-sup';
+        glyph.textContent = digit;
+        ruler.appendChild(glyph);
+        return glyph;
+      });
+      slot.appendChild(ruler);
+      var previous;
+      function fit() {
+        var widths = glyphs.map(function (glyph) { return glyph.getBoundingClientRect().width; });
+        var digit = String(widths.indexOf(Math.max.apply(null, widths)));
+        if (digit === previous) return;
+        previous = digit;
+        texts.forEach(function (text) { text.data = text.data.replace(/\d/g, digit); });
+      }
+      fit();
+      if (typeof ResizeObserver === 'function') {
+        var observer = new ResizeObserver(fit);
+        glyphs.forEach(function (glyph) { observer.observe(glyph); });
+      }
+    });
+  }
+
+  // 只在初始化时排入各分支。占位与当前文本共用公式、上标和断行规则。
+  function reserveText(live, templates) {
+    var block = live === elConcl;
+    var slot = document.createElement(block ? 'div' : 'span');
+    slot.className = block ? 'nw-stack' : 'nw-readout';
+    live.replaceWith(slot);
+    slot.appendChild(live);
+    new Set(templates).forEach(function (tpl) {
+      var sample = live.cloneNode(false);
+      sample.removeAttribute('id');
+      sample.removeAttribute('aria-live');
+      sample.classList.add('nw-sample');
+      sample.setAttribute('aria-hidden', 'true');
+      renderRichTemplate(sample, tpl);
+      slot.appendChild(sample);
+    });
+    if (block) reserveDigits(slot);
+  }
+
+  function reserveLayout() {
+    reserveText(elAsideNp, ['000.00']);
+    reserveText(elAsideNq, ['000.00']);
+    reserveText(elRuleTag, ['均 {{ge20}}', '恰在 20 边界', '未满 20']);
+
+    // 覆盖阈值两侧及恰在阈值的情形、对称时的奇偶性和左右各档偏斜。
+    var cases = [[1, 0.02], [1, 0.40], [1, 0.45], [1, 0.48], [1, 0.50], [2, 0.50],
+                 [40, 0.50], [41, 0.49], [41, 0.50], [42, 0.50], [50, 0.40],
+                 [65, 0.31], [80, 0.25]];
+    var lines = [];
+    cases.forEach(function (pair) {
+      [pair[1], 1 - pair[1]].forEach(function (p) {
+        lines.push(M.evaluate({ n: pair[0], p: p }).conclusionTemplate);
+      });
+    });
+    reserveText(elConcl, lines);
+  }
+
+  reserveLayout();
 
   var cfg = window.__NW_CONFIG__;
   if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) elTitle.textContent = cfg.title.trim();

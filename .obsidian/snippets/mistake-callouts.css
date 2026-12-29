@@ -1,17 +1,29 @@
 /* 错题反思专用 callout（配合 Minimal 主题；未启用本片段时会按默认 note 样式显示）
  * 用法：> [!wrong] 错在哪   > [!signal] 看到这些信号就想到   > [!remember] 一句话记住
  *       > [!verify]- 🔍 验算记录   > [!tldr] 📌 速览
+ *
+ * 颜色放在自己的变量 --mc 里，并直接写出底色和标题色，不经过 --callout-color：
+ * 旧版 Obsidian 要求它是「220, 38, 38」，新版要求是完整颜色，写哪种都会在另一版失效。
  */
 
-.callout[data-callout="wrong"]    { --callout-color: 220, 38, 38;   --callout-icon: lucide-circle-x; }
-.callout[data-callout="signal"]   { --callout-color: 217, 119, 6;   --callout-icon: lucide-radar; }
-.callout[data-callout="remember"] { --callout-color: 124, 58, 237;  --callout-icon: lucide-bookmark; }
-.callout[data-callout="verify"]   { --callout-color: 100, 116, 139; --callout-icon: lucide-check-check; }
-.callout[data-callout="tldr"]     { --callout-color: 37, 99, 235;   --callout-icon: lucide-list-checks; }
+.callout[data-callout="wrong"]    { --mc: 220, 38, 38;   --callout-icon: lucide-circle-x; }
+.callout[data-callout="signal"]   { --mc: 217, 119, 6;   --callout-icon: lucide-radar; }
+.callout[data-callout="remember"] { --mc: 124, 58, 237;  --callout-icon: lucide-bookmark; }
+.callout[data-callout="verify"]   { --mc: 100, 116, 139; --callout-icon: lucide-check-check; }
+.callout[data-callout="tldr"]     { --mc: 37, 99, 235;   --callout-icon: lucide-list-checks; }
+
+.callout:is([data-callout="wrong"], [data-callout="signal"], [data-callout="remember"], [data-callout="verify"], [data-callout="tldr"]) {
+  background-color: rgba(var(--mc), 0.1);
+  border-color: rgba(var(--mc), var(--callout-border-opacity, 0.25));
+}
+.callout:is([data-callout="wrong"], [data-callout="signal"], [data-callout="remember"], [data-callout="verify"], [data-callout="tldr"]) > .callout-title,
+.callout:is([data-callout="wrong"], [data-callout="signal"], [data-callout="remember"], [data-callout="verify"], [data-callout="tldr"]) > .callout-title > .callout-icon .svg-icon {
+  color: rgb(var(--mc));
+}
 
 /* 「一句话记住」做成更醒目的卡片：左侧粗色条 + 加粗正文 */
 .callout[data-callout="remember"] {
-  border-left: 4px solid rgb(var(--callout-color));
+  border-left: 4px solid rgb(var(--mc));
 }
 .callout[data-callout="remember"] > .callout-content {
   font-weight: 600;

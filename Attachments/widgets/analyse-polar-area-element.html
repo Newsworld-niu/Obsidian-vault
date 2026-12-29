@@ -446,7 +446,39 @@
     box-shadow: 0 1px 4px var(--c-shadow);
   }
 
+  /* 同一格里由最宽的读数、最高的段落撑开空间，随可用宽度和字体重新排版。 */
+  .nw-readout {
+    display: inline-grid;
+    grid-template-columns: max-content;
+    align-items: baseline;
+    justify-items: start;
+    white-space: nowrap;
+  }
+
+  .nw-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nw-readout > *, .nw-stack > * { grid-area: 1 / 1; }
+  .nw-sample {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .nw-ruler {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    font-variant-numeric: tabular-nums;
+  }
+
   .conclusion-line {
+    font-variant-numeric: tabular-nums;
     margin: 0;
     font-size: 14px;
     line-height: 1.55;
@@ -1396,6 +1428,81 @@
     state = M.clampState(M.defaults);
     render();
   });
+
+  // 有些字体不提供等宽数字。只在字体度量变化时更新样本，保持原有断行机会。
+  function reserveDigits(slot) {
+    var groups = [[], []];
+    slot.querySelectorAll('.nw-sample').forEach(function (sample) {
+      var walker = document.createTreeWalker(sample, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        var text = walker.currentNode;
+        if (/\d/.test(text.data)) groups[text.parentNode.tagName === 'SUP' ? 1 : 0].push(text);
+      }
+    });
+    groups.forEach(function (texts, exponent) {
+      if (!texts.length) return;
+      var ruler = document.createElement('span');
+      ruler.className = 'nw-sample nw-ruler';
+      ruler.setAttribute('aria-hidden', 'true');
+      var glyphs = Array.from('0123456789', function (digit) {
+        var glyph = document.createElement(exponent ? 'sup' : 'span');
+        if (exponent) glyph.className = 'nw-sup';
+        glyph.textContent = digit;
+        ruler.appendChild(glyph);
+        return glyph;
+      });
+      slot.appendChild(ruler);
+      var previous;
+      function fit() {
+        var widths = glyphs.map(function (glyph) { return glyph.getBoundingClientRect().width; });
+        var digit = String(widths.indexOf(Math.max.apply(null, widths)));
+        if (digit === previous) return;
+        previous = digit;
+        texts.forEach(function (text) { text.data = text.data.replace(/\d/g, digit); });
+      }
+      fit();
+      if (typeof ResizeObserver === 'function') {
+        var observer = new ResizeObserver(fit);
+        glyphs.forEach(function (glyph) { observer.observe(glyph); });
+      }
+    });
+  }
+
+  // 只在初始化时排入各分支。占位与当前文本共用公式、上标和断行规则。
+  function reserveText(live, templates) {
+    var block = live === elConcl;
+    var slot = document.createElement(block ? 'div' : 'span');
+    slot.className = block ? 'nw-stack' : 'nw-readout';
+    live.replaceWith(slot);
+    slot.appendChild(live);
+    new Set(templates).forEach(function (tpl) {
+      var sample = live.cloneNode(false);
+      sample.removeAttribute('id');
+      sample.removeAttribute('aria-live');
+      sample.classList.add('nw-sample');
+      sample.setAttribute('aria-hidden', 'true');
+      renderRichTemplate(sample, tpl);
+      slot.appendChild(sample);
+    });
+    if (block) reserveDigits(slot);
+  }
+
+  function reserveLayout() {
+    // 参照方块本来就用 visibility 切换；两种半径也共用同一宽度。
+    reserveText(elLegendRefR, ['0.25', '1.80']);
+
+    // 固定位数的小数。包含原点侧、远端、小方块以及面积倍数在 1 两侧的措辞。
+    var lines = [[0.2, 1], [0.4, 0.3], [0.5, 1], [0.6, 0.4], [1.2, 0.8],
+                 [1.8, 0.8], [0.6, 0.2], [1.2, 0.2], [1.8, 0.2]].map(function (pair) {
+      return M.evaluate({ r: pair[0], h: pair[1], theta: 0 }).conclusionTemplate;
+    });
+    [0.2, 0.6, 1.2, 1.8].forEach(function (r) {
+      lines.push(M.evaluate({ r: r, h: 0.4, theta: M.limits.theta.max }).conclusionTemplate);
+    });
+    reserveText(elConcl, lines);
+  }
+
+  reserveLayout();
 
   var cfg = window.__NW_CONFIG__;
   if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) {

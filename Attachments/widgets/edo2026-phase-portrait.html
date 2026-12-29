@@ -455,7 +455,30 @@
     box-shadow: 0 1px 4px var(--c-shadow);
   }
 
+  /* 同一格里由最宽的读数、最高的段落撑开空间，随可用宽度和字体重新排版。 */
+  .nw-readout {
+    display: inline-grid;
+    grid-template-columns: max-content;
+    align-items: baseline;
+    justify-items: start;
+    white-space: nowrap;
+  }
+
+  .nw-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nw-readout > *, .nw-stack > * { grid-area: 1 / 1; }
+  .nw-sample {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
   .conclusion-line {
+    font-variant-numeric: tabular-nums;
     margin: 0;
     font-size: 14px;
     line-height: 1.55;
@@ -467,7 +490,7 @@
     .header-row { gap: 8px; margin-bottom: 8px; }
     .hero-strip { gap: 4px 12px; margin-bottom: 6px; }
     .hero-number { font-size: 24px; }
-    .legend-row { gap: 4px 10px; min-height: 46px; align-content: flex-start; }
+    .legend-row { gap: 4px 10px; align-content: flex-start; }
     .preset-row { gap: 6px; }
     .preset-btn { padding: 4px 9px; }
     .preset-btn-ghost { padding: 4px 6px; }
@@ -1616,6 +1639,69 @@
     state = M.clampState(M.defaults);
     render();
   });
+
+  // 只在初始化时排入各分支。占位与当前文本共用公式、上标和断行规则。
+  function reserveText(live, templates) {
+    var block = live === elConcl;
+    var slot = document.createElement(block ? 'div' : 'span');
+    slot.className = block ? 'nw-stack' : 'nw-readout';
+    live.replaceWith(slot);
+    slot.appendChild(live);
+    new Set(templates).forEach(function (tpl) {
+      var sample = live.cloneNode(false);
+      sample.removeAttribute('id');
+      sample.removeAttribute('aria-live');
+      sample.classList.add('nw-sample');
+      sample.setAttribute('aria-hidden', 'true');
+      renderRichTemplate(sample, tpl);
+      slot.appendChild(sample);
+    });
+  }
+
+  function reserveLayout() {
+    // 五格，另含同号且两个特征值很接近时的两种说明。
+    var pairs = [[-1.5, -0.5], [-1, 1], [0.5, 1.5], [-1, 0], [0, 1],
+                 [-1.6, -1.4], [1.4, 1.6]];
+    var panels = pairs.slice(0, 5).map(function (pair) {
+      return M.classifyPanel(pair[0], pair[1]);
+    });
+    reserveText(elHeroVal, panels.map(function (panel) { return panel.heroTpl; }));
+    reserveText(elAsideC1, ['−0.0×10⁻⁰', '−0.0000']);
+    reserveText(elAsideC2, ['−0.0×10⁻⁰', '−0.0000']);
+
+    // 图例按实际成对出现的线型和公式排版，避免把两条线各自最长的标签拼在一起。
+    var legend = elLegE1Text.closest('.legend-row');
+    var slot = document.createElement('div');
+    slot.className = 'nw-stack';
+    legend.replaceWith(slot);
+    slot.appendChild(legend);
+    var palette = getPalette();
+    panels.forEach(function (panel) {
+      var copy = legend.cloneNode(true);
+      copy.classList.add('nw-sample');
+      copy.setAttribute('aria-hidden', 'true');
+      var style = eigenColors(panel.id, palette);
+      copy.querySelector('#leg-e1-text').replaceChildren(makeHtmlTex(panel.e1Tex));
+      copy.querySelector('#leg-e2-text').replaceChildren(makeHtmlTex(panel.e2Tex));
+      copy.querySelector('#leg-e1-swatch').classList.toggle('is-dashed', style.e1Dash);
+      copy.querySelector('#leg-e2-swatch').classList.toggle('is-dashed', style.e2Dash);
+      copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+      slot.appendChild(copy);
+    });
+
+    var lines = [];
+    pairs.forEach(function (pair) {
+      // 原点、两条特征直线和一般初值。
+      [{ x: 0, y: 0 }, M.V1, M.V2, { x: M.defaults.x1, y: M.defaults.x2 }].forEach(function (v) {
+        lines.push(M.evaluate({
+          lambda1: pair[0], lambda2: pair[1], x1: v.x, x2: v.y
+        }).conclusionTemplate);
+      });
+    });
+    reserveText(elConcl, lines);
+  }
+
+  reserveLayout();
 
   var cfg = window.__NW_CONFIG__;
   if (cfg && typeof cfg.title === 'string' && cfg.title.trim()) {
